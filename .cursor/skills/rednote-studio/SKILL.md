@@ -54,19 +54,20 @@ description: 用小红书图文工作台把 Markdown 长图文改写成一组小
 ```
 - [ ] 用 memecub 给文章配表情包，另存一份 Markdown
 - [ ] 导入文章，拿到 deckId
-- [ ] get_draft_brief 读规则和原文
+- [ ] get_draft_brief 读规则、飞轮偏好和原文
 - [ ] submit_draft 交初稿
 - [ ] 有漏节就 supplement_chapters 补齐
 - [ ] 在浏览器里打开编辑台并登录
 - [ ] get_layout / revise_blocks 修到排版全部达标
 - [ ] 把编辑台链接交给用户
+- [ ] （可选）用户确认定稿后调用 finalize_deck_sample 沉淀精修偏好进飞轮库
 ```
 
 **0. 配表情包**：卡片上的图片块只能引用原文里的配图，所以表情包要在导入前插进 Markdown。做法见下面的「配表情包」一节。用户说了不要表情包，或者文章已经导入过、不打算重新导入，就跳过这一步。
 
 **1. 导入**：文章没导入过，就用 `import_article` 传本地 Markdown 的绝对路径（配过表情包的，传另存的那一份）；导入过的，用 `list_articles` 找到 articleId。导入结果会给出 deckId 和配图数量。
 
-**2. 读规则**：`get_draft_brief` 返回内容很长，会存成文件，要完整读完。规则里定了内容类型、张数、主题、组件用法和初稿 JSON 格式，严格照着写。
+**2. 读规则与飞轮偏好**：`get_draft_brief` 返回内容很长，会存成文件，要完整读完。除通用写作规则与初稿 JSON 格式外，若返回中包含 `# 历史人工精修偏好与风格参考（Context Data 飞轮注入）`，务必优先对齐其中的篇幅节奏、标题风格与组件偏好（但严禁照抄历史文章的事实与数字）。需要跨主题参考历史定稿样例时，也可调用 `search_style_samples`。
 
 **3. 交初稿**：`submit_draft` 的 `draft` 参数直接传 JSON 对象，不要包成字符串。返回里列出漏掉的核心章节时，用 `supplement_chapters` 只补这几节，每个 h2 都要写 `sources`。
 
@@ -74,7 +75,7 @@ description: 用小红书图文工作台把 Markdown 长图文改写成一组小
 
 **5. 修排版**：用 `get_layout` 读实测结果，再用 `revise_blocks` 按块 id 只改有问题的页。它的返回会附上改完后的实测排版，照着继续改，直到没有装不下和过空的页。如果连续两轮都改不动，就停下来，把情况告诉用户。
 
-**6. 交付**：把 `editorUrl` 交给用户，提醒他在编辑台里精修和导出。
+**6. 交付与数据飞轮沉淀**：把 `editorUrl` 交给用户，提醒他在编辑台里精修和导出。用户完成人工精修并满意定稿后，可在编辑台点击「定稿沉淀」，或直接调用 `finalize_deck_sample` 计算 `aiSnapshot` 与终稿的 Edit Diff 偏好并写入飞轮库，反哺后续同主题文章的首次生成质量。
 
 ## 配表情包
 

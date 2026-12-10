@@ -17,11 +17,11 @@ import { checkLayout, describeRevise } from './layout.js';
 const INSTRUCTIONS = `小红书图文工作台：把一篇长图文改写成一组小红书图片卡片。卡片稿由你亲自写，工作台负责排版、校验和保存。
 流程：
 1. 文章还没导入就用 import_article（传本地 Markdown 文件路径）；已经导入过的用 list_articles 找到它。
-2. 用 get_draft_brief 拿到写作规则、原文和初稿 JSON 格式，严格按规则写出整份初稿。
+2. 用 get_draft_brief 拿到写作规则、原文、初稿 JSON 格式以及飞轮库检索出的历史人工精修偏好，严格按规则与偏好写出整份初稿。
 3. 用 submit_draft 交稿。返回里列出漏掉的核心章节时，用 supplement_chapters 只补写这些章节，直到没有漏节。
 4. 章节补齐后，submit_draft / supplement_chapters 的返回会附上编辑台实测的排版：每页填充率、哪几页装不下、哪几页过空、这一轮要做什么。写稿时估的版面不准，以它为准。
 5. 有装不下或过空的页，或者「这一轮要做」里点名了文案问题，就用 revise_blocks 按块 id 只改那几处，它的返回同样附上改完的实测排版。一直改到排版和文案全部达标，或者连续两轮都改不动才停。没达标不算完成，不要为了修几页整份重交 submit_draft。
-6. 把 editorUrl 交给用户，他在编辑台里精修和导出。
+6. 把 editorUrl 交给用户，他在编辑台里精修和导出；用户确认定稿后，可调用 finalize_deck_sample 沉淀本次人工精修偏好，反哺后续写稿（也可随时用 search_style_samples 查询历史高分样本与偏好）。
 测高只能在浏览器里做：返回里提示编辑台没打开或在后台时，请用户打开 editorUrl 并留在前台，然后调用 get_layout 继续检查。
 要整体重写一份已有的稿子：用 get_deck 读出当前稿（格式和初稿 JSON 相同），改好后整份用 submit_draft 交回。`;
 
@@ -79,12 +79,13 @@ server.registerTool(
   run(async ({ deckId, articleId }) => {
     const id = await resolveDeck(deckId, articleId);
     const brief = await api.brief(id);
-    return [
+    const sections = [
       `deckId: ${brief.deckId}（交稿时用）`,
       `文章：${brief.title}`,
       '',
       '# 写作规则',
       brief.rules,
+      ...(brief.flywheelContext ? ['', brief.flywheelContext] : []),
       '',
       '# 原文',
       brief.article,
@@ -93,7 +94,8 @@ server.registerTool(
       brief.outputSpec,
       '',
       '写完后调用 submit_draft，draft 参数就是按上面格式写出的 JSON 对象，不要包成字符串。',
-    ].join('\n');
+    ];
+    return sections.join('\n');
   }),
 );
 
@@ -168,6 +170,54 @@ server.registerTool(
     const result = await api.revise(deckId, patches as BlockPatch[]);
     const summary = describeRevise(result);
     return result.applied ? `${summary}\n\n${await checkLayout(api, deckId)}` : summary;
+  }),
+);
+
+server.registerTool(
+  'search_style_samples',
+  {
+    description:
+      '从 Context Data 飞轮样本库按主题/关键词检索历史精修样本与高频人工改稿偏好，支持向量混合检索与无 Key 自动词法降级',
+    inputSchema: {
+      query: z.string().min(1).describe('主题、技术关键词或文章核心句'),
+      limit: z.number().int().min(1).max(10).optional().describe('返回样本数量上限，默认 3'),
+    },
+  },
+  run(async ({ query, limit }) => {
+    const res = await api.searchStyleSamples(query, limit ?? 3);
+    if (!res.matches.length) {
+      return `飞轮样本库中暂未命中与「${query}」相关的历史精修样本（检索模式：${res.mode}）。可先在编辑台或通过 finalize_deck_sample 沉淀已定稿卡片。`;
+    }
+    const modeLabel = res.mode === 'vector' ? '向量混合检索' : '关键词降级检索';
+    return [
+      `命中 ${res.matches.length} 条历史精修样本（${modeLabel}，上下文 ${res.injectedChars} 字符）：`,
+      '',
+      res.promptContext,
+    ].join('\n');
+  }),
+);
+
+server.registerTool(
+  'finalize_deck_sample',
+  {
+    description:
+      '将已精修定稿的卡片稿沉淀入 Context Data 数据飞轮：自动对比 aiSnapshot 与终稿计算 Edit Diff 偏好摘要并入库，供后续写稿与 MCP 检索复用',
+    inputSchema: {
+      deckId: z.string().describe('已精修完成的卡片稿 deckId'),
+    },
+  },
+  run(async ({ deckId }) => {
+    const res = await api.finalizeDeckSample(deckId);
+    const diff = res.sample.editDiff;
+    const modeLabel = res.embeddingMode === 'vector' ? '向量混合索引' : '关键词降级索引';
+    const lines = [
+      `已定稿沉淀到飞轮样本库：sampleId=${res.sample.id}（当前共 ${res.totalSamples} 条样本，${modeLabel}）`,
+      `Edit Diff 统计：删 ${diff.removedCount} / 增 ${diff.addedCount} / 改 ${diff.modifiedCount}，篇幅变化 ${Math.round(diff.textLengthDeltaRatio * 100)}%`,
+    ];
+    if (diff.preferenceRules.length) {
+      lines.push('提炼出的改稿偏好：', ...diff.preferenceRules.map((r) => `- ${r}`));
+    }
+    return lines.join('\n');
   }),
 );
 

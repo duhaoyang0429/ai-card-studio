@@ -1,16 +1,22 @@
 import { useState, type RefObject } from 'react';
-import type { SourceArticle } from '@rcs/shared';
+import type { Deck, SourceArticle } from '@rcs/shared';
+import type { DeckLayout } from '../layout/useDeckLayout';
 import { detectClipping, downloadBlob, exportDeckToZip, type ExportProgress } from '../export/exportDeck';
+import { buildPublishArtifacts } from '../export/publish-meta';
 import { errorText, toast } from '../ui/feedback';
 import { Icon } from '../ui/icons';
 import { Spinner } from '../ui/Logo';
 
 export function ExportBar({
   article,
+  deck,
+  layout,
   stripRef,
   ready,
 }: {
   article: SourceArticle;
+  deck: Deck;
+  layout: DeckLayout;
   stripRef: RefObject<HTMLDivElement | null>;
   ready: boolean;
 }) {
@@ -27,14 +33,28 @@ export function ExportBar({
 
     try {
       let total = 0;
+      const cardNames = Array.from(root.querySelectorAll<HTMLElement>('[data-card-name]')).map(
+        (el, idx) => el.dataset.cardName ?? `${idx + 1}`,
+      );
+      const { metaJson, summaryMarkdown } = buildPublishArtifacts({
+        article,
+        deck,
+        pages: layout.pages,
+        blockMap: layout.blockMap,
+        cardNames,
+      });
       const blob = await exportDeckToZip(root, {
+        extraFiles: {
+          'publish-meta.json': metaJson,
+          'summary.md': summaryMarkdown,
+        },
         onProgress: (p) => {
           total = p.total;
           setProgress(p);
         },
       });
       downloadBlob(blob, `${article.title.replace(/[/\\:*?"<>|]/g, '')}.zip`);
-      toast.success(total ? `已导出 ${total} 张卡片` : '导出完成');
+      toast.success(total ? `已导出 ${total} 张卡片及 GEO/SEO 发布元数据` : '导出完成');
     } catch (err) {
       toast.error(errorText(err, '导出失败'));
     } finally {

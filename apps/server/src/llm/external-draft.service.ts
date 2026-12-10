@@ -22,6 +22,7 @@ import {
 import { ArticlesService } from '../articles/articles.service';
 import { DeckLayoutStore } from '../decks/deck-layout.store';
 import { DecksService } from '../decks/decks.service';
+import { FlywheelService } from '../flywheel/flywheel.service';
 import { AgentService } from './agent.service';
 import { renderArticleContext } from './article-context';
 import { DraftBlocks, mergeChapters, type RawBlock } from './draft-blocks';
@@ -41,6 +42,7 @@ export class ExternalDraftService {
     private readonly articles: ArticlesService,
     private readonly decks: DecksService,
     private readonly layouts: DeckLayoutStore,
+    private readonly flywheel: FlywheelService,
     config: ConfigService,
   ) {
     const origin = config.get<string>('WEB_ORIGIN') ?? config.get<string>('CORS_ORIGIN', 'http://localhost:18473').split(',')[0]!;
@@ -49,6 +51,13 @@ export class ExternalDraftService {
 
   async brief(deckId: string, userId: string): Promise<DraftBrief> {
     const { article } = await this.load(deckId, userId);
+    let flywheelContext = '';
+    try {
+      const retrieved = await this.flywheel.retrieveForArticle(userId, article, { excludeDeckId: deckId });
+      flywheelContext = retrieved.promptContext;
+    } catch {
+      // 检索异常时不影响外部写稿主链路
+    }
     return {
       deckId,
       articleId: article.id,
@@ -56,6 +65,7 @@ export class ExternalDraftService {
       rules: await this.agent.systemPrompt('draft'),
       article: renderArticleContext(article),
       outputSpec: DRAFT_OUTPUT_SPEC,
+      ...(flywheelContext ? { flywheelContext } : {}),
     };
   }
 

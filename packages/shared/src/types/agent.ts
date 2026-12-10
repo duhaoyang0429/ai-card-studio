@@ -56,6 +56,8 @@ export interface DraftBrief {
   article: string;
   /** 初稿 JSON 的结构说明 */
   outputSpec: string;
+  /** Context Data 飞轮检索出的历史精修偏好与相似风格样本（无命中时省略） */
+  flywheelContext?: string;
 }
 
 /** 外部初稿或补章落库后的对账结果 */

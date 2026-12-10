@@ -5,6 +5,8 @@ import type {
   DraftImportResult,
   ExternalLayout,
   ExternalReviseResult,
+  FinalizeDeckResult,
+  FlywheelRetrievalResult,
   SourceArticle,
 } from '@rcs/shared';
 import type { StudioConfig } from './config.js';
@@ -40,6 +42,13 @@ export class StudioApi {
   layout = (deckId: string) => this.request<ExternalLayout>('GET', `/agent/decks/${deckId}/layout`);
   revise = (deckId: string, patches: BlockPatch[]) =>
     this.request<ExternalReviseResult>('POST', `/agent/decks/${deckId}/revise`, { patches });
+  searchStyleSamples = (query: string, limit = 3) =>
+    this.request<FlywheelRetrievalResult>(
+      'GET',
+      `/flywheel/samples?query=${encodeURIComponent(query)}&limit=${encodeURIComponent(String(limit))}`,
+    );
+  finalizeDeckSample = (deckId: string) =>
+    this.request<FinalizeDeckResult>('POST', `/flywheel/decks/${deckId}/finalize`);
 
   private async login(): Promise<string> {
     if (this.token) return this.token;

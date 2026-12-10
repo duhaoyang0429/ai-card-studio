@@ -560,7 +560,7 @@ export function CardStudio({
             {finalizing ? <Spinner size={14} /> : <Icon name="checkCircle" />}
             {finalizing ? '沉淀中…' : '定稿沉淀'}
           </button>
-          <ExportBar article={article} stripRef={stripRef} ready={ready && slots.length > 0} />
+          <ExportBar article={article} deck={deck} layout={layout} stripRef={stripRef} ready={ready && slots.length > 0} />
         </div>
       </header>
 
