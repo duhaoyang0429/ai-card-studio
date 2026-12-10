@@ -1,0 +1,124 @@
+{
+  "deckId": "换成 import_article 返回的 deckId",
+  "blocks": [
+    {
+      "kind": "h2",
+      "text": "1000 封邮件\nJev 快了接近 2 倍",
+      "section": "API 实测",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "我用 Jev 和 DeepSeek V4.1 Flash 做同一个任务，给 1000 封模拟邮件分优先级、判断紧急程度、路由到部门。"
+    },
+    {
+      "kind": "chart",
+      "label": "处理 1000 封邮件的耗时，越短越好",
+      "entries": [
+        {
+          "label": "Jev",
+          "value": "15.6 秒"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "value": "48.9 秒"
+        }
+      ],
+      "highlight": 0
+    },
+    {
+      "kind": "stats",
+      "entries": [
+        {
+          "text": "平均每秒处理 64 封",
+          "label": "Jev",
+          "value": "0.0177 刀"
+        },
+        {
+          "text": "平均每秒处理 20 封",
+          "label": "DeepSeek V4.1 Flash",
+          "value": "0.0207 刀"
+        }
+      ]
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "imageId": "img26"
+    },
+    {
+      "kind": "h2",
+      "text": "接进 AI 工具\n瓶颈在看不见",
+      "section": "工具实测",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "我在 Codex 里装好 TypeSafe 技能，让 AI 用 Jev 玩连连看，再给教程文章批量打标签。"
+    },
+    {
+      "kind": "cards",
+      "entries": [
+        {
+          "text": "快的时候 2 秒消除一个，常常卡一会儿，整局花了 5 分钟左右。",
+          "label": "连连看",
+          "title": "通关了但不够快"
+        },
+        {
+          "text": "每篇的判断逻辑一样，可以批量并行处理，结果直接能拿来做筛选。",
+          "label": "打标签",
+          "title": "几分钟分完 697 篇"
+        }
+      ],
+      "highlight": 1
+    },
+    {
+      "kind": "image",
+      "text": "",
+      "imageId": "img30"
+    },
+    {
+      "kind": "callout",
+      "text": "Jev 只能处理文本和 JSON，看不到网页上方块的位置和图案，Canvas 渲染的游戏效果会更差。",
+      "tone": "warn",
+      "label": "问题出在看👀"
+    },
+    {
+      "kind": "h2",
+      "text": "值得一试\n但边界很明确",
+      "section": "感受",
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "做了这么多任务总共才花了不到 2 块钱，直接接进自己的应用里体验非常好。"
+    },
+    {
+      "kind": "cards",
+      "entries": [
+        {
+          "text": "想把这类判断逻辑的成本和延迟降下来，Jev 是值得一试的。",
+          "label": "适合",
+          "title": "分类、路由、审核"
+        },
+        {
+          "text": "不能生成文字、不能做算术推理，日期比较也不靠谱。",
+          "label": "不适合",
+          "title": "生成文字和算术"
+        }
+      ],
+      "highlight": 0
+    },
+    {
+      "kind": "callout",
+      "text": "它判断得准不准，取决于你**喂给它的信息质量**。",
+      "tone": "dark"
+    }
+  ]
+}

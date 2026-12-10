@@ -1,0 +1,525 @@
+{
+  "_note": "AI 交上来的初稿，排版有问题：排成 14 张，其中 5 页偏空，有的提示框被挤到下一页",
+  "contentType": "review",
+  "settings": {
+    "decor": true,
+    "topic": "Jev 决策模型 · 实测",
+    "byline": "",
+    "marker": true,
+    "series": "Jev 从原理、用法到实战测评",
+    "themeId": "neon",
+    "accentId": "matrix",
+    "fontSize": 36,
+    "imageScale": 100,
+    "targetCards": 11,
+    "showPageNumber": true
+  },
+  "cover": {
+    "flow": {
+      "to": {
+        "lines": [
+          "直接给结构化答案",
+          "附带概率"
+        ],
+        "title": "Jev"
+      },
+      "from": {
+        "lines": [
+          "先写一大段分析",
+          "再给结论"
+        ],
+        "title": "传统大模型"
+      }
+    },
+    "lead": "它不陪你聊天，只做判断题、选择题和打分题，速度和价格都很夸张。",
+    "note": "从它是什么，到实测好不好用",
+    "chips": [],
+    "facts": [
+      {
+        "text": "只输出结构化答案的系统一模型",
+        "label": "是什么"
+      },
+      {
+        "text": "并行采样，直接输出概率分布",
+        "label": "怎么做到"
+      },
+      {
+        "text": "当成智能的 if 语句做决策",
+        "label": "有什么用"
+      }
+    ],
+    "stats": [
+      {
+        "label": "紧急程度的概率",
+        "value": "0.95"
+      },
+      {
+        "label": "Choice 选项上限",
+        "value": "255"
+      },
+      {
+        "label": "处理 1000 封邮件",
+        "value": "15.6 秒"
+      }
+    ],
+    "title": "不能聊天的模型\n凭什么刷屏？",
+    "kicker": "一个不说人话的 AI，居然火了。",
+    "points": [
+      "三种 AI 原语",
+      "为什么快上百倍",
+      "四种接入方式",
+      "两轮实测对比"
+    ],
+    "variant": "poster"
+  },
+  "blocks": [
+    {
+      "id": "b0",
+      "kind": "h2",
+      "text": "不说人话的 AI\n到底有什么用",
+      "section": "开篇",
+      "sources": [
+        "s0"
+      ]
+    },
+    {
+      "id": "b1",
+      "kind": "p",
+      "text": "过去几年的大模型都在学**跟人聊天**和**帮人干活**，最近火起来的 Jev 偏偏不说人话、不能聊天。"
+    },
+    {
+      "id": "b2",
+      "kind": "image",
+      "text": "",
+      "imageId": "img0"
+    },
+    {
+      "id": "b3",
+      "kind": "callout",
+      "text": "一个不说人话的 AI 能有什么用，又是噱头吧？了解之后发现，还真有点东西。",
+      "tone": "accent",
+      "label": "我的第一反应🤔"
+    },
+    {
+      "id": "b4",
+      "kind": "h2",
+      "text": "你问是不是\n它就答是不是",
+      "section": "是什么",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "b5",
+      "kind": "p",
+      "text": "想让传统大模型判断一封邮件紧急不紧急，它会先写一大段分析，答案还得你自己从回答里抠出来。"
+    },
+    {
+      "id": "b6",
+      "kind": "cards",
+      "entries": [
+        {
+          "text": "速度慢、烧 Tokens，结论夹在一大段文字里，程序没法直接用。",
+          "label": "传统大模型",
+          "title": "先分析再结论"
+        },
+        {
+          "text": "返回一段结构化的 JSON，告诉你是，概率 95%，程序拿来就能用。",
+          "label": "Jev",
+          "title": "直接给判断"
+        }
+      ],
+      "highlight": 1
+    },
+    {
+      "id": "b7",
+      "code": "{\n  \"is_urgent\": { \"noul\": 0.95 }\n}",
+      "kind": "code",
+      "lang": "json"
+    },
+    {
+      "id": "b8",
+      "kind": "steps",
+      "marker": "arrow",
+      "entries": [
+        {
+          "text": "负责快速的直觉判断，比如一眼看出这个人在生气，Jev 就属于这一类。",
+          "title": "系统一"
+        },
+        {
+          "text": "负责深度推理，比如算一下 17 × 24，传统 LLM 更像系统二。",
+          "title": "系统二"
+        }
+      ]
+    },
+    {
+      "id": "b9",
+      "kind": "h2",
+      "text": "三种问题\n覆盖所有判断",
+      "section": "AI 原语",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "ba",
+      "kind": "p",
+      "text": "调用 Jev 只要给两样东西：要分析的 state 状态，加上想问的 questions 问题。"
+    },
+    {
+      "id": "bb",
+      "kind": "cards",
+      "entries": [
+        {
+          "text": "返回 0 到 1 之间的概率，代码里直接写 if noul > 0.8 就能触发告警。",
+          "label": "Noul",
+          "title": "是或否的判断题"
+        },
+        {
+          "text": "从你预设的选项里选一个，还给出每个选项的概率，最多支持 255 个选项。",
+          "label": "Choice",
+          "title": "多选一的选择题"
+        },
+        {
+          "text": "在自定义的 2 到 10 个等级上打分，分数可以落在两个等级之间。",
+          "label": "Score",
+          "title": "按量表打分"
+        }
+      ]
+    },
+    {
+      "id": "bc",
+      "kind": "callout",
+      "text": "工单分给哪个部门，Choice 返回 billing，同时算出 billing 0.87、technical 0.13 的概率分布。",
+      "tone": "accent",
+      "label": "一个例子💡"
+    },
+    {
+      "id": "bd",
+      "kind": "h2",
+      "text": "快上百倍\n靠的是并行采样",
+      "section": "原理",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "be",
+      "kind": "p",
+      "text": "传统 LLM 做结构化输出还是一个字一个字地写，Jev 直接在预定义好的选项上输出概率分布。"
+    },
+    {
+      "id": "bf",
+      "kind": "image",
+      "text": "",
+      "imageId": "img4"
+    },
+    {
+      "id": "bg",
+      "kind": "table",
+      "rows": [
+        [
+          "训练方式",
+          "优化目标"
+        ],
+        [
+          "RLHF",
+          "回答读起来通顺，让人类满意"
+        ],
+        [
+          "RLVR",
+          "有标准答案的问题要做对"
+        ],
+        [
+          "RLCD",
+          "说到做到，概率经过校准"
+        ]
+      ]
+    },
+    {
+      "id": "bh",
+      "kind": "callout",
+      "text": "不用写字所以快，不生成文字所以便宜，输出结构在数学上确定，所以**结构化错误率是 0%**。",
+      "tone": "dark"
+    },
+    {
+      "id": "bi",
+      "kind": "h2",
+      "text": "把它当成\n智能的 if 语句",
+      "section": "场景",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "bj",
+      "kind": "p",
+      "text": "Jev 不能聊天，但所有需要做判断和决策的地方都能用上它，这也是它火起来的原因之一。"
+    },
+    {
+      "id": "bk",
+      "kind": "steps",
+      "entries": [
+        {
+          "text": "一次判断该分给哪个部门、是否紧急、情绪如何，有人给 1018 篇论文分类只花了 0.08 刀。",
+          "title": "工单和消息分类📮"
+        },
+        {
+          "text": "先让 Jev 决定调哪个工具、操作有没有风险，需要写代码时再交给传统 LLM。",
+          "title": "Agent 的决策中间层"
+        },
+        {
+          "text": "一次判断评论是否违规、属于哪种违规、风险多高，每条成本不到 0.001 刀。",
+          "title": "内容审核和风控"
+        },
+        {
+          "text": "检查回答有没有跑题、质量打几分，用便宜的 AI 检查贵的 AI。",
+          "title": "给 LLM 输出做质检"
+        },
+        {
+          "text": "有人用它玩地铁跑酷、控制超级马里奥，操作速度超过人类。",
+          "title": "实时游戏决策🎮"
+        }
+      ]
+    },
+    {
+      "id": "bl",
+      "kind": "callout",
+      "text": "需要生成文字的场景用传统 LLM，需要快速做判断的场景用 Jev，两者互补。",
+      "tone": "accent"
+    },
+    {
+      "id": "bm",
+      "kind": "h2",
+      "text": "注册之后\n有四种用法",
+      "section": "上手",
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "bn",
+      "kind": "p",
+      "text": "Jev 已经开放注册，用邮箱在 TypeSafe 官网登录后，最简单的方式是直接在 Playground 里试。"
+    },
+    {
+      "id": "bo",
+      "kind": "image",
+      "text": "官方 Playground，左边填上下文和问题，点击运行在右侧看结果",
+      "imageId": "img11"
+    },
+    {
+      "id": "bp",
+      "kind": "steps",
+      "entries": [
+        {
+          "text": "在线填写上下文和问题，点击运行就能看到结果，不用写代码。",
+          "title": "官方 Playground"
+        },
+        {
+          "text": "在控制台创建 API Key，用 Python 或 JavaScript SDK 几行代码就能调用。",
+          "title": "API 和 SDK"
+        },
+        {
+          "text": "Vercel AI Gateway 和 Cloudflare Workers AI 也已经支持 Jev。",
+          "title": "第三方平台"
+        }
+      ]
+    },
+    {
+      "id": "bq",
+      "kind": "h2",
+      "text": "装一个技能包\nAI 工具就会调它",
+      "section": "接入",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "id": "br",
+      "kind": "p",
+      "text": "自己写代码还是麻烦，官方提供了通用的 Skills 技能包，装好以后主流 AI 编程工具都能直接调用 Jev。"
+    },
+    {
+      "id": "bs",
+      "kind": "flow",
+      "entries": [
+        {
+          "text": "让 AI 按你用的工具拉取技能文件",
+          "title": "执行安装提示词"
+        },
+        {
+          "text": "写进环境变量，同样交给 AI 去做",
+          "title": "配置 API Key"
+        },
+        {
+          "text": "输入 /typesafe-ai 或直接说用 Jev 判断",
+          "title": "斜杠命令触发"
+        }
+      ],
+      "highlight": 2
+    },
+    {
+      "id": "bt",
+      "kind": "image",
+      "text": "在 Codex 中执行安装提示词，把技能文件从 GitHub 仓库拉取下来",
+      "imageId": "img19"
+    },
+    {
+      "id": "bu",
+      "kind": "h2",
+      "text": "1000 封邮件\nJev 快了接近 2 倍",
+      "section": "API 实测",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "id": "bv",
+      "kind": "p",
+      "text": "我用 Jev 和 DeepSeek V4.1 Flash 做同一个任务，给 1000 封模拟邮件分优先级、判断紧急程度、路由到部门。"
+    },
+    {
+      "id": "bw",
+      "kind": "chart",
+      "label": "处理 1000 封邮件的耗时，越短越好",
+      "entries": [
+        {
+          "label": "Jev",
+          "value": "15.6 秒"
+        },
+        {
+          "label": "DeepSeek V4.1 Flash",
+          "value": "48.9 秒"
+        }
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "bx",
+      "kind": "stats",
+      "entries": [
+        {
+          "text": "平均每秒处理 64 封",
+          "label": "Jev",
+          "value": "0.0177 刀"
+        },
+        {
+          "text": "平均每秒处理 20 封",
+          "label": "DeepSeek V4.1 Flash",
+          "value": "0.0207 刀"
+        }
+      ]
+    },
+    {
+      "id": "by",
+      "kind": "image",
+      "text": "",
+      "imageId": "img26"
+    },
+    {
+      "id": "bz",
+      "kind": "h2",
+      "text": "接进 AI 工具\n瓶颈在看不见",
+      "section": "工具实测",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "id": "b10",
+      "kind": "p",
+      "text": "我在 Codex 里装好 TypeSafe 技能，让 AI 用 Jev 玩连连看，再给教程文章批量打标签。"
+    },
+    {
+      "id": "b11",
+      "kind": "cards",
+      "entries": [
+        {
+          "text": "快的时候 2 秒消除一个，常常卡一会儿，整局花了 5 分钟左右。",
+          "label": "连连看",
+          "title": "通关了但不够快"
+        },
+        {
+          "text": "每篇的判断逻辑一样，可以批量并行处理，结果直接能拿来做筛选。",
+          "label": "打标签",
+          "title": "几分钟分完 697 篇"
+        }
+      ],
+      "highlight": 1
+    },
+    {
+      "id": "b12",
+      "kind": "image",
+      "text": "",
+      "imageId": "img30"
+    },
+    {
+      "id": "b13",
+      "kind": "callout",
+      "text": "Jev 只能处理文本和 JSON，看不到网页上方块的位置和图案，Canvas 渲染的游戏效果会更差。",
+      "tone": "warn",
+      "label": "问题出在看👀"
+    },
+    {
+      "id": "b14",
+      "kind": "h2",
+      "text": "值得一试\n但边界很明确",
+      "section": "感受",
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "id": "b15",
+      "kind": "p",
+      "text": "做了这么多任务总共才花了不到 2 块钱，直接接进自己的应用里体验非常好。"
+    },
+    {
+      "id": "b16",
+      "kind": "cards",
+      "entries": [
+        {
+          "text": "想把这类判断逻辑的成本和延迟降下来，Jev 是值得一试的。",
+          "label": "适合",
+          "title": "分类、路由、审核"
+        },
+        {
+          "text": "不能生成文字、不能做算术推理，日期比较也不靠谱。",
+          "label": "不适合",
+          "title": "生成文字和算术"
+        }
+      ],
+      "highlight": 0
+    },
+    {
+      "id": "b17",
+      "kind": "callout",
+      "text": "它判断得准不准，取决于你**喂给它的信息质量**。",
+      "tone": "dark"
+    }
+  ],
+  "disabledBlockIds": [],
+  "overlays": [
+    {
+      "x": 86,
+      "y": 9,
+      "id": "ov7y2sn4",
+      "kind": "emoji",
+      "size": 10,
+      "emoji": "🚀",
+      "anchor": "cover",
+      "rotate": 8
+    },
+    {
+      "x": 90,
+      "y": 6,
+      "id": "ovg8yjfc",
+      "icon": "bolt",
+      "kind": "icon",
+      "size": 7,
+      "anchor": "bd"
+    }
+  ]
+}

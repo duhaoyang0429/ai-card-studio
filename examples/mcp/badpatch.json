@@ -1,0 +1,36 @@
+{
+  "deckId": "换成 import_article 返回的 deckId",
+  "patches": [
+    {
+      "op": "insert",
+      "blockId": "b5",
+      "block": {
+        "kind": "image",
+        "imageId": "img4"
+      }
+    },
+    {
+      "op": "insert",
+      "blockId": "b6",
+      "block": {
+        "kind": "image",
+        "imageId": "img12"
+      }
+    },
+    {
+      "op": "insert",
+      "blockId": "b7",
+      "block": {
+        "kind": "image",
+        "imageId": "img1"
+      }
+    },
+    {
+      "op": "replace",
+      "blockId": "b4",
+      "block": {
+        "kind": "p"
+      }
+    }
+  ]
+}

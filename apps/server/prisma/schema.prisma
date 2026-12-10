@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id
+  username     String    @unique
+  passwordHash String
+  role         String    @default("user")
+  createdAt    DateTime  @default(now())
+  articles     Article[]
+}
+
+model Article {
+  id        String   @id
+  userId    String
+  title     String
+  markdown  String
+  /// SourceBlock[]
+  blocks    Json
+  /// SourceImage[]，url 指向转存后的地址，origin 保留原始地址以便重新抓取
+  images    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  decks Deck[]
+
+  @@index([userId])
+}
+
+model Deck {
+  id               String   @id
+  articleId        String
+  contentType      String
+  /// CardBlock[]
+  blocks           Json
+  /// CoverSpec
+  cover            Json
+  /// DeckSettings
+  settings         Json
+  disabledBlockIds Json
+  /// PageOverlay[]
+  overlays         Json     @default("[]")
+  /// AiSnapshot，最近一次 AI 交稿
+  aiSnapshot       Json?
+  status           String   @default("draft")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@index([articleId])
+}
+
+/// 提示词按 key 取用，界面上可直接编辑。调「自然一点」这件事只能靠反复改这里
+model Prompt {
+  key       String   @id
+  title     String
+  content   String
+  /** 人工改过的提示词不再被出厂基线覆盖；没改过的跟着代码一起升级 */
+  custom    Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
