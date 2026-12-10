@@ -11,6 +11,7 @@ import {
   upgradeCover,
   type AgentMessage,
   type AgentStepResponse,
+  type AgentTokenUsage,
   type CardBlock,
   type DraftProposal,
   type RewritePageInput,
@@ -42,6 +43,7 @@ export class AgentService {
    * 漏掉的核心节再追问一次补写，按原文顺序插回去
    */
   async draft(deckId: string, userId: string, model?: string): Promise<DraftProposal> {
+    const startedAt = Date.now();
     const { article } = await this.load(deckId, userId);
     this.logger.log(`开始生成初稿 deck=${deckId} 字数=${article.markdown.length}`);
 
@@ -50,27 +52,44 @@ export class AgentService {
       { role: 'user', content: `${renderArticleContext(article)}\n\n${DRAFT_OUTPUT_SPEC}` },
     ];
     const res = await this.llm.chat(conversation, { model, jsonMode: true });
+    let usage = mergeUsage(undefined, res.usage);
+    const usedModel = res.model ?? model;
     const raw = this.llm.parseJson<RawDraft>(res.message.content);
 
     const drafter = new DraftBlocks(article, sourceUnits(article.blocks));
     const proposal = normalizeDraft(raw, article, drafter);
 
     const missing = drafter.uncovered(proposal.blocks);
-    if (!missing.length) return proposal;
+    if (!missing.length) {
+      return {
+        ...proposal,
+        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries: 0 },
+      };
+    }
 
     this.logger.log(`初稿漏了 ${missing.length} 节，追问补写：${missing.map((u) => u.id).join(',')}`);
     const gapRequest = `${gapBrief(missing)}\n只输出 JSON：{ "blocks": [ 和初稿 blocks 结构相同的块 ] }`;
     // 补写失败时退回原稿，漏掉的章节总比整份初稿作废好
+    let gapRetries = 0;
     try {
+      gapRetries = 1;
       const gap = await this.llm.chat(
         [...conversation, { role: 'assistant', content: res.message.content }, { role: 'user', content: gapRequest }],
         { model, jsonMode: true },
       );
+      usage = mergeUsage(usage, gap.usage);
       const extra = drafter.normalize(this.llm.parseJson<{ blocks?: RawBlock[] }>(gap.message.content).blocks);
-      return { ...proposal, blocks: mergeChapters(proposal.blocks, extra, drafter.units) };
+      return {
+        ...proposal,
+        blocks: mergeChapters(proposal.blocks, extra, drafter.units),
+        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries },
+      };
     } catch (err) {
       this.logger.warn(`补写漏掉的章节失败：${(err as Error).message}`);
-      return proposal;
+      return {
+        ...proposal,
+        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries },
+      };
     }
   }
 
@@ -251,4 +270,12 @@ function nearestChapter(blocks: CardBlock[], blockId: string): CardBlock | undef
     if (blocks[i]!.kind === 'h2') return blocks[i];
   }
   return undefined;
+}
+
+function mergeUsage(a?: AgentTokenUsage, b?: AgentTokenUsage): AgentTokenUsage | undefined {
+  if (!a && !b) return undefined;
+  return {
+    promptTokens: (a?.promptTokens ?? 0) + (b?.promptTokens ?? 0),
+    completionTokens: (a?.completionTokens ?? 0) + (b?.completionTokens ?? 0),
+  };
 }

@@ -1,6 +1,7 @@
 import type { AgentPhase } from '@rcs/shared';
 import type { UseAgentResult } from '../../agent/useAgent';
 import { Icon } from '../../ui/icons';
+import { AgentTelemetryBadge } from './AgentTelemetry';
 
 const PHASE_TEXT: Record<AgentPhase, string> = {
   idle: '',
@@ -13,7 +14,7 @@ const PHASE_TEXT: Record<AgentPhase, string> = {
 
 /** 顶栏上的一行进度 */
 export function AgentStatus({ agent }: { agent: UseAgentResult }) {
-  const { phase, round, maxRounds, note, error } = agent.state;
+  const { phase, round, maxRounds, note, error, telemetry } = agent.state;
   if (phase === 'idle') return <div className="st-status" />;
 
   const text = error || note || PHASE_TEXT[phase];
@@ -26,6 +27,7 @@ export function AgentStatus({ agent }: { agent: UseAgentResult }) {
           {round}/{maxRounds}
         </em>
       ) : null}
+      <AgentTelemetryBadge telemetry={telemetry} />
     </div>
   );
 }

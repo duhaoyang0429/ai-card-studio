@@ -17,3 +17,4 @@ export * from './patches.js';
 export * from './layout-key.js';
 export * from './layout-todo.js';
 export * from './overlays.js';
+export * from './context-compactor.js';
