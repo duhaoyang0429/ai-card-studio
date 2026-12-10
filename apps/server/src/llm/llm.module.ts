@@ -5,9 +5,10 @@ import { ExternalDraftService } from './external-draft.service';
 import { AgentController } from './agent.controller';
 import { ArticlesModule } from '../articles/articles.module';
 import { DecksModule } from '../decks/decks.module';
+import { FlywheelModule } from '../flywheel/flywheel.module';
 
 @Module({
-  imports: [ArticlesModule, DecksModule],
+  imports: [ArticlesModule, DecksModule, FlywheelModule],
   providers: [LlmService, AgentService, ExternalDraftService],
   controllers: [AgentController],
   exports: [LlmService],

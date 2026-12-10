@@ -15,11 +15,15 @@
     "build": "pnpm --filter @rcs/shared build && pnpm -r --filter \"./apps/*\" build",
     "start": "pnpm --filter @rcs/server start",
     "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench:compaction": "node scripts/bench-compaction.mjs",
     "db:push": "pnpm --filter @rcs/server db:push",
     "db:studio": "pnpm --filter @rcs/server db:studio",
     "demo:seed": "node scripts/seed-demo.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "vitest": "3.1.1"
   }
 }

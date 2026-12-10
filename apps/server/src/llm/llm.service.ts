@@ -62,9 +62,10 @@ export class LlmService {
     const choice = res.choices[0];
     if (!choice) throw new InternalServerErrorException('模型没有返回内容');
 
+    const latencyMs = Date.now() - startedAt;
     const outputChars = choice.message.content?.length ?? 0;
     this.logger.log(
-      `模型 ${res.model} 返回 ${outputChars} 字，用时 ${((Date.now() - startedAt) / 1000).toFixed(1)} 秒，finish_reason=${choice.finish_reason}`,
+      `模型 ${res.model} 返回 ${outputChars} 字，用时 ${(latencyMs / 1000).toFixed(1)} 秒，finish_reason=${choice.finish_reason}`,
     );
     if (choice.finish_reason === 'length') {
       this.logger.warn(`输出达到了 max_tokens=${MAX_OUTPUT_TOKENS} 的上限，JSON 很可能被截断`);
@@ -94,6 +95,8 @@ export class LlmService {
       usage: res.usage
         ? { promptTokens: res.usage.prompt_tokens, completionTokens: res.usage.completion_tokens }
         : undefined,
+      latencyMs,
+      model: res.model || opts.model || this.defaultModel,
     };
   }
 

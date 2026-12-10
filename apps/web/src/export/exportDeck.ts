@@ -11,6 +11,8 @@ export interface ExportProgress {
 export interface ExportOptions {
   onProgress?: (p: ExportProgress) => void;
   signal?: AbortSignal;
+  /** 随 PNG 卡片一并打包进 ZIP 的结构化文本文件（如 publish-meta.json、summary.md） */
+  extraFiles?: Record<string, string>;
 }
 
 /**
@@ -60,6 +62,12 @@ export async function exportDeckToZip(root: HTMLElement, opts: ExportOptions = {
 
     opts.onProgress?.({ done: i, total: slots.length, current: name });
     zip.file(`${name}.png`, await renderCard(card));
+  }
+
+  if (opts.extraFiles) {
+    for (const [filename, content] of Object.entries(opts.extraFiles)) {
+      zip.file(filename, content);
+    }
   }
 
   opts.onProgress?.({ done: slots.length, total: slots.length, current: '打包中' });

@@ -4,6 +4,26 @@ import type { LayoutReport } from './layout.js';
 /** 迭代轮次上限。Agent 每轮都是一次完整的模型往返，不设上限会把等待和成本拖垮 */
 export const MAX_AGENT_ROUNDS = 5;
 
+export interface AgentTokenUsage {
+  promptTokens: number;
+  completionTokens: number;
+}
+
+/** 初稿生成阶段的运行指标（含补章追问汇总） */
+export interface DraftMetrics {
+  latencyMs: number;
+  usage?: AgentTokenUsage;
+  model?: string;
+  gapRetries: number;
+  /** Context Data 数据飞轮检索命中信息（无命中或未启用时可省略） */
+  flywheel?: {
+    mode: 'vector' | 'lexical-fallback' | 'none';
+    matchedSamples: number;
+    injectedChars: number;
+    sampleIds?: string[];
+  };
+}
+
 /** 热启动的产出：一次调用拿到可直接渲染的完整初稿 */
 export interface DraftProposal {
   contentType: ContentType;
@@ -18,6 +38,8 @@ export interface DraftProposal {
   topic?: string;
   series?: string;
   overlays?: PageOverlay[];
+  /** 运行耗时与 Token 可观测性指标 */
+  metrics?: DraftMetrics;
 }
 
 /**
@@ -34,6 +56,8 @@ export interface DraftBrief {
   article: string;
   /** 初稿 JSON 的结构说明 */
   outputSpec: string;
+  /** Context Data 飞轮检索出的历史精修偏好与相似风格样本（无命中时省略） */
+  flywheelContext?: string;
 }
 
 /** 外部初稿或补章落库后的对账结果 */
@@ -201,10 +225,52 @@ export interface AgentStepRequest {
 export interface AgentStepResponse {
   message: AgentMessage;
   finishReason: 'stop' | 'tool_calls' | 'length';
-  usage?: { promptTokens: number; completionTokens: number };
+  usage?: AgentTokenUsage;
+  latencyMs?: number;
+  model?: string;
 }
 
 export type AgentPhase = 'idle' | 'drafting' | 'measuring' | 'revising' | 'done' | 'failed';
+
+/** 单轮修版的可观测性记录 */
+export interface AgentRoundMetric {
+  round: number;
+  latencyMs: number;
+  usage?: AgentTokenUsage;
+  scoreBefore: number;
+  scoreAfter: number;
+  appliedPatches: number;
+  skippedPatches: number;
+  /** 未压缩追加模式的上下文字符数 */
+  rawContextChars: number;
+  /** 滑动压缩后实际发送的上下文字符数 */
+  compactedContextChars: number;
+  /** 本轮压缩节省的字符数 */
+  savedContextChars: number;
+}
+
+/** 一次完整 Agent 生成与修版循环的运行诊断快照 */
+export interface AgentRunTelemetry {
+  startedAt: number;
+  totalLatencyMs: number;
+  draftLatencyMs: number;
+  draftGapRetries: number;
+  draftUsage?: AgentTokenUsage;
+  totalPromptTokens: number;
+  totalCompletionTokens: number;
+  /** 初稿及每轮修订后的 layoutScore 轨迹（越小越好） */
+  scoreTrajectory: number[];
+  rounds: AgentRoundMetric[];
+  totalRawContextChars: number;
+  totalCompactedContextChars: number;
+  totalSavedContextChars: number;
+  /** 0~1，上下文压缩节省比例 */
+  compactionRatio: number;
+  /** 是否因末轮劣化触发 Best-of-N 回退 */
+  rolledBackToBest: boolean;
+  model?: string;
+  flywheel?: DraftMetrics['flywheel'];
+}
 
 export interface AgentRunState {
   phase: AgentPhase;
@@ -214,4 +280,6 @@ export interface AgentRunState {
   /** 当前在做什么，直接展示给用户 */
   note?: string;
   error?: string;
+  /** 运行耗时、Token、上下文压缩与分数轨迹诊断数据 */
+  telemetry?: AgentRunTelemetry;
 }
