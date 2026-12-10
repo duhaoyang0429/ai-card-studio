@@ -8,12 +8,13 @@ datasource db {
 }
 
 model User {
-  id           String    @id
-  username     String    @unique
+  id           String        @id
+  username     String        @unique
   passwordHash String
-  role         String    @default("user")
-  createdAt    DateTime  @default(now())
+  role         String        @default("user")
+  createdAt    DateTime      @default(now())
   articles     Article[]
+  styleSamples StyleSample[]
 }
 
 model Article {
@@ -66,4 +67,31 @@ model Prompt {
   /** 人工改过的提示词不再被出厂基线覆盖；没改过的跟着代码一起升级 */
   custom    Boolean  @default(false)
   updatedAt DateTime @updatedAt
+}
+
+/// Context Data 数据飞轮：沉淀人工精修后的卡片风格样本与 Edit Diff 偏好
+model StyleSample {
+  id             String   @id
+  userId         String
+  deckId         String   @unique
+  articleId      String
+  title          String
+  contentType    String
+  themeId        String
+  /// string[]
+  keywords       Json
+  summary        String
+  /// EditDiffSummary
+  editDiff       Json
+  /// StyleSampleExemplar
+  exemplar       Json
+  /// number[]，可选 Embedding 向量；未配置 Embedding API 时为空，自动降级为关键词/字符混合检索
+  embedding      Json?
+  embeddingModel String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, contentType])
 }

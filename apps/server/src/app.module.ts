@@ -8,6 +8,7 @@ import { PromptsModule } from './prompts/prompts.module';
 import { LlmModule } from './llm/llm.module';
 import { StorageModule } from './storage/storage.module';
 import { CoverArtModule } from './cover-art/cover-art.module';
+import { FlywheelModule } from './flywheel/flywheel.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { CoverArtModule } from './cover-art/cover-art.module';
     PromptsModule,
     LlmModule,
     CoverArtModule,
+    FlywheelModule,
   ],
 })
 export class AppModule {}

@@ -14,9 +14,12 @@ import type {
   CoverArtResult,
   CoverSpec,
   AiSnapshot,
+  FinalizeDeckResult,
+  FlywheelRetrievalResult,
   PageOverlay,
   RewritePageInput,
   RewritePagesResult,
+  StyleSampleItem,
 } from '@rcs/shared';
 import { api } from './client';
 
@@ -123,4 +126,12 @@ export const promptApi = {
   list: () => api.get<PromptRow[]>('/prompts'),
   update: (key: string, content: string) => api.put<PromptRow>(`/prompts/${key}`, { content }),
   reset: (key: string) => api.post<PromptRow>(`/prompts/${key}/reset`),
+};
+
+export const flywheelApi = {
+  finalize: (deckId: string) => api.post<FinalizeDeckResult>(`/flywheel/decks/${deckId}/finalize`),
+  list: (limit = 20) => api.get<StyleSampleItem[]>(`/flywheel/samples?limit=${limit}`),
+  search: (query: string, limit = 5) =>
+    api.get<FlywheelRetrievalResult>(`/flywheel/samples?query=${encodeURIComponent(query)}&limit=${limit}`),
+  remove: (id: string) => api.del<{ ok: boolean }>(`/flywheel/samples/${id}`),
 };

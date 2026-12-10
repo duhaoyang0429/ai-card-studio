@@ -19,6 +19,7 @@ import {
 } from '@rcs/shared';
 import { ArticlesService } from '../articles/articles.service';
 import { DecksService } from '../decks/decks.service';
+import { FlywheelService } from '../flywheel/flywheel.service';
 import { PromptsService } from '../prompts/prompts.service';
 import { LlmService } from './llm.service';
 import { AGENT_TOOLS } from './tools';
@@ -35,6 +36,7 @@ export class AgentService {
     private readonly prompts: PromptsService,
     private readonly articles: ArticlesService,
     private readonly decks: DecksService,
+    private readonly flywheel: FlywheelService,
   ) {}
 
   /**
@@ -47,9 +49,38 @@ export class AgentService {
     const { article } = await this.load(deckId, userId);
     this.logger.log(`开始生成初稿 deck=${deckId} 字数=${article.markdown.length}`);
 
+    // Context Data 读闭环：检索相似历史精修样本与改稿偏好，经过阈值过滤与 Token 预算截断后注入
+    let flywheelMeta: NonNullable<DraftProposal['metrics']>['flywheel'] = {
+      mode: 'none',
+      matchedSamples: 0,
+      injectedChars: 0,
+    };
+    let flywheelPrompt = '';
+    try {
+      const retrieved = await this.flywheel.retrieveForArticle(userId, article, { excludeDeckId: deckId });
+      flywheelMeta = {
+        mode: retrieved.mode,
+        matchedSamples: retrieved.matches.length,
+        injectedChars: retrieved.injectedChars,
+        ...(retrieved.matches.length ? { sampleIds: retrieved.matches.map((m) => m.sample.id) } : {}),
+      };
+      flywheelPrompt = retrieved.promptContext;
+      if (retrieved.matches.length) {
+        this.logger.log(
+          `飞轮检索命中 ${retrieved.matches.length} 条历史精修样本（mode=${retrieved.mode}, chars=${retrieved.injectedChars}）`,
+        );
+      }
+    } catch (err) {
+      this.logger.warn(`飞轮检索失败，已降级为无参考模式：${(err as Error).message}`);
+    }
+
+    const userSections = [renderArticleContext(article)];
+    if (flywheelPrompt) userSections.push(flywheelPrompt);
+    userSections.push(DRAFT_OUTPUT_SPEC);
+
     const conversation: AgentMessage[] = [
       { role: 'system', content: await this.systemPrompt('draft') },
-      { role: 'user', content: `${renderArticleContext(article)}\n\n${DRAFT_OUTPUT_SPEC}` },
+      { role: 'user', content: userSections.join('\n\n') },
     ];
     const res = await this.llm.chat(conversation, { model, jsonMode: true });
     let usage = mergeUsage(undefined, res.usage);
@@ -63,7 +94,7 @@ export class AgentService {
     if (!missing.length) {
       return {
         ...proposal,
-        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries: 0 },
+        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries: 0, flywheel: flywheelMeta },
       };
     }
 
@@ -82,13 +113,13 @@ export class AgentService {
       return {
         ...proposal,
         blocks: mergeChapters(proposal.blocks, extra, drafter.units),
-        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries },
+        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries, flywheel: flywheelMeta },
       };
     } catch (err) {
       this.logger.warn(`补写漏掉的章节失败：${(err as Error).message}`);
       return {
         ...proposal,
-        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries },
+        metrics: { latencyMs: Date.now() - startedAt, usage, model: usedModel, gapRetries, flywheel: flywheelMeta },
       };
     }
   }

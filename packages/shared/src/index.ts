@@ -3,6 +3,7 @@ export * from './types/deck.js';
 export * from './types/theme.js';
 export * from './types/layout.js';
 export * from './types/agent.js';
+export * from './types/flywheel.js';
 export * from './constants/platform.js';
 export * from './constants/canvas.js';
 export * from './themes.js';

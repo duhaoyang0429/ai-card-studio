@@ -19,7 +19,7 @@ import {
   type SourceArticle,
   type SourceImage,
 } from '@rcs/shared';
-import { articleApi, agentApi } from '../api/endpoints';
+import { articleApi, agentApi, flywheelApi } from '../api/endpoints';
 import type { UseAgentResult } from '../agent/useAgent';
 import type { DeckHistory, SaveState, UpdateDeck } from '../editor/useDeckEditor';
 import { useCoverArt } from '../editor/useCoverArt';
@@ -90,6 +90,7 @@ export function CardStudio({
   const [tab, setTab] = useState<InspectorTab>('page');
   const [regenOpen, setRegenOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [finalizing, setFinalizing] = useState(false);
   const [overlayId, setOverlayId] = useState<string | null>(null);
   const [view, setView] = useState<'canvas' | 'grid'>('canvas');
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -451,6 +452,24 @@ export function CardStudio({
     [deck, layout.pages],
   );
 
+  const finalizeSample = async () => {
+    if (!ready || finalizing) return;
+    setFinalizing(true);
+    try {
+      const res = await flywheelApi.finalize(deck.id);
+      const diff = res.sample.editDiff;
+      const rulePreview = diff.preferenceRules[0] ? `（例如：${diff.preferenceRules[0]}）` : '';
+      const modeLabel = res.embeddingMode === 'vector' ? '向量混合索引' : '关键词降级索引';
+      toast.success(
+        `已定稿沉淀到飞轮库（共 ${res.totalSamples} 条，${modeLabel}）：提炼 ${diff.preferenceRules.length} 条改稿偏好${rulePreview}`,
+      );
+    } catch (err) {
+      toast.error(errorText(err, '沉淀风格样本失败'));
+    } finally {
+      setFinalizing(false);
+    }
+  };
+
   const regenerate = async () => {
     if (!deck.blocks.length) {
       agent.start();
@@ -530,6 +549,16 @@ export function CardStudio({
           <button type="button" className="sb" disabled={!ready} onClick={() => setPreviewOpen(true)} title="按小红书手机界面预览">
             <Icon name="phone" />
             预览
+          </button>
+          <button
+            type="button"
+            className="sb"
+            disabled={!ready || agent.running || busy || finalizing}
+            onClick={() => void finalizeSample()}
+            title="计算 AI 初稿与当前人工精修终稿的 Edit Diff，沉淀为历史风格偏好样本"
+          >
+            {finalizing ? <Spinner size={14} /> : <Icon name="checkCircle" />}
+            {finalizing ? '沉淀中…' : '定稿沉淀'}
           </button>
           <ExportBar article={article} stripRef={stripRef} ready={ready && slots.length > 0} />
         </div>
