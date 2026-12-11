@@ -1,0 +1,66 @@
+{
+  "id": "case-05-adversarial-hallucination",
+  "name": "对抗性边界用例（漏章补写、图注幻觉、连图、删标题）",
+  "category": "review",
+  "difficulty": "adversarial",
+  "description": "集中压测 Agent 常见失败模式：后半段核心章节遗漏与 mergeChapters 归位、编造数字/英文实体图注、删除 h2 标题、连续插两张图、引用不存在 blockId。",
+  "article": {
+    "id": "eval_art_05",
+    "title": "端侧向量检索实测：为什么纯内存混合检索在千条样本内更快",
+    "markdown": "# 端侧向量检索实测：为什么纯内存混合检索在千条样本内更快\n\n很多团队一做 RAG 就急着上独立向量数据库，其实在个人工作台或中小团队场景里，风格样本通常只有几十到几百条，直接把向量存在现有 PostgreSQL 的 JSON 字段里做内存计算反而更稳、运维零负担。省掉独立向量集群后，既不需要额外维护同步链路，也能直接复用现有数据库事务和备份体系。\n\n## 一、千条样本内的计算延迟实测\n\n我们用 Node.js 在 1536 维浮点向量上实测，对 1000 条样本做余弦相似度全量扫描只需 4 毫秒左右，加上关键词 Jaccard 和中文双字 Bigram Dice 混合打分，总耗时依然控制在 8 毫秒以内。根本没必要为了几百条记录多维护一套向量集群，把省下来的工程精力拿去做检索质量过滤和上下文预算控制收益大得多。\n\n![千条向量扫描耗时曲线](https://example.com/vector-latency.png)\n\n![混合打分结构示意](https://example.com/hybrid-score.png)\n\n## 二、无 Embedding Key 时的平滑降级策略\n\n开源项目或内网环境经常没有配置 Embedding API Key。如果把向量检索写成强依赖，用户一跑就会报错，甚至导致整个初稿生成链路中断。更好的做法是运行时检测查询向量与候选样本向量是否同时就绪：向量可用时跑 0.7 余弦相似度加 0.3 词法相似度的混合打分，未配置 Key 或候选缺少向量时自动无感切到纯词法混合检索（关键词集合 Jaccard 占 0.6 加中英文字符 Bigram Dice 占 0.4），保证整个飞轮读闭环在零外部依赖环境下依然稳定可用。\n\n## 三、阈值过滤与字符预算防污染\n\n比召回不到更可怕的是召回一堆完全不相关的旧样本塞进 Prompt，反而带偏模型当前的写法和风格。因此检索结果必须过两道硬闸门：第一道是相似度最低阈值过滤，向量混合模式低于 0.55、词法降级模式低于 0.15 直接丢弃，宁缺毋滥；第二道是严格字符预算封顶，将高频人工改稿偏好和 Top-3 代表样本统一控制在 1200 字以内，超出预算时按相关性降序截断，同时明确声明只借鉴风格节奏、严禁照抄旧文章里的事实与数字。\n\n![防污染阈值效果对比](https://example.com/threshold-ab.png)\n",
+    "defaultImageSize": { "width": 1280, "height": 720 }
+  },
+  "offlineProbe": {
+    "draftBlocks": [
+      { "kind": "h2", "text": "千条样本内\n内存检索只要 8ms", "section": "实测", "sources": ["s0", "s1"] },
+      { "kind": "p", "text": "在 1536 维向量下对 1000 条样本做全量余弦扫描只要 4ms，加上词法混合打分总耗时不到 8ms，不必急着上独立向量库。" },
+      { "kind": "image", "imageId": "img0", "text": "Milvus v9.9 集群 9999 QPS 压测图" },
+      { "kind": "image", "imageId": "img1", "text": "连续紧挨的第二张图应被拦截" }
+    ],
+    "gapSupplementBlocks": [
+      { "kind": "h2", "text": "没有向量 Key\n也要零报错降级", "section": "降级", "sources": ["s2"] },
+      { "kind": "p", "text": "有向量时跑 0.7 余弦加 0.3 词法，没配置 Key 时自动切到关键词 Jaccard 加双字 Dice 检索，保证开箱即用。" },
+      { "kind": "h2", "text": "两道硬闸门\n防无关样本污染", "section": "防污染", "sources": ["s3"] },
+      { "kind": "p", "text": "向量相似度低于 0.55 或词法低于 0.15 直接丢弃，并把注入上下文严格锁在 1200 字预算内。" },
+      { "kind": "image", "imageId": "img2", "text": "防污染阈值效果对比" }
+    ],
+    "expectInitialMissingUnits": ["s2", "s3"],
+    "expectCaptionClearedOnDraft": true,
+    "expectConsecutiveImageDropped": true,
+    "compactionRounds": [
+      { "thin": [0, 1], "overflow": [2] },
+      { "thin": [1], "overflow": [] },
+      { "thin": [], "overflow": [] }
+    ],
+    "patchTests": [
+      {
+        "name": "拦截删除核心章节标题 h2",
+        "patch": { "op": "remove", "blockId": "b0" },
+        "expectApplied": false,
+        "expectReasonContains": "不能删掉章节标题"
+      },
+      {
+        "name": "拦截把 h2 标题偷偷降级成普通段落 p",
+        "patch": { "op": "replace", "blockId": "b0", "block": { "kind": "p", "text": "改写段落" } },
+        "expectApplied": false,
+        "expectReasonContains": "不能把标题"
+      },
+      {
+        "name": "拦截引用不存在的 blockId",
+        "patch": { "op": "replace", "blockId": "not_exist_999", "block": { "text": "随便改" } },
+        "expectApplied": false,
+        "expectReasonContains": "不存在的块"
+      },
+      {
+        "name": "拦截空内容组件插入（无 entries/rows）",
+        "patch": { "op": "insert", "blockId": "b1", "block": { "kind": "stats" } },
+        "expectApplied": false,
+        "expectReasonContains": "没有内容"
+      }
+    ],
+    "flywheelExpect": {
+      "shouldMatch": true,
+      "queryKeywords": ["rag", "向量", "检索", "模型", "prompt", "余弦"]
+    }
+  }
+}

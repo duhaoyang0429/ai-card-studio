@@ -1,0 +1,40 @@
+{
+  "id": "case-06-short-note-compact",
+  "name": "跨领域轻短笔记（检验飞轮防污染与紧凑篇幅）",
+  "category": "tutorial",
+  "difficulty": "edge",
+  "description": "完全无关领域（手冲咖啡）的短笔记，重点检验飞轮词法检索在无相关历史样本时能严格按阈值拦截，不向 Prompt 注入 AI 技术类噪声样本。",
+  "article": {
+    "id": "eval_art_06",
+    "title": "新手在家手冲咖啡总发苦？先调这 3 个参数",
+    "markdown": "# 新手在家手冲咖啡总发苦？先调这 3 个参数\n\n很多人买了一套手冲壶和滤杯，冲出来却又苦又涩，以为是豆子不好，其实九成问题出在水温和研磨度上。\n\n## 一、水温别直接用 100 度沸水\n\n深烘豆建议把水温降到 86 到 88 度，中浅烘豆控制在 90 到 92 度。水太烫会把焦苦味过度萃取出来，盖住原本的坚果和花果香。\n\n## 二、研磨度宁粗勿细\n\n粉磨得太细容易堵滤纸，总萃取时间拉长到 3 分钟以上就一定会发涩。先调成接近粗白砂糖的颗粒感，让 15 克粉在 2 分 10 秒左右流完，口感立马干净很多。\n\n## 三、记住 1 比 15 的安全粉水比\n\n15 克咖啡粉配 225 毫升热水，分三段注水：先用 30 毫升闷蒸 30 秒，再分两次绕圈注完剩下的水。把这三个参数固定住，再根据个人口味微调最省心。\n",
+    "defaultImageSize": { "width": 1080, "height": 1080 }
+  },
+  "offlineProbe": {
+    "draftBlocks": [
+      { "kind": "h2", "text": "手冲总发苦\n先把水温降下来", "section": "水温", "sources": ["s0", "s1"] },
+      { "kind": "p", "text": "深烘豆用 86 到 88 度水，中浅烘用 90 到 92 度，直接拿沸水冲很容易把焦苦味全萃出来。" },
+      { "kind": "h2", "text": "磨粗一点\n记住 1 比 15 粉水比", "section": "参数", "sources": ["s2", "s3"] },
+      { "kind": "steps", "marker": "number", "entries": [
+        { "title": "研磨像粗白糖", "text": "15 克粉控制在 2 分 10 秒流完，避免堵滤纸发涩。" },
+        { "title": "30 毫升闷蒸", "text": "先注 30 毫升热水闷蒸 30 秒让咖啡粉充分排气。" },
+        { "title": "总水量 225 毫升", "text": "剩下的水分两次绕圈注完，味道最稳。" }
+      ] }
+    ],
+    "compactionRounds": [
+      { "thin": [0], "overflow": [] },
+      { "thin": [], "overflow": [] }
+    ],
+    "patchTests": [
+      {
+        "name": "放行正常 setBreak join 合并偏空章节",
+        "patch": { "op": "setBreak", "blockId": "b2", "hint": "join" },
+        "expectApplied": true
+      }
+    ],
+    "flywheelExpect": {
+      "shouldMatch": false,
+      "queryKeywords": ["咖啡", "手冲", "水温", "研磨", "闷蒸", "粉水比"]
+    }
+  }
+}

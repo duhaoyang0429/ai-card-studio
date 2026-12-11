@@ -73,3 +73,6 @@ temp/
 
 # 鍥哄畾鍑洪暅浜虹殑鐓х墖灞炰簬涓汉淇℃伅锛屾斁鍦ㄦ湰鍦帮紝涓嶈繘浠撳簱
 apps/server/assets/cover-host.png
+
+# 本地个人面试笔记，不入库
+/docs/interview/

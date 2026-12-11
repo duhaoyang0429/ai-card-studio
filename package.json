@@ -18,6 +18,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "bench:compaction": "node scripts/bench-compaction.mjs",
+    "eval:agent": "node scripts/eval-agent.mjs",
+    "eval:agent:live": "node scripts/eval-agent.mjs --mode live --compare flywheel --judge",
     "db:push": "pnpm --filter @rcs/server db:push",
     "db:studio": "pnpm --filter @rcs/server db:studio",
     "demo:seed": "node scripts/seed-demo.mjs"

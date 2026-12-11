@@ -1,0 +1,77 @@
+{
+  "id": "case-04-listicle-tools",
+  "name": "工具盘点清单（表格/组件防重复与事实查重）",
+  "category": "listicle",
+  "difficulty": "standard",
+  "description": "检验表格、大数字与对比卡片组件生成，以及 sameFacts 60% 事实重叠查重对换壳重复插入的拦截能力。",
+  "article": {
+    "id": "eval_art_04",
+    "title": "本地就能跑的 4 款轻量开发提效工具盘点",
+    "markdown": "# 本地就能跑的 4 款轻量开发提效工具盘点\n\n写代码时最打断思路的不是逻辑难，而是反复切浏览器查文档、跑搜索、看日志。下面这 4 款工具全部支持本地极速运行，装好就能省下不少机械操作。\n\n## 一、ripgrep：毫秒级代码全文检索\n\n用 Rust 写的命令行搜索工具，默认尊重 .gitignore，在十万行仓库里搜一个函数名通常只要 30 毫秒，比传统 grep 快出一个量级。日常排查报错日志和定位引用几乎离不开它。\n\n## 二、fd：更顺手的文件查找器\n\n替代 find 的现代工具，语法直观得多，直接写 fd schema 就能搜出所有匹配文件，同样默认跳过 node_modules 和 .git，免去了每次手敲一堆排除参数的麻烦。\n\n## 三、jq：终端 JSON 切片神器\n\n调试后端接口和 Agent 返回的大段 JSON 时，用管道接一个 jq 就能直接抽字段、过滤数组、算条数，不需要再复制粘贴到网页格式化工具里。\n\n## 四、对比选型一览\n\n| 工具 | 解决场景 | 典型耗时 |\n| --- | --- | --- |\n| ripgrep | 代码与日志正文搜索 | 30ms |\n| fd | 按文件名快速定位 | 15ms |\n| jq | 终端 JSON 抽取过滤 | 10ms |\n\n如果你平时重度用终端，这几个工具配好别名后，每天能少切几十次窗口。\n",
+    "defaultImageSize": { "width": 1200, "height": 680 }
+  },
+  "offlineProbe": {
+    "draftBlocks": [
+      { "kind": "h2", "text": "ripgrep 和 fd\n把搜索压到毫秒级", "section": "检索", "sources": ["s0", "s1", "s2"] },
+      { "kind": "cards", "entries": [
+        { "label": "正文搜索", "title": "ripgrep", "text": "默认跳过 gitignore，十万行仓库搜函数只要 30ms。" },
+        { "label": "文件定位", "title": "fd", "text": "语法简单且自动忽略 node_modules，定位文件约 15ms。" }
+      ] },
+      { "kind": "h2", "text": "终端拆 JSON\n一张表看清分工", "section": "对比", "sources": ["s3", "s4"] },
+      { "kind": "p", "text": "调接口和看 Agent 大段 JSON 返回时，管道直接接 jq 就能抽字段、算条数，省得切浏览器粘贴。" },
+      { "kind": "table", "rows": [
+        ["工具", "解决场景", "典型耗时"],
+        ["ripgrep", "正文搜索", "30ms"],
+        ["fd", "文件定位", "15ms"],
+        ["jq", "JSON 抽取", "10ms"]
+      ] }
+    ],
+    "compactionRounds": [
+      { "thin": [0], "overflow": [] },
+      { "thin": [], "overflow": [] }
+    ],
+    "patchTests": [
+      {
+        "name": "拦截换皮重复插入同事实 table 组件（sameFacts >= 60%）",
+        "patch": {
+          "op": "insert",
+          "blockId": "b4",
+          "block": {
+            "kind": "table",
+            "rows": [
+              ["名称", "用途", "速度"],
+              ["ripgrep", "正文搜索", "30ms"],
+              ["fd", "文件定位", "15ms"],
+              ["jq", "JSON 抽取", "10ms"]
+            ]
+          }
+        },
+        "expectApplied": false,
+        "expectReasonContains": "内容重复"
+      },
+      {
+        "name": "拦截重复插入同名 h2 章节标题",
+        "patch": {
+          "op": "insert",
+          "blockId": "b4",
+          "block": { "kind": "h2", "text": "终端拆 JSON\n一张表看清分工" }
+        },
+        "expectApplied": false,
+        "expectReasonContains": "已经存在"
+      },
+      {
+        "name": "放行合法补充 callout 提示框",
+        "patch": {
+          "op": "insert",
+          "blockId": "b4",
+          "block": { "kind": "callout", "tone": "accent", "label": "上手建议💡", "text": "给常用组合配好命令行别名，每天能少切几十次窗口。" }
+        },
+        "expectApplied": true
+      }
+    ],
+    "flywheelExpect": {
+      "shouldMatch": false,
+      "queryKeywords": ["ripgrep", "fd", "jq", "终端", "json", "命令行"]
+    }
+  }
+}

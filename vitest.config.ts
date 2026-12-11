@@ -12,6 +12,7 @@ export default defineConfig({
     include: [
       'packages/**/__tests__/**/*.spec.ts',
       'apps/**/__tests__/**/*.spec.ts',
+      'scripts/**/__tests__/**/*.spec.ts',
     ],
     clearMocks: true,
     restoreMocks: true,

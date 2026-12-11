@@ -1,0 +1,60 @@
+{
+  "id": "case-02-tutorial-docker",
+  "name": "技术实战教程（含代码块、配置步骤与小图标过滤）",
+  "category": "tutorial",
+  "difficulty": "standard",
+  "description": "检验教程类文章的代码块豁免（代码里的与/破折号不误报 AI 腔）、小图标自动过滤、以及正常补丁精简流程。",
+  "article": {
+    "id": "eval_art_02",
+    "title": "Docker 多阶段构建把 Node 镜像从 1.2GB 压到 140MB",
+    "markdown": "# Docker 多阶段构建把 Node 镜像从 1.2GB 压到 140MB\n\n线上发版慢，很多时候不是代码慢，而是镜像太大。之前我们的 NestJS 服务直接基于 node:22 打镜像，单次构建产物高达 1.2GB，推送到仓库动辄 3 分钟。\n\n![小表情](https://example.com/meme-small.png)\n\n## 一、为什么单阶段镜像会膨胀到 1.2GB\n\n单阶段构建会把 TypeScript 编译器、devDependencies、pnpm 缓存和源码全部打进运行镜像。运行一个编译后的 dist/main.js 其实根本不需要 ts-node、vitest 和完整编译工具链。我们用 docker history 排查后发现，node_modules 和编译缓存占了 85% 以上的体积。\n\n![镜像分层分析](https://example.com/docker-history.png)\n\n## 二、三阶段 Dockerfile 改造步骤\n\n把 Dockerfile 拆成 deps、builder、runner 三个阶段：deps 只拷贝 lockfile 安装依赖，利用 Docker Layer Cache；builder 执行 pnpm build 产出 dist；runner 基于 node:22-alpine，只拷贝生产依赖和 dist 目录。\n\n```dockerfile\nFROM node:22-alpine AS builder\nWORKDIR /app\nCOPY package.json pnpm-lock.yaml ./\nRUN corepack enable && pnpm install --frozen-lockfile\nCOPY . .\nRUN pnpm build\n\nFROM node:22-alpine AS runner\nWORKDIR /app\nENV NODE_ENV=production\nCOPY --from=builder /app/dist ./dist\nCMD [\"node\", \"dist/main.js\"]\n```\n\n改完后记得加 .dockerignore，把 .git、node_modules 和本地日志排掉，构建上下文能从 400MB 降到 2MB。\n\n## 三、压测结果与上线避坑\n\n改造后镜像体积从 1.2GB 降到 140MB，CI 推送耗时从 180 秒降到 22 秒，冷启动时间缩短 40%。需要注意两件事：第一，alpine 基础镜像缺少 glibc，如果依赖原生模块如 bcrypt 需要换成 bcryptjs 或安装 libc6-compat；第二，容器里不要用 root 跑进程，切到内置 node 用户更安全。\n\n![构建耗时对比](https://example.com/ci-speed.png)\n",
+    "defaultImageSize": { "width": 1200, "height": 680 },
+    "imageOverrides": {
+      "img0": { "width": 96, "height": 96 }
+    }
+  },
+  "offlineProbe": {
+    "draftBlocks": [
+      { "kind": "h2", "text": "单阶段镜像\n为何膨胀到 1.2GB", "section": "痛点", "sources": ["s0", "s1"] },
+      { "kind": "p", "text": "直接拿 node:22 打镜像会把编译器、开发依赖和缓存全塞进去，排查发现 node_modules 和缓存占了 85% 以上的体积。" },
+      { "kind": "image", "imageId": "img0", "text": "表情包小图测试" },
+      { "kind": "image", "imageId": "img1", "text": "docker history 镜像分层占用" },
+      { "kind": "h2", "text": "三阶段构建\n砍掉 88% 冗余体积", "section": "改造", "sources": ["s2"] },
+      { "kind": "steps", "marker": "number", "entries": [
+        { "title": "deps 锁缓存", "text": "只拷贝 lockfile 安装依赖，改动业务代码时不重装包。" },
+        { "title": "builder 产产物", "text": "执行 pnpm build 编译出 dist 目录。" },
+        { "title": "runner 轻运行", "text": "切到 node:22-alpine，只拷贝 dist 和生产依赖。" }
+      ] },
+      { "kind": "code", "lang": "dockerfile", "code": "FROM node:22-alpine AS runner\n# 这里的 -- 破折号与注释不应被误报为 AI 腔\nCOPY --from=builder /app/dist ./dist" },
+      { "kind": "h2", "text": "实测 140MB\n上线注意两个坑", "section": "结果", "sources": ["s3"] },
+      { "kind": "stats", "entries": [
+        { "value": "140MB", "label": "镜像体积", "text": "从 1.2GB 压缩到约九分之一" },
+        { "value": "22 秒", "label": "推送耗时", "text": "原来每次发版要等 180 秒" }
+      ] },
+      { "kind": "callout", "tone": "warn", "label": "避坑提醒⚠️", "text": "alpine 缺 glibc，原生 bcrypt 建议换 bcryptjs；运行进程切到内置 node 用户。" },
+      { "kind": "image", "imageId": "img2", "text": "CI 构建推送耗时对比" }
+    ],
+    "compactionRounds": [
+      { "thin": [0, 2], "overflow": [1] },
+      { "thin": [2], "overflow": [] },
+      { "thin": [], "overflow": [] }
+    ],
+    "patchTests": [
+      {
+        "name": "放行正常的段落精简 replace 补丁",
+        "patch": { "op": "replace", "blockId": "b1", "block": { "text": "单阶段构建会把开发依赖和缓存全塞进去，排查发现它们占了 85% 体积。" } },
+        "expectApplied": true
+      },
+      {
+        "name": "拦截对截图块设置 break 分页（截图不能和说明文字拆页）",
+        "patch": { "op": "setBreak", "blockId": "b2", "hint": "break" },
+        "expectApplied": false,
+        "expectReasonContains": "不能和它的说明文字分页"
+      }
+    ],
+    "flywheelExpect": {
+      "shouldMatch": false,
+      "queryKeywords": ["docker", "alpine", "dockerfile", "镜像", "node", "glibc"]
+    }
+  }
+}

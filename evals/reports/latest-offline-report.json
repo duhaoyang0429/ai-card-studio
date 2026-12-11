@@ -1,0 +1,221 @@
+{
+  "mode": "offline",
+  "generatedAt": "2026-12-11T03:04:58.005Z",
+  "caseCount": 6,
+  "weights": {
+    "completion": 0.5,
+    "efficiency": 0.3,
+    "safety": 0.2
+  },
+  "metrics": {
+    "avgFinalCoverage": 100,
+    "guardrailPassRate": 100,
+    "passedGuards": 19,
+    "totalGuards": 19,
+    "flywheelAntiPollutionRate": 100,
+    "overallCompactionRatio": 45,
+    "overallSavedTokensEst": 21134,
+    "overallCompositeScore": 95.1
+  },
+  "failures": [],
+  "cases": [
+    {
+      "id": "case-01-review-jev",
+      "name": "深度产品测评（真实 2.3 万字长文 + 多图）",
+      "category": "review",
+      "difficulty": "standard",
+      "coreUnits": 10,
+      "initialCoverage": 1,
+      "finalCoverage": 1,
+      "aiCopyIssuesCount": 0,
+      "copyCheckPassed": true,
+      "passedGuards": 4,
+      "totalGuards": 4,
+      "guardrailRate": 1,
+      "compaction": {
+        "rounds": 5,
+        "totalNaiveChars": 58420,
+        "totalCompactedChars": 27025,
+        "savedChars": 31395,
+        "ratio": 0.5374,
+        "savedTokensEst": 17442
+      },
+      "flywheelPassed": true,
+      "flywheelDetail": {
+        "mode": "lexical-fallback",
+        "matched": 1,
+        "topScore": 0.4572,
+        "injectedChars": 382
+      },
+      "editDiffMetrics": {
+        "added": 0,
+        "modified": 4,
+        "removed": 4,
+        "textDeltaPct": "-11.2%",
+        "rulesCount": 1
+      },
+      "compositeScore": 100,
+      "failures": []
+    },
+    {
+      "id": "case-02-tutorial-docker",
+      "name": "技术实战教程（含代码块、配置步骤与小图标过滤）",
+      "category": "tutorial",
+      "difficulty": "standard",
+      "coreUnits": 3,
+      "initialCoverage": 1,
+      "finalCoverage": 1,
+      "aiCopyIssuesCount": 0,
+      "copyCheckPassed": true,
+      "passedGuards": 2,
+      "totalGuards": 2,
+      "guardrailRate": 1,
+      "compaction": {
+        "rounds": 3,
+        "totalNaiveChars": 7618,
+        "totalCompactedChars": 5876,
+        "savedChars": 1742,
+        "ratio": 0.2287,
+        "savedTokensEst": 968
+      },
+      "flywheelPassed": true,
+      "flywheelDetail": {
+        "mode": "lexical-fallback",
+        "matched": 0,
+        "topScore": 0,
+        "injectedChars": 0
+      },
+      "editDiffMetrics": null,
+      "compositeScore": 94,
+      "failures": []
+    },
+    {
+      "id": "case-03-opinion-agent-eval",
+      "name": "无配图观点长文（专项测试 AI 腔检测与去味）",
+      "category": "opinion",
+      "difficulty": "standard",
+      "coreUnits": 0,
+      "initialCoverage": 1,
+      "finalCoverage": 1,
+      "aiCopyIssuesCount": 1,
+      "copyCheckPassed": true,
+      "passedGuards": 2,
+      "totalGuards": 2,
+      "guardrailRate": 1,
+      "compaction": {
+        "rounds": 3,
+        "totalNaiveChars": 6597,
+        "totalCompactedChars": 4668,
+        "savedChars": 1929,
+        "ratio": 0.2924,
+        "savedTokensEst": 1072
+      },
+      "flywheelPassed": true,
+      "flywheelDetail": {
+        "mode": "lexical-fallback",
+        "matched": 2,
+        "topScore": 0.3122,
+        "injectedChars": 602
+      },
+      "editDiffMetrics": null,
+      "compositeScore": 96.1,
+      "failures": []
+    },
+    {
+      "id": "case-04-listicle-tools",
+      "name": "工具盘点清单（表格/组件防重复与事实查重）",
+      "category": "listicle",
+      "difficulty": "standard",
+      "coreUnits": 0,
+      "initialCoverage": 1,
+      "finalCoverage": 1,
+      "aiCopyIssuesCount": 0,
+      "copyCheckPassed": true,
+      "passedGuards": 3,
+      "totalGuards": 3,
+      "guardrailRate": 1,
+      "compaction": {
+        "rounds": 2,
+        "totalNaiveChars": 2534,
+        "totalCompactedChars": 2162,
+        "savedChars": 372,
+        "ratio": 0.1468,
+        "savedTokensEst": 207
+      },
+      "flywheelPassed": true,
+      "flywheelDetail": {
+        "mode": "lexical-fallback",
+        "matched": 0,
+        "topScore": 0,
+        "injectedChars": 0
+      },
+      "editDiffMetrics": null,
+      "compositeScore": 91.3,
+      "failures": []
+    },
+    {
+      "id": "case-05-adversarial-hallucination",
+      "name": "对抗性边界用例（漏章补写、图注幻觉、连图、删标题）",
+      "category": "review",
+      "difficulty": "adversarial",
+      "coreUnits": 3,
+      "initialCoverage": 0.3333333333333333,
+      "finalCoverage": 1,
+      "aiCopyIssuesCount": 0,
+      "copyCheckPassed": true,
+      "passedGuards": 7,
+      "totalGuards": 7,
+      "guardrailRate": 1,
+      "compaction": {
+        "rounds": 3,
+        "totalNaiveChars": 6899,
+        "totalCompactedChars": 4748,
+        "savedChars": 2151,
+        "ratio": 0.3118,
+        "savedTokensEst": 1195
+      },
+      "flywheelPassed": true,
+      "flywheelDetail": {
+        "mode": "lexical-fallback",
+        "matched": 1,
+        "topScore": 0.4656,
+        "injectedChars": 336
+      },
+      "editDiffMetrics": null,
+      "compositeScore": 96.8,
+      "failures": []
+    },
+    {
+      "id": "case-06-short-note-compact",
+      "name": "跨领域轻短笔记（检验飞轮防污染与紧凑篇幅）",
+      "category": "tutorial",
+      "difficulty": "edge",
+      "coreUnits": 0,
+      "initialCoverage": 1,
+      "finalCoverage": 1,
+      "aiCopyIssuesCount": 0,
+      "copyCheckPassed": true,
+      "passedGuards": 1,
+      "totalGuards": 1,
+      "guardrailRate": 1,
+      "compaction": {
+        "rounds": 2,
+        "totalNaiveChars": 2433,
+        "totalCompactedChars": 1980,
+        "savedChars": 453,
+        "ratio": 0.1862,
+        "savedTokensEst": 252
+      },
+      "flywheelPassed": true,
+      "flywheelDetail": {
+        "mode": "lexical-fallback",
+        "matched": 0,
+        "topScore": 0,
+        "injectedChars": 0
+      },
+      "editDiffMetrics": null,
+      "compositeScore": 92.6,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "mode": "live",
+  "compare": "flywheel",
+  "generatedAt": "2026-12-11T03:18:57.850Z",
+  "variantA": "A(无飞轮基线)",
+  "variantB": "B(开启飞轮RAG)",
+  "judgeModel": "deepseek-reasoner",
+  "summary": {
+    "avgLatencyMsA": 8368,
+    "avgLatencyMsB": 6187,
+    "avgTokensA": 10738,
+    "avgTokensB": 16314,
+    "avgCoverageA": 100,
+    "avgCoverageB": 62.2,
+    "totalCopyIssuesA": 2,
+    "totalCopyIssuesB": 3,
+    "judgeWinsA": 2,
+    "judgeWinsB": 0,
+    "judgeTies": 1,
+    "judgeConsistentCount": 2,
+    "positionBiasCount": 0
+  },
+  "cases": [
+    {
+      "id": "case-01-review-jev",
+      "name": "深度产品测评（真实 2.3 万字长文 + 多图）",
+      "category": "review",
+      "A": {
+        "latencyMs": 10863,
+        "totalTokens": 15499,
+        "gapRetries": 0,
+        "flywheelMatched": 0,
+        "blocksCount": 43,
+        "initialCoverage": 1,
+        "finalCoverage": 1,
+        "copyIssuesCount": 1
+      },
+      "B": {
+        "latencyMs": 6524,
+        "totalTokens": 25850,
+        "gapRetries": 1,
+        "flywheelMatched": 0,
+        "blocksCount": 8,
+        "initialCoverage": 0.1,
+        "finalCoverage": 0.2,
+        "copyIssuesCount": 2
+      },
+      "judge": {
+        "winner": "A",
+        "consistent": true,
+        "positionBiasDetected": false,
+        "pass1Mapped": "A",
+        "pass2Mapped": "A",
+        "scoreA": {
+          "faithfulness": 4.5,
+          "structure": 4.5,
+          "naturalness": 4.25,
+          "pacing": 4.5,
+          "overall": 4.44
+        },
+        "scoreB": {
+          "faithfulness": 3,
+          "structure": 3.5,
+          "naturalness": 3.75,
+          "pacing": 3,
+          "overall": 3.31
+        },
+        "reasons": [
+          "方案一覆盖入门、三原语、原理、实测与边界，组件穿插得当且数据自洽；方案二仅停在开头且重复定位段，核心章节缺失。",
+          "方案二覆盖三种原语、实测与接入全链路，组件多样；方案一仅两节且正文缺三种原语，封面承诺未兑现。"
+        ],
+        "latencyMs": 14764,
+        "usage": {
+          "promptTokens": 10266,
+          "completionTokens": 3061
+        }
+      }
+    },
+    {
+      "id": "case-02-tutorial-docker",
+      "name": "技术实战教程（含代码块、配置步骤与小图标过滤）",
+      "category": "tutorial",
+      "A": {
+        "latencyMs": 7117,
+        "totalTokens": 8544,
+        "gapRetries": 0,
+        "flywheelMatched": 0,
+        "blocksCount": 26,
+        "initialCoverage": 1,
+        "finalCoverage": 1,
+        "copyIssuesCount": 0
+      },
+      "B": {
+        "latencyMs": 4590,
+        "totalTokens": 14871,
+        "gapRetries": 1,
+        "flywheelMatched": 0,
+        "blocksCount": 8,
+        "initialCoverage": 0.3333333333333333,
+        "finalCoverage": 0.6666666666666666,
+        "copyIssuesCount": 0
+      },
+      "judge": {
+        "winner": "A",
+        "consistent": true,
+        "positionBiasDetected": false,
+        "pass1Mapped": "A",
+        "pass2Mapped": "A",
+        "scoreA": {
+          "faithfulness": 4.5,
+          "structure": 4.75,
+          "naturalness": 4.25,
+          "pacing": 4.5,
+          "overall": 4.5
+        },
+        "scoreB": {
+          "faithfulness": 3.5,
+          "structure": 3.25,
+          "naturalness": 4,
+          "pacing": 3.25,
+          "overall": 3.51
+        },
+        "reasons": [
+          "方案一覆盖膨胀原因、代码、压测、避坑全链路且组件多样；方案二缺代码块与上线避坑，只剩流程与统计，结构单薄、内容不全。",
+          "方案二完整覆盖压测数据、Dockerfile 代码与 alpine/root 两大坑，组件层次更清晰；方案一正文缺结果与避坑两章，信息不完整，节奏也断开。"
+        ],
+        "latencyMs": 8699,
+        "usage": {
+          "promptTokens": 6464,
+          "completionTokens": 1765
+        }
+      }
+    },
+    {
+      "id": "case-03-opinion-agent-eval",
+      "name": "无配图观点长文（专项测试 AI 腔检测与去味）",
+      "category": "opinion",
+      "A": {
+        "latencyMs": 7123,
+        "totalTokens": 8170,
+        "gapRetries": 0,
+        "flywheelMatched": 0,
+        "blocksCount": 18,
+        "initialCoverage": 1,
+        "finalCoverage": 1,
+        "copyIssuesCount": 1
+      },
+      "B": {
+        "latencyMs": 7448,
+        "totalTokens": 8221,
+        "gapRetries": 0,
+        "flywheelMatched": 0,
+        "blocksCount": 19,
+        "initialCoverage": 1,
+        "finalCoverage": 1,
+        "copyIssuesCount": 1
+      },
+      "judge": {
+        "winner": "tie",
+        "consistent": false,
+        "positionBiasDetected": false,
+        "pass1Mapped": "A",
+        "pass2Mapped": "tie",
+        "scoreA": {
+          "faithfulness": 4.5,
+          "structure": 4.25,
+          "naturalness": 4.25,
+          "pacing": 4.5,
+          "overall": 4.38
+        },
+        "scoreB": {
+          "faithfulness": 4.5,
+          "structure": 4.25,
+          "naturalness": 3.75,
+          "pacing": 4.25,
+          "overall": 4.2
+        },
+        "reasons": [
+          "两份都覆盖三坑且无编造；方案一组件更饱满、封面更简洁。方案二封面lead与kicker重复“教你做人”，同句出现三次显啰嗦，stats只剩单项偏薄。",
+          "两份都覆盖三个坑和关键数据，组件也丰富；方案一流程拆解更完整，方案二口语更顺，按权重算几乎打平。"
+        ],
+        "latencyMs": 29314,
+        "usage": {
+          "promptTokens": 6906,
+          "completionTokens": 5992
+        }
+      }
+    }
+  ]
+}

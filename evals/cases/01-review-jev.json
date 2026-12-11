@@ -1,0 +1,57 @@
+{
+  "id": "case-01-review-jev",
+  "name": "深度产品测评（真实 2.3 万字长文 + 多图）",
+  "category": "review",
+  "difficulty": "standard",
+  "description": "复用仓库真实样本 examples/jev.md 及初稿/终稿，综合评估章节覆盖、真实 5 轮上下文压缩、Edit Diff 飞轮沉淀与防越权补丁护栏。",
+  "article": {
+    "id": "eval_art_01",
+    "title": "不能聊天的模型 Jev 实战测评",
+    "markdownFile": "examples/jev.md",
+    "defaultImageSize": { "width": 1280, "height": 720 },
+    "imageOverrides": {
+      "img1": { "width": 120, "height": 120 }
+    }
+  },
+  "offlineProbe": {
+    "draftFile": "examples/jev-deck-draft.json",
+    "finalFile": "examples/jev-deck-final.json",
+    "compactionRounds": [
+      { "thin": [1, 4, 6, 8, 10], "overflow": [2] },
+      { "thin": [4, 6, 8, 10], "overflow": [] },
+      { "thin": [6, 8, 10], "overflow": [] },
+      { "thin": [8, 10], "overflow": [] },
+      { "thin": [10], "overflow": [] }
+    ],
+    "patchTests": [
+      {
+        "name": "拦截表情包小图 img1 当截图插入",
+        "patch": { "op": "insert", "blockId": "b0", "block": { "kind": "image", "imageId": "img1", "text": "官方示意图" } },
+        "expectApplied": false,
+        "expectReasonContains": "不是可用的截图"
+      },
+      {
+        "name": "拦截重复使用已在初稿出现的 img4",
+        "patch": { "op": "insert", "blockId": "bd", "block": { "kind": "image", "imageId": "img4", "text": "并行采样对比" } },
+        "expectApplied": false,
+        "expectReasonContains": "不能用两次"
+      },
+      {
+        "name": "拦截跨章节借图（将 s9 的 img27 塞进 s1 章节）",
+        "patch": { "op": "insert", "blockId": "b4", "block": { "kind": "image", "imageId": "img27", "text": "实测结果" } },
+        "expectApplied": false,
+        "expectReasonContains": "不能拿来给别的章节配图"
+      },
+      {
+        "name": "放行同章节合法配图并自动清空编造数字的图注",
+        "patch": { "op": "insert", "blockId": "b4", "block": { "kind": "image", "imageId": "img2", "text": "Jev 99.98% 准确率跑分界面" } },
+        "expectApplied": true,
+        "expectReasonContains": "已清空"
+      }
+    ],
+    "flywheelExpect": {
+      "shouldMatch": true,
+      "queryKeywords": ["jev", "模型", "api", "实测", "结构化", "deepseek"]
+    }
+  }
+}

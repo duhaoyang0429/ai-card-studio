@@ -1,0 +1,46 @@
+{
+  "id": "case-03-opinion-agent-eval",
+  "name": "无配图观点长文（专项测试 AI 腔检测与去味）",
+  "category": "opinion",
+  "difficulty": "standard",
+  "description": "无截图的纯观点长文，初稿刻意包含禁用词、破折号和「与」字，验证 copyIssues 精确检出与无图场景健康判定。",
+  "article": {
+    "id": "eval_art_03",
+    "title": "别只盯着最终回答，AI Agent 评估最容易踩的 3 个坑",
+    "markdown": "# 别只盯着最终回答，AI Agent 评估最容易踩的 3 个坑\n\n做过 Agent 落地的团队很快会发现，拿传统大模型的问答评分去评 Agent 根本行不通。一个任务跑下来要调五六次工具、循环七八轮，只看最后那句回复完全看不出过程有多惊险。\n\n## 一、只看成功率，不管花了多少轮和 Token\n\n两个 Agent 都能把 Bug 修好，一个 4 轮花了 2 万 Token，另一个死循环试错 18 轮烧了 14 万 Token。如果评估表里只有任务成功率，上线后账单和延迟很快就会教做人。工程上必须把成功率、平均轮次、端到端耗时和 Token 成本放在一张表里权衡。\n\n## 二、把 LLM-as-a-Judge 当成免检金牌\n\n很多人觉得拿强模型给 Agent 打分就一劳永逸了，其实单跑一次的准确率往往只在 70% 到 85%。模型会有明显的位置偏置和长度偏置，写得长就容易给高分。靠谱的做法是给清晰的评分 Rubric，用成对对比并交换顺序跑两次，再拿一小批人工评审结果定期校准。\n\n## 三、静态测试集跑久了会过拟合\n\n一套写死的 50 条测试用例改着改着就会变成面向测试集调 Prompt，线上真实用户的模糊指令和边界输入照样翻车。测试集必须做成活的：定期从失败 Trace 里做错误分析，把漏掉的边界 case 补进回归集，形成持续闭环。\n",
+    "defaultImageSize": { "width": 1200, "height": 680 }
+  },
+  "offlineProbe": {
+    "draftBlocks": [
+      { "kind": "h2", "text": "只看成功率\n账单很快教做人", "section": "效率", "sources": ["s0", "s1"] },
+      { "kind": "p", "text": "我们需要用底层逻辑去赋能评估体系——把成功率与 Token 成本放进同一张表里看。" },
+      { "kind": "h2", "text": "强模型当裁判\n也有位置偏置", "section": "裁判", "sources": ["s2"] },
+      { "kind": "p", "text": "单跑一次 LLM-as-a-Judge 的准确率大概在 70% 到 85%，最好改成成对对比并交换顺序跑两次，再拿人工评审校准。" },
+      { "kind": "h2", "text": "静态用例会过拟合\n要靠错题本更新", "section": "泛化", "sources": ["s3"] },
+      { "kind": "p", "text": "定期从失败 Trace 做错误分析，把真实边界输入补回测试集，别只盯着一套死用例调提示词。" }
+    ],
+    "expectCopyIssuesMin": 1,
+    "compactionRounds": [
+      { "thin": [0, 2], "overflow": [] },
+      { "thin": [2], "overflow": [] },
+      { "thin": [], "overflow": [] }
+    ],
+    "patchTests": [
+      {
+        "name": "放行去 AI 腔的 replace 补丁（清除禁用词、破折号、与）",
+        "patch": { "op": "replace", "blockId": "b1", "block": { "text": "评估 Agent 不能只盯成功率，必须把轮次、耗时和 Token 成本放进同一张表里权衡。" } },
+        "expectApplied": true
+      },
+      {
+        "name": "拦截在段落里偷写 Markdown 章节标题",
+        "patch": { "op": "replace", "blockId": "b3", "block": { "text": "## 裁判偏置\n单跑一次容易不准。" } },
+        "expectApplied": false,
+        "expectReasonContains": "不能写章节标题"
+      }
+    ],
+    "flywheelExpect": {
+      "shouldMatch": true,
+      "queryKeywords": ["agent", "模型", "评估", "token", "prompt", "llm"]
+    }
+  }
+}
