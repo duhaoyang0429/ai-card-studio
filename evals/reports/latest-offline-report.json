@@ -1,6 +1,6 @@
 {
   "mode": "offline",
-  "generatedAt": "2026-12-11T03:04:58.005Z",
+  "generatedAt": "2026-12-11T03:30:35.043Z",
   "caseCount": 6,
   "weights": {
     "completion": 0.5,
@@ -43,9 +43,9 @@
       "flywheelPassed": true,
       "flywheelDetail": {
         "mode": "lexical-fallback",
-        "matched": 1,
-        "topScore": 0.4572,
-        "injectedChars": 382
+        "matched": 2,
+        "topScore": 0.642,
+        "injectedChars": 602
       },
       "editDiffMetrics": {
         "added": 0,
@@ -114,7 +114,7 @@
       "flywheelDetail": {
         "mode": "lexical-fallback",
         "matched": 2,
-        "topScore": 0.3122,
+        "topScore": 0.5076,
         "injectedChars": 602
       },
       "editDiffMetrics": null,
@@ -177,9 +177,9 @@
       "flywheelPassed": true,
       "flywheelDetail": {
         "mode": "lexical-fallback",
-        "matched": 1,
-        "topScore": 0.4656,
-        "injectedChars": 336
+        "matched": 2,
+        "topScore": 0.6597,
+        "injectedChars": 602
       },
       "editDiffMetrics": null,
       "compositeScore": 96.8,

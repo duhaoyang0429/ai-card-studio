@@ -31,9 +31,25 @@ const KIND_LABELS: Record<CardBlockKind, string> = {
 const STOP_WORDS = new Set([
   '我们', '你们', '他们', '一个', '这个', '那个', '可以', '已经', '需要', '进行', '通过', '使用', '如何',
   '怎么', '什么', '为什么', '以及', '或者', '但是', '如果', '因为', '所以', '其实', '比较', '非常', '就是',
+  '不能', '不要', '没有', '不是', '还是', '一下', '一些', '这种', '那种', '这里', '那里', '这样', '那样',
   'the', 'and', 'for', 'with', 'that', 'this', 'from', 'are', 'was', 'have', 'has', 'you', 'your', 'not',
   'can', 'will', 'all', 'use', 'into', 'more', 'about', 'http', 'https', 'com', 'www', 'json', 'true', 'false',
+  'is', 'it', 'in', 'on', 'to', 'of', 'as', 'at', 'by', 'or', 'an', 'be', 'no', 'if', 'so', 'we', 'my', 'do',
+  'png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'url', 'img', 'src', 'post', 'picture', 'example',
 ]);
+
+/** 中文虚词/粘连字符，切滑动 bigram 时若包含这些字大概率不是有效领域词 */
+const CJK_FILLER_CHAR = /[的了是在就都也很只别个这那一有不要把被给去来看说做能会最和与到让从对向着过吗呢吧啊踩]/;
+
+/** 剔除 Markdown 中的代码块、图片/链接 URL 等噪声，避免图床域名污染领域关键词 */
+export function stripMarkdownNoise(markdown: string): string {
+  return markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/`[^`]*`/g, ' ');
+}
 
 /**
  * 对比 AI 初稿快照（aiSnapshot）与人工精修终稿（blocks / cover），
@@ -195,36 +211,53 @@ function synthesizePreferenceRules(input: {
   return rules.slice(0, 5);
 }
 
-/** 提取文章与终稿的核心领域关键词（中英文混合，无需重型分词依赖） */
+/** 提取文章与终稿的核心领域关键词（中英文混合，先清洗 Markdown URL/代码块噪声） */
 export function extractKeywords(title: string, markdown: string, blocks: CardBlock[], limit = 16): string[] {
   const freq = new Map<string, number>();
   const add = (token: string, weight: number) => {
     const clean = token.trim().toLowerCase();
     if (!clean || clean.length < 2 || STOP_WORDS.has(clean)) return;
     if (/^\d+$/.test(clean)) return;
+    if (/^[a-z0-9._-]+\.(cn|com|net|org|io|png|jpg|jpeg|webp|gif|svg)$/i.test(clean)) return;
     freq.set(clean, (freq.get(clean) ?? 0) + weight);
   };
 
   const scanText = (text: string, weight: number) => {
-    // 英文技术词 / 产品名（如 DeepSeek, TypeSafe, Next.js, MCP）
+    // 英文技术词 / 产品名（如 DeepSeek, TypeSafe, Next.js, MCP, Agent, LLM-as-a-Judge）
     for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9.+-]{1,24}/g)) {
-      add(m[0], weight * 1.4);
+      const raw = m[0];
+      if (raw.includes('-')) {
+        for (const part of raw.split('-')) {
+          if (part.length >= 2) add(part, weight * 1.4);
+        }
+      } else {
+        add(raw, weight * 1.4);
+      }
     }
-    // 中文连续词段提取 2~4 字核心词（标题与 h2 权重更高）
-    for (const m of text.matchAll(/[\u4e00-\u9fff]{2,8}/g)) {
+    // 中文连续词段提取 2~4 字核心词（长句切 bigram 时过滤虚词粘连）
+    for (const m of text.matchAll(/[\u4e00-\u9fff]{2,12}/g)) {
       const seg = m[0];
-      if (seg.length <= 4) {
+      if (seg.length <= 4 && !CJK_FILLER_CHAR.test(seg)) {
         add(seg, weight);
       } else {
         for (let i = 0; i <= seg.length - 2; i++) {
           const bi = seg.slice(i, i + 2);
-          if (!STOP_WORDS.has(bi)) add(bi, weight * 0.5);
+          if (!STOP_WORDS.has(bi) && !CJK_FILLER_CHAR.test(bi)) {
+            add(bi, weight * 0.35);
+          }
         }
       }
     }
   };
 
-  scanText(title, 5);
+  scanText(title, 4.5);
+
+  const cleanedMd = stripMarkdownNoise(markdown);
+  // 初稿前 blocks 可能为空，提取原文 Markdown 二/三级标题补足主题权重
+  for (const m of cleanedMd.matchAll(/^#{2,3}\s+(.+)$/gm)) {
+    scanText(m[1] ?? '', 2.8);
+  }
+
   for (const b of blocks) {
     if (b.kind === 'h2' || b.kind === 'h3') scanText(b.text ?? '', 3.5);
     else if (b.kind === 'p' || b.kind === 'callout') scanText(b.text ?? '', 1.2);
@@ -232,8 +265,8 @@ export function extractKeywords(title: string, markdown: string, blocks: CardBlo
       scanText(b.entries.map((e) => `${e.label ?? ''} ${e.title ?? ''}`).join(' '), 1.5);
     }
   }
-  // 原文前 2000 字补充主题上下文
-  scanText(markdown.slice(0, 2000), 0.6);
+  // 清洗后的原文前 4000 字补充主题上下文
+  scanText(cleanedMd.slice(0, 4000), 0.7);
 
   return [...freq.entries()]
     .sort((a, b) => b[1] - a[1])

@@ -13,7 +13,7 @@ import { ArticlesService } from '../articles/articles.service';
 import { newId } from '../common/id';
 import { DecksService } from '../decks/decks.service';
 import { PrismaService } from '../prisma/prisma.service';
-import { buildExemplar, buildSampleSummary, computeEditDiff, extractKeywords } from './edit-diff';
+import { buildExemplar, buildSampleSummary, computeEditDiff, extractKeywords, stripMarkdownNoise } from './edit-diff';
 import { EmbeddingService } from './embedding.service';
 import { retrieveStyleSamples, type StyleSampleCandidate } from './retriever';
 
@@ -123,7 +123,7 @@ export class FlywheelService {
     }
 
     const queryKeywords = extractKeywords(article.title, article.markdown, []);
-    const queryText = `${article.title}\n${article.markdown.slice(0, 1200)}`;
+    const queryText = `${article.title}\n${stripMarkdownNoise(article.markdown).slice(0, 600)}`;
     const hasCandidateVectors = candidates.some((c) => Array.isArray(c.embedding) && c.embedding.length > 0);
     const queryEmbedding = hasCandidateVectors ? await this.embeddings.embed(queryText) : null;
 

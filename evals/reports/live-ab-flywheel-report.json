@@ -1,24 +1,26 @@
 {
   "mode": "live",
   "compare": "flywheel",
-  "generatedAt": "2026-12-11T03:18:57.850Z",
+  "generatedAt": "2026-12-11T03:32:27.338Z",
   "variantA": "A(无飞轮基线)",
   "variantB": "B(开启飞轮RAG)",
   "judgeModel": "deepseek-reasoner",
   "summary": {
-    "avgLatencyMsA": 8368,
-    "avgLatencyMsB": 6187,
-    "avgTokensA": 10738,
-    "avgTokensB": 16314,
+    "successRateA": 100,
+    "successRateB": 100,
+    "avgLatencyMsA": 11002,
+    "avgLatencyMsB": 13757,
+    "avgTokensA": 10529,
+    "avgTokensB": 10844,
     "avgCoverageA": 100,
-    "avgCoverageB": 62.2,
+    "avgCoverageB": 100,
     "totalCopyIssuesA": 2,
-    "totalCopyIssuesB": 3,
-    "judgeWinsA": 2,
-    "judgeWinsB": 0,
+    "totalCopyIssuesB": 1,
+    "judgeWinsA": 1,
+    "judgeWinsB": 1,
     "judgeTies": 1,
     "judgeConsistentCount": 2,
-    "positionBiasCount": 0
+    "positionBiasCount": 1
   },
   "cases": [
     {
@@ -26,8 +28,10 @@
       "name": "深度产品测评（真实 2.3 万字长文 + 多图）",
       "category": "review",
       "A": {
-        "latencyMs": 10863,
-        "totalTokens": 15499,
+        "failed": false,
+        "finishReason": "stop",
+        "latencyMs": 10859,
+        "totalTokens": 15473,
         "gapRetries": 0,
         "flywheelMatched": 0,
         "blocksCount": 43,
@@ -36,43 +40,45 @@
         "copyIssuesCount": 1
       },
       "B": {
-        "latencyMs": 6524,
-        "totalTokens": 25850,
-        "gapRetries": 1,
-        "flywheelMatched": 0,
-        "blocksCount": 8,
-        "initialCoverage": 0.1,
-        "finalCoverage": 0.2,
-        "copyIssuesCount": 2
+        "failed": false,
+        "finishReason": "stop",
+        "latencyMs": 22212,
+        "totalTokens": 15846,
+        "gapRetries": 0,
+        "flywheelMatched": 2,
+        "blocksCount": 45,
+        "initialCoverage": 1,
+        "finalCoverage": 1,
+        "copyIssuesCount": 1
       },
       "judge": {
-        "winner": "A",
-        "consistent": true,
-        "positionBiasDetected": false,
+        "winner": "tie",
+        "consistent": false,
+        "positionBiasDetected": true,
         "pass1Mapped": "A",
-        "pass2Mapped": "A",
+        "pass2Mapped": "B",
         "scoreA": {
-          "faithfulness": 4.5,
+          "faithfulness": 3.5,
           "structure": 4.5,
-          "naturalness": 4.25,
-          "pacing": 4.5,
-          "overall": 4.44
+          "naturalness": 4,
+          "pacing": 4,
+          "overall": 3.97
         },
         "scoreB": {
-          "faithfulness": 3,
-          "structure": 3.5,
-          "naturalness": 3.75,
-          "pacing": 3,
-          "overall": 3.31
+          "faithfulness": 4.5,
+          "structure": 4.5,
+          "naturalness": 4.5,
+          "pacing": 4.5,
+          "overall": 4.5
         },
         "reasons": [
-          "方案一覆盖入门、三原语、原理、实测与边界，组件穿插得当且数据自洽；方案二仅停在开头且重复定位段，核心章节缺失。",
-          "方案二覆盖三种原语、实测与接入全链路，组件多样；方案一仅两节且正文缺三种原语，封面承诺未兑现。"
+          "两稿覆盖度相当，方案二封面钩子更强；但方案一组件分布更均衡、有分页标记，方案二单页堆到八块且“我的第一反应🤔”语序突兀，因此首稿略胜。",
+          "首稿封面钩子更有信息量，表格保留完整耗时行，实测数据表述准确；次稿混入“星际争霸”“中文调试广场”等难以核实的细节，且“快了接近2倍”与15.6秒对48.9秒不符。"
         ],
-        "latencyMs": 14764,
+        "latencyMs": 18325,
         "usage": {
-          "promptTokens": 10266,
-          "completionTokens": 3061
+          "promptTokens": 14192,
+          "completionTokens": 3928
         }
       }
     },
@@ -81,23 +87,27 @@
       "name": "技术实战教程（含代码块、配置步骤与小图标过滤）",
       "category": "tutorial",
       "A": {
-        "latencyMs": 7117,
-        "totalTokens": 8544,
+        "failed": false,
+        "finishReason": "stop",
+        "latencyMs": 9046,
+        "totalTokens": 7993,
         "gapRetries": 0,
         "flywheelMatched": 0,
-        "blocksCount": 26,
+        "blocksCount": 12,
         "initialCoverage": 1,
         "finalCoverage": 1,
         "copyIssuesCount": 0
       },
       "B": {
-        "latencyMs": 4590,
-        "totalTokens": 14871,
-        "gapRetries": 1,
+        "failed": false,
+        "finishReason": "stop",
+        "latencyMs": 6583,
+        "totalTokens": 8287,
+        "gapRetries": 0,
         "flywheelMatched": 0,
-        "blocksCount": 8,
-        "initialCoverage": 0.3333333333333333,
-        "finalCoverage": 0.6666666666666666,
+        "blocksCount": 20,
+        "initialCoverage": 1,
+        "finalCoverage": 1,
         "copyIssuesCount": 0
       },
       "judge": {
@@ -107,27 +117,27 @@
         "pass1Mapped": "A",
         "pass2Mapped": "A",
         "scoreA": {
-          "faithfulness": 4.5,
-          "structure": 4.75,
-          "naturalness": 4.25,
+          "faithfulness": 4.25,
+          "structure": 4.5,
+          "naturalness": 4.5,
           "pacing": 4.5,
-          "overall": 4.5
+          "overall": 4.42
         },
         "scoreB": {
-          "faithfulness": 3.5,
-          "structure": 3.25,
-          "naturalness": 4,
-          "pacing": 3.25,
-          "overall": 3.51
+          "faithfulness": 4.5,
+          "structure": 4.25,
+          "naturalness": 4.25,
+          "pacing": 4,
+          "overall": 4.27
         },
         "reasons": [
-          "方案一覆盖膨胀原因、代码、压测、避坑全链路且组件多样；方案二缺代码块与上线避坑，只剩流程与统计，结构单薄、内容不全。",
-          "方案二完整覆盖压测数据、Dockerfile 代码与 alpine/root 两大坑，组件层次更清晰；方案一正文缺结果与避坑两章，信息不完整，节奏也断开。"
+          "数据同样忠实，但方案二开头用 stats 和 callout 重复封面结论，节奏偏拖沓，另有两张空文案占位图；方案一从原因直接到步骤，分页更紧凑。",
+          "方案一多保留了 Dockerfile 代码，但开场 callout 与正文重复，8 页显冗；方案二 7 页节奏更顺，口语更自然，只欠代码块。"
         ],
-        "latencyMs": 8699,
+        "latencyMs": 16914,
         "usage": {
-          "promptTokens": 6464,
-          "completionTokens": 1765
+          "promptTokens": 6682,
+          "completionTokens": 2052
         }
       }
     },
@@ -136,8 +146,10 @@
       "name": "无配图观点长文（专项测试 AI 腔检测与去味）",
       "category": "opinion",
       "A": {
-        "latencyMs": 7123,
-        "totalTokens": 8170,
+        "failed": false,
+        "finishReason": "stop",
+        "latencyMs": 13100,
+        "totalTokens": 8121,
         "gapRetries": 0,
         "flywheelMatched": 0,
         "blocksCount": 18,
@@ -146,43 +158,45 @@
         "copyIssuesCount": 1
       },
       "B": {
-        "latencyMs": 7448,
-        "totalTokens": 8221,
+        "failed": false,
+        "finishReason": "stop",
+        "latencyMs": 12476,
+        "totalTokens": 8400,
         "gapRetries": 0,
-        "flywheelMatched": 0,
-        "blocksCount": 19,
+        "flywheelMatched": 2,
+        "blocksCount": 18,
         "initialCoverage": 1,
         "finalCoverage": 1,
-        "copyIssuesCount": 1
+        "copyIssuesCount": 0
       },
       "judge": {
-        "winner": "tie",
-        "consistent": false,
+        "winner": "B",
+        "consistent": true,
         "positionBiasDetected": false,
-        "pass1Mapped": "A",
-        "pass2Mapped": "tie",
+        "pass1Mapped": "B",
+        "pass2Mapped": "B",
         "scoreA": {
-          "faithfulness": 4.5,
+          "faithfulness": 4,
           "structure": 4.25,
-          "naturalness": 4.25,
-          "pacing": 4.5,
-          "overall": 4.38
+          "naturalness": 4,
+          "pacing": 4.25,
+          "overall": 4.11
         },
         "scoreB": {
-          "faithfulness": 4.5,
+          "faithfulness": 4.75,
           "structure": 4.25,
-          "naturalness": 3.75,
-          "pacing": 4.25,
-          "overall": 4.2
+          "naturalness": 4.5,
+          "pacing": 4.5,
+          "overall": 4.51
         },
         "reasons": [
-          "两份都覆盖三坑且无编造；方案一组件更饱满、封面更简洁。方案二封面lead与kicker重复“教你做人”，同句出现三次显啰嗦，stats只剩单项偏薄。",
-          "两份都覆盖三个坑和关键数据，组件也丰富；方案一流程拆解更完整，方案二口语更顺，按权重算几乎打平。"
+          "方案一把70%/85%误标成单跑与成对两次的上下限，属改写数据；方案二标注准确，且流程更贴合过拟合。两者组件与节奏接近，方案一用了“闭环”等套话，故惜败。",
+          "方案一完整覆盖三个坑，图表没有曲解 70% 到 85% 的区间；方案二把成对打分误标成 85% 上限，封面标签堆叠 emoji，AI 味偏重。"
         ],
-        "latencyMs": 29314,
+        "latencyMs": 15631,
         "usage": {
-          "promptTokens": 6906,
-          "completionTokens": 5992
+          "promptTokens": 6620,
+          "completionTokens": 2619
         }
       }
     }

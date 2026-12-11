@@ -107,4 +107,23 @@ describe('computeEditDiff and keyword/exemplar extraction', () => {
     const summary = buildSampleSummary({ title: 'Jev 实战测评' }, finalDemo);
     expect(summary).toContain('Jev 实战测评');
   });
+
+  it('strips Markdown image URLs and code blocks so CDN domains never pollute pre-draft keywords', () => {
+    const md = [
+      '# 别只盯着最终回答，AI Agent 评估最容易踩的 3 个坑',
+      '![架构图](https://pic.code-nav.cn/post_picture/1601072287388/abc123.jpg)',
+      '```json',
+      '{"is_urgent": true, "state": "ok"}',
+      '```',
+      '## 一、Token 成本与 LLM-as-a-Judge 校准',
+      '在 Prompt 迭代中评估 Agent 效果，不能只看最终回答，要跟踪 Token 消耗和工具调用准确率。',
+    ].join('\n');
+
+    const keywords = extractKeywords('AI Agent 评估最容易踩的 3 个坑', md, []);
+    expect(keywords).not.toContain('pic.code-nav.cn');
+    expect(keywords).not.toContain('post');
+    expect(keywords).not.toContain('picture');
+    expect(keywords).not.toContain('is_urgent');
+    expect(keywords).toEqual(expect.arrayContaining(['agent', 'token', 'prompt']));
+  });
 });

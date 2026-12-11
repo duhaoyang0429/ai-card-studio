@@ -50,7 +50,7 @@ export function cosineSimilarity(a: number[], b: number[]): number {
 
 /**
  * 零外部依赖的词法混合相似度（用于无 Embedding Key 时的平滑降级，及向量模式的词法加权）：
- * 结合关键词集合 Jaccard 与中英文字符 bigram Dice 相似度。
+ * 结合关键词集合 Dice（缓解查询词与样本词数量不对称）与中英文字符 bigram Dice 相似度。
  */
 export function lexicalSimilarity(
   queryText: string,
@@ -58,10 +58,10 @@ export function lexicalSimilarity(
   candidateText: string,
   candidateKeywords: string[],
 ): number {
-  const kwScore = jaccard(new Set(queryKeywords.map(norm)), new Set(candidateKeywords.map(norm)));
+  const kwScore = dice(new Set(queryKeywords.map(norm)), new Set(candidateKeywords.map(norm)));
   const bgScore = dice(bigrams(queryText), bigrams(candidateText));
   if (queryKeywords.length && candidateKeywords.length) {
-    return Number((kwScore * 0.6 + bgScore * 0.4).toFixed(4));
+    return Number((kwScore * 0.75 + bgScore * 0.25).toFixed(4));
   }
   return Number(bgScore.toFixed(4));
 }
@@ -224,14 +224,6 @@ export function formatFlywheelPrompt(matches: RetrievedStyleMatch[], maxChars = 
 
 function norm(s: string): string {
   return s.trim().toLowerCase();
-}
-
-function jaccard(a: Set<string>, b: Set<string>): number {
-  if (!a.size || !b.size) return 0;
-  let inter = 0;
-  for (const x of a) if (b.has(x)) inter++;
-  const union = a.size + b.size - inter;
-  return union > 0 ? inter / union : 0;
 }
 
 function bigrams(text: string): Set<string> {

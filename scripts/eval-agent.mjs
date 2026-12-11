@@ -40,7 +40,7 @@ const { DraftBlocks, mergeChapters } = require(join(serverDist, 'llm/draft-block
 const { CONTENT_TYPES, DRAFT_OUTPUT_SPEC, gapBrief, normalizeDraft } = require(join(serverDist, 'llm/draft-spec.js'));
 const { renderArticleContext } = require(join(serverDist, 'llm/article-context.js'));
 const { DEFAULT_PROMPTS } = require(join(serverDist, 'prompts/default-prompts.js'));
-const { buildExemplar, buildSampleSummary, computeEditDiff, extractKeywords } = require(
+const { buildExemplar, buildSampleSummary, computeEditDiff, extractKeywords, stripMarkdownNoise } = require(
   join(serverDist, 'flywheel/edit-diff.js'),
 );
 const { retrieveStyleSamples } = require(join(serverDist, 'flywheel/retriever.js'));
@@ -420,7 +420,7 @@ async function runSingleDraftEval(article, evalCase, variant, seedSamples, chatF
   if (variant.useFlywheel) {
     const queryKeywords = extractKeywords(article.title, article.markdown, []);
     const retrieved = retrieveStyleSamples(seedSamples, {
-      queryText: `${article.title} ${article.markdown.slice(0, 600)}`,
+      queryText: `${article.title} ${stripMarkdownNoise(article.markdown).slice(0, 600)}`,
       queryKeywords,
       preferredContentType: evalCase.category,
       excludeDeckId: `seed_${evalCase.id}`,
@@ -441,7 +441,7 @@ async function runSingleDraftEval(article, evalCase, variant, seedSamples, chatF
   let totalTokens = 0;
   let finishReason = 'unknown';
   try {
-    const firstRes = await chatFn(conversation, { model: variant.model, jsonMode: true, temperature: 0.6 });
+    const firstRes = await chatFn(conversation, { model: variant.model, jsonMode: true, temperature: 0.35 });
     totalTokens = (firstRes.usage?.promptTokens ?? 0) + (firstRes.usage?.completionTokens ?? 0);
     finishReason = firstRes.finishReason ?? 'stop';
     const raw = parseLooseJson(firstRes.content);
