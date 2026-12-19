@@ -1,0 +1,371 @@
+{
+  "started": "2026-12-19T09:44:06.637Z",
+  "live": true,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "arms": [
+    "explore"
+  ],
+  "thinking": "configured",
+  "cases": [
+    "decimal-tail"
+  ],
+  "concurrency": 1,
+  "maxCalls": 10,
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "48f7a587baa07dbff2c0904cdd2f2b6caf1a255c729f5169a41b4503dbb0a70b",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5102,
+      "completion": 52,
+      "finish": "tool_calls",
+      "ms": 3385
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "ba37587311522cb07ce4b3a870aa0c45f161578d13d2a48a38bf530e473e7b56",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5987,
+      "completion": 52,
+      "finish": "tool_calls",
+      "ms": 2678
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "0190b031bf899d3745df9f4a702fbeedd4bc0070b0a5367b4f539edff8cd5d91",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6645,
+      "completion": 145,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 5488
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "30e6238a330f4000293f3faf9dcecd3f2957aa523ab337e6fbf56e7bae92fd39",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6506,
+      "completion": 139,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 4624
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "explore",
+      "id": "decimal-tail",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 1687,
+          "ms": 3385,
+          "usage": {
+            "promptTokens": 5102,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 3859,
+          "ms": 2678,
+          "usage": {
+            "promptTokens": 5987,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 5424,
+          "ms": 5488,
+          "usage": {
+            "promptTokens": 6645,
+            "completionTokens": 145
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 5012,
+          "ms": 4624,
+          "usage": {
+            "promptTokens": 6506,
+            "completionTokens": 139
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 287
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1114
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        }
+      ],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "ms": 16267,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "nightCredit": true,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变"
+        },
+        {
+          "round": 4,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "先看任务有没有结过账",
+            "sources": [
+              "s0"
+            ],
+            "section": "先看任务有没有结过账",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "打印机卡纸后，值班员会从本地日志重新导出一份任务清单。第一次导出的几行可能又出现在第二份里。如果把两份清单分别结算，同一笔拒印就会被补偿两次。演示程序把两份清单放进同一个批次处理。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "每个批次共享一份已处理编号集合。只要本次任务的编号已经出现过，函数就立即返回零，不再读取页数和单价。反过来，第一次遇到的任务必须通过所有检查，才会把编号写入集合，方便修正坏数据后再结算。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "以任务编号判重",
+              "同一批次共享记录",
+              "重复任务返回零",
+              "失败记录可修正后再试",
+              "重启后要另行恢复已处理记录"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "夜间重印有单独规则",
+            "sources": [
+              "s1"
+            ],
+            "section": "夜间重印有单独规则",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "夜间重印固定补偿 17 积分。重印本身已经免单，这笔补偿不再参考本次页数。即使两份文件一个只有一页，另一个有上百页，只要对应的都是首次结算的夜间重印事件，两笔任务得到的补偿也一样。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "普通拒印按整单金额补偿。先用十进制数读入每页积分，再乘实际页数，最后把合计四舍五入到整数。假如单价是 2.5 积分、共打印两页，合计就是 5 积分。逐页取整会把结果错误地算成 6 积分。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "单价用十进制字符串传入",
+              "页数必须是正整数",
+              "普通拒印按整单取整",
+              "正常打印不补积分",
+              "未识别的事件应报错"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "用两份清单做一次核对",
+            "sources": [
+              "s2"
+            ],
+            "section": "用两份清单做一次核对",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "准备三笔任务。第一笔打印成功，第二笔被拒印，第三笔是夜间重印。先分别记录返回值，再把这三行在同一个批次里重放。第二遍的三个返回值都应为零。若还有非零值，先查清单合并时有没有重新创建集合。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "接着构造一笔事件名拼错的任务。首次提交应该报错。改好名字后沿用同一编号再次提交，函数应该正常进入对应分支。这样才能确认写入集合的时机没有提前，避免一条有问题的记录把后续的正常补偿也挡住。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "对比每笔返回值",
+              "重复清单不再增加积分",
+              "错误事件不能占用编号",
+              "修正时沿用原编号",
+              "区分报错和合法的零补偿"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "重印任务怎么补积分",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "先看任务有没有结过账"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "decimal-tail",
+        "articleId": "src-decimal-tail",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false,
+      "summary": "已按原文代码将夜间重印的固定补偿从 12 积分更正为 17 积分，确认重印已免单，补偿不随页数变化。已核对同批次判重、普通拒印按整单四舍五入和报错后沿用原编号重试的规则。全稿含封面共 4 张，正文平均填充率 79.5%，无溢出或过空页。原文无可用截图，未配图。未发现其他需要修改的问题。"
+    }
+  ],
+  "transport": {
+    "official": false,
+    "api": "chat.completions",
+    "max_completion_tokens": 8192,
+    "reasoning": "provider-default",
+    "temperature": "provider-default"
+  },
+  "draftRun": "2026-12-19T09-07-47-080Z",
+  "finished": "2026-12-19T09:44:25.013Z"
+}

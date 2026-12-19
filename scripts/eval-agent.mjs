@@ -349,6 +349,7 @@ async function runLiveComparison(evalCases, opts) {
       if (!resA.failed && !resB.failed) {
         judge = await runPairwiseJudge(judgeChat, {
           model: judgeModel,
+          reviewConflicts: opts.reviewConflicts,
           articleTitle: article.title,
           articleExcerpt: article.markdown,
           draftA: resA.proposal,
@@ -900,7 +901,7 @@ function renderLiveMarkdown(r) {
       '',
       '### Pairwise LLM-as-a-Judge（位置交换去偏）',
       `- ${r.variantA} 胜：**${s.judgeWinsA}** ｜ ${r.variantB} 胜：**${s.judgeWinsB}** ｜ 平局：**${s.judgeTies}**`,
-      `- 位置交换一致率：**${Math.round((s.judgeConsistentCount / Math.max(1, r.cases.length)) * 100)}%**（检测到位置偏置并自动归平：${s.positionBiasCount} 次）`,
+      `- 位置交换一致率：**${Math.round((s.judgeConsistentCount / Math.max(1, r.cases.length)) * 100)}%**（检测到严格胜者翻转：${s.positionBiasCount} 次）`,
     );
   }
 
@@ -919,7 +920,7 @@ function renderLiveMarkdown(r) {
     const bText = c.B.failed
       ? `❌失败(${c.B.finishReason}) / ${(c.B.latencyMs / 1000).toFixed(1)}s`
       : `${Math.round(c.B.finalCoverage * 100)}% / ${(c.B.latencyMs / 1000).toFixed(1)}s / ${c.B.totalTokens}`;
-    const jWin = c.judge ? `${c.judge.winner}${c.judge.positionBiasDetected ? ' (偏置归平)' : ''}` : '—';
+    const jWin = c.judge ? `${c.judge.winner}${c.judge.reviewed ? ' (分歧复核)' : c.judge.positionBiasDetected ? ' (偏置归平)' : ''}` : '—';
     const jReason = c.judge?.reasons?.[0] ?? '—';
     lines.push(`| ${c.id} | ${aText} | ${bText} | ${jWin} | ${jReason} |`);
   }
@@ -943,6 +944,10 @@ function parseCliArgs(argv) {
     else if (a === '--model-b') out.modelB = argv[++i];
     else if (a === '--prompt-b') out.promptBFile = argv[++i];
     else if (a === '--judge') out.judge = true;
+    else if (a === '--judge-review') {
+      out.judge = true;
+      out.reviewConflicts = true;
+    }
     else if (a === '--judge-model') out.judgeModel = argv[++i];
     else if (a === '--limit') out.limit = Number(argv[++i] ?? 0);
     else if (a === '--weights') {

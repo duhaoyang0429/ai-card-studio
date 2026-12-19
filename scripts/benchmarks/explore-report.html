@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>AI Card Studio · 探索修版实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#152f3b;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1180px;padding:32px 26px 60px;margin:auto}
+header{border-top:4px solid #147560;padding:20px 0 10px}header b,small{color:#14634e;letter-spacing:.06em}h1,h2,p{margin:6px 0 12px}h1{font-size:32px}h2{font-size:20px}p{color:#465867}section,article{border:1px solid #dfe5e9;background:white;border-radius:12px;padding:18px 22px;margin-bottom:16px}
+label{display:inline-grid;font-size:13px;gap:5px;color:#465867;margin:0 15px 12px 0}select,button{font:inherit;color:#163948;border:1px solid #cdd8dd;background:#fff;border-radius:7px;padding:7px 12px}
+button{cursor:pointer}button:hover,button:focus{color:#10634d;background:#e3f4ef}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px;border-bottom:1px solid #e6ebed}th{background:#f3f6f7;color:#4b6170}tr:last-child td{border:0}.table{overflow:auto}.yes{color:#00634e}.no{color:#a0321e}.tag{background:#e4f4ee;border-radius:7px;color:#0c5f4b;padding:4px 8px;display:inline-block} .bad{background:#fff0e7;color:#943e17}
+#kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}#kpis article{margin:0;padding:12px 18px}strong{display:block;font-size:25px}
+dialog{max-width:min(1080px,95vw);border:0;border-radius:14px;color:inherit;padding:0;box-shadow:0 22px 76px #102b3b42;width:100%}dialog::backdrop{background:#14344466}
+#details{padding:22px}#close{float:right;position:sticky;top:12px;margin:12px}summary{cursor:pointer;color:#14634e;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,Consolas,"Microsoft YaHei",monospace;background:#f4f7f8;border-radius:8px;padding:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#totals{margin:0 0 15px}details{margin:10px 0}
+@media(max-width:720px){main{padding:18px 10px}section{padding:12px}#kpis{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}h1{font-size:27px}#details{padding:14px}}
+</style>
+<main>
+<header><b>AI CARD STUDIO　/　2026.12.19</b>
+<h1>探索修版能把错误改对吗？</h1>
+<p>四篇自编文章，真实 DeepSeek 请求和 Edge 浏览器实测。先看同一份初稿上的三种修版方式，再点开每条记录对照原文、成稿和模型摘要。</p>
+</header>
+<section><h2>筛选实验</h2><div id="filters"></div><p id="note"></p></section>
+<div id="kpis"></div>
+<section><h2>分组结果</h2><div id="groups" class="table"></div>
+<p>“结束”统计探索模式通过完成检查，或旧模式进入 done 且最后一轮未截断。“版面”要求无溢出、无过空页，页数和图片用量达标。“规则”只匹配预设事实，可能漏掉同义表达或误判否定语句。“严格”要求固定初稿正常结束、版面达标、规则命中，并且溢出样稿代码按顺序拼回后与原文一致（忽略空行）。生成稿另看正文，不套用固定稿的代码要求。</p></section>
+<section><h2>逐稿核对</h2><div class="table" id="rows"></div></section>
+<section><h2>批次与用量</h2><p id="totals"></p><div id="bill" class="table"></div>
+<p>分组表仅统计修版请求，包含截断重试。批次汇总包括独立初稿请求，共用稿件只计费一次。另有 11 次连通性和设置探针，未纳入批次表。Token 包含缓存命中，不能直接换算成费用。耗时为并发实测，不宜当作单用户延迟。</p>
+<details><summary>实验口径与限制</summary><p>旧模式按排版指标决定是否修订，代码仅提供前 400 个字符。全文对照和按需探索使用同一控制循环，都能查看画布，前者每轮直接提供完整原文，后者通过工具自主选读。实际信息访问方式、提示和工具数量均有差异。旧模式最多 5 轮，增强循环最多 10 轮，按累计已报告用量在下一次请求前检查 80,000 Token。模型费用和最终质量不能只用轮数比较。</p>
+<p>真实模型生成的稿件与预先写好的稿件分开统计。每种组合只跑一次。没有真人创作时长、图片、多用户并发保存或跨语言源码仓库样本。结果适合定位故障，不应推断产品普遍成功率。</p></details></section>
+</main>
+<dialog id="dialog"><button id="close">关闭</button><div id="details"></div></dialog>
+<script>
+const data=/*BENCH_DATA*/null;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n.toLocaleString('zh-CN');
+const sum=(rows,fn)=>rows.reduce((a,r)=>a+(fn(r)||0),0);
+const table=(names,rows)=>'<table><thead><tr>'+names.map(n=>'<th>'+esc(n)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const status={done:'旧版结束',completed:'确认完成',failed:'运行失败',needs_input:'待人工检查',budget_exhausted:'预算耗尽',error:'调用或初稿异常'};
+const arms={legacy:'旧模式',full:'全文对照',explore:'按需探索'};
+const tag=(ok,good='通过',bad='未过')=>ok==null?'—':'<span class="tag '+(ok?'':'bad')+'">'+(ok?good:bad)+'</span>';
+const choices=[
+ ['batch','测试批次',['开启思考','关闭思考','项目默认','先导测试']],
+ ['draft','初稿来源',['固定稿','生成稿']],
+ ['arm','修版策略',['全部',...Object.values(arms)]],
+ ['model','模型',['全部','deepseek-flash','deepseek-v4-pro','deepseek-chat']],
+ ['case','样稿',['全部',...new Set(data.records.map(r=>r.title))]],
+];
+$('filters').innerHTML=choices.map(([id,title,opts])=>'<label>'+title+'<select id="'+id+'">'+opts.map(o=>'<option>'+esc(o)+'</option>').join('')+'</select></label>').join('');
+const notes={'开启思考':'两个批次合并。固定稿三组拿到相同初稿，生成稿均复用项目默认模型产出的同一套四篇，按哈希核对。','关闭思考':'每个模型独立生成初稿，旧模式和探索模式共用。两次初稿 JSON 失败各影响两条记录。','项目默认':'按项目所配 deepseek-chat 直接调用，供应商实际返回 deepseek-flash。三组共用相同的生成稿。','先导测试':'早期诊断，仅用于定位问题。此批全文对照没有查看画布工具，且共用工具描述可能受影响。后续正式组已修正。'};
+function update(){
+  const match=(id,v)=>$(id).value==='全部'||$(id).value===v;
+  const rows=data.records.filter(r=>match('batch',r.batch)&&match('draft',r.generated?'生成稿':'固定稿')&&match('arm',arms[r.arm])&&match('model',r.model)&&match('case',r.title));
+  $('note').textContent=notes[$('batch').value]+(rows.length?'':' 当前筛选没有对应记录。');
+  const count=(rs,key)=>rs.filter(r=>r[key]).length;
+  $('kpis').innerHTML=[['记录',rows.length],['正常结束',count(rows,'finished')],['版面达标',count(rows,'healthy')],['修版 Token',num(sum(rows,r=>r.tokens))]].map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('');
+  const groups=new Map();
+  rows.forEach(r=>{const key=r.model+' · '+arms[r.arm];if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)});
+  $('groups').innerHTML=table(['模型与策略','样本','结束','无裁切¹','版面','规则','严格','修版调用','修版 Token'],[...groups].sort().map(([k,rs])=>[esc(k),rs.length,count(rs,'finished'),count(rs,'hard'),count(rs,'healthy'),count(rs,'fact'),rs[0].generated?'—':count(rs,'eligible'),sum(rs,r=>r.n),num(sum(rs,r=>r.tokens))]))+'<small>¹ 同时要求正文非空且未超过平台张数上限。</small>';
+  $('rows').innerHTML=table(['样稿','模型','策略','状态','版面','事实规则','代码保真','耗时',''],rows.map(r=>[esc(r.title),esc(r.model),arms[r.arm],status[r.exit]||esc(r.exit),tag(r.healthy),tag(r.fact,'命中','未命中'),tag(r.sameCode,'一致','有差异'),r.ms==null?'—':(r.ms/1000).toFixed(1)+' s','<button data-i="'+data.records.indexOf(r)+'">查看成稿</button>']));
+}
+function detail(r){
+  const para=(title,body)=>'<b>'+title+'</b><pre>'+esc(body)+'</pre>';
+  const fill=a=>a?.map(v=>Math.round(v*100)+'%').join(' / ')||'—';
+  $('details').innerHTML='<small>'+esc([r.model,arms[r.arm],r.batch].join(' · '))+'</small><h2>'+esc(r.title)+'</h2><p>'+esc(r.goal)+'</p><p>'+esc(r.note||r.error)+' · '+r.n+' 次修版调用 · '+num(r.tokens)+' Token · 截断 '+r.clipped+' 次</p>'+
+    '<p>正文页填充率　'+fill(r.initial)+' → '+fill(r.final)+'</p>'+
+    '<details><summary>查看合成原文</summary><pre>'+esc(data.sources[r.id])+'</pre></details>'+
+    '<div class="cols"><div>'+para('初稿正文',r.before)+'</div><div>'+para('最终正文',r.after)+'</div></div>'+
+    para('模型收尾摘要（未经事实核验）',r.summary)+para('逐轮工具调用',r.tools.join('\n')||'无')+para('原文读取区间',r.reads.join(' / ')||'无')+para('自动匹配项',JSON.stringify(r.checks));
+  $('dialog').showModal();$('dialog').scrollTop=0;
+}
+$('rows').onclick=e=>{const i=e.target.dataset.i;if(i!=null)detail(data.records[i])};
+$('close').onclick=()=>$('dialog').close();
+$('filters').onchange=update;
+$('totals').textContent='六批合计 '+sum(data.billing,r=>r.rows)+' 条记录，'+sum(data.billing,r=>r.calls)+' 次请求，已报告 '+num(sum(data.billing,r=>r.input+r.output))+' Token。';
+$('bill').innerHTML=table(['批次','记录','请求数','输入 Token','输出 Token','截断','请求错误','缺用量'],data.billing.map((b,i)=>[(i+1)+' · '+b.name,b.rows,b.calls,num(b.input),num(b.output),b.truncated,b.errors,b.unknown]));
+update();
+</script>
+</html>

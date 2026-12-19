@@ -1,0 +1,80 @@
+{
+  "started": "2026-12-19T09:48:08.849Z",
+  "live": true,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "arms": [
+    "full",
+    "generated-full"
+  ],
+  "thinking": "configured",
+  "cases": [
+    "decimal-tail",
+    "station-pages",
+    "overflow-window",
+    "clean-cache"
+  ],
+  "concurrency": 1,
+  "maxCalls": 80,
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "full",
+      "hash": "6955cae255d5bdc2c87f185ab3f25d984bd066902956339b1c51a2a7dd06802a",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5893,
+      "completion": 20,
+      "finish": "tool_calls",
+      "ms": 6637
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "full",
+      "hash": "455694f95d086c9370b2469391fb9b58cf1e8208a39b667b1c8dd93729d85c04",
+      "error": 429,
+      "ms": 30302
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "full",
+      "id": "decimal-tail",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 1687,
+          "ms": 6638,
+          "usage": {
+            "promptTokens": 5893,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "error": "调用大模型失败：GPT request failed 429 gateway_concurrency_limit"
+    }
+  ],
+  "transport": {
+    "official": false,
+    "api": "chat.completions",
+    "max_completion_tokens": 8192,
+    "reasoning": "provider-default",
+    "temperature": "provider-default"
+  },
+  "draftRun": "2026-12-19T09-07-47-080Z",
+  "finished": "2026-12-19T09:48:48.402Z"
+}

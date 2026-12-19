@@ -1,0 +1,2035 @@
+{
+  "seed": 42,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "revision": "fe24a52",
+  "budget": {
+    "rounds": 5,
+    "actionsPerRound": 1,
+    "maxOutputTokens": 128,
+    "maxPromptBytes": 32768
+  },
+  "summary": {
+    "snapshot": {
+      "cases": 10,
+      "initiallyHealthy": 1,
+      "fixed": 0,
+      "done": 1,
+      "gridSolvable": 3,
+      "ledgerOpportunity": 9,
+      "repeated": 0,
+      "repeatDecks": 0,
+      "consecutiveFailedRetries": 8,
+      "improvedDecks": 2,
+      "calls": 21,
+      "input": 26167,
+      "output": 333,
+      "meanFinalScore": 7.305
+    },
+    "ledger": {
+      "cases": 10,
+      "initiallyHealthy": 1,
+      "fixed": 0,
+      "done": 1,
+      "gridSolvable": 3,
+      "ledgerOpportunity": 9,
+      "repeated": 1,
+      "repeatDecks": 1,
+      "consecutiveFailedRetries": 8,
+      "improvedDecks": 1,
+      "calls": 19,
+      "input": 25230,
+      "output": 291,
+      "meanFinalScore": 8.547999999999998
+    }
+  },
+  "gains": 0,
+  "losses": 0,
+  "rows": [
+    {
+      "arm": "ledger",
+      "id": "fvc6k4/zgmdtq/tjz1kq",
+      "initialScore": 25.95,
+      "initialDone": false,
+      "finalScore": 3.39,
+      "done": false,
+      "repeated": 1,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "font",
+            "size": 30
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 30
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "06b940437576e384381912bc770a0a6eb1d4949ea607faec8461b7baa56f9588",
+          "answer": "{\"op\":\"font\",\"size\":30}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1804,
+            "completion_tokens": 9,
+            "total_tokens": 1813,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1804
+          },
+          "ms": 426.77769999999873,
+          "before": 25.95,
+          "after": 3.39,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 30,
+            "hints": {}
+          },
+          "action": {
+            "op": "font",
+            "size": 30
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 30
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "018e9ef2efb49a337eb4ae83c9d13e6623dc427c8ce9869501e801d7fc43f0f8",
+          "answer": "{\"op\":\"font\",\"size\":30}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1112,
+            "completion_tokens": 9,
+            "total_tokens": 1121,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1112
+          },
+          "ms": 256.38389999999345,
+          "before": 3.39,
+          "after": 3.39,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 3,
+          "state": {
+            "fontSize": 30,
+            "hints": {}
+          },
+          "action": {
+            "op": "font",
+            "size": 30
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 30
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "63c90071451e86ddef577eafdec1c30df96bf2a02bdeb3e40ea84253100ad006",
+          "answer": "{\"op\":\"font\",\"size\":30}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1200,
+            "completion_tokens": 9,
+            "total_tokens": 1209,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1072
+          },
+          "ms": 473.6478999999963,
+          "before": 3.39,
+          "after": 3.39,
+          "repeat": true,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "fvc6k4/zgmdtq/tjz1kq",
+      "initialScore": 25.95,
+      "initialDone": false,
+      "finalScore": 3.39,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "font",
+            "size": 30
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 30
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "06b940437576e384381912bc770a0a6eb1d4949ea607faec8461b7baa56f9588",
+          "answer": "{\"op\":\"font\",\"size\":30}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1804,
+            "completion_tokens": 9,
+            "total_tokens": 1813,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1804
+          },
+          "ms": 426.77769999999873,
+          "before": 25.95,
+          "after": 3.39,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 30,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "98d1fc93a65cab7b960100b7a0529b5715e20118cb4b1df3edb1a48a1b627d2a",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1017,
+            "completion_tokens": 17,
+            "total_tokens": 1034,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1017
+          },
+          "ms": 228.1635000000024,
+          "before": 3.39,
+          "after": 3.39,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 3,
+          "state": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "3c42a91e486dcae443a0f10b991c1e264a02318df0aac97d7fcc0574921eba28",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1053,
+            "completion_tokens": 17,
+            "total_tokens": 1070,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1053
+          },
+          "ms": 516.4675999999963,
+          "before": 3.39,
+          "after": 3.39,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "xszzb/r8ad8v/jy18bn",
+      "initialScore": 17.89,
+      "initialDone": false,
+      "finalScore": 17.89,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "7111de2c1613822d907499c37dafc025ab87fff2354df419993d80d8532877fa",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1344,
+            "completion_tokens": 17,
+            "total_tokens": 1361,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1344
+          },
+          "ms": 690.3910000000033,
+          "before": 17.89,
+          "after": 17.89,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h0": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "36c80dddcee3b3347abdcab6b06fb5983aac572f482dcef9e3c918dcc84276f5",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1381,
+            "completion_tokens": 17,
+            "total_tokens": 1398,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1381
+          },
+          "ms": 353.88010000000213,
+          "before": 17.89,
+          "after": 17.89,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": true,
+      "gridWitness": {
+        "fontSize": 34,
+        "join": []
+      }
+    },
+    {
+      "arm": "ledger",
+      "id": "xszzb/r8ad8v/jy18bn",
+      "initialScore": 17.89,
+      "initialDone": false,
+      "finalScore": 17.89,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "7111de2c1613822d907499c37dafc025ab87fff2354df419993d80d8532877fa",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1344,
+            "completion_tokens": 17,
+            "total_tokens": 1361,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1344
+          },
+          "ms": 690.3910000000033,
+          "before": 17.89,
+          "after": 17.89,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h0": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "f62aae411f1e8312a1523a3a95542c028ffda913d0863bd22e77b8e1458b3d2b",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1482,
+            "completion_tokens": 17,
+            "total_tokens": 1499,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1482
+          },
+          "ms": 272.28639999999723,
+          "before": 17.89,
+          "after": 17.89,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": true,
+      "gridWitness": {
+        "fontSize": 34,
+        "join": []
+      }
+    },
+    {
+      "arm": "ledger",
+      "id": "as0a85/3e9ri6/p5no3e",
+      "initialScore": 13.149999999999999,
+      "initialDone": false,
+      "finalScore": 13.149999999999999,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "140fc845910d08265940a0cb9ee81e9d6dc0a403953d8e36da738d91b4be8192",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 17,
+            "total_tokens": 1120,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1103
+          },
+          "ms": 401.22000000000116,
+          "before": 13.15,
+          "after": 13.15,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "5d65c6cfe0d99e73056779a8125a7a2263add0f151ce0fb01c35f54058019543",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1239,
+            "completion_tokens": 17,
+            "total_tokens": 1256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1239
+          },
+          "ms": 246.85680000000139,
+          "before": 13.15,
+          "after": 13.15,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "as0a85/3e9ri6/p5no3e",
+      "initialScore": 13.149999999999999,
+      "initialDone": false,
+      "finalScore": 13.149999999999999,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "140fc845910d08265940a0cb9ee81e9d6dc0a403953d8e36da738d91b4be8192",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1103,
+            "completion_tokens": 17,
+            "total_tokens": 1120,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1103
+          },
+          "ms": 401.22000000000116,
+          "before": 13.15,
+          "after": 13.15,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "9b7010b9c2bb6c85bcd6736a3b931bc6f487b588ec364e2f69ea8d9b023175c9",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1140,
+            "completion_tokens": 17,
+            "total_tokens": 1157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1140
+          },
+          "ms": 564.9213000000018,
+          "before": 13.15,
+          "after": 13.15,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "bergn8/nthhl8/xs3vwv",
+      "initialScore": 11.34,
+      "initialDone": false,
+      "finalScore": 11.34,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "42f8234de57377265f3de7b9743ded4e279ba7a3b58a7e655e978de5c4ddaf58",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1128,
+            "completion_tokens": 17,
+            "total_tokens": 1145,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1128
+          },
+          "ms": 609.9622999999992,
+          "before": 11.34,
+          "after": 11.34,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "6008380007161a47e65f28caeb917a4be0f68185b8fe2433002f5ef5d8e3a95d",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1165,
+            "completion_tokens": 17,
+            "total_tokens": 1182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1165
+          },
+          "ms": 300.4670000000042,
+          "before": 11.34,
+          "after": 11.34,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "ledger",
+      "id": "bergn8/nthhl8/xs3vwv",
+      "initialScore": 11.34,
+      "initialDone": false,
+      "finalScore": 11.34,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "42f8234de57377265f3de7b9743ded4e279ba7a3b58a7e655e978de5c4ddaf58",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1128,
+            "completion_tokens": 17,
+            "total_tokens": 1145,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1128
+          },
+          "ms": 609.9622999999992,
+          "before": 11.34,
+          "after": 11.34,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "08edbf232f6165ec1715d972516ae33eac72a86644257c66ec62a0e23a72c73e",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1264,
+            "completion_tokens": 17,
+            "total_tokens": 1281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1264
+          },
+          "ms": 316.9708000000028,
+          "before": 11.34,
+          "after": 11.34,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "ledger",
+      "id": "li80wj/qevzin/hrmqub",
+      "initialScore": 5.15,
+      "initialDone": false,
+      "finalScore": 5.15,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "6d940f00afc5d3859dc96d7acf83d8ca8c48cea2479650204770c3d6a019f460",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 899,
+            "completion_tokens": 17,
+            "total_tokens": 916,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 899
+          },
+          "ms": 410.23099999999977,
+          "before": 5.15,
+          "after": 5.15,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "dc4ad7ff1891bf84912beb948a6d1a5ed2527711f871e811c9700101f66045b5",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1033,
+            "completion_tokens": 17,
+            "total_tokens": 1050,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1033
+          },
+          "ms": 395.1877000000022,
+          "before": 5.15,
+          "after": 5.15,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "li80wj/qevzin/hrmqub",
+      "initialScore": 5.15,
+      "initialDone": false,
+      "finalScore": 5.15,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "6d940f00afc5d3859dc96d7acf83d8ca8c48cea2479650204770c3d6a019f460",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 899,
+            "completion_tokens": 17,
+            "total_tokens": 916,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 899
+          },
+          "ms": 410.23099999999977,
+          "before": 5.15,
+          "after": 5.15,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "af19e2a11d1f80ab7b735d4ea73fe32d4c19786b72a7ee570eb995e89d4248b0",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 936,
+            "completion_tokens": 17,
+            "total_tokens": 953,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 936
+          },
+          "ms": 286.58750000000146,
+          "before": 5.15,
+          "after": 5.15,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "sa5a9z/cf2svg/sh1ukg",
+      "initialScore": 17.03,
+      "initialDone": false,
+      "finalScore": 4.6,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "ab17e1c09b132cd8d62ae3feefdd0fda1e97386067f28e4f84b21a1e7d592c1d",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 2113,
+            "completion_tokens": 17,
+            "total_tokens": 2130,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2113
+          },
+          "ms": 1150.2332999999999,
+          "before": 17.03,
+          "after": 17.03,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "font",
+            "size": 30
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 30
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "4b80262c605e9dc0c8c995876df5902d23d9875f90b5f18dfedd2d98f0bc1ae4",
+          "answer": "{\"op\":\"font\",\"size\":30}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 2150,
+            "completion_tokens": 9,
+            "total_tokens": 2159,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2150
+          },
+          "ms": 248.40869999999995,
+          "before": 17.03,
+          "after": 4.6,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 3,
+          "state": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "font",
+            "size": 30
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 30
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "e1f6a281d9b31810645122972bb8c7c6713f7707e8b9e59e61c8efce18539508",
+          "answer": "{\"op\":\"font\",\"size\":30}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 974,
+            "completion_tokens": 9,
+            "total_tokens": 983,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 974
+          },
+          "ms": 306.09859999999753,
+          "before": 4.6,
+          "after": 4.6,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 4,
+          "state": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "fd07bb4b4c4f16e6cc900839339a18e2b2bcc8449b49df58a251ae0360aff06f",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1001,
+            "completion_tokens": 17,
+            "total_tokens": 1018,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1001
+          },
+          "ms": 324.3344999999972,
+          "before": 4.6,
+          "after": 4.6,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        }
+      ],
+      "gridDone": true,
+      "gridWitness": {
+        "fontSize": 42,
+        "join": []
+      }
+    },
+    {
+      "arm": "ledger",
+      "id": "sa5a9z/cf2svg/sh1ukg",
+      "initialScore": 17.03,
+      "initialDone": false,
+      "finalScore": 17.03,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "ab17e1c09b132cd8d62ae3feefdd0fda1e97386067f28e4f84b21a1e7d592c1d",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 2113,
+            "completion_tokens": 17,
+            "total_tokens": 2130,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2113
+          },
+          "ms": 1150.2332999999999,
+          "before": 17.03,
+          "after": 17.03,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "font",
+            "size": 36
+          },
+          "tool": "adjust_settings",
+          "args": {
+            "fontSize": 36
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "4c371dd41a4d37bd7dde90f38ea08e298fd97b60d8f9351ae4db150b4e1f53e8",
+          "answer": "{\"op\":\"font\",\"size\":36}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 2255,
+            "completion_tokens": 9,
+            "total_tokens": 2264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2255
+          },
+          "ms": 383.7360999999946,
+          "before": 17.03,
+          "after": 17.03,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        }
+      ],
+      "gridDone": true,
+      "gridWitness": {
+        "fontSize": 42,
+        "join": []
+      }
+    },
+    {
+      "arm": "ledger",
+      "id": "pb9md0/84ryfb/3zwp5e",
+      "initialScore": 4.23,
+      "initialDone": false,
+      "finalScore": 4.23,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "77d2a9aabd5dd3a8b4c4724ea7b3e2c45c48190721c807083466157f123fcc4e",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 990,
+            "completion_tokens": 17,
+            "total_tokens": 1007,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 990
+          },
+          "ms": 399.816899999998,
+          "before": 4.23,
+          "after": 4.23,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h0": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "ac585d49294052c1d512025f52c26d47726ac43f16c99dea2e58243fb87ae803",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1124,
+            "completion_tokens": 17,
+            "total_tokens": 1141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1124
+          },
+          "ms": 423.40989999999874,
+          "before": 4.23,
+          "after": 4.23,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "pb9md0/84ryfb/3zwp5e",
+      "initialScore": 4.23,
+      "initialDone": false,
+      "finalScore": 4.23,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "77d2a9aabd5dd3a8b4c4724ea7b3e2c45c48190721c807083466157f123fcc4e",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 990,
+            "completion_tokens": 17,
+            "total_tokens": 1007,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 990
+          },
+          "ms": 399.816899999998,
+          "before": 4.23,
+          "after": 4.23,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h0": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h0",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h0",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "efef254293133134fe8a7205ec13a4725a81ffa7b9478c23dc33bc9142a6d694",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h0\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1027,
+            "completion_tokens": 17,
+            "total_tokens": 1044,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1027
+          },
+          "ms": 322.8493000000017,
+          "before": 4.23,
+          "after": 4.23,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "snapshot",
+      "id": "fy4i0f/w15m00/z05ktx",
+      "initialScore": 6.410000000000001,
+      "initialDone": false,
+      "finalScore": 6.410000000000001,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "2800b4da77615dd641bd633ff1796e8604d26178d199926750bde5a8fd8f3b5a",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1223,
+            "completion_tokens": 17,
+            "total_tokens": 1240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1223
+          },
+          "ms": 413.8524000000034,
+          "before": 6.41,
+          "after": 6.41,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "714b0e6780a2cf0a6650228635e150ffa1f07a2d03a7a4b5f9f857adf55bb945",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1260,
+            "completion_tokens": 17,
+            "total_tokens": 1277,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1260
+          },
+          "ms": 309.5575000000026,
+          "before": 6.41,
+          "after": 6.41,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "ledger",
+      "id": "fy4i0f/w15m00/z05ktx",
+      "initialScore": 6.410000000000001,
+      "initialDone": false,
+      "finalScore": 6.410000000000001,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "2800b4da77615dd641bd633ff1796e8604d26178d199926750bde5a8fd8f3b5a",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1223,
+            "completion_tokens": 17,
+            "total_tokens": 1240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1223
+          },
+          "ms": 413.8524000000034,
+          "before": 6.41,
+          "after": 6.41,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h1",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "92300842ebfe098ad27c65b4ab9085ca62feeec875bea4e6da363660b63f3208",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h1\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1359,
+            "completion_tokens": 17,
+            "total_tokens": 1376,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1359
+          },
+          "ms": 670.1057000000001,
+          "before": 6.41,
+          "after": 6.41,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "ledger",
+      "id": "2otvy1/uw64fe/yzuj1k",
+      "initialScore": 0,
+      "initialDone": true,
+      "finalScore": 0,
+      "done": true,
+      "repeated": 0,
+      "steps": [],
+      "gridDone": true,
+      "gridWitness": {
+        "fontSize": 36,
+        "join": []
+      }
+    },
+    {
+      "arm": "snapshot",
+      "id": "2otvy1/uw64fe/yzuj1k",
+      "initialScore": 0,
+      "initialDone": true,
+      "finalScore": 0,
+      "done": true,
+      "repeated": 0,
+      "steps": [],
+      "gridDone": true,
+      "gridWitness": {
+        "fontSize": 36,
+        "join": []
+      }
+    },
+    {
+      "arm": "snapshot",
+      "id": "gf4v6f/xbr7mb/kurnh7",
+      "initialScore": 6.890000000000001,
+      "initialDone": false,
+      "finalScore": 6.890000000000001,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "82b44b1feb5a0ad39e4022787c09f17a97fce8606ce7573a96ed830b229a7e93",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1211,
+            "completion_tokens": 17,
+            "total_tokens": 1228,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1211
+          },
+          "ms": 483.84159999999974,
+          "before": 6.89,
+          "after": 6.89,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "6ac5306f20bf2a211ff33591071394316a2d76339628f363143066c2c6cdfd91",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1248,
+            "completion_tokens": 17,
+            "total_tokens": 1265,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1248
+          },
+          "ms": 733.9861000000019,
+          "before": 6.89,
+          "after": 6.89,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    },
+    {
+      "arm": "ledger",
+      "id": "gf4v6f/xbr7mb/kurnh7",
+      "initialScore": 6.890000000000001,
+      "initialDone": false,
+      "finalScore": 6.890000000000001,
+      "done": false,
+      "repeated": 0,
+      "steps": [
+        {
+          "round": 1,
+          "state": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "82b44b1feb5a0ad39e4022787c09f17a97fce8606ce7573a96ed830b229a7e93",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1211,
+            "completion_tokens": 17,
+            "total_tokens": 1228,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1211
+          },
+          "ms": 483.84159999999974,
+          "before": 6.89,
+          "after": 6.89,
+          "repeat": false,
+          "consecutiveFailedRetry": false
+        },
+        {
+          "round": 2,
+          "state": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join"
+            }
+          },
+          "action": {
+            "op": "setBreak",
+            "blockId": "h2",
+            "hint": "join"
+          },
+          "tool": "revise_blocks",
+          "args": {
+            "patches": [
+              {
+                "op": "setBreak",
+                "blockId": "h2",
+                "hint": "join"
+              }
+            ]
+          },
+          "invalid": false,
+          "skipped": [],
+          "promptHash": "8bc05f50c954acd5bdd398f9a10168bc852d51d48f896024e5e35b77e8346df4",
+          "answer": "{\"op\":\"setBreak\",\"blockId\":\"h2\",\"hint\":\"join\"}",
+          "actualModel": "deepseek-flash",
+          "finish": "stop",
+          "usage": {
+            "prompt_tokens": 1347,
+            "completion_tokens": 17,
+            "total_tokens": 1364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1347
+          },
+          "ms": 592.816899999998,
+          "before": 6.89,
+          "after": 6.89,
+          "repeat": false,
+          "consecutiveFailedRetry": true
+        }
+      ],
+      "gridDone": false,
+      "gridWitness": null
+    }
+  ]
+}

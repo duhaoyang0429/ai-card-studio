@@ -1,0 +1,1411 @@
+{
+  "seed": 42,
+  "provider": "offline",
+  "summary": {
+    "keyword": 12.212199999999939,
+    "fulltext": 14.8766999999998
+  },
+  "librarySize": 100,
+  "rows": [
+    {
+      "id": "2300",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.127700000000004,
+      "hits": 0
+    },
+    {
+      "id": "2300",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 9.191500000000019,
+      "hits": 0
+    },
+    {
+      "id": "364",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.962400000000002,
+      "hits": 0
+    },
+    {
+      "id": "364",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.044799999999896,
+      "hits": 0
+    },
+    {
+      "id": "79",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.797400000000039,
+      "hits": 0
+    },
+    {
+      "id": "79",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.106400000000008,
+      "hits": 0
+    },
+    {
+      "id": "6692",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.774099999999976,
+      "hits": 0
+    },
+    {
+      "id": "6692",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.518599999999992,
+      "hits": 0
+    },
+    {
+      "id": "5884",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.337999999999965,
+      "hits": 0
+    },
+    {
+      "id": "5884",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.505400000000009,
+      "hits": 0
+    },
+    {
+      "id": "6072",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.226599999999962,
+      "hits": 0
+    },
+    {
+      "id": "6072",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.44380000000001,
+      "hits": 0
+    },
+    {
+      "id": "325",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 18.092899999999986,
+      "hits": 1
+    },
+    {
+      "id": "325",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.098700000000008,
+      "hits": 1
+    },
+    {
+      "id": "9293",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.8291000000000395,
+      "hits": 0
+    },
+    {
+      "id": "9293",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 10.461100000000101,
+      "hits": 0
+    },
+    {
+      "id": "683",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 4.231099999999969,
+      "hits": 1
+    },
+    {
+      "id": "683",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.103400000000079,
+      "hits": 1
+    },
+    {
+      "id": "242",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 7.6954999999999245,
+      "hits": 0
+    },
+    {
+      "id": "242",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.816100000000006,
+      "hits": 0
+    },
+    {
+      "id": "1261",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 6.196499999999901,
+      "hits": 1
+    },
+    {
+      "id": "1261",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 12.212199999999939,
+      "hits": 3
+    },
+    {
+      "id": "898",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 6.971199999999953,
+      "hits": 1
+    },
+    {
+      "id": "898",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 9.641200000000026,
+      "hits": 2
+    },
+    {
+      "id": "5925",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 6.538300000000049,
+      "hits": 0
+    },
+    {
+      "id": "5925",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.573800000000006,
+      "hits": 0
+    },
+    {
+      "id": "4",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.945900000000051,
+      "hits": 2
+    },
+    {
+      "id": "4",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.3443999999999505,
+      "hits": 3
+    },
+    {
+      "id": "4370",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.058199999999943,
+      "hits": 0
+    },
+    {
+      "id": "4370",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.125800000000027,
+      "hits": 0
+    },
+    {
+      "id": "1210",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.408199999999965,
+      "hits": 2
+    },
+    {
+      "id": "1210",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 11.011100000000056,
+      "hits": 2
+    },
+    {
+      "id": "209",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.474700000000098,
+      "hits": 0
+    },
+    {
+      "id": "209",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.756200000000035,
+      "hits": 0
+    },
+    {
+      "id": "863",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.529899999999998,
+      "hits": 3
+    },
+    {
+      "id": "863",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 2.9184000000000196,
+      "hits": 3
+    },
+    {
+      "id": "7335",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.386000000000081,
+      "hits": 0
+    },
+    {
+      "id": "7335",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 9.892500000000041,
+      "hits": 0
+    },
+    {
+      "id": "3136",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.446699999999964,
+      "hits": 0
+    },
+    {
+      "id": "3136",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.525499999999965,
+      "hits": 0
+    },
+    {
+      "id": "1033",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 13.151300000000106,
+      "hits": 3
+    },
+    {
+      "id": "1033",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 14.044200000000046,
+      "hits": 3
+    },
+    {
+      "id": "60",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 13.425300000000107,
+      "hits": 0
+    },
+    {
+      "id": "60",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 10.065000000000055,
+      "hits": 0
+    },
+    {
+      "id": "2914",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.620499999999993,
+      "hits": 0
+    },
+    {
+      "id": "2914",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.903299999999945,
+      "hits": 0
+    },
+    {
+      "id": "6",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 15.133400000000165,
+      "hits": 0
+    },
+    {
+      "id": "6",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 12.519600000000082,
+      "hits": 0
+    },
+    {
+      "id": "809",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.135999999999967,
+      "hits": 0
+    },
+    {
+      "id": "809",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 9.491500000000087,
+      "hits": 0
+    },
+    {
+      "id": "1047",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.353500000000167,
+      "hits": 0
+    },
+    {
+      "id": "1047",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.480600000000095,
+      "hits": 0
+    },
+    {
+      "id": "2152",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.81939999999986,
+      "hits": 0
+    },
+    {
+      "id": "2152",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.088600000000042,
+      "hits": 0
+    },
+    {
+      "id": "613",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.864000000000033,
+      "hits": 0
+    },
+    {
+      "id": "613",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.221900000000005,
+      "hits": 0
+    },
+    {
+      "id": "799",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 11.543900000000122,
+      "hits": 1
+    },
+    {
+      "id": "799",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.901400000000194,
+      "hits": 1
+    },
+    {
+      "id": "5017",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.220800000000054,
+      "hits": 0
+    },
+    {
+      "id": "5017",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.872200000000021,
+      "hits": 0
+    },
+    {
+      "id": "940",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.18990000000008,
+      "hits": 0
+    },
+    {
+      "id": "940",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.283500000000004,
+      "hits": 0
+    },
+    {
+      "id": "8635",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 10.343699999999899,
+      "hits": 0
+    },
+    {
+      "id": "8635",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.048299999999927,
+      "hits": 0
+    },
+    {
+      "id": "1375",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 13.023599999999988,
+      "hits": 0
+    },
+    {
+      "id": "1375",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.62720000000013,
+      "hits": 0
+    },
+    {
+      "id": "791",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.833999999999833,
+      "hits": 1
+    },
+    {
+      "id": "791",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 12.192199999999957,
+      "hits": 1
+    },
+    {
+      "id": "1157",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 10.10290000000009,
+      "hits": 0
+    },
+    {
+      "id": "1157",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.479000000000042,
+      "hits": 0
+    },
+    {
+      "id": "283",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 7.753699999999981,
+      "hits": 0
+    },
+    {
+      "id": "283",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.617700000000013,
+      "hits": 0
+    },
+    {
+      "id": "3116",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.258600000000115,
+      "hits": 0
+    },
+    {
+      "id": "3116",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.561599999999999,
+      "hits": 0
+    },
+    {
+      "id": "1330",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.593900000000076,
+      "hits": 2
+    },
+    {
+      "id": "1330",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 14.084499999999935,
+      "hits": 2
+    },
+    {
+      "id": "2580",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.320399999999836,
+      "hits": 0
+    },
+    {
+      "id": "2580",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 9.10759999999982,
+      "hits": 0
+    },
+    {
+      "id": "3978",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.938200000000052,
+      "hits": 0
+    },
+    {
+      "id": "3978",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 10.675900000000183,
+      "hits": 0
+    },
+    {
+      "id": "469",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.243000000000166,
+      "hits": 0
+    },
+    {
+      "id": "469",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 7.593999999999824,
+      "hits": 0
+    },
+    {
+      "id": "977",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 7.657200000000103,
+      "hits": 0
+    },
+    {
+      "id": "977",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.655899999999974,
+      "hits": 0
+    },
+    {
+      "id": "2478",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 6.953600000000051,
+      "hits": 0
+    },
+    {
+      "id": "2478",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 6.6163000000001375,
+      "hits": 0
+    },
+    {
+      "id": "640",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.352600000000166,
+      "hits": 0
+    },
+    {
+      "id": "640",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.603399999999965,
+      "hits": 0
+    },
+    {
+      "id": "746",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.987699999999904,
+      "hits": 0
+    },
+    {
+      "id": "746",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.06860000000006,
+      "hits": 0
+    },
+    {
+      "id": "9908",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.617899999999963,
+      "hits": 0
+    },
+    {
+      "id": "9908",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.115500000000111,
+      "hits": 0
+    },
+    {
+      "id": "1325",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.058500000000095,
+      "hits": 1
+    },
+    {
+      "id": "1325",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.302099999999882,
+      "hits": 1
+    },
+    {
+      "id": "1263",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.822200000000066,
+      "hits": 3
+    },
+    {
+      "id": "1263",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 12.864100000000008,
+      "hits": 3
+    },
+    {
+      "id": "633",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 11.961299999999937,
+      "hits": 3
+    },
+    {
+      "id": "633",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.682900000000018,
+      "hits": 3
+    },
+    {
+      "id": "1390",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.00590000000011,
+      "hits": 0
+    },
+    {
+      "id": "1390",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.627099999999928,
+      "hits": 0
+    },
+    {
+      "id": "499",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 12.72369999999978,
+      "hits": 2
+    },
+    {
+      "id": "499",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 7.955200000000104,
+      "hits": 2
+    },
+    {
+      "id": "1166",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.735300000000052,
+      "hits": 0
+    },
+    {
+      "id": "1166",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.810900000000174,
+      "hits": 0
+    },
+    {
+      "id": "4426",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.035900000000083,
+      "hits": 0
+    },
+    {
+      "id": "4426",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.034200000000055,
+      "hits": 0
+    },
+    {
+      "id": "10997",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.48109999999997,
+      "hits": 0
+    },
+    {
+      "id": "10997",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.823100000000068,
+      "hits": 0
+    },
+    {
+      "id": "1349",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.55769999999984,
+      "hits": 0
+    },
+    {
+      "id": "1349",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.024499999999989,
+      "hits": 0
+    },
+    {
+      "id": "1374",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.809599999999818,
+      "hits": 1
+    },
+    {
+      "id": "1374",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 10.787199999999984,
+      "hits": 1
+    },
+    {
+      "id": "5894",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.042400000000043,
+      "hits": 0
+    },
+    {
+      "id": "5894",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.9085999999999785,
+      "hits": 0
+    },
+    {
+      "id": "9458",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.502899999999954,
+      "hits": 0
+    },
+    {
+      "id": "9458",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.426600000000008,
+      "hits": 0
+    },
+    {
+      "id": "6023",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.451499999999896,
+      "hits": 0
+    },
+    {
+      "id": "6023",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.65930000000003,
+      "hits": 0
+    },
+    {
+      "id": "3731",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.550799999999981,
+      "hits": 0
+    },
+    {
+      "id": "3731",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.285600000000159,
+      "hits": 0
+    },
+    {
+      "id": "571",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 6.763300000000072,
+      "hits": 1
+    },
+    {
+      "id": "571",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.761200000000144,
+      "hits": 3
+    },
+    {
+      "id": "474",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.289800000000014,
+      "hits": 1
+    },
+    {
+      "id": "474",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 5.656400000000076,
+      "hits": 1
+    },
+    {
+      "id": "6583",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.60329999999999,
+      "hits": 0
+    },
+    {
+      "id": "6583",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.605800000000045,
+      "hits": 0
+    },
+    {
+      "id": "10",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 7.031100000000151,
+      "hits": 0
+    },
+    {
+      "id": "10",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.061499999999796,
+      "hits": 0
+    },
+    {
+      "id": "1387",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 9.523799999999937,
+      "hits": 0
+    },
+    {
+      "id": "1387",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 11.585299999999961,
+      "hits": 0
+    },
+    {
+      "id": "1186",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.017000000000053,
+      "hits": 1
+    },
+    {
+      "id": "1186",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 11.232700000000023,
+      "hits": 1
+    },
+    {
+      "id": "1248",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 16.500600000000077,
+      "hits": 2
+    },
+    {
+      "id": "1248",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.380400000000009,
+      "hits": 2
+    },
+    {
+      "id": "857",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.00909999999999,
+      "hits": 0
+    },
+    {
+      "id": "857",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.426000000000158,
+      "hits": 0
+    },
+    {
+      "id": "1114",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 15.048099999999977,
+      "hits": 3
+    },
+    {
+      "id": "1114",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.251199999999926,
+      "hits": 3
+    },
+    {
+      "id": "10190",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.912000000000035,
+      "hits": 0
+    },
+    {
+      "id": "10190",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 11.72790000000009,
+      "hits": 0
+    },
+    {
+      "id": "980",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 15.4221,
+      "hits": 3
+    },
+    {
+      "id": "980",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.949600000000146,
+      "hits": 3
+    },
+    {
+      "id": "4480",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.440900000000056,
+      "hits": 0
+    },
+    {
+      "id": "4480",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.057599999999866,
+      "hits": 0
+    },
+    {
+      "id": "817",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.62480000000005,
+      "hits": 0
+    },
+    {
+      "id": "817",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.259800000000041,
+      "hits": 0
+    },
+    {
+      "id": "1127",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.75570000000016,
+      "hits": 0
+    },
+    {
+      "id": "1127",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.366800000000012,
+      "hits": 0
+    },
+    {
+      "id": "160",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 9.093599999999924,
+      "hits": 0
+    },
+    {
+      "id": "160",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.307999999999993,
+      "hits": 0
+    },
+    {
+      "id": "5343",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.792699999999968,
+      "hits": 0
+    },
+    {
+      "id": "5343",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.942299999999932,
+      "hits": 0
+    },
+    {
+      "id": "946",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 12.471100000000206,
+      "hits": 3
+    },
+    {
+      "id": "946",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 11.38189999999986,
+      "hits": 3
+    },
+    {
+      "id": "1353",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 11.009700000000066,
+      "hits": 0
+    },
+    {
+      "id": "1353",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.810899999999947,
+      "hits": 0
+    },
+    {
+      "id": "454",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 14.218699999999899,
+      "hits": 3
+    },
+    {
+      "id": "454",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 10.47149999999965,
+      "hits": 3
+    },
+    {
+      "id": "846",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.030499999999847,
+      "hits": 0
+    },
+    {
+      "id": "846",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.66379999999981,
+      "hits": 0
+    },
+    {
+      "id": "7316",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 10.511799999999766,
+      "hits": 0
+    },
+    {
+      "id": "7316",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.333399999999983,
+      "hits": 0
+    },
+    {
+      "id": "564",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 13.100300000000061,
+      "hits": 1
+    },
+    {
+      "id": "564",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 7.9000999999998385,
+      "hits": 2
+    },
+    {
+      "id": "3112",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.552900000000136,
+      "hits": 0
+    },
+    {
+      "id": "3112",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.181699999999637,
+      "hits": 0
+    },
+    {
+      "id": "315",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.283299999999599,
+      "hits": 0
+    },
+    {
+      "id": "315",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 9.23779999999988,
+      "hits": 0
+    },
+    {
+      "id": "3517",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.973599999999806,
+      "hits": 0
+    },
+    {
+      "id": "3517",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 9.638500000000022,
+      "hits": 0
+    },
+    {
+      "id": "71",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.703600000000279,
+      "hits": 3
+    },
+    {
+      "id": "71",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 18.413700000000063,
+      "hits": 3
+    },
+    {
+      "id": "1254",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 14.32470000000012,
+      "hits": 2
+    },
+    {
+      "id": "1254",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 12.479699999999866,
+      "hits": 1
+    },
+    {
+      "id": "10215",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 10.500800000000254,
+      "hits": 0
+    },
+    {
+      "id": "10215",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.370100000000093,
+      "hits": 0
+    },
+    {
+      "id": "5198",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 12.26469999999972,
+      "hits": 0
+    },
+    {
+      "id": "5198",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.807099999999991,
+      "hits": 0
+    },
+    {
+      "id": "2790",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.46160000000009,
+      "hits": 0
+    },
+    {
+      "id": "2790",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.48090000000002,
+      "hits": 0
+    },
+    {
+      "id": "1253",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 8.36409999999978,
+      "hits": 0
+    },
+    {
+      "id": "1253",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 8.91840000000002,
+      "hits": 0
+    },
+    {
+      "id": "2897",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 10.154300000000148,
+      "hits": 0
+    },
+    {
+      "id": "2897",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 9.612299999999777,
+      "hits": 0
+    },
+    {
+      "id": "646",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 10.220100000000002,
+      "hits": 0
+    },
+    {
+      "id": "646",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.140999999999622,
+      "hits": 0
+    },
+    {
+      "id": "1118",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 11.82549999999992,
+      "hits": 1
+    },
+    {
+      "id": "1118",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 12.989500000000135,
+      "hits": 1
+    },
+    {
+      "id": "6679",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.628099999999904,
+      "hits": 0
+    },
+    {
+      "id": "6679",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 6.973099999999704,
+      "hits": 0
+    },
+    {
+      "id": "32",
+      "source": "SciFact",
+      "lexicalRanking": "keyword",
+      "ms": 9.88610000000017,
+      "hits": 1
+    },
+    {
+      "id": "32",
+      "source": "SciFact",
+      "lexicalRanking": "fulltext",
+      "ms": 14.8766999999998,
+      "hits": 1
+    },
+    {
+      "id": "6546",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 8.445300000000316,
+      "hits": 0
+    },
+    {
+      "id": "6546",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 8.620300000000043,
+      "hits": 0
+    },
+    {
+      "id": "7288",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.389900000000125,
+      "hits": 0
+    },
+    {
+      "id": "7288",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.535499999999956,
+      "hits": 0
+    },
+    {
+      "id": "7772",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.228800000000319,
+      "hits": 0
+    },
+    {
+      "id": "7772",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.167699999999968,
+      "hits": 0
+    },
+    {
+      "id": "6869",
+      "source": "FiQA",
+      "lexicalRanking": "keyword",
+      "ms": 7.1414999999997235,
+      "hits": 0
+    },
+    {
+      "id": "6869",
+      "source": "FiQA",
+      "lexicalRanking": "fulltext",
+      "ms": 7.470000000000255,
+      "hits": 0
+    }
+  ]
+}

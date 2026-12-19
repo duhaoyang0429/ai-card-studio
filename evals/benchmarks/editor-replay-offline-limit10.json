@@ -1,0 +1,814 @@
+{
+  "seed": 42,
+  "provider": "offline",
+  "summary": {
+    "versions": 10,
+    "documents": 9,
+    "editActions": 72,
+    "diffCorrect": 9,
+    "fallbackCorrect": 0,
+    "runners": {
+      "b1bd225": {
+        "calls": 24,
+        "chars": 51308,
+        "restores": 0,
+        "telemetry": 0,
+        "scoreSum": 52.46000000000001
+      },
+      "ffa7870": {
+        "calls": 24,
+        "chars": 41263,
+        "restores": 0,
+        "telemetry": 10,
+        "scoreSum": 52.46000000000001
+      },
+      "ffa7870-rollback-off": {
+        "calls": 24,
+        "chars": 41263,
+        "restores": 0,
+        "telemetry": 10,
+        "scoreSum": 52.46000000000001
+      }
+    },
+    "metadata": {
+      "26fa8b5": {
+        "cases": 10,
+        "ok": 0,
+        "sidecars": 0
+      },
+      "ed07ddc": {
+        "cases": 10,
+        "ok": 10,
+        "sidecars": 10
+      }
+    }
+  },
+  "rows": [
+    {
+      "revision": "b1bd225",
+      "id": "2103.14972",
+      "depth": 2,
+      "calls": 3,
+      "chars": 7457,
+      "perCallChars": [
+        867,
+        2337,
+        4253
+      ],
+      "finalScore": 4.57,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "2104.12265",
+      "depth": 1,
+      "calls": 2,
+      "chars": 3343,
+      "perCallChars": [
+        866,
+        2477
+      ],
+      "finalScore": 6.640000000000001,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "65581384",
+      "depth": 1,
+      "calls": 2,
+      "chars": 3319,
+      "perCallChars": [
+        866,
+        2453
+      ],
+      "finalScore": 6.640000000000001,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "2004.12765",
+      "depth": 2,
+      "calls": 2,
+      "chars": 3613,
+      "perCallChars": [
+        867,
+        2746
+      ],
+      "finalScore": 4.99,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "106096",
+      "depth": 3,
+      "calls": 2,
+      "chars": 3268,
+      "perCallChars": [
+        621,
+        2647
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "2008.12988",
+      "depth": 2,
+      "calls": 2,
+      "chars": 3272,
+      "perCallChars": [
+        621,
+        2651
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "2012.15859",
+      "depth": 2,
+      "calls": 2,
+      "chars": 3335,
+      "perCallChars": [
+        621,
+        2714
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "2103.14972",
+      "depth": 1,
+      "calls": 3,
+      "chars": 6985,
+      "perCallChars": [
+        867,
+        2181,
+        3937
+      ],
+      "finalScore": 5.8100000000000005,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "18842359",
+      "depth": 2,
+      "calls": 2,
+      "chars": 3891,
+      "perCallChars": [
+        666,
+        3225
+      ],
+      "finalScore": 12,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "b1bd225",
+      "id": "49966",
+      "depth": 1,
+      "calls": 4,
+      "chars": 12825,
+      "perCallChars": [
+        867,
+        2560,
+        3838,
+        5560
+      ],
+      "finalScore": 5.8100000000000005,
+      "restores": 0,
+      "reportedRounds": null
+    },
+    {
+      "revision": "ffa7870",
+      "id": "2103.14972",
+      "depth": 2,
+      "calls": 3,
+      "chars": 6393,
+      "perCallChars": [
+        1932,
+        2166,
+        2295
+      ],
+      "finalScore": 4.57,
+      "restores": 0,
+      "reportedRounds": 3
+    },
+    {
+      "revision": "ffa7870",
+      "id": "2104.12265",
+      "depth": 1,
+      "calls": 2,
+      "chars": 3591,
+      "perCallChars": [
+        1691,
+        1900
+      ],
+      "finalScore": 6.640000000000001,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "65581384",
+      "depth": 1,
+      "calls": 2,
+      "chars": 3572,
+      "perCallChars": [
+        1696,
+        1876
+      ],
+      "finalScore": 6.640000000000001,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "2004.12765",
+      "depth": 2,
+      "calls": 2,
+      "chars": 4122,
+      "perCallChars": [
+        1953,
+        2169
+      ],
+      "finalScore": 4.99,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "106096",
+      "depth": 3,
+      "calls": 2,
+      "chars": 1471,
+      "perCallChars": [
+        632,
+        839
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "2008.12988",
+      "depth": 2,
+      "calls": 2,
+      "chars": 1471,
+      "perCallChars": [
+        632,
+        839
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "2012.15859",
+      "depth": 2,
+      "calls": 2,
+      "chars": 1471,
+      "perCallChars": [
+        632,
+        839
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "2103.14972",
+      "depth": 1,
+      "calls": 3,
+      "chars": 5917,
+      "perCallChars": [
+        1768,
+        2012,
+        2137
+      ],
+      "finalScore": 5.8100000000000005,
+      "restores": 0,
+      "reportedRounds": 3
+    },
+    {
+      "revision": "ffa7870",
+      "id": "18842359",
+      "depth": 2,
+      "calls": 2,
+      "chars": 5234,
+      "perCallChars": [
+        2513,
+        2721
+      ],
+      "finalScore": 12,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870",
+      "id": "49966",
+      "depth": 1,
+      "calls": 4,
+      "chars": 8021,
+      "perCallChars": [
+        1777,
+        1983,
+        2067,
+        2194
+      ],
+      "finalScore": 5.8100000000000005,
+      "restores": 0,
+      "reportedRounds": 4
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "2103.14972",
+      "depth": 2,
+      "calls": 3,
+      "chars": 6393,
+      "perCallChars": [
+        1932,
+        2166,
+        2295
+      ],
+      "finalScore": 4.57,
+      "restores": 0,
+      "reportedRounds": 3
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "2104.12265",
+      "depth": 1,
+      "calls": 2,
+      "chars": 3591,
+      "perCallChars": [
+        1691,
+        1900
+      ],
+      "finalScore": 6.640000000000001,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "65581384",
+      "depth": 1,
+      "calls": 2,
+      "chars": 3572,
+      "perCallChars": [
+        1696,
+        1876
+      ],
+      "finalScore": 6.640000000000001,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "2004.12765",
+      "depth": 2,
+      "calls": 2,
+      "chars": 4122,
+      "perCallChars": [
+        1953,
+        2169
+      ],
+      "finalScore": 4.99,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "106096",
+      "depth": 3,
+      "calls": 2,
+      "chars": 1471,
+      "perCallChars": [
+        632,
+        839
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "2008.12988",
+      "depth": 2,
+      "calls": 2,
+      "chars": 1471,
+      "perCallChars": [
+        632,
+        839
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "2012.15859",
+      "depth": 2,
+      "calls": 2,
+      "chars": 1471,
+      "perCallChars": [
+        632,
+        839
+      ],
+      "finalScore": 2,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "2103.14972",
+      "depth": 1,
+      "calls": 3,
+      "chars": 5917,
+      "perCallChars": [
+        1768,
+        2012,
+        2137
+      ],
+      "finalScore": 5.8100000000000005,
+      "restores": 0,
+      "reportedRounds": 3
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "18842359",
+      "depth": 2,
+      "calls": 2,
+      "chars": 5234,
+      "perCallChars": [
+        2513,
+        2721
+      ],
+      "finalScore": 12,
+      "restores": 0,
+      "reportedRounds": 2
+    },
+    {
+      "revision": "ffa7870-rollback-off",
+      "id": "49966",
+      "depth": 1,
+      "calls": 4,
+      "chars": 8021,
+      "perCallChars": [
+        1777,
+        1983,
+        2067,
+        2194
+      ],
+      "finalScore": 5.8100000000000005,
+      "restores": 0,
+      "reportedRounds": 4
+    }
+  ],
+  "diffRows": [
+    {
+      "id": "2103.14972",
+      "depth": 2,
+      "expected": [
+        1,
+        0,
+        1
+      ],
+      "withSnapshot": [
+        1,
+        0,
+        1
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2104.12265",
+      "depth": 1,
+      "expected": [
+        1,
+        1,
+        1
+      ],
+      "withSnapshot": [
+        1,
+        1,
+        1
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "65581384",
+      "depth": 1,
+      "expected": [
+        0,
+        1,
+        3
+      ],
+      "withSnapshot": [
+        0,
+        1,
+        3
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2004.12765",
+      "depth": 2,
+      "expected": [
+        1,
+        0,
+        4
+      ],
+      "withSnapshot": [
+        1,
+        0,
+        4
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "106096",
+      "depth": 3,
+      "expected": [
+        2,
+        2,
+        7
+      ],
+      "withSnapshot": [
+        2,
+        2,
+        7
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2008.12988",
+      "depth": 2,
+      "expected": [
+        1,
+        3,
+        7
+      ],
+      "withSnapshot": [
+        1,
+        3,
+        6
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2012.15859",
+      "depth": 2,
+      "expected": [
+        0,
+        0,
+        14
+      ],
+      "withSnapshot": [
+        0,
+        0,
+        14
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "2103.14972",
+      "depth": 1,
+      "expected": [
+        2,
+        1,
+        1
+      ],
+      "withSnapshot": [
+        2,
+        1,
+        1
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "18842359",
+      "depth": 2,
+      "expected": [
+        1,
+        1,
+        6
+      ],
+      "withSnapshot": [
+        1,
+        1,
+        6
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "49966",
+      "depth": 1,
+      "expected": [
+        0,
+        1,
+        9
+      ],
+      "withSnapshot": [
+        0,
+        1,
+        9
+      ],
+      "finalOnly": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "exportsRows": [
+    {
+      "id": "36399109",
+      "revision": "26fa8b5",
+      "cards": 3,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "36399109",
+      "revision": "ed07ddc",
+      "cards": 3,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "30369606",
+      "revision": "26fa8b5",
+      "cards": 4,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "30369606",
+      "revision": "ed07ddc",
+      "cards": 4,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "23397658",
+      "revision": "26fa8b5",
+      "cards": 5,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "23397658",
+      "revision": "ed07ddc",
+      "cards": 5,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "5003144",
+      "revision": "26fa8b5",
+      "cards": 3,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "5003144",
+      "revision": "ed07ddc",
+      "cards": 3,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "10765888",
+      "revision": "26fa8b5",
+      "cards": 3,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "10765888",
+      "revision": "ed07ddc",
+      "cards": 3,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "52893592",
+      "revision": "26fa8b5",
+      "cards": 3,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "52893592",
+      "revision": "ed07ddc",
+      "cards": 3,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "9334631",
+      "revision": "26fa8b5",
+      "cards": 6,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "9334631",
+      "revision": "ed07ddc",
+      "cards": 6,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "10555591",
+      "revision": "26fa8b5",
+      "cards": 3,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "10555591",
+      "revision": "ed07ddc",
+      "cards": 3,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "4343437",
+      "revision": "26fa8b5",
+      "cards": 3,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "4343437",
+      "revision": "ed07ddc",
+      "cards": 3,
+      "hasMetadata": true,
+      "ok": true
+    },
+    {
+      "id": "25022826",
+      "revision": "26fa8b5",
+      "cards": 5,
+      "hasMetadata": false,
+      "ok": false
+    },
+    {
+      "id": "25022826",
+      "revision": "ed07ddc",
+      "cards": 5,
+      "hasMetadata": true,
+      "ok": true
+    }
+  ]
+}

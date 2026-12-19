@@ -1,0 +1,1831 @@
+{
+  "generatedAt": "2026-12-13T09:27:18.861Z",
+  "totalV11UnresolvedInFreshScifact": 34,
+  "newlySolvedBySplitMergeB160": 0,
+  "remainingTrulyUnresolvedByLayoutParams": 34,
+  "semanticNeedCounts": {
+    "chapter_too_thin_requires_expand_or_component": 24,
+    "mixed_chapter_and_continuation_imbalance_requires_text_or_component": 5,
+    "continuation_spill_requires_condense_or_component": 1,
+    "image_gap_requires_insert_image": 4
+  },
+  "rows": [
+    {
+      "id": "sf4:695938/28086354/16510361/24554740",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.454,
+          0.796,
+          0.909,
+          0.933,
+          0.799
+        ],
+        "thinPages": [
+          0
+        ],
+        "overflowPages": [],
+        "avgFill": 0.778,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 3.31,
+        "totalCards": 5,
+        "thinPages": [
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.949,
+          0.77,
+          0.795,
+          0.629
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:36480032/17195001/4283694/22482820",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.454,
+          0.844,
+          0.799,
+          0.556,
+          0.502,
+          0.893
+        ],
+        "thinPages": [
+          0,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.675,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 4.53,
+        "totalCards": 5,
+        "thinPages": [
+          0,
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.758,
+          0.906,
+          0.868,
+          0.709
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "mixed_chapter_and_continuation_imbalance_requires_text_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:21874414/22134353/14178995/13867350",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.799,
+          0.702,
+          0.834,
+          0.909,
+          0.893
+        ],
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "avgFill": 0.827,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 36,
+        "score": 2.58,
+        "totalCards": 6,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.799,
+          0.702,
+          0.834,
+          0.909,
+          0.893
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 11,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:778436/12804937/4423203/24530130",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.124,
+          0.844,
+          0.812,
+          0.879,
+          0.715,
+          0.583
+        ],
+        "thinPages": [
+          0,
+          4,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.659,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 7.29,
+        "totalCards": 5,
+        "thinPages": [
+          0,
+          1,
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.758,
+          0.64,
+          0.973,
+          0.753
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "mixed_chapter_and_continuation_imbalance_requires_text_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:6923961/120385993/6296189/5271210",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.715,
+          0.715,
+          0.958,
+          0.357,
+          0.747
+        ],
+        "thinPages": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.698,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 2.87,
+        "totalCards": 4,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.959,
+          0.673,
+          0.813
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:2212067/4380451/7046487/306311",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.405,
+          0.942,
+          0.454,
+          0.65,
+          0.75,
+          0.861
+        ],
+        "thinPages": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.677,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 7.77,
+        "totalCards": 5,
+        "thinPages": [
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.934,
+          0.772,
+          0.551,
+          0.592
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 11,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:33169058/3591070/1941721/24423427",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.605,
+          0.799,
+          0.551,
+          0.601,
+          0.812,
+          0.632
+        ],
+        "thinPages": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.667,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 11.19,
+        "totalCards": 7,
+        "thinPages": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.687,
+          0.906,
+          0.631,
+          0.685,
+          0.957,
+          0.718
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 6,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "mixed_chapter_and_continuation_imbalance_requires_text_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:13000926/25938251/28386343/22712546",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.538,
+          0.747,
+          0.764,
+          0.861,
+          0.405,
+          0.796
+        ],
+        "thinPages": [
+          0,
+          1,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.685,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 5.33,
+        "totalCards": 5,
+        "thinPages": [
+          0,
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.715,
+          0.961,
+          0.672,
+          0.949
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 11,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:3851329/2099400/13889962/32665136",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.866,
+          0.618,
+          0.648,
+          0.796,
+          0.502,
+          0.601
+        ],
+        "thinPages": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.672,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 7.65,
+        "totalCards": 5,
+        "thinPages": [
+          0,
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.57,
+          0.86,
+          0.585,
+          0.772
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "mixed_chapter_and_continuation_imbalance_requires_text_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:40096222/599582/4429668/2575938",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.599,
+          0.699,
+          0.685,
+          0.879,
+          0.666,
+          0.535
+        ],
+        "thinPages": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.677,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 5.58,
+        "totalCards": 5,
+        "thinPages": [
+          0,
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.672,
+          0.838,
+          0.69,
+          0.949
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:15535511/7260461/14180217/28138927",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.502,
+          0.504,
+          0.95,
+          0.715,
+          0.666
+        ],
+        "thinPages": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.667,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 5.49,
+        "totalCards": 4,
+        "thinPages": [
+          0,
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.691,
+          0.68,
+          0.959
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:42095718/7662206/86129154/2388819",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.769,
+          0.879,
+          0.551,
+          0.535,
+          0.454,
+          0.553
+        ],
+        "thinPages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.624,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 5.28,
+        "totalCards": 5,
+        "thinPages": [
+          0,
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.647,
+          0.745,
+          0.844,
+          0.776
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:24282306/9038803/41329906/33986200",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.928,
+          0.666,
+          0.697,
+          0.796,
+          0.454,
+          0.796
+        ],
+        "thinPages": [
+          1,
+          2,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.723,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 6.91,
+        "totalCards": 7,
+        "thinPages": [
+          1,
+          4
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.976,
+          0.752,
+          0.785,
+          0.942,
+          0.477,
+          0.89
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 6,
+      "maxCardsAchievable": 12,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:21250322/5252837/25516011/2119889",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.648,
+          0.796,
+          0.715,
+          0.569,
+          0.538,
+          0.553
+        ],
+        "thinPages": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.636,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 5.47,
+        "totalCards": 5,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.844,
+          0.875,
+          0.413,
+          0.949
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:39048693/1744752/41822527/38533515",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.454,
+          0.553,
+          0.502,
+          0.601,
+          0.812,
+          0.812
+        ],
+        "thinPages": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.622,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 34,
+        "score": 2.36,
+        "totalCards": 5,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.926,
+          0.971,
+          0.724,
+          0.77
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:15635366/3883485/37405449/32638085",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.405,
+          0.844,
+          0.405,
+          0.844,
+          0.782,
+          0.75
+        ],
+        "thinPages": [
+          0,
+          2,
+          5
+        ],
+        "overflowPages": [],
+        "avgFill": 0.672,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 9.2,
+        "totalCards": 5,
+        "thinPages": [
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.894,
+          0.894,
+          0.489,
+          0.511
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 11,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf4:21651116/33904473/238409/970012",
+      "deckStratum": "multi-section-text",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 7,
+        "fills": [
+          0.764,
+          0.715,
+          0.745,
+          0.699,
+          0.502,
+          0.844
+        ],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.712,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 40,
+        "score": 4.2,
+        "totalCards": 7,
+        "thinPages": [
+          5
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.952,
+          0.844,
+          0.933,
+          0.882,
+          1.114,
+          0.54
+        ],
+        "hasChapterThin": false,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 6,
+      "maxCardsAchievable": 12,
+      "manualImageInsertResult": null,
+      "semanticNeed": "continuation_spill_requires_condense_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfimg:10518721/11936877/18275697",
+      "deckStratum": "with-images-embedded",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 144,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.44,
+          0.645,
+          0.906,
+          0.454,
+          0.893
+        ],
+        "thinPages": [
+          0,
+          1,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.668,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 2.01,
+        "totalCards": 4,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.856,
+          0.759,
+          0.975
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfimg:28338268/60206680/22948960",
+      "deckStratum": "with-images-embedded",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 144,
+      "initialReport": {
+        "totalCards": 5,
+        "fills": [
+          0.971,
+          0.893,
+          0.405,
+          0.699
+        ],
+        "thinPages": [
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.742,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 2.16,
+        "totalCards": 4,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.804,
+          0.744,
+          0.906
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfimg:9911547/21557614/8670178",
+      "deckStratum": "with-images-embedded",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 5,
+        "fills": [
+          0.971,
+          0.64,
+          0.893,
+          0.879
+        ],
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "avgFill": 0.846,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 2.98,
+        "totalCards": 4,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.987,
+          0.842,
+          0.662
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfimg:24790460/37949139/6441369",
+      "deckStratum": "with-images-embedded",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 144,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.357,
+          0.742,
+          0.941,
+          0.502,
+          0.796
+        ],
+        "thinPages": [
+          0,
+          1,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.668,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 0,
+        "totalCards": 4,
+        "thinPages": [],
+        "overflowPages": [],
+        "fills": [
+          0.897,
+          0.799,
+          0.934
+        ],
+        "hasChapterThin": false,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": null,
+      "semanticNeed": "mixed_chapter_and_continuation_imbalance_requires_text_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfshot:6532806/26501027/12956194",
+      "deckStratum": "with-images-unused",
+      "v11SubCategory": "image_gap_unfillable_by_font_break",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.764,
+          0.405,
+          0.942,
+          0.454,
+          0.699
+        ],
+        "thinPages": [
+          1,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.653,
+        "imageGap": 1,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 3.07,
+        "totalCards": 4,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.923,
+          0.753,
+          0.906
+        ],
+        "hasChapterThin": false,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": {
+        "anchorId": "p0-0",
+        "shotId": "shot-0-0",
+        "scoreBefore": 14.22,
+        "scoreAfter36": 13.22,
+        "doneAt36": false,
+        "imageGapAfter": 0,
+        "solvedAfterImgPlusSplitMergeB80": true,
+        "smAfterImgWinningConfig": {
+          "fontSize": 30,
+          "hints": {}
+        },
+        "smAfterImgLayouts": 7
+      },
+      "semanticNeed": "image_gap_requires_insert_image",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfshot:22545779/15659108/2958458",
+      "deckStratum": "with-images-unused",
+      "v11SubCategory": "image_gap_unfillable_by_font_break",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.764,
+          0.909,
+          0.535,
+          0.502,
+          0.942
+        ],
+        "thinPages": [
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.73,
+        "imageGap": 1,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 3.94,
+        "totalCards": 4,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.952,
+          0.934,
+          0.666
+        ],
+        "hasChapterThin": false,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": {
+        "anchorId": "p0-0",
+        "shotId": "shot-1-0",
+        "scoreBefore": 9.83,
+        "scoreAfter36": 8.83,
+        "doneAt36": false,
+        "imageGapAfter": 0,
+        "solvedAfterImgPlusSplitMergeB80": true,
+        "smAfterImgWinningConfig": {
+          "fontSize": 34,
+          "hints": {
+            "h2": "join",
+            "p2-1": "break"
+          }
+        },
+        "smAfterImgLayouts": 28
+      },
+      "semanticNeed": "image_gap_requires_insert_image",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfshot:37249641/27437459/5560962",
+      "deckStratum": "with-images-unused",
+      "v11SubCategory": "image_gap_unfillable_by_font_break",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.909,
+          0.454,
+          0.535,
+          0.958,
+          0.747
+        ],
+        "thinPages": [
+          1,
+          2,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.721,
+        "imageGap": 1,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 36,
+        "score": 12.44,
+        "totalCards": 6,
+        "thinPages": [
+          1,
+          2,
+          4
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.909,
+          0.454,
+          0.535,
+          0.958,
+          0.747
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": true
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": {
+        "anchorId": "p0-0",
+        "shotId": "shot-2-0",
+        "scoreBefore": 12.44,
+        "scoreAfter36": 18.54,
+        "doneAt36": false,
+        "imageGapAfter": 0,
+        "solvedAfterImgPlusSplitMergeB80": false,
+        "smAfterImgWinningConfig": null,
+        "smAfterImgLayouts": 79
+      },
+      "semanticNeed": "image_gap_requires_insert_image",
+      "secondaryNeeds": [
+        "also_needs_text_or_component_edit_after_image"
+      ]
+    },
+    {
+      "id": "sfshot:14566771/5106691/23342686",
+      "deckStratum": "with-images-unused",
+      "v11SubCategory": "image_gap_unfillable_by_font_break",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.769,
+          0.551,
+          0.747,
+          0.599,
+          0.601
+        ],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.653,
+        "imageGap": 1,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 4.9,
+        "totalCards": 4,
+        "thinPages": [
+          0
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.57,
+          0.853,
+          0.853
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": {
+        "anchorId": "p0-0",
+        "shotId": "shot-3-0",
+        "scoreBefore": 14.42,
+        "scoreAfter36": 9.33,
+        "doneAt36": false,
+        "imageGapAfter": 0,
+        "solvedAfterImgPlusSplitMergeB80": true,
+        "smAfterImgWinningConfig": {
+          "fontSize": 30,
+          "hints": {}
+        },
+        "smAfterImgLayouts": 7
+      },
+      "semanticNeed": "image_gap_requires_insert_image",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sfshot:23393712/14050257/34905328",
+      "deckStratum": "with-images-unused",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 5,
+        "fills": [
+          0.987,
+          0.928,
+          0.308,
+          0.796
+        ],
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "avgFill": 0.755,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 1
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 32,
+        "score": 2.7,
+        "totalCards": 4,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.805,
+          0.69,
+          0.863
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 8,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:22843838/39334724/1649738/6729465/29557235",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.879,
+          0.812,
+          0.812,
+          0.928,
+          0.618
+        ],
+        "thinPages": [
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.81,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 2.59,
+        "totalCards": 6,
+        "thinPages": [
+          4
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.924,
+          0.906,
+          0.906,
+          0.976,
+          0.701
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 6,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:11661377/11016788/8065561/11666252/2352142",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.605,
+          0.812,
+          0.636,
+          0.702,
+          0.591
+        ],
+        "thinPages": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.669,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 40,
+        "score": 2.06,
+        "totalCards": 6,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.775,
+          0.898,
+          0.754,
+          0.829,
+          0.775
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:6077214/29183629/10536636/2015126/17388232",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.688,
+          0.861,
+          0.618,
+          0.879,
+          0.666
+        ],
+        "thinPages": [
+          0,
+          2,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.742,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 5.18,
+        "totalCards": 6,
+        "thinPages": [
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.79,
+          0.906,
+          0.65,
+          0.752,
+          0.976
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 6,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:23124332/63858430/13636631/6082738/46153874",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.812,
+          0.556,
+          0.702,
+          0.817,
+          0.75
+        ],
+        "thinPages": [
+          1,
+          2,
+          4
+        ],
+        "overflowPages": [],
+        "avgFill": 0.727,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 3.76,
+        "totalCards": 6,
+        "thinPages": [
+          1
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.855,
+          0.584,
+          0.855,
+          0.962,
+          0.855
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:7968532/14174055/15153602/7514614/26456326",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.879,
+          0.812,
+          0.618,
+          0.75,
+          0.812
+        ],
+        "thinPages": [
+          2,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.774,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 3.1,
+        "totalCards": 6,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.976,
+          0.906,
+          0.65,
+          0.841,
+          0.906
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:5944514/21804115/9548440/31019903/10976596",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.653,
+          0.618,
+          0.861,
+          0.543,
+          0.812
+        ],
+        "thinPages": [
+          0,
+          1,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.697,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 5.97,
+        "totalCards": 6,
+        "thinPages": [
+          1,
+          3
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.804,
+          0.65,
+          0.957,
+          0.673,
+          0.855
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 5,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:1967410/21874312/8202880/8690595/6717533",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.812,
+          0.831,
+          0.653,
+          0.764,
+          0.812
+        ],
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "avgFill": 0.774,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 38,
+        "score": 2.73,
+        "totalCards": 6,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.957,
+          0.924,
+          0.687,
+          0.906,
+          0.957
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 6,
+      "maxCardsAchievable": 10,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    },
+    {
+      "id": "sf5:29399239/8185080/143868995/20945963/7929932",
+      "deckStratum": "five-short-chapters",
+      "v11SubCategory": "unresolved_within_bounded_grid",
+      "solvedBySplitMergeB160": false,
+      "splitMergeB160Config": null,
+      "splitMergeB160Layouts": 159,
+      "initialReport": {
+        "totalCards": 6,
+        "fills": [
+          0.715,
+          0.715,
+          0.817,
+          0.556,
+          0.812
+        ],
+        "thinPages": [
+          0,
+          1,
+          3
+        ],
+        "overflowPages": [],
+        "avgFill": 0.723,
+        "imageGap": 0,
+        "shotsInsertedPrepass": 0
+      },
+      "bestNoBreakOrAllJoin": {
+        "fontSize": 30,
+        "score": 4.09,
+        "totalCards": 4,
+        "thinPages": [
+          2
+        ],
+        "overflowPages": [],
+        "fills": [
+          0.959,
+          0.967,
+          0.551
+        ],
+        "hasChapterThin": true,
+        "hasContinuationThin": false
+      },
+      "hasOverflowAt36": false,
+      "anyNoOverflowAt30": true,
+      "minCardsAchievable": 4,
+      "maxCardsAchievable": 9,
+      "manualImageInsertResult": null,
+      "semanticNeed": "chapter_too_thin_requires_expand_or_component",
+      "secondaryNeeds": []
+    }
+  ]
+}

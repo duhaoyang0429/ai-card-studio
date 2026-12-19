@@ -1,0 +1,637 @@
+{
+  "seed": 42,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "summary": {
+    "consistency": 0.7,
+    "strictFlips": 2,
+    "J0": {
+      "agreement": 0.6,
+      "ties": 1,
+      "positionFlipRate": 0.2,
+      "prompt": 5906,
+      "completion": 51,
+      "p95": 3559.232
+    },
+    "J1": {
+      "agreement": 0.5,
+      "ties": 3,
+      "positionFlipRate": 0,
+      "prompt": 11812,
+      "completion": 101,
+      "p95": 3559.3188
+    }
+  },
+  "rows": [
+    {
+      "id": "150/gpt-3.5-turbo/vicuna-13b-v1.2",
+      "human": "A",
+      "annotator": "author_0",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 504,
+          "completion_tokens": 5,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 248
+        },
+        "ms": 509.6678,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 504,
+          "completion_tokens": 5,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 248
+        },
+        "ms": 505.80910000000006,
+        "winner": "second"
+      },
+      "ms": 546.5646,
+      "winner": "tie",
+      "consistent": false,
+      "positionBiasDetected": true,
+      "pass1Mapped": "B",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "tie"
+    },
+    {
+      "id": "90/alpaca-13b/gpt-4",
+      "human": "B",
+      "annotator": "expert_50",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 350,
+          "completion_tokens": 5,
+          "total_tokens": 355,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 222
+        },
+        "ms": 548.2733000000001,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 351,
+          "completion_tokens": 5,
+          "total_tokens": 356,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 223
+        },
+        "ms": 391.9529,
+        "winner": "first"
+      },
+      "ms": 548.3969000000001,
+      "winner": "B",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "B",
+      "pass2Mapped": "B",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "B"
+    },
+    {
+      "id": "95/gpt-4/vicuna-13b-v1.2",
+      "human": "A",
+      "annotator": "author_3",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 5,
+          "total_tokens": 444,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 183
+        },
+        "ms": 1541.6908999999998,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 5,
+          "total_tokens": 444,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 183
+        },
+        "ms": 519.1790000000001,
+        "winner": "second"
+      },
+      "ms": 1541.8008,
+      "winner": "A",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "A",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "A"
+    },
+    {
+      "id": "100/alpaca-13b/gpt-3.5-turbo",
+      "human": "B",
+      "annotator": "expert_13",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 312,
+          "completion_tokens": 5,
+          "total_tokens": 317,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 184
+        },
+        "ms": 357.8142,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 312,
+          "completion_tokens": 5,
+          "total_tokens": 317,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 184
+        },
+        "ms": 1566.9016,
+        "winner": "second"
+      },
+      "ms": 1567.3406,
+      "winner": "tie",
+      "consistent": false,
+      "positionBiasDetected": true,
+      "pass1Mapped": "B",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "tie"
+    },
+    {
+      "id": "125/gpt-3.5-turbo/vicuna-13b-v1.2",
+      "human": "B",
+      "annotator": "author_4",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 971,
+          "completion_tokens": 5,
+          "total_tokens": 976,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 203
+        },
+        "ms": 484.16229999999996,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 970,
+          "completion_tokens": 5,
+          "total_tokens": 975,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 202
+        },
+        "ms": 1471.6054,
+        "winner": "second"
+      },
+      "ms": 1473.464,
+      "winner": "A",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "A",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "A"
+    },
+    {
+      "id": "97/claude-v1/llama-13b",
+      "human": "B",
+      "annotator": "expert_9",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 999,
+          "completion_tokens": 5,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 231
+        },
+        "ms": 502.4959,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 999,
+          "completion_tokens": 5,
+          "total_tokens": 1004,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 231
+        },
+        "ms": 1952.1778,
+        "winner": "second"
+      },
+      "ms": 1952.6844999999998,
+      "winner": "A",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "A",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "A"
+    },
+    {
+      "id": "158/alpaca-13b/claude-v1",
+      "human": "B",
+      "annotator": "author_3",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 472,
+          "completion_tokens": 5,
+          "total_tokens": 477,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 216
+        },
+        "ms": 3559.232,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 472,
+          "completion_tokens": 5,
+          "total_tokens": 477,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "prompt_cache_hit_tokens": 256,
+          "prompt_cache_miss_tokens": 216
+        },
+        "ms": 1684.1496,
+        "winner": "first"
+      },
+      "ms": 3559.3188,
+      "winner": "B",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "B",
+      "pass2Mapped": "B",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "B"
+    },
+    {
+      "id": "93/alpaca-13b/claude-v1",
+      "human": "B",
+      "annotator": "expert_0",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 5,
+          "total_tokens": 636,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 247
+        },
+        "ms": 1820.4135,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 5,
+          "total_tokens": 636,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "prompt_cache_hit_tokens": 384,
+          "prompt_cache_miss_tokens": 247
+        },
+        "ms": 1752.2621,
+        "winner": "first"
+      },
+      "ms": 1820.4639000000002,
+      "winner": "B",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "B",
+      "pass2Mapped": "B",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "B"
+    },
+    {
+      "id": "140/llama-13b/vicuna-13b-v1.2",
+      "human": "B",
+      "annotator": "expert_28",
+      "first": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1018,
+          "completion_tokens": 6,
+          "total_tokens": 1024,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 250
+        },
+        "ms": 878.705,
+        "winner": "tie"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1018,
+          "completion_tokens": 5,
+          "total_tokens": 1023,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 250
+        },
+        "ms": 471.4257,
+        "winner": "second"
+      },
+      "ms": 878.7725999999999,
+      "winner": "tie",
+      "consistent": false,
+      "positionBiasDetected": false,
+      "pass1Mapped": "tie",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "tie"
+    },
+    {
+      "id": "112/alpaca-13b/vicuna-13b-v1.2",
+      "human": "A",
+      "annotator": "expert_39",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 210,
+          "completion_tokens": 5,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 210
+        },
+        "ms": 332.02200000000005,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 210,
+          "completion_tokens": 5,
+          "total_tokens": 215,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 210
+        },
+        "ms": 198.29740000000004,
+        "winner": "second"
+      },
+      "ms": 332.1732999999999,
+      "winner": "A",
+      "consistent": true,
+      "positionBiasDetected": false,
+      "pass1Mapped": "A",
+      "pass2Mapped": "A",
+      "scoreA": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "scoreB": {
+        "faithfulness": 0,
+        "structure": 0,
+        "naturalness": 0,
+        "pacing": 0,
+        "overall": 0
+      },
+      "reasons": [],
+      "remapped": "A"
+    }
+  ]
+}

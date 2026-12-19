@@ -1,0 +1,135 @@
+{
+  "verifiedAt": "2026-12-13T08:16:46.158Z",
+  "onlineEffectTested": false,
+  "paidCalls": 0,
+  "limit": 10,
+  "design": {
+    "controlArm": "feedbackMode=none (blocking ON, C OFF, no round-1 extra hint, no alternative suggestion)",
+    "treatmentArm": "feedbackMode=specific-only (blocking ON, C OFF, no round-1 extra hint, no alternative suggestion)",
+    "singleSwitchedVariable": "Appending only the specific failed-action feedback line (`近期操作：...`) on Round 2+"
+  },
+  "stubs": {
+    "fixed_repeat_stub": {
+      "round1IdenticalVerified": 9,
+      "round2SingleVarDiffVerified": 9,
+      "sampleDiffs": [
+        {
+          "deckId": "fvc6k4/zgmdtq/tjz1kq",
+          "round1HashEqual": true,
+          "round2State": {
+            "fontSize": 30,
+            "hints": {}
+          },
+          "addedFeedbackLine": "近期操作：{\"fontSize\":30}（布局改善）"
+        },
+        {
+          "deckId": "xszzb/r8ad8v/jy18bn",
+          "round1HashEqual": true,
+          "round2State": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "addedFeedbackLine": "近期操作：setBreak h0=join（正文首块没有上一页可并入）"
+        },
+        {
+          "deckId": "as0a85/3e9ri6/p5no3e",
+          "round1HashEqual": true,
+          "round2State": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "addedFeedbackLine": "近期操作：setBreak h1=join（实测分页与填充未变）"
+        }
+      ],
+      "summary": [
+        {
+          "arm": "ctrl",
+          "decks": 10,
+          "initiallyFailed": 9,
+          "fixed": 0,
+          "proposed": 19,
+          "blocked": 12,
+          "executed": 7,
+          "repeatedProposals": 8,
+          "executedRepeats": 0,
+          "measurements": 17
+        },
+        {
+          "arm": "treat",
+          "decks": 10,
+          "initiallyFailed": 9,
+          "fixed": 0,
+          "proposed": 19,
+          "blocked": 12,
+          "executed": 7,
+          "repeatedProposals": 8,
+          "executedRepeats": 0,
+          "measurements": 17
+        }
+      ]
+    },
+    "feedback_responsive_stub": {
+      "round1IdenticalVerified": 9,
+      "round2SingleVarDiffVerified": 9,
+      "sampleDiffs": [
+        {
+          "deckId": "fvc6k4/zgmdtq/tjz1kq",
+          "round1HashEqual": true,
+          "round2State": {
+            "fontSize": 30,
+            "hints": {}
+          },
+          "addedFeedbackLine": "近期操作：{\"fontSize\":30}（布局改善）"
+        },
+        {
+          "deckId": "xszzb/r8ad8v/jy18bn",
+          "round1HashEqual": true,
+          "round2State": {
+            "fontSize": 36,
+            "hints": {}
+          },
+          "addedFeedbackLine": "近期操作：setBreak h0=join（正文首块没有上一页可并入）"
+        },
+        {
+          "deckId": "as0a85/3e9ri6/p5no3e",
+          "round1HashEqual": true,
+          "round2State": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join"
+            }
+          },
+          "addedFeedbackLine": "近期操作：setBreak h1=join（实测分页与填充未变）"
+        }
+      ],
+      "summary": [
+        {
+          "arm": "ctrl",
+          "decks": 10,
+          "initiallyFailed": 9,
+          "fixed": 0,
+          "proposed": 19,
+          "blocked": 12,
+          "executed": 7,
+          "repeatedProposals": 8,
+          "executedRepeats": 0,
+          "measurements": 17
+        },
+        {
+          "arm": "treat",
+          "decks": 10,
+          "initiallyFailed": 9,
+          "fixed": 1,
+          "proposed": 24,
+          "blocked": 2,
+          "executed": 22,
+          "repeatedProposals": 0,
+          "executedRepeats": 0,
+          "measurements": 40
+        }
+      ]
+    }
+  }
+}

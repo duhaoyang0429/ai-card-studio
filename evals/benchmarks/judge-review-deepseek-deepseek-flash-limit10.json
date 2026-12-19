@@ -1,0 +1,1425 @@
+{
+  "seed": 42,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "summary": {
+    "MT": {
+      "n": 10,
+      "reviews": 0,
+      "J0": {
+        "correct": 8,
+        "ties": 1,
+        "calls": 10,
+        "input": 5399,
+        "output": 51
+      },
+      "J1": {
+        "correct": 8,
+        "ties": 1,
+        "calls": 20,
+        "input": 10800,
+        "output": 102
+      },
+      "J2": {
+        "correct": 8,
+        "ties": 1,
+        "calls": 20,
+        "input": 10800,
+        "output": 102
+      },
+      "control": {
+        "correct": 8,
+        "ties": 1,
+        "calls": 20,
+        "input": 10798,
+        "output": 102
+      },
+      "paired": {
+        "J0": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "J1": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        },
+        "control": {
+          "gains": 0,
+          "losses": 0,
+          "delta": 0,
+          "ci95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "SHP": {
+      "n": 10,
+      "reviews": 2,
+      "J0": {
+        "correct": 4,
+        "ties": 2,
+        "calls": 10,
+        "input": 4645,
+        "output": 52
+      },
+      "J1": {
+        "correct": 3,
+        "ties": 3,
+        "calls": 20,
+        "input": 9290,
+        "output": 103
+      },
+      "J2": {
+        "correct": 5,
+        "ties": 1,
+        "calls": 22,
+        "input": 10623,
+        "output": 235
+      },
+      "control": {
+        "correct": 4,
+        "ties": 2,
+        "calls": 22,
+        "input": 10654,
+        "output": 326
+      },
+      "paired": {
+        "J0": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 0.1,
+          "ci95": [
+            0,
+            0.3
+          ]
+        },
+        "J1": {
+          "gains": 2,
+          "losses": 0,
+          "delta": 0.2,
+          "ci95": [
+            0,
+            0.5
+          ]
+        },
+        "control": {
+          "gains": 1,
+          "losses": 0,
+          "delta": 0.1,
+          "ci95": [
+            0,
+            0.3
+          ]
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "dataset": "MT",
+      "id": "137/alpaca-13b/claude-v1/expert_53",
+      "group": "137",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 449,
+          "completion_tokens": 5,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 449
+        },
+        "ms": 827.8354,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 449,
+          "completion_tokens": 5,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 449
+        },
+        "ms": 772.1808,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 449,
+          "completion_tokens": 5,
+          "total_tokens": 454,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 449
+        },
+        "ms": 1409.6666,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "MT",
+      "id": "89/alpaca-13b/vicuna-13b-v1.2/expert_8",
+      "group": "89",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 370,
+          "completion_tokens": 5,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 370
+        },
+        "ms": 844.2155,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 370,
+          "completion_tokens": 5,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 370
+        },
+        "ms": 806.8885,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 370,
+          "completion_tokens": 5,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 370
+        },
+        "ms": 807.4959,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "MT",
+      "id": "102/gpt-4/claude-v1/expert_45",
+      "group": "102",
+      "human": "A",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 183,
+          "completion_tokens": 5,
+          "total_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 183
+        },
+        "ms": 879.5071,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 183,
+          "completion_tokens": 5,
+          "total_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 183
+        },
+        "ms": 971.6688000000001,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 183,
+          "completion_tokens": 5,
+          "total_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 183
+        },
+        "ms": 814.0986,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "MT",
+      "id": "136/claude-v1/alpaca-13b/expert_0",
+      "group": "136",
+      "human": "tie",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 363,
+          "completion_tokens": 5,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 363
+        },
+        "ms": 400.53459999999995,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 363,
+          "completion_tokens": 5,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 363
+        },
+        "ms": 526.4084,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 363,
+          "completion_tokens": 5,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 363
+        },
+        "ms": 439.77,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "MT",
+      "id": "139/vicuna-13b-v1.2/claude-v1/expert_20",
+      "group": "139",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1524,
+          "completion_tokens": 5,
+          "total_tokens": 1529,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1524
+        },
+        "ms": 900.8304,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1525,
+          "completion_tokens": 5,
+          "total_tokens": 1530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1525
+        },
+        "ms": 899.6578999999999,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1524,
+          "completion_tokens": 5,
+          "total_tokens": 1529,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1524
+        },
+        "ms": 584.3126,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "MT",
+      "id": "159/alpaca-13b/gpt-3.5-turbo/expert_24",
+      "group": "159",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 434,
+          "completion_tokens": 5,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 434
+        },
+        "ms": 620.6068,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 434,
+          "completion_tokens": 5,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 434
+        },
+        "ms": 439.58400000000006,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 434,
+          "completion_tokens": 5,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 434
+        },
+        "ms": 340.5154,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "MT",
+      "id": "119/alpaca-13b/llama-13b/expert_40",
+      "group": "119",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 5,
+          "total_tokens": 170,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 165
+        },
+        "ms": 916.8307000000002,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 5,
+          "total_tokens": 170,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 165
+        },
+        "ms": 320.9326000000001,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 5,
+          "total_tokens": 170,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 165
+        },
+        "ms": 882.8525999999997,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "MT",
+      "id": "114/alpaca-13b/claude-v1/expert_41",
+      "group": "114",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 667,
+          "completion_tokens": 5,
+          "total_tokens": 672,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 667
+        },
+        "ms": 637.7502000000002,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 667,
+          "completion_tokens": 5,
+          "total_tokens": 672,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 667
+        },
+        "ms": 1008.1621,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 667,
+          "completion_tokens": 5,
+          "total_tokens": 672,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 667
+        },
+        "ms": 1041.8734999999997,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "MT",
+      "id": "128/gpt-4/llama-13b/expert_26",
+      "group": "128",
+      "human": "A",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 469,
+          "completion_tokens": 5,
+          "total_tokens": 474,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 469
+        },
+        "ms": 275.3678,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 470,
+          "completion_tokens": 5,
+          "total_tokens": 475,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 470
+        },
+        "ms": 795.413,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 469,
+          "completion_tokens": 5,
+          "total_tokens": 474,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 469
+        },
+        "ms": 592.9002,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "MT",
+      "id": "160/llama-13b/vicuna-13b-v1.2/expert_34",
+      "group": "160",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 775,
+          "completion_tokens": 6,
+          "total_tokens": 781,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 775
+        },
+        "ms": 695.3021000000003,
+        "winner": "tie"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 775,
+          "completion_tokens": 6,
+          "total_tokens": 781,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 775
+        },
+        "ms": 740.3471,
+        "winner": "tie"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 775,
+          "completion_tokens": 6,
+          "total_tokens": 781,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 775
+        },
+        "ms": 688.2882,
+        "winner": "tie"
+      },
+      "J0": "tie",
+      "J1": "tie",
+      "J2": "tie",
+      "control": "tie"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/xs3vwv/iqjrsb0/iqjx0zl",
+      "group": "xs3vwv",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 230,
+          "completion_tokens": 5,
+          "total_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 230
+        },
+        "ms": 390.16010000000006,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 230,
+          "completion_tokens": 5,
+          "total_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 230
+        },
+        "ms": 437.83690000000024,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 230,
+          "completion_tokens": 5,
+          "total_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 230
+        },
+        "ms": 369.1435999999999,
+        "winner": "second"
+      },
+      "review": {
+        "answer": "{\"winner\":\"first\",\"reason\":\"The first answer offers a concrete, actionable suggestion (chocolate mousse with a specific recipe source) and acknowledges the large quantity, while the second is a vague one-liner that doesn't meaningfully address using 25 lbs of chips.\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 270,
+          "completion_tokens": 56,
+          "total_tokens": 326,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 270
+        },
+        "ms": 848.9058,
+        "winner": "first",
+        "reason": "The first answer offers a concrete, actionable suggestion (chocolate mousse with a specific recipe source) and acknowledges the large quantity, while the second is a vague one-liner that doesn't meaningfully address using 25 lbs of chips."
+      },
+      "J0": "B",
+      "J1": "tie",
+      "J2": "B",
+      "reviewSwapped": true,
+      "control": "B"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/hgisxf/fw4982n/fw4ajyr",
+      "group": "hgisxf",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 6,
+          "total_tokens": 171,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 165
+        },
+        "ms": 420.4149000000002,
+        "winner": "tie"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 6,
+          "total_tokens": 171,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 165
+        },
+        "ms": 348.3447000000001,
+        "winner": "tie"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 165,
+          "completion_tokens": 6,
+          "total_tokens": 171,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 165
+        },
+        "ms": 469.7563,
+        "winner": "tie"
+      },
+      "J0": "tie",
+      "J1": "tie",
+      "J2": "tie",
+      "control": "tie"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/frrnk5/flxf1dv/flxfa1o",
+      "group": "frrnk5",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 525,
+          "completion_tokens": 5,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 525
+        },
+        "ms": 670.3242,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 525,
+          "completion_tokens": 5,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 525
+        },
+        "ms": 406.0832999999998,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 525,
+          "completion_tokens": 5,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 525
+        },
+        "ms": 387.7021,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/x3jht9/imtkjt0/imt99xj",
+      "group": "x3jht9",
+      "human": "A",
+      "first": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 262,
+          "completion_tokens": 5,
+          "total_tokens": 267,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 262
+        },
+        "ms": 380.5659999999998,
+        "winner": "second"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 262,
+          "completion_tokens": 5,
+          "total_tokens": 267,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 262
+        },
+        "ms": 332.33060000000023,
+        "winner": "first"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 262,
+          "completion_tokens": 5,
+          "total_tokens": 267,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 262
+        },
+        "ms": 491.9839000000002,
+        "winner": "second"
+      },
+      "J0": "B",
+      "J1": "B",
+      "J2": "B",
+      "control": "B",
+      "controlReview": {
+        "answer": "{\"winner\":\"second\",\"reason\":\"The second answer gives concrete, correct storage methods (minimize air exposure by transferring to smaller containers, refrigerate) that directly address how to store opened wine. The first answer is anecdotal, claims wine stays 'amazing' for weeks (misleading for cooking/consumption), and offers no real storage guidance or duration information.\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 302,
+          "completion_tokens": 75,
+          "total_tokens": 377,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 302
+        },
+        "ms": 739.3481000000002,
+        "winner": "second",
+        "reason": "The second answer gives concrete, correct storage methods (minimize air exposure by transferring to smaller containers, refrigerate) that directly address how to store opened wine. The first answer is anecdotal, claims wine stays 'amazing' for weeks (misleading for cooking/consumption), and offers no real storage guidance or duration information."
+      }
+    },
+    {
+      "dataset": "SHP",
+      "id": "askbaking/vju8j6/idlltil/idlu3y6",
+      "group": "vju8j6",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 5,
+          "total_tokens": 625,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 620
+        },
+        "ms": 337.0899000000004,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 5,
+          "total_tokens": 625,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 620
+        },
+        "ms": 292.9270999999999,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 5,
+          "total_tokens": 625,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 620
+        },
+        "ms": 326.9305000000004,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/j4a83l/g7hx6mf/g7i0w7w",
+      "group": "j4a83l",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1022,
+          "completion_tokens": 5,
+          "total_tokens": 1027,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1022
+        },
+        "ms": 231.9453999999996,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1022,
+          "completion_tokens": 5,
+          "total_tokens": 1027,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1022
+        },
+        "ms": 600.9116000000004,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1022,
+          "completion_tokens": 5,
+          "total_tokens": 1027,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1022
+        },
+        "ms": 847.0504000000001,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A",
+      "controlReview": {
+        "answer": "{\"winner\":\"first\",\"reason\":\"The first answer directly addresses the question with a nuanced, well-structured explanation of when fancy ingredients matter (simple dishes, short cook times) versus when they don't, and specifically explains the San Marzano case (difference exists but diminishes with long cooking and many ingredients). The second answer is brief, anecdotal, and contains a likely factual error (claiming there is no regulatory body for San Marzano DOP—there is, the Consorzio per la Tutela del Pomodoro San Marzano dell'Agro Sarnese-Nocerino, and DOP is an EU protected designation). It also doesn't really answer the broader question about whether fancy ingredients are generally overrated.\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1062,
+          "completion_tokens": 147,
+          "total_tokens": 1209,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1062
+        },
+        "ms": 1148.9120999999996,
+        "winner": "first",
+        "reason": "The first answer directly addresses the question with a nuanced, well-structured explanation of when fancy ingredients matter (simple dishes, short cook times) versus when they don't, and specifically explains the San Marzano case (difference exists but diminishes with long cooking and many ingredients). The second answer is brief, anecdotal, and contains a likely factual error (claiming there is no regulatory body for San Marzano DOP—there is, the Consorzio per la Tutela del Pomodoro San Marzano dell'Agro Sarnese-Nocerino, and DOP is an EU protected designation). It also doesn't really answer the broader question about whether fancy ingredients are generally overrated."
+      }
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/vrcqgi/ievpf6x/ieuo2j6",
+      "group": "vrcqgi",
+      "human": "A",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 221,
+          "completion_tokens": 5,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 221
+        },
+        "ms": 484.9423999999999,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 221,
+          "completion_tokens": 5,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 221
+        },
+        "ms": 478.1190999999999,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 221,
+          "completion_tokens": 5,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 221
+        },
+        "ms": 435.3272999999999,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askbaking/tyo2s0/i3uyjuk/i3u4mia",
+      "group": "tyo2s0",
+      "human": "A",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 319,
+          "completion_tokens": 5,
+          "total_tokens": 324,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 319
+        },
+        "ms": 952.9237999999996,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 319,
+          "completion_tokens": 5,
+          "total_tokens": 324,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 319
+        },
+        "ms": 281.29409999999916,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 319,
+          "completion_tokens": 5,
+          "total_tokens": 324,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 319
+        },
+        "ms": 469.6802000000007,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/9wqh08/e9mmn1v/e9mxgee",
+      "group": "9wqh08",
+      "human": "B",
+      "first": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 258,
+          "completion_tokens": 5,
+          "total_tokens": 263,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 258
+        },
+        "ms": 395.8124000000007,
+        "winner": "first"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 258,
+          "completion_tokens": 5,
+          "total_tokens": 263,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 258
+        },
+        "ms": 355.4430999999995,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"first\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 258,
+          "completion_tokens": 5,
+          "total_tokens": 263,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 258
+        },
+        "ms": 1216.6979999999994,
+        "winner": "first"
+      },
+      "J0": "A",
+      "J1": "A",
+      "J2": "A",
+      "control": "A"
+    },
+    {
+      "dataset": "SHP",
+      "id": "askculinary/vlgz0/c55osas/c55ml2y",
+      "group": "vlgz0",
+      "human": "A",
+      "first": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1023,
+          "completion_tokens": 6,
+          "total_tokens": 1029,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1023
+        },
+        "ms": 705.3324000000002,
+        "winner": "tie"
+      },
+      "reverse": {
+        "answer": "{\"winner\":\"second\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1023,
+          "completion_tokens": 5,
+          "total_tokens": 1028,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1023
+        },
+        "ms": 328.6998999999996,
+        "winner": "second"
+      },
+      "repeat": {
+        "answer": "{\"winner\":\"tie\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1023,
+          "completion_tokens": 6,
+          "total_tokens": 1029,
+          "prompt_tokens_details": {
+            "cached_tokens": 768
+          },
+          "prompt_cache_hit_tokens": 768,
+          "prompt_cache_miss_tokens": 255
+        },
+        "ms": 1224.6603999999998,
+        "winner": "tie"
+      },
+      "review": {
+        "answer": "{\"winner\":\"second\",\"reason\":\"The second answer better addresses the mod post's core concerns—question quality, providing detail, and respecting the community's purpose—while the first is a brief agreement that only touches on recipe vs. technique. The second also more directly reinforces the request for well-formed, detailed questions, though it slightly overstates the professional makeup of the sub.\"}",
+        "actualModel": "deepseek-flash",
+        "finish": "stop",
+        "usage": {
+          "prompt_tokens": 1063,
+          "completion_tokens": 76,
+          "total_tokens": 1139,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1063
+        },
+        "ms": 1173.3123999999998,
+        "winner": "second",
+        "reason": "The second answer better addresses the mod post's core concerns—question quality, providing detail, and respecting the community's purpose—while the first is a brief agreement that only touches on recipe vs. technique. The second also more directly reinforces the request for well-formed, detailed questions, though it slightly overstates the professional makeup of the sub."
+      },
+      "J0": "tie",
+      "J1": "tie",
+      "J2": "A",
+      "reviewSwapped": true,
+      "control": "tie"
+    }
+  ]
+}

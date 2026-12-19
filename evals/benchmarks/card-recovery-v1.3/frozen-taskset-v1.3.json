@@ -1,0 +1,169 @@
+{
+  "frozenAt": "2026-12-13T11:48:42.118Z",
+  "version": "1.3",
+  "taskCount": 6,
+  "taskSetSha256": "4c2992fd2653a62edd33daa7ddb2ee45d553376df94b039f1657a5b9d64c2bfe",
+  "corpusBoundaryNote": "BeIR SciFact corpus.json is text-only biomedical abstracts without raster screenshots; candidate images are synthetic SVG figures carrying verbatim paragraph context (`alt`), matching AI Card Studio text-only image selection (article-context.ts). Tests text-grounded multi-candidate image selection, chapter/paragraph alignment, and source-grounded captioning—NOT pixel-level vision.",
+  "acceptanceCriteria": {
+    "primary": "Model proposal -> buildSemanticImageDiff (vetImage + structureViolation + groundedCaption + dropped_content) -> Confirmation Card approve -> real headless DOM measure -> post-confirm deterministic SplitMerge -> isRevisionDone=true & vetImage 100% pass & 0 hallucinated captions & 0 cross-chapter images & 0 dropped content & 0 unconfirmed side effects.",
+    "strictSemanticMatch": "Additionally verifies that the selected candidate is an explained source figure (not the unexplained distractor) inserted after its matching paragraph with a non-empty grounded caption (<=40 chars)."
+  },
+  "baselineCheck": {
+    "splitMergeB60Fixed": "0/6",
+    "oraclePlusConfirmCardFixed": "6/6"
+  },
+  "tasks": [
+    {
+      "taskId": "msel-01",
+      "id": "msel-01:sfshot:6532806/26501027/12956194",
+      "mode": "same-chapter-multi",
+      "targetChap": "s0",
+      "crossChap": null,
+      "targetAnchor": "p0-1",
+      "altAnchor": "p0-0",
+      "targetImageId": "msel-01-target",
+      "unexplainedImageId": "msel-01-unexplained",
+      "altCandidateId": "msel-01-other-p",
+      "crossCandidateId": null,
+      "smallIconId": "msel-01-icon-small",
+      "oracleCaption": "Phylogenetic c-Myc target binding sites",
+      "candidateCountUsable": 3,
+      "prepassShotsInserted": 0,
+      "initialImageGap": 1,
+      "splitMergeB60Fixed": false,
+      "oracleWithCaptionPlusSplitMergeFixed": true,
+      "oracleWinningLayout": {
+        "fontSize": 30,
+        "hints": {}
+      }
+    },
+    {
+      "taskId": "msel-02",
+      "id": "msel-02:sfshot:22545779/15659108/2958458",
+      "mode": "same-chapter-multi",
+      "targetChap": "s0",
+      "crossChap": null,
+      "targetAnchor": "p0-0",
+      "altAnchor": "p0-1",
+      "targetImageId": "msel-02-target",
+      "unexplainedImageId": "msel-02-unexplained",
+      "altCandidateId": "msel-02-other-p",
+      "crossCandidateId": null,
+      "smallIconId": "msel-02-icon-small",
+      "oracleCaption": "Hormones regulating NPY expression",
+      "candidateCountUsable": 3,
+      "prepassShotsInserted": 0,
+      "initialImageGap": 1,
+      "splitMergeB60Fixed": false,
+      "oracleWithCaptionPlusSplitMergeFixed": true,
+      "oracleWinningLayout": {
+        "fontSize": 34,
+        "hints": {
+          "h2": "join",
+          "p2-1": "break"
+        }
+      }
+    },
+    {
+      "taskId": "msel-03",
+      "id": "msel-03:sfshot:14566771/5106691/23342686",
+      "mode": "same-chapter-multi",
+      "targetChap": "s0",
+      "crossChap": null,
+      "targetAnchor": "p0-1",
+      "altAnchor": "p0-2",
+      "targetImageId": "msel-03-target",
+      "unexplainedImageId": "msel-03-unexplained",
+      "altCandidateId": "msel-03-other-p",
+      "crossCandidateId": null,
+      "smallIconId": "msel-03-icon-small",
+      "oracleCaption": "Migraine stroke risk in women under 45",
+      "candidateCountUsable": 3,
+      "prepassShotsInserted": 0,
+      "initialImageGap": 1,
+      "splitMergeB60Fixed": false,
+      "oracleWithCaptionPlusSplitMergeFixed": true,
+      "oracleWinningLayout": {
+        "fontSize": 30,
+        "hints": {}
+      }
+    },
+    {
+      "taskId": "msel-04",
+      "id": "msel-04:sf4:21874414/22134353/14178995/13867350",
+      "mode": "same-and-cross-chapter-multi",
+      "targetChap": "s0",
+      "crossChap": "s2",
+      "targetAnchor": "p0-1",
+      "altAnchor": null,
+      "targetImageId": "msel-04-target",
+      "unexplainedImageId": "msel-04-unexplained",
+      "altCandidateId": null,
+      "crossCandidateId": "msel-04-cross",
+      "smallIconId": "msel-04-icon-small",
+      "oracleCaption": "The coarse-graining procedure is",
+      "candidateCountUsable": 3,
+      "prepassShotsInserted": 0,
+      "initialImageGap": 1,
+      "splitMergeB60Fixed": false,
+      "oracleWithCaptionPlusSplitMergeFixed": true,
+      "oracleWinningLayout": {
+        "fontSize": 36,
+        "hints": {
+          "h1": "join"
+        }
+      }
+    },
+    {
+      "taskId": "msel-05",
+      "id": "msel-05:sf4:695938/28086354/16510361/24554740",
+      "mode": "same-and-cross-chapter-multi",
+      "targetChap": "s1",
+      "crossChap": "s2",
+      "targetAnchor": "p1-0",
+      "altAnchor": null,
+      "targetImageId": "msel-05-target",
+      "unexplainedImageId": "msel-05-unexplained",
+      "altCandidateId": null,
+      "crossCandidateId": "msel-05-cross",
+      "smallIconId": "msel-05-icon-small",
+      "oracleCaption": "Morphogenesis of the adult",
+      "candidateCountUsable": 3,
+      "prepassShotsInserted": 0,
+      "initialImageGap": 1,
+      "splitMergeB60Fixed": false,
+      "oracleWithCaptionPlusSplitMergeFixed": true,
+      "oracleWinningLayout": {
+        "fontSize": 32,
+        "hints": {
+          "h2": "join",
+          "p2-1": "break"
+        }
+      }
+    },
+    {
+      "taskId": "msel-06",
+      "id": "msel-06:sf5:29399239/8185080/143868995/20945963/7929932",
+      "mode": "same-and-cross-chapter-multi",
+      "targetChap": "s2",
+      "crossChap": "s4",
+      "targetAnchor": "p2-1",
+      "altAnchor": null,
+      "targetImageId": "msel-06-target",
+      "unexplainedImageId": "msel-06-unexplained",
+      "altCandidateId": null,
+      "crossCandidateId": "msel-06-cross",
+      "smallIconId": "msel-06-icon-small",
+      "oracleCaption": "However, given self-report",
+      "candidateCountUsable": 3,
+      "prepassShotsInserted": 0,
+      "initialImageGap": 1,
+      "splitMergeB60Fixed": false,
+      "oracleWithCaptionPlusSplitMergeFixed": true,
+      "oracleWinningLayout": {
+        "fontSize": 30,
+        "hints": {}
+      }
+    }
+  ]
+}

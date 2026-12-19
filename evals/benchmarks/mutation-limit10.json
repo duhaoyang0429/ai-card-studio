@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "revision": "b1bd225",
+  "pool": 99,
+  "tested": 10,
+  "beforeKilled": 0,
+  "afterKilled": 3,
+  "rows": [
+    {
+      "path": "apps/web/src/layout/paginate.ts",
+      "byteOffset": 11659,
+      "old": ">=",
+      "new": ">",
+      "failedTests": 0
+    },
+    {
+      "path": "apps/web/src/layout/paginate.ts",
+      "byteOffset": 9196,
+      "old": "!==",
+      "new": "===",
+      "failedTests": 0
+    },
+    {
+      "path": "apps/server/src/llm/draft-blocks.ts",
+      "byteOffset": 2438,
+      "old": "===",
+      "new": "!==",
+      "failedTests": 1
+    },
+    {
+      "path": "packages/shared/src/patches.ts",
+      "byteOffset": 1235,
+      "old": "===",
+      "new": "!==",
+      "failedTests": 0
+    },
+    {
+      "path": "apps/web/src/layout/paginate.ts",
+      "byteOffset": 3064,
+      "old": "===",
+      "new": "!==",
+      "failedTests": 0
+    },
+    {
+      "path": "packages/shared/src/patches.ts",
+      "byteOffset": 7351,
+      "old": "===",
+      "new": "!==",
+      "failedTests": 2
+    },
+    {
+      "path": "packages/shared/src/types/layout.ts",
+      "byteOffset": 1766,
+      "old": "===",
+      "new": "!==",
+      "failedTests": 3
+    },
+    {
+      "path": "apps/web/src/layout/paginate.ts",
+      "byteOffset": 12173,
+      "old": "<",
+      "new": "<=",
+      "failedTests": 0
+    },
+    {
+      "path": "packages/shared/src/patches.ts",
+      "byteOffset": 2523,
+      "old": ">=",
+      "new": ">",
+      "failedTests": 0
+    },
+    {
+      "path": "apps/web/src/layout/paginate.ts",
+      "byteOffset": 9381,
+      "old": "===",
+      "new": "!==",
+      "failedTests": 0
+    }
+  ]
+}

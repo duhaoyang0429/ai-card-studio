@@ -1,0 +1,566 @@
+{
+  "seed": 42,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "summary": {
+    "cases": 10,
+    "train": 2241,
+    "documents": 9,
+    "off": {
+      "rougeL": 0.8560914084071278,
+      "copy": 0.8677059628453252,
+      "valid": 10,
+      "matched": 0,
+      "input": 982,
+      "output": 395
+    },
+    "on": {
+      "rougeL": 0.8211754691705749,
+      "copy": 0.8677059628453252,
+      "valid": 10,
+      "matched": 10,
+      "input": 4148,
+      "output": 396
+    }
+  },
+  "rows": [
+    {
+      "i": 0,
+      "doc": "2009.06891",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " Therefore, an attention-prediction model is constructed to learn the dependency between attention weights and sources. To apply the attention-aware inference on multi-document summarization, a Hierarchical Transformer (HT) is developed to accept lengthy inputs at the same time project cross-document information. Experiments on WikiSum \\mbox{%DIFAUXCMD liu2018generating By refining the regular beam search with the attention-aware inference , significant improvements on the quality of summaries could be further observed.",
+      "reference": " Therefore, an attention-prediction model is constructed to learn the dependency between the optimal attention distribution and the source. By refining the regular beam search with the attention-aware inference , significant improvements on the quality of summaries could be further observed.",
+      "prediction": "Therefore, an attention-prediction model is constructed to learn the dependency between attention weights and sources. To apply attention-aware inference to multi-document summarization, a Hierarchical Transformer (HT) is developed to accept lengthy inputs while simultaneously projecting cross-document information. Experiments on WikiSum \\mbox{%DIFAUXCMD liu2018generating By refining the regular beam search with attention-aware inference, significant improvements in the quality of summaries could be further observed.",
+      "score": 0.6238532110091743,
+      "copyScore": 0.6548672566371682,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 99,
+        "total_tokens": 261,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 162
+      },
+      "ms": 1090.9307000000001
+    },
+    {
+      "i": 0,
+      "doc": "2009.06891",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " Therefore, an attention-prediction model is constructed to learn the dependency between attention weights and sources. To apply the attention-aware inference on multi-document summarization, a Hierarchical Transformer (HT) is developed to accept lengthy inputs at the same time project cross-document information. Experiments on WikiSum \\mbox{%DIFAUXCMD liu2018generating By refining the regular beam search with the attention-aware inference , significant improvements on the quality of summaries could be further observed.",
+      "reference": " Therefore, an attention-prediction model is constructed to learn the dependency between the optimal attention distribution and the source. By refining the regular beam search with the attention-aware inference , significant improvements on the quality of summaries could be further observed.",
+      "prediction": "Therefore, an attention-prediction model is constructed to learn the dependency between attention weights and sources. To apply attention-aware inference to multi-document summarization, a Hierarchical Transformer (HT) is developed to accept lengthy inputs while simultaneously projecting cross-document information. Experiments on WikiSum \\mbox{%DIFAUXCMD liu2018generating By refining the regular beam search with attention-aware inference, significant improvements in summary quality could be further observed.",
+      "score": 0.5794392523364486,
+      "copyScore": 0.6548672566371682,
+      "matches": [
+        "409",
+        "207",
+        "206"
+      ],
+      "contextChars": 912,
+      "usage": {
+        "prompt_tokens": 492,
+        "completion_tokens": 97,
+        "total_tokens": 589,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 492
+      },
+      "ms": 765.2233999999999
+    },
+    {
+      "i": 1,
+      "doc": "55265",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " Kolkata Mayor Bikash Ranjan Bhattacharya predicted short circuit or an unattended cigarette causing fire in the factory .",
+      "reference": " Kolkata Mayor Bikash Ranjan Bhattacharya predicted short circuit or an unattended cigarette may have caused the fire .",
+      "prediction": "Kolkata Mayor Bikash Ranjan Bhattacharya predicted that a short circuit or an unattended cigarette caused the fire in the factory.",
+      "score": 0.8108108108108109,
+      "copyScore": 0.7647058823529411,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 33,
+        "total_tokens": 121,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 88
+      },
+      "ms": 497.0327
+    },
+    {
+      "i": 1,
+      "doc": "55265",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " Kolkata Mayor Bikash Ranjan Bhattacharya predicted short circuit or an unattended cigarette causing fire in the factory .",
+      "reference": " Kolkata Mayor Bikash Ranjan Bhattacharya predicted short circuit or an unattended cigarette may have caused the fire .",
+      "prediction": "Kolkata Mayor Bikash Ranjan Bhattacharya said the fire in the factory could have been caused by a short circuit or an unattended cigarette.",
+      "score": 0.55,
+      "copyScore": 0.7647058823529411,
+      "matches": [
+        "451"
+      ],
+      "contextChars": 382,
+      "usage": {
+        "prompt_tokens": 246,
+        "completion_tokens": 36,
+        "total_tokens": 282,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 246
+      },
+      "ms": 540.3146999999999
+    },
+    {
+      "i": 2,
+      "doc": "2012.15859",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " We additionally release code, a new intrinsic metric, and an annotated test set for gender bias for hatespeech .",
+      "reference": " We additionally release code, a new intrinsic metric, and an annotated test set focused on gender bias in hate speech .",
+      "prediction": "We additionally release code, a new intrinsic metric, and an annotated test set for gender bias in hate speech.",
+      "score": 0.9230769230769231,
+      "copyScore": 0.7894736842105263,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 27,
+        "total_tokens": 113,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 86
+      },
+      "ms": 1710.2772999999997
+    },
+    {
+      "i": 2,
+      "doc": "2012.15859",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " We additionally release code, a new intrinsic metric, and an annotated test set for gender bias for hatespeech .",
+      "reference": " We additionally release code, a new intrinsic metric, and an annotated test set focused on gender bias in hate speech .",
+      "prediction": "We additionally release code, a new intrinsic metric, and an annotated test set for gender bias in hatespeech.",
+      "score": 0.8421052631578947,
+      "copyScore": 0.7894736842105263,
+      "matches": [
+        "433",
+        "434",
+        "199"
+      ],
+      "contextChars": 912,
+      "usage": {
+        "prompt_tokens": 422,
+        "completion_tokens": 27,
+        "total_tokens": 449,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 422
+      },
+      "ms": 552.2501
+    },
+    {
+      "i": 3,
+      "doc": "2005.00192",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " To study a better metric for genQA, we collect high-quality human judgments of correctness on two standard genQA datasets.",
+      "reference": " To study a better metric for GenQA, we first create high-quality human judgments of correctness on two standard genQA datasets.",
+      "prediction": "To study a better metric for genQA, we collect high-quality human judgments of correctness on two standard genQA datasets.",
+      "score": 0.926829268292683,
+      "copyScore": 0.926829268292683,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 29,
+        "total_tokens": 117,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 88
+      },
+      "ms": 386.9104
+    },
+    {
+      "i": 3,
+      "doc": "2005.00192",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " To study a better metric for genQA, we collect high-quality human judgments of correctness on two standard genQA datasets.",
+      "reference": " To study a better metric for GenQA, we first create high-quality human judgments of correctness on two standard genQA datasets.",
+      "prediction": "To study a better metric for genQA, we collect high-quality human judgments of correctness on two standard genQA datasets.",
+      "score": 0.926829268292683,
+      "copyScore": 0.926829268292683,
+      "matches": [
+        "199",
+        "200",
+        "1737"
+      ],
+      "contextChars": 914,
+      "usage": {
+        "prompt_tokens": 429,
+        "completion_tokens": 29,
+        "total_tokens": 458,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 429
+      },
+      "ms": 443.93579999999974
+    },
+    {
+      "i": 4,
+      "doc": "1928792",
+      "intent": "style",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " The video shows the prisoners being beheaded in a location apparently near in .",
+      "reference": " The video shows them being beheaded in a location apparently near in .",
+      "prediction": " The video shows the prisoners being beheaded in a location apparently nearby.",
+      "score": 0.75,
+      "copyScore": 0.88,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 19,
+        "total_tokens": 97,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 78
+      },
+      "ms": 565.9438
+    },
+    {
+      "i": 4,
+      "doc": "1928792",
+      "intent": "style",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " The video shows the prisoners being beheaded in a location apparently near in .",
+      "reference": " The video shows them being beheaded in a location apparently near in .",
+      "prediction": "The video shows the prisoners being beheaded in a location apparently nearby.",
+      "score": 0.75,
+      "copyScore": 0.88,
+      "matches": [
+        "1826",
+        "1226",
+        "883"
+      ],
+      "contextChars": 914,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 19,
+        "total_tokens": 443,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 424
+      },
+      "ms": 320.0587999999998
+    },
+    {
+      "i": 5,
+      "doc": "55265",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " Inspector General of Police (Law and Order) Raj Kanojia said that the fire was broken out at about 3 am when the victims were inside the factory and all the doors were closed.",
+      "reference": " Inspector General of Police (Law and Order) Raj Kanojia said that the fire was broken out at about 3 a.m. local time, when the victims were inside the factory and all the doors were closed.",
+      "prediction": "Inspector General of Police (Law and Order) Raj Kanojia said that the fire broke out at about 3 am when the victims were inside the factory and all the doors were closed.",
+      "score": 0.8823529411764706,
+      "copyScore": 0.927536231884058,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 103,
+        "completion_tokens": 44,
+        "total_tokens": 147,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 103
+      },
+      "ms": 1461.2905999999998
+    },
+    {
+      "i": 5,
+      "doc": "55265",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " Inspector General of Police (Law and Order) Raj Kanojia said that the fire was broken out at about 3 am when the victims were inside the factory and all the doors were closed.",
+      "reference": " Inspector General of Police (Law and Order) Raj Kanojia said that the fire was broken out at about 3 a.m. local time, when the victims were inside the factory and all the doors were closed.",
+      "prediction": "Inspector General of Police (Law and Order) Raj Kanojia said that the fire broke out at about 3 am when the victims were inside the factory and all the doors were closed.",
+      "score": 0.8823529411764706,
+      "copyScore": 0.927536231884058,
+      "matches": [
+        "1017",
+        "1018",
+        "1198"
+      ],
+      "contextChars": 914,
+      "usage": {
+        "prompt_tokens": 437,
+        "completion_tokens": 44,
+        "total_tokens": 481,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 437
+      },
+      "ms": 1522.1896000000002
+    },
+    {
+      "i": 6,
+      "doc": "2005.14108",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " Later we point out some of the interesting findings of all papers and challenges that need to be overcome in order to move forward in this field.",
+      "reference": " Later we point out some of the interesting findings of all papers and challenges that need to be overcome to move forward in this field.",
+      "prediction": "Later, we point out some of the interesting findings from all the papers and the challenges that need to be overcome in order to move forward in this field.",
+      "score": 0.8888888888888888,
+      "copyScore": 0.9615384615384616,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 92,
+        "completion_tokens": 36,
+        "total_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 92
+      },
+      "ms": 605.9986000000004
+    },
+    {
+      "i": 6,
+      "doc": "2005.14108",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " Later we point out some of the interesting findings of all papers and challenges that need to be overcome in order to move forward in this field.",
+      "reference": " Later we point out some of the interesting findings of all papers and challenges that need to be overcome to move forward in this field.",
+      "prediction": "Later, we point out some of the interesting findings of all the papers and the challenges that need to be overcome in order to move forward in this field.",
+      "score": 0.9259259259259259,
+      "copyScore": 0.9615384615384616,
+      "matches": [
+        "757",
+        "2225",
+        "759"
+      ],
+      "contextChars": 913,
+      "usage": {
+        "prompt_tokens": 422,
+        "completion_tokens": 36,
+        "total_tokens": 458,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 422
+      },
+      "ms": 365.97029999999995
+    },
+    {
+      "i": 7,
+      "doc": "36498",
+      "intent": "fluency",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " the three shareholders had unanimously agreed not to appoint an auditor for the company , but according to Investigate Magazine, another shareholder  Russell Hyslop, had never been consulted about the matter.",
+      "reference": " the three shareholders had unanimously agreed not to appoint an auditor for the company , but according to Investigate Magazine, another shareholder , Russell Hyslop, had never been consulted about the matter.",
+      "prediction": "The three shareholders had unanimously agreed not to appoint an auditor for the company, but according to Investigate Magazine, another shareholder, Russell Hyslop, had never been consulted about the matter.",
+      "score": 1,
+      "copyScore": 1,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 43,
+        "total_tokens": 145,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 102
+      },
+      "ms": 402.5787
+    },
+    {
+      "i": 7,
+      "doc": "36498",
+      "intent": "fluency",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " the three shareholders had unanimously agreed not to appoint an auditor for the company , but according to Investigate Magazine, another shareholder  Russell Hyslop, had never been consulted about the matter.",
+      "reference": " the three shareholders had unanimously agreed not to appoint an auditor for the company , but according to Investigate Magazine, another shareholder , Russell Hyslop, had never been consulted about the matter.",
+      "prediction": "The three shareholders had unanimously agreed not to appoint an auditor for the company, but according to Investigate Magazine, another shareholder, Russell Hyslop, had never been consulted about the matter.",
+      "score": 1,
+      "copyScore": 1,
+      "matches": [
+        "1091",
+        "859",
+        "860"
+      ],
+      "contextChars": 876,
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 43,
+        "total_tokens": 458,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 415
+      },
+      "ms": 530.1893
+    },
+    {
+      "i": 8,
+      "doc": "2006.00632",
+      "intent": "fluency",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": "Deep neural networks excel at learning from labeled data and achieve state-of-the-art results on a wide array of Natural Language Processing tasks.",
+      "reference": "Deep neural networks excel at learning from labeled data and achieve state-of-the-art resultson a wide array of Natural Language Processing tasks.",
+      "prediction": "Deep neural networks excel at learning from labeled data and achieve state-of-the-art results on a wide array of natural language processing tasks.",
+      "score": 0.9387755102040817,
+      "copyScore": 0.9387755102040817,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 90,
+        "completion_tokens": 31,
+        "total_tokens": 121,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 90
+      },
+      "ms": 469.16420000000016
+    },
+    {
+      "i": 8,
+      "doc": "2006.00632",
+      "intent": "fluency",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": "Deep neural networks excel at learning from labeled data and achieve state-of-the-art results on a wide array of Natural Language Processing tasks.",
+      "reference": "Deep neural networks excel at learning from labeled data and achieve state-of-the-art resultson a wide array of Natural Language Processing tasks.",
+      "prediction": "Deep neural networks excel at learning from labeled data and achieve state-of-the-art results on a wide array of natural language processing tasks.",
+      "score": 0.9387755102040817,
+      "copyScore": 0.9387755102040817,
+      "matches": [
+        "0",
+        "186",
+        "448"
+      ],
+      "contextChars": 918,
+      "usage": {
+        "prompt_tokens": 430,
+        "completion_tokens": 31,
+        "total_tokens": 461,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 430
+      },
+      "ms": 229.2478000000001
+    },
+    {
+      "i": 9,
+      "doc": "2005.00619",
+      "intent": "clarity",
+      "arm": "off",
+      "actualModel": "deepseek-flash",
+      "source": " In this work, we propose a method for characterizing how language representations of concrete nouns  relate to the physical appearance of the objects they refer to.",
+      "reference": " In this work, we characterize how contextual representations of concrete nouns relate to the physical appearance of the objects they refer to.",
+      "prediction": "In this work, we propose a method for characterizing how the language representations of concrete nouns relate to the physical appearance of the objects they refer to.",
+      "score": 0.8163265306122449,
+      "copyScore": 0.8333333333333334,
+      "matches": [],
+      "contextChars": 0,
+      "usage": {
+        "prompt_tokens": 93,
+        "completion_tokens": 34,
+        "total_tokens": 127,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 93
+      },
+      "ms": 455.20989999999983
+    },
+    {
+      "i": 9,
+      "doc": "2005.00619",
+      "intent": "clarity",
+      "arm": "on",
+      "actualModel": "deepseek-flash",
+      "source": " In this work, we propose a method for characterizing how language representations of concrete nouns  relate to the physical appearance of the objects they refer to.",
+      "reference": " In this work, we characterize how contextual representations of concrete nouns relate to the physical appearance of the objects they refer to.",
+      "prediction": "In this work, we propose a method for characterizing how the language representations of concrete nouns relate to the physical appearance of the objects they refer to.",
+      "score": 0.8163265306122449,
+      "copyScore": 0.8333333333333334,
+      "matches": [
+        "299",
+        "125",
+        "462"
+      ],
+      "contextChars": 918,
+      "usage": {
+        "prompt_tokens": 431,
+        "completion_tokens": 34,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 431
+      },
+      "ms": 335.6443000000004
+    }
+  ]
+}

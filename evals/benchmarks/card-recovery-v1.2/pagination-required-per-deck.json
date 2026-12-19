@@ -1,0 +1,2677 @@
+[
+  {
+    "suite": "diag-dev",
+    "id": "bergn8/nthhl8/xs3vwv",
+    "deckStratum": "shp-dev",
+    "hasImages": false,
+    "v11SubCategory": "break_only_at_36",
+    "v11Witness": {
+      "fontSize": 36,
+      "hints": {
+        "p1-1-0": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 11.34,
+      "finalScore": 11.34
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.714,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 13,
+          "totalLayouts": 15,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.507,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 21,
+          "totalLayouts": 23,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.692,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 13,
+          "totalLayouts": 15,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.624,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 21,
+          "totalLayouts": 23,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.736,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 13,
+          "totalLayouts": 15,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.485,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 21,
+          "totalLayouts": 23,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.717,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 13,
+          "totalLayouts": 15,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.462,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 21,
+          "totalLayouts": 23,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.585,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 13,
+          "totalLayouts": 15,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.417,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "diag-dev",
+    "id": "fuse29/dpyhv1/uqizfj",
+    "deckStratum": "shp-dev",
+    "hasImages": false,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 46,
+      "hints": {
+        "p1-1-0": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 11.55,
+      "finalScore": 11.55
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.431,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.394,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.709,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 22,
+          "totalLayouts": 24,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.498,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.634,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 22,
+          "totalLayouts": 24,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.508,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.766,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 22,
+          "totalLayouts": 24,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.679,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.753,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 22,
+          "totalLayouts": 24,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.524,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 46,
+            "hints": {
+              "h1": "join",
+              "p1-1-0": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "diag-holdout",
+    "id": "o7cinb/ljfbdg/5ce3m0",
+    "deckStratum": "shp-holdout",
+    "hasImages": false,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 32,
+      "hints": {
+        "p0-1-0": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 24.56,
+      "finalScore": 24.56
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.816,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.674,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 31,
+          "totalLayouts": 33,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.981,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.782,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 31,
+          "totalLayouts": 33,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.936,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.72,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 31,
+          "totalLayouts": 33,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.92,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.756,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 31,
+          "totalLayouts": 33,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.911,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.696,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "diag-holdout",
+    "id": "z5v4wb/vca8vz/l5cmuf",
+    "deckStratum": "shp-holdout",
+    "hasImages": false,
+    "v11SubCategory": "break_only_at_36",
+    "v11Witness": {
+      "fontSize": 36,
+      "hints": {
+        "p0-1-0": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 11,
+      "initialScore": 2.9,
+      "finalScore": 2.9
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.555,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.53,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.006,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 29,
+          "totalLayouts": 31,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.806,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.979,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 29,
+          "totalLayouts": 31,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.787,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.966,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 29,
+          "totalLayouts": 31,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.79,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.552,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 29,
+          "totalLayouts": 31,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 1.715,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h1": "join",
+              "p0-1-0": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sf4:285794/21793890/12100963/10482574",
+    "deckStratum": "multi-section-text",
+    "hasImages": false,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 30,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join",
+        "h2": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 19.75,
+      "finalScore": 19.75
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.333,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.116,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 38,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.092,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 38,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 2.07,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 58,
+          "totalLayouts": 60,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 3.309,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 50,
+          "totalLayouts": 52,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 2.477,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 58,
+          "totalLayouts": 60,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.222,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 50,
+          "totalLayouts": 52,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 2.495,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 58,
+          "totalLayouts": 60,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.282,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 50,
+          "totalLayouts": 52,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.88,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sf4:53779698/21866916/5094468/34854444",
+    "deckStratum": "multi-section-text",
+    "hasImages": false,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 34,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 10.26,
+      "finalScore": 10.26
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.813,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.717,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 28,
+          "totalLayouts": 30,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.071,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 20,
+          "totalLayouts": 22,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.786,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 28,
+          "totalLayouts": 30,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.034,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 20,
+          "totalLayouts": 22,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.154,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 28,
+          "totalLayouts": 30,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.054,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 20,
+          "totalLayouts": 22,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.769,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 28,
+          "totalLayouts": 30,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.032,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 20,
+          "totalLayouts": 22,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.077,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sf4:19482914/1122198/32927401/19522248",
+    "deckStratum": "multi-section-text",
+    "hasImages": false,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 30,
+      "hints": {
+        "p2-1": "break",
+        "h2": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 6.71,
+      "finalScore": 6.71
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.841,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.769,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 38,
+          "totalLayouts": 40,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.523,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.215,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 38,
+          "totalLayouts": 40,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.581,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.299,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 38,
+          "totalLayouts": 40,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.053,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.385,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 38,
+          "totalLayouts": 40,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.661,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 30,
+          "totalLayouts": 32,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.523,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h2": "join",
+              "p2-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sf4:84580585/70895396/8610932/4926049",
+    "deckStratum": "multi-section-text",
+    "hasImages": false,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 30,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join",
+        "h2": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 20.34,
+      "finalScore": 20.34
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.836,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.72,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 38,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.342,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 38,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.322,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 58,
+          "totalLayouts": 60,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.466,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 50,
+          "totalLayouts": 52,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.856,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 58,
+          "totalLayouts": 60,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.072,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 50,
+          "totalLayouts": 52,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.842,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 58,
+          "totalLayouts": 60,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.093,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 50,
+          "totalLayouts": 52,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 1.832,
+          "winningTag": "split-merge-pair",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sf4:42421723/18321590/31962403/35087728",
+    "deckStratum": "multi-section-text",
+    "hasImages": false,
+    "v11SubCategory": "break_only_at_36",
+    "v11Witness": {
+      "fontSize": 36,
+      "hints": {
+        "p1-1": "break",
+        "h2": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 12,
+      "initialScore": 2.45,
+      "finalScore": 2.45
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.789,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 0.7,
+          "winningTag": null,
+          "winningConfig": null
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 38,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.28,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 1.433,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 45,
+          "totalLayouts": 47,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.647,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 1.347,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 45,
+          "totalLayouts": 47,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.562,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 1.318,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 45,
+          "totalLayouts": 47,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 2.01,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 37,
+          "totalLayouts": 39,
+          "distinctFontMeasures": 8,
+          "elapsedMs": 1.625,
+          "winningTag": "split-merge-backward",
+          "winningConfig": {
+            "fontSize": 36,
+            "hints": {
+              "h2": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sfimg:6690087/2587396/5339554",
+    "deckStratum": "with-images-embedded",
+    "hasImages": true,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 32,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 8.64,
+      "finalScore": 8.64
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.644,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 15,
+          "totalLayouts": 17,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.545,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.743,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 15,
+          "totalLayouts": 17,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.509,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.727,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 15,
+          "totalLayouts": 17,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.499,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.722,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 15,
+          "totalLayouts": 17,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.505,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 23,
+          "totalLayouts": 25,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.766,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 15,
+          "totalLayouts": 17,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.518,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 32,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sfimg:24211561/406733/8446324",
+    "deckStratum": "with-images-embedded",
+    "hasImages": true,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 30,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 8.65,
+      "finalScore": 8.65
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.59,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.543,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.18,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.57,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.854,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.556,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.784,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.57,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.876,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.592,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sfimg:24863571/21855837/23237995",
+    "deckStratum": "with-images-embedded",
+    "hasImages": true,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 30,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 19,
+      "initialScore": 20.28,
+      "finalScore": 20.28
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.644,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.592,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.825,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.573,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.8,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.57,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.797,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.597,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 24,
+          "totalLayouts": 26,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.255,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 16,
+          "totalLayouts": 18,
+          "distinctFontMeasures": 6,
+          "elapsedMs": 0.656,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sfimg:13106686/28006126/8411251",
+    "deckStratum": "with-images-embedded",
+    "hasImages": true,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 30,
+      "hints": {
+        "p1-1": "break",
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": false,
+      "totalLayouts": 18,
+      "initialScore": 7.6,
+      "finalScore": 7.6
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": false,
+          "regularMeasures": 1,
+          "commitReMeasures": 0,
+          "candidatePreviews": 18,
+          "totalLayouts": 19,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.74,
+          "winningTag": null,
+          "winningConfig": null
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 18,
+          "totalLayouts": 20,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.662,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 26,
+          "totalLayouts": 28,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.884,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 18,
+          "totalLayouts": 20,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.636,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 26,
+          "totalLayouts": 28,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.874,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 18,
+          "totalLayouts": 20,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.63,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 26,
+          "totalLayouts": 28,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.89,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 18,
+          "totalLayouts": 20,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.631,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 26,
+          "totalLayouts": 28,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.376,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 18,
+          "totalLayouts": 20,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 1.174,
+          "winningTag": "split-merge-forward",
+          "winningConfig": {
+            "fontSize": 30,
+            "hints": {
+              "h1": "join",
+              "p1-1": "break"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "suite": "fresh-scifact",
+    "id": "sfimg:20707861/4784069/19511011",
+    "deckStratum": "with-images-embedded",
+    "hasImages": true,
+    "v11SubCategory": "joint_font_and_break",
+    "v11Witness": {
+      "fontSize": 34,
+      "hints": {
+        "h1": "join"
+      }
+    },
+    "v11JointB20": {
+      "fixed": true,
+      "totalLayouts": 14,
+      "initialScore": 5.2,
+      "finalScore": 0
+    },
+    "splitMerge": {
+      "B20": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 11,
+          "totalLayouts": 13,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.477,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 3,
+          "totalLayouts": 5,
+          "distinctFontMeasures": 3,
+          "elapsedMs": 0.2,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        }
+      },
+      "B40": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 11,
+          "totalLayouts": 13,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.402,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 3,
+          "totalLayouts": 5,
+          "distinctFontMeasures": 3,
+          "elapsedMs": 0.182,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        }
+      },
+      "B60": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 11,
+          "totalLayouts": 13,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.98,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 3,
+          "totalLayouts": 5,
+          "distinctFontMeasures": 3,
+          "elapsedMs": 0.215,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        }
+      },
+      "B80": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 11,
+          "totalLayouts": 13,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.392,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 3,
+          "totalLayouts": 5,
+          "distinctFontMeasures": 3,
+          "elapsedMs": 0.178,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        }
+      },
+      "B160": {
+        "general": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 11,
+          "totalLayouts": 13,
+          "distinctFontMeasures": 9,
+          "elapsedMs": 0.41,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        },
+        "compoundOnly": {
+          "fixed": true,
+          "regularMeasures": 2,
+          "commitReMeasures": 1,
+          "candidatePreviews": 3,
+          "totalLayouts": 5,
+          "distinctFontMeasures": 3,
+          "elapsedMs": 0.196,
+          "winningTag": "h2-join-single",
+          "winningConfig": {
+            "fontSize": 34,
+            "hints": {
+              "h1": "join"
+            }
+          }
+        }
+      }
+    }
+  }
+]

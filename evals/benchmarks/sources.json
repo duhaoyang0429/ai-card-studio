@@ -1,0 +1,50 @@
+{
+  "corpus.parquet": {
+    "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/corpus/corpus-00000-of-00001.parquet",
+    "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45"
+  },
+  "queries.parquet": {
+    "url": "https://huggingface.co/datasets/BeIR/scifact/resolve/b3b5335604bf5ee3c4447671af975ea25143d4f5/queries/queries-00000-of-00001.parquet",
+    "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"
+  },
+  "fiqa.parquet": {
+    "url": "https://huggingface.co/datasets/BeIR/fiqa/resolve/979c07a7cb5ccc6ca009792241fa1250b98055dd/queries/queries-00000-of-00001.parquet",
+    "sha256": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6"
+  },
+  "test.tsv": {
+    "url": "https://huggingface.co/datasets/BeIR/scifact-qrels/resolve/2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029/test.tsv",
+    "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+  },
+  "scifact-train.tsv": {
+    "url": "https://huggingface.co/datasets/BeIR/scifact-qrels/resolve/2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029/train.tsv",
+    "sha256": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+  },
+  "human.parquet": {
+    "url": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/resolve/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/human-00000-of-00001-25f4910818759289.parquet",
+    "sha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769"
+  },
+  "woz.json": {
+    "url": "https://raw.githubusercontent.com/nmrksic/neural-belief-tracker/63b5933d867fd9dacc2bfadcc5f6be3a3ef8ee77/data/woz/woz_test_en.json",
+    "sha256": "3673e433b21a6b0d74e9144bd059e64b29bc3e1c5dc0e18654a98ec597c0d72c"
+  },
+  "askbaking.json": {
+    "url": "https://huggingface.co/datasets/stanfordnlp/SHP/resolve/e94b5f32602712d78ed494fe79105b1959396686/askbaking/test.json",
+    "sha256": "2f674461a2b14b585b378258e67dd82874e13e1cbd63143de606dc732c55296c"
+  },
+  "askculinary.json": {
+    "url": "https://huggingface.co/datasets/stanfordnlp/SHP/resolve/e94b5f32602712d78ed494fe79105b1959396686/askculinary/test.json",
+    "sha256": "6a9f5a7340db6f4fd38049d9f276355f240867a8732a98b815174f541306b1a6"
+  },
+  "iterater-doc.json": {
+    "url": "https://huggingface.co/datasets/wanyu/IteraTeR_human_doc/resolve/3b0bdabb090d04062ebc17e54ac889a64f5cb791/test.json",
+    "sha256": "b3f371261389662eebd8395f8b78020eef84a85218c03b2df6823d2c7f551b4b"
+  },
+  "iterater-sent.json": {
+    "url": "https://huggingface.co/datasets/wanyu/IteraTeR_human_sent/resolve/e22e0371dac444239b944f9293f5b491d62b73f0/test.json",
+    "sha256": "1a30452c33bd5379ff56159016d68ecd7e2669ede1e4ea77244c6e300952e9cb"
+  },
+  "iterater-train.json": {
+    "url": "https://huggingface.co/datasets/wanyu/IteraTeR_human_sent/resolve/e22e0371dac444239b944f9293f5b491d62b73f0/train.json",
+    "sha256": "0b1d1dbe74e2a68495cd0770746899c354cf6787450fc6b14b7ee1f95914eb4c"
+  }
+}

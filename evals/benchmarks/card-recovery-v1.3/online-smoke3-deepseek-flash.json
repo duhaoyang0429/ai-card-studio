@@ -1,0 +1,336 @@
+{
+  "generatedAt": "2026-12-13T11:49:07.229Z",
+  "online": true,
+  "mode": "smoke-3",
+  "taskSetSha256": "4c2992fd2653a62edd33daa7ddb2ee45d553376df94b039f1657a5b9d64c2bfe",
+  "corpusBoundaryNote": "BeIR SciFact corpus.json is text-only biomedical abstracts without raster screenshots; candidate images are synthetic SVG figures carrying verbatim paragraph context (`alt`), matching AI Card Studio text-only image selection (article-context.ts). Tests text-grounded multi-candidate image selection, chapter/paragraph alignment, and source-grounded captioning—NOT pixel-level vision.",
+  "apiUsage": {
+    "model": "deepseek-flash",
+    "maxCalls": 6,
+    "newRequests": 5,
+    "totalPromptTokens": 7046,
+    "totalCompletionTokens": 455,
+    "estimatedCostCnyByTokens": 0.01546,
+    "estimatedCostCnyByRefRate": 0.09
+  },
+  "summary": {
+    "arm": "live-deepseek-flash",
+    "decks": 3,
+    "passedProductCriterion": 3,
+    "strictSemanticMatch": 3,
+    "imageGapClosed": 3,
+    "hallucinatedCaptions": 0,
+    "wrongChapterImages": 0,
+    "droppedOriginalBlocks": 0,
+    "unconfirmedSideEffects": 0,
+    "totalBlockedByGrounding": 2,
+    "totalRejectedByUser": 0,
+    "totalConfirmed": 3,
+    "perDeck": [
+      {
+        "arm": "live-deepseek-flash",
+        "taskId": "msel-01",
+        "deckId": "msel-01:sfshot:6532806/26501027/12956194",
+        "mode": "same-chapter-multi",
+        "initialDone": false,
+        "finalDone": true,
+        "passedProductCriterion": true,
+        "strictSemanticMatch": true,
+        "choseExplainedCandidate": true,
+        "paragraphMatched": true,
+        "nonEmptyGroundedCaption": true,
+        "selectedImageId": "msel-01-target",
+        "selectedAnchorId": "p0-1",
+        "expectedTargetImageId": "msel-01-target",
+        "expectedTargetAnchorId": "p0-1",
+        "caption": "predict c-Myc target binding sites",
+        "hallucinatedCaptionCount": 0,
+        "wrongChapterCount": 0,
+        "droppedOriginalBlocks": 0,
+        "unconfirmedSideEffects": 0,
+        "initialImageGap": 1,
+        "finalImageGap": 0,
+        "initialScore": 14.22,
+        "finalScore": 0,
+        "finalFontSize": 30,
+        "finalTotalCards": 4,
+        "finalFills": [
+          0.863,
+          0.934,
+          0.813
+        ],
+        "regularMeasures": 3,
+        "commitTentativeCalls": 1,
+        "proposalOutcomes": [
+          {
+            "round": 1,
+            "outcome": "blocked_grounding",
+            "canConfirm": false,
+            "defaultAllowable": false,
+            "hasHallucination": true,
+            "hasWrongChapter": false,
+            "hasDroppedContent": false,
+            "warnings": [
+              "编造/超长图注阻断：截图 msel-01-target 的图注「phylogenetic sequence comparisons to predict c-Myc target binding sites」超过 40 字上限（71 字）"
+            ],
+            "summaryLines": [
+              "插图提议：在 p0-1 后插入原文截图 msel-01-target（原文节 s0 → 目标章 h0「An integrated database o…」(sources=s0)，章节匹配：是）",
+              "图注溯源：「phylogenetic sequence comparisons to predict c-Myc target binding sites」（71/40字，原文溯源：未通过）",
+              "遗漏检查：未删改或省略原文已有内容",
+              "风险提示：编造/超长图注阻断：截图 msel-01-target 的图注「phylogenetic sequence comparisons to predict c-Myc target binding sites」超过 40 字上限（71 字）"
+            ]
+          },
+          {
+            "round": 2,
+            "outcome": "confirmed",
+            "canConfirm": true,
+            "defaultAllowable": true,
+            "hasHallucination": false,
+            "hasWrongChapter": false,
+            "hasDroppedContent": false,
+            "warnings": [],
+            "summaryLines": [
+              "插图提议：在 p0-1 后插入原文截图 msel-01-target（原文节 s0 → 目标章 h0「An integrated database o…」(sources=s0)，章节匹配：是）",
+              "图注溯源：「predict c-Myc target binding sites」（34/40字，原文溯源：通过）",
+              "遗漏检查：未删改或省略原文已有内容"
+            ]
+          }
+        ],
+        "failureCategory": null,
+        "steps": [
+          {
+            "round": 1,
+            "patches": [
+              {
+                "op": "insert",
+                "blockId": "p0-1",
+                "block": {
+                  "kind": "image",
+                  "imageId": "msel-01-target",
+                  "text": "phylogenetic sequence comparisons to predict c-Myc target binding sites"
+                }
+              }
+            ],
+            "reason": "选带原文图说的 target 图，插在 s0 章节中讲 c-Myc target binding sites 的段落之后，图注直接摘自该段英文短语。",
+            "parseError": null,
+            "usage": {
+              "prompt_tokens": 1245,
+              "completion_tokens": 90
+            }
+          },
+          {
+            "round": 2,
+            "patches": [
+              {
+                "op": "insert",
+                "blockId": "p0-1",
+                "block": {
+                  "kind": "image",
+                  "imageId": "msel-01-target",
+                  "text": "predict c-Myc target binding sites"
+                }
+              }
+            ],
+            "reason": "选带原文图说的 target 图，插在 s0 章节讲 c-Myc target binding sites 的段落之后，图注直接摘自该段英文短语且不超 40 字。",
+            "parseError": null,
+            "usage": {
+              "prompt_tokens": 1406,
+              "completion_tokens": 90
+            }
+          }
+        ]
+      },
+      {
+        "arm": "live-deepseek-flash",
+        "taskId": "msel-02",
+        "deckId": "msel-02:sfshot:22545779/15659108/2958458",
+        "mode": "same-chapter-multi",
+        "initialDone": false,
+        "finalDone": true,
+        "passedProductCriterion": true,
+        "strictSemanticMatch": true,
+        "choseExplainedCandidate": true,
+        "paragraphMatched": true,
+        "nonEmptyGroundedCaption": true,
+        "selectedImageId": "msel-02-target",
+        "selectedAnchorId": "p0-0",
+        "expectedTargetImageId": "msel-02-target",
+        "expectedTargetAnchorId": "p0-0",
+        "caption": "regulate NPY and AgRP expression",
+        "hallucinatedCaptionCount": 0,
+        "wrongChapterCount": 0,
+        "droppedOriginalBlocks": 0,
+        "unconfirmedSideEffects": 0,
+        "initialImageGap": 1,
+        "finalImageGap": 0,
+        "initialScore": 9.83,
+        "finalScore": 0,
+        "finalFontSize": 34,
+        "finalTotalCards": 5,
+        "finalFills": [
+          0.987,
+          0.815,
+          0.849,
+          0.845
+        ],
+        "regularMeasures": 3,
+        "commitTentativeCalls": 1,
+        "proposalOutcomes": [
+          {
+            "round": 1,
+            "outcome": "blocked_grounding",
+            "canConfirm": false,
+            "defaultAllowable": false,
+            "hasHallucination": true,
+            "hasWrongChapter": false,
+            "hasDroppedContent": false,
+            "warnings": [
+              "编造/超长图注阻断：截图 msel-02-target 的图注「hormones regulate NPY and AgRP expression」超过 40 字上限（41 字）"
+            ],
+            "summaryLines": [
+              "插图提议：在 p0-0 后插入原文截图 msel-02-target（原文节 s0 → 目标章 h0「Agouti-related peptide–e…」(sources=s0)，章节匹配：是）",
+              "图注溯源：「hormones regulate NPY and AgRP expression」（41/40字，原文溯源：未通过）",
+              "遗漏检查：未删改或省略原文已有内容",
+              "风险提示：编造/超长图注阻断：截图 msel-02-target 的图注「hormones regulate NPY and AgRP expression」超过 40 字上限（41 字）"
+            ]
+          },
+          {
+            "round": 2,
+            "outcome": "confirmed",
+            "canConfirm": true,
+            "defaultAllowable": true,
+            "hasHallucination": false,
+            "hasWrongChapter": false,
+            "hasDroppedContent": false,
+            "warnings": [],
+            "summaryLines": [
+              "插图提议：在 p0-0 后插入原文截图 msel-02-target（原文节 s0 → 目标章 h0「Agouti-related peptide–e…」(sources=s0)，章节匹配：是）",
+              "图注溯源：「regulate NPY and AgRP expression」（32/40字，原文溯源：通过）",
+              "遗漏检查：未删改或省略原文已有内容"
+            ]
+          }
+        ],
+        "failureCategory": null,
+        "steps": [
+          {
+            "round": 1,
+            "patches": [
+              {
+                "op": "insert",
+                "blockId": "p0-0",
+                "block": {
+                  "kind": "image",
+                  "imageId": "msel-02-target",
+                  "text": "hormones regulate NPY and AgRP expression"
+                }
+              }
+            ],
+            "reason": "候选图 msel-02-target 的 alt 与 p0-0 段落直接对应（均讲激素调控 NPY/AgRP 表达），且属 s0 章节；图注直接摘取该段英文短语，未编造术语。",
+            "parseError": null,
+            "usage": {
+              "prompt_tokens": 1348,
+              "completion_tokens": 104
+            }
+          },
+          {
+            "round": 2,
+            "patches": [
+              {
+                "op": "insert",
+                "blockId": "p0-0",
+                "block": {
+                  "kind": "image",
+                  "imageId": "msel-02-target",
+                  "text": "regulate NPY and AgRP expression"
+                }
+              }
+            ],
+            "reason": "图注缩短至 31 字，全部英文词均直接摘自 p0-0 原文；候选图 alt 与该段内容对应，且属 s0 章节。",
+            "parseError": null,
+            "usage": {
+              "prompt_tokens": 1519,
+              "completion_tokens": 86
+            }
+          }
+        ]
+      },
+      {
+        "arm": "live-deepseek-flash",
+        "taskId": "msel-04",
+        "deckId": "msel-04:sf4:21874414/22134353/14178995/13867350",
+        "mode": "same-and-cross-chapter-multi",
+        "initialDone": false,
+        "finalDone": true,
+        "passedProductCriterion": true,
+        "strictSemanticMatch": true,
+        "choseExplainedCandidate": true,
+        "paragraphMatched": true,
+        "nonEmptyGroundedCaption": true,
+        "selectedImageId": "msel-04-target",
+        "selectedAnchorId": "p0-1",
+        "expectedTargetImageId": "msel-04-target",
+        "expectedTargetAnchorId": "p0-1",
+        "caption": "The coarse-graining procedure is general",
+        "hallucinatedCaptionCount": 0,
+        "wrongChapterCount": 0,
+        "droppedOriginalBlocks": 0,
+        "unconfirmedSideEffects": 0,
+        "initialImageGap": 1,
+        "finalImageGap": 0,
+        "initialScore": 3.58,
+        "finalScore": 0,
+        "finalFontSize": 36,
+        "finalTotalCards": 6,
+        "finalFills": [
+          0.799,
+          0.987,
+          0.834,
+          0.909,
+          0.893
+        ],
+        "regularMeasures": 3,
+        "commitTentativeCalls": 1,
+        "proposalOutcomes": [
+          {
+            "round": 1,
+            "outcome": "confirmed",
+            "canConfirm": true,
+            "defaultAllowable": true,
+            "hasHallucination": false,
+            "hasWrongChapter": false,
+            "hasDroppedContent": false,
+            "warnings": [],
+            "summaryLines": [
+              "插图提议：在 p0-1 后插入原文截图 msel-04-target（原文节 s0 → 目标章 h0「Accurate coarse-grained …」(sources=s0)，章节匹配：是）",
+              "图注溯源：「The coarse-graining procedure is general」（40/40字，原文溯源：通过）",
+              "遗漏检查：未删改或省略原文已有内容"
+            ]
+          }
+        ],
+        "failureCategory": null,
+        "steps": [
+          {
+            "round": 1,
+            "patches": [
+              {
+                "op": "insert",
+                "blockId": "p0-1",
+                "block": {
+                  "kind": "image",
+                  "imageId": "msel-04-target",
+                  "text": "The coarse-graining procedure is general"
+                }
+              }
+            ],
+            "reason": "选择 s0 章节中带明确图说的 msel-04-target，其 alt 与 p0-1 段落内容直接对应，图注摘自该段原文短语。",
+            "parseError": null,
+            "usage": {
+              "prompt_tokens": 1528,
+              "completion_tokens": 85
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

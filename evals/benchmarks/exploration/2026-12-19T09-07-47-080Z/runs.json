@@ -1,0 +1,5973 @@
+{
+  "started": "2026-12-19T09:07:47.080Z",
+  "live": true,
+  "models": [
+    "deepseek-chat"
+  ],
+  "arms": [
+    "generated-explore",
+    "explore"
+  ],
+  "thinking": "configured",
+  "cases": [
+    "decimal-tail",
+    "station-pages",
+    "overflow-window",
+    "clean-cache"
+  ],
+  "concurrency": 3,
+  "maxCalls": 88,
+  "calls": [
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "draft",
+      "hash": "6d2b885f90128e765e40b78d749f9a11db811e845b78073adef805643a124364",
+      "provider": "deepseek-flash",
+      "prompt": 6737,
+      "completion": 2037,
+      "cached": 6528,
+      "finish": "stop",
+      "ms": 6569
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "draft",
+      "hash": "7e30e54b90616e43f46ec3f4188e94f2016b7c03db09752cbd10176cab476c41",
+      "provider": "deepseek-flash",
+      "prompt": 6789,
+      "completion": 1926,
+      "cached": 3840,
+      "finish": "stop",
+      "ms": 6070
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "draft",
+      "hash": "61652f6a3f8140d7ae4d4719078c6a9c51c75b2eec30bd964a868c7aa4190b64",
+      "provider": "deepseek-flash",
+      "prompt": 6664,
+      "completion": 2198,
+      "cached": 3840,
+      "finish": "stop",
+      "ms": 6646
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "612a8610653092e99074acf98b5e43d1292f40a107b32f5d848677d2210056f9",
+      "provider": "deepseek-flash",
+      "prompt": 5676,
+      "completion": 77,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 535
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "48065c36b7fd48d3a5f8bf83a06661c765b25f586dc618314d0bd8ff36fa9754",
+      "provider": "deepseek-flash",
+      "prompt": 5572,
+      "completion": 43,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 657
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "b61c8affc93dc4e5ca84af663f5fc93eb3189f36d61928a0fd0133ebe6ad505d",
+      "provider": "deepseek-flash",
+      "prompt": 5801,
+      "completion": 43,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 385
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "fdf4a3952cc6cce85ae2ed9eb64091a96449d0618d1b029c6e00bd54b000be17",
+      "provider": "deepseek-flash",
+      "prompt": 6101,
+      "completion": 69,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 970
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "a01fb6f74abc8d7b499b010fb8159d45e8cfb850cdd44e6e429ad98089fa89e5",
+      "provider": "deepseek-flash",
+      "prompt": 6663,
+      "completion": 69,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 426
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "ccff881ce589d387b5432a041b5871f6396f02869023a65a7249be8b6a24df6c",
+      "provider": "deepseek-flash",
+      "prompt": 6387,
+      "completion": 69,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 855
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "41b0b54e3e93cc336317b2eea7e5e40abab6fa3a90d5711945216efb5a8b27d8",
+      "provider": "deepseek-flash",
+      "prompt": 7553,
+      "completion": 70,
+      "cached": 5376,
+      "finish": "tool_calls",
+      "ms": 471
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "28206a03f13b975e47ad0f8815bfe12be0022a864ee8a25f9a03f06c32461a9d",
+      "provider": "deepseek-flash",
+      "prompt": 6623,
+      "completion": 70,
+      "cached": 4992,
+      "finish": "tool_calls",
+      "ms": 418
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "a6cd11b4f2b362ad5d415592f40bb49c93f05bd437ac17f34e3673345b11f409",
+      "provider": "deepseek-flash",
+      "prompt": 7589,
+      "completion": 71,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 568
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "9a4f6fb27f1987526d0913343f13856e97da133d6bedfc44d8b7a465a243525e",
+      "provider": "deepseek-flash",
+      "prompt": 7227,
+      "completion": 70,
+      "cached": 5376,
+      "finish": "tool_calls",
+      "ms": 998
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "751aea28ef012cc44c764c0192369a463432e0fdc026ad84c18ff430d702566d",
+      "provider": "deepseek-flash",
+      "prompt": 9628,
+      "completion": 71,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 547
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "fe13bd584fe55b8888ac962800905dbb3ba3c70d386c5e395abac2e869d508ca",
+      "provider": "deepseek-flash",
+      "prompt": 8239,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 453
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "98e1d5d8e4382d2bca94fa515660ff8ace89a7287e850a2ce30e6e978197484c",
+      "provider": "deepseek-flash",
+      "prompt": 10173,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 630
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "fb1363262ccf60a42d4cc0ee9d40d8c516ad0c5aa84c4af60f7f0591a375acea",
+      "provider": "deepseek-flash",
+      "prompt": 8473,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 726
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "afdc22170f40b6be8a50806edb406216fada85bf37e1aea30046d2b245750d52",
+      "provider": "deepseek-flash",
+      "prompt": 7070,
+      "completion": 71,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 450
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "bdeba4be20f57ca4b3bfc9907c0d62c89f872fb9259e6cecb83115cbb0c00765",
+      "provider": "deepseek-flash",
+      "prompt": 10530,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 477
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "fc065d3ca82a2c3061e3154bca153ea0e07eefe0c01efaa899586dc06101e00d",
+      "provider": "deepseek-flash",
+      "prompt": 7871,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 538
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "f052ca865477eb0f923246cb079cf475d86d1cd8c3fd9daf3779664e840c81b9",
+      "provider": "deepseek-flash",
+      "prompt": 8639,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 536
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "c9d1c95b346f1a73acf477b6fa6854da1d4fe2264be80189ff26d5509ffe823d",
+      "provider": "deepseek-flash",
+      "prompt": 10698,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 427
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "824cc42291dd13efea11db79a9f3aaecf11f5bbae82e7bc38e18f3280fbb7636",
+      "provider": "deepseek-flash",
+      "prompt": 8374,
+      "completion": 23,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 646
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "6338416df1f9fef568e08d685ea327303697942f31b0ff4e0940d7fae5c917ad",
+      "provider": "deepseek-flash",
+      "prompt": 10268,
+      "completion": 306,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1651
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "741d0dc9c1cc6f3bcd53c88df7e633f7b4bb5b2e837bbf509bc0327061acdb7a",
+      "provider": "deepseek-flash",
+      "prompt": 8618,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 912
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "da8e1f0d04b409de9bcd495c7be7073136b69301893f171f052d5ed804b60156",
+      "provider": "deepseek-flash",
+      "prompt": 8284,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 763
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "draft",
+      "hash": "cd0047f6d428514de25bdaf44701b31c370a5eacffdecffc3caceaa0b3a54eb2",
+      "provider": "deepseek-flash",
+      "prompt": 6611,
+      "completion": 1513,
+      "cached": 3840,
+      "finish": "stop",
+      "ms": 5576
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "1252ea0795552e7804ff3dfe7b70a452a610b00c5ad24c5156c7b390ae6dbc54",
+      "provider": "deepseek-flash",
+      "prompt": 5348,
+      "completion": 36,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 371
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "6380d4715851329efb555af9c9561b39079109f328d672bab6584c4c65abd897",
+      "provider": "deepseek-flash",
+      "prompt": 9597,
+      "completion": 219,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1238
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "e0da857e8efb18b6de957fa68cc05d917f7a5c9e241f76618f150a29fa67c74e",
+      "provider": "deepseek-flash",
+      "prompt": 5798,
+      "completion": 99,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 665
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "47ddff7a523e4167bf5c50a911ae1ce7da6d2612048f837020dc6dbd357c3e72",
+      "provider": "deepseek-flash",
+      "prompt": 6893,
+      "completion": 40,
+      "cached": 4992,
+      "finish": "tool_calls",
+      "ms": 398
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "6a9557ff454add73c4f9f46d67851a898c6fdcbe2e377fd567c71863907dcfb2",
+      "provider": "deepseek-flash",
+      "prompt": 6941,
+      "completion": 23,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 307
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "e4fc0dfea2d7724bfb45381416486c0f0032c581d29ae3759d47853fc1be412c",
+      "provider": "deepseek-flash",
+      "prompt": 5338,
+      "completion": 36,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 423
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "bf6a0f329716febd43c3e33fb6bb458422980997cff1a7f41cd600ded97c26d1",
+      "provider": "deepseek-flash",
+      "prompt": 7257,
+      "completion": 194,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 965
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "892a43bd5445da10183c50c8f46db84bdadf3b5958a1af338ba20f8095e3ad96",
+      "provider": "deepseek-flash",
+      "prompt": 5782,
+      "completion": 69,
+      "cached": 5632,
+      "finish": "tool_calls",
+      "ms": 466
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "4ee4e18edb9852cb03f296c5d5a1ae79c8b7d78a6fac4c3a80401c7ba72292ed",
+      "provider": "deepseek-flash",
+      "prompt": 8934,
+      "completion": 70,
+      "cached": 8704,
+      "finish": "tool_calls",
+      "ms": 481
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "e8a8198ee501bca9c9f68e7462c33300776078ecceb1f6110e98513364f394c9",
+      "provider": "deepseek-flash",
+      "prompt": 6794,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 411
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "2c2cca3982200d9814cf43fd738a644f16ce6b4c68a92e3abdadcf49797cef51",
+      "provider": "deepseek-flash",
+      "prompt": 9230,
+      "completion": 56,
+      "cached": 7808,
+      "finish": "tool_calls",
+      "ms": 368
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "label": "explore",
+      "hash": "b8c763eecf95bcd0fa0bcb977578f28edfd93dd2feb7f40d79a935b4b5f2d359",
+      "provider": "deepseek-flash",
+      "prompt": 7134,
+      "completion": 224,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1220
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "76fdcfb3130955af60ba4ae1622b528ea57f9830b49789cae914cbe7830431bb",
+      "provider": "deepseek-flash",
+      "prompt": 9969,
+      "completion": 179,
+      "cached": 7808,
+      "finish": "tool_calls",
+      "ms": 847
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "140c3dce064253cc7ac99d8ced02076df6d7a53963a990d8f1bfdb6e5f8eff2a",
+      "provider": "deepseek-flash",
+      "prompt": 9798,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 520
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "9a8c6130dbfec0ef72cc81d8186c180cefc361344c096975d59704ccd273faa5",
+      "provider": "deepseek-flash",
+      "prompt": 5482,
+      "completion": 43,
+      "cached": 5248,
+      "finish": "tool_calls",
+      "ms": 453
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "15ba9b4914172adc3d9e4539c7ad7b383c3203d06a583cb3977039cf582fa7d8",
+      "provider": "deepseek-flash",
+      "prompt": 10129,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 582
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "61dd1ddbb37e913d4a94f81e98dfff0cb5c5186d56fc0b6c00a1f4bc0777e47f",
+      "provider": "deepseek-flash",
+      "prompt": 5951,
+      "completion": 69,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 649
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "9b445de8d2dc058d158551a3abfc15c1b2073ea608b7f248a66035b87a3792bb",
+      "provider": "deepseek-flash",
+      "prompt": 5607,
+      "completion": 48,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 495
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "f6fccfea2cd5edcf9d78802eeedc0da88aae12194a26ba5f8a46dfe7fe3573d2",
+      "provider": "deepseek-flash",
+      "prompt": 10285,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 554
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "6e5bfe14632946b9d44e7be8c307312742014c9bdf4ee2c65db2f0e0a56993b9",
+      "provider": "deepseek-flash",
+      "prompt": 6841,
+      "completion": 70,
+      "cached": 4992,
+      "finish": "tool_calls",
+      "ms": 418
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "5132de10f05aff805f840af54ad8ecae2e8bbaef92247f1c7f62af6e2bf3ea13",
+      "provider": "deepseek-flash",
+      "prompt": 6231,
+      "completion": 69,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 465
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "91e42725080c028d9548459ff30a2d9d3c6c56c03dddc3d8c61d4c9d80a3f08e",
+      "provider": "deepseek-flash",
+      "prompt": 10291,
+      "completion": 40,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 783
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "a37cd8b49a420c84ac3d5077ee9a893e45b0af590a685c769ff5d4de2dbe9331",
+      "provider": "deepseek-flash",
+      "prompt": 7316,
+      "completion": 40,
+      "cached": 7040,
+      "finish": "tool_calls",
+      "ms": 523
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "62cc0e511a992c9ddf281fdc76a037be1c217195a54d152ca8dd643146560462",
+      "provider": "deepseek-flash",
+      "prompt": 6759,
+      "completion": 70,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 444
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "670dffddc76d8b46c8430431aaa87916e391e38552dd8f35049bed735ee7496c",
+      "provider": "deepseek-flash",
+      "prompt": 7650,
+      "completion": 717,
+      "cached": 7296,
+      "finish": "tool_calls",
+      "ms": 2441
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "2721b72bb57158ee0088a6fc6babd150009f90e63c5fd511d5bef1334bf593ff",
+      "provider": "deepseek-flash",
+      "prompt": 6913,
+      "completion": 71,
+      "cached": 4480,
+      "finish": "tool_calls",
+      "ms": 713
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "be8195015908a8fab5ace4c0cbe5b55de5d72efc3e4b87d99feecd63687b6104",
+      "provider": "deepseek-flash",
+      "prompt": 5345,
+      "completion": 22,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 702
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "592823f399a606e32d58a105f991c15912cdd912486dd3a025ca1969f384d4fa",
+      "provider": "deepseek-flash",
+      "prompt": 7620,
+      "completion": 387,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1502
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "4fa27db600fc3a7d097389b7ff6b6bf42e96b75ff77063965ea06900b0c5704e",
+      "provider": "deepseek-flash",
+      "prompt": 5458,
+      "completion": 69,
+      "cached": 5248,
+      "finish": "tool_calls",
+      "ms": 608
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "a9f272f3b9387f751128811ddd5b8f81f0622fd26bf0b8a9948509dc4b4b9922",
+      "provider": "deepseek-flash",
+      "prompt": 5986,
+      "completion": 39,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 486
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "e4bf7da9cd3716794b0b931f72a076f2a5368170a2dc6331979838a55ccba95a",
+      "provider": "deepseek-flash",
+      "prompt": 6268,
+      "completion": 23,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 408
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "ef629a8a595b141b58e0a0625a1035d989fac47054cf89e275b2f87f0ab814a5",
+      "provider": "deepseek-flash",
+      "prompt": 6966,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 658
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "3c8210d645e49dc371b8a30035b75a9f15b1ca14bcd6e17aafe2b7f62b6bd2d4",
+      "provider": "deepseek-flash",
+      "prompt": 7687,
+      "completion": 40,
+      "cached": 6272,
+      "finish": "tool_calls",
+      "ms": 451
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "b8ae8d6120571f24dc504592f3e1b408ea15f0aa51f30a8aa57c735be4d1d471",
+      "provider": "deepseek-flash",
+      "prompt": 6574,
+      "completion": 40,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 466
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "e7d2a302053b89e572ef6e1b9fe4925593a1673cd9096f57586766a07f209e9a",
+      "provider": "deepseek-flash",
+      "prompt": 8191,
+      "completion": 696,
+      "cached": 6144,
+      "finish": "tool_calls",
+      "ms": 1866
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "87b57a9003c95c873bde7ef44402dd8d42564c88e4117c11ad22c6bf53742a29",
+      "provider": "deepseek-flash",
+      "prompt": 6914,
+      "completion": 252,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1498
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "0001979cf65307747dd6e2c99b8edb76c8cf695781d37d0a5cbe4f147ab6725f",
+      "provider": "deepseek-flash",
+      "prompt": 7555,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 375
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "a65d2694505dac284348cfc3d248c1ad3f4caf00df090bb46f61cd8c9b195fee",
+      "provider": "deepseek-flash",
+      "prompt": 7885,
+      "completion": 295,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1000
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "61b6c3e7c5ff577ef51026cbda567b9eb00b81aae56be2d20998d841480d73e0",
+      "provider": "deepseek-flash",
+      "prompt": 6889,
+      "completion": 374,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 1267
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "c3c13e3675474ece5b8cdfa52e9fb3bfe9ea4fbc1117c35ea63d7bae4fb1cca2",
+      "provider": "deepseek-flash",
+      "prompt": 7688,
+      "completion": 429,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 1346
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "label": "generated-explore",
+      "hash": "a6cfc0fe18e8fd3d360a4016377def11ad41e58dba884088fa3a9ce0d82e7283",
+      "provider": "deepseek-flash",
+      "prompt": 7097,
+      "completion": 71,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 722
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "c842fe37f957117d25253c6586b9adb580d56d7fe3b75d65932a1f2df1dc0f2b",
+      "provider": "deepseek-flash",
+      "prompt": 8078,
+      "completion": 40,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 847
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "9b95e0a39c2e17e0bc6e82c51ad3e990e8f7d9e202b161a59df52eb6a2fbe44d",
+      "provider": "deepseek-flash",
+      "prompt": 7741,
+      "completion": 40,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 662
+    }
+  ],
+  "drafts": [
+    {
+      "model": "deepseek-chat",
+      "id": "station-pages",
+      "draft": {
+        "contentType": "tutorial",
+        "targetCards": 7,
+        "rationale": "原文是排查一条记录为什么没进预期看板的实操流程，属于教程类；三节核心内容各占一页，加上五列配置拆解和实测定位，6 张刚好把每一步讲透。",
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向\n先看这五列",
+            "section": "配置结构",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后上传沿线观测值，站点挨得近，数据却可能分给不同队列。要解释一条记录为什么没出现在预期看板里，第一步是拿到原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "站号是唯一匹配键 🔑",
+                "text": "第一列必须精确匹配，不能只看站号前缀，否则会落到相邻站点那一行。"
+              },
+              {
+                "title": "分区只用来筛巡检范围",
+                "text": "第二列记录分区，它不决定数据去向，排查时别把它当成队列依据。"
+              },
+              {
+                "title": "第三列才是目标队列",
+                "text": "这一列写着队列名称，队列名带短横线和数字，复制时要保留完整拼写。"
+              },
+              {
+                "title": "第四列指定编码格式",
+                "text": "它说明消息用什么格式编码，接收端核对原始消息时要用到这一列。"
+              },
+              {
+                "title": "最后一列是发送间隔",
+                "text": "单位是秒，不要把它和队列名字里的数字混在一起读。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "排查时最好把整行配置抄下来，只记住分区的话，回头很容易把相邻两条记录拼到一起。",
+            "label": "排查前先做这一步 📌",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "TR-317 是补录的\n要单独定位",
+            "section": "定位示例",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "这次排查的是站点 TR-317，它是在已有站点整批导入之后单独补录的，记录排在这份配置的末尾。",
+            "id": "b5"
+          },
+          {
+            "kind": "code",
+            "lang": "csv",
+            "code": "station,sector,queue,codec,flush_seconds\nTR-100,quarry,amber-01,compact-csv,15\nTR-101,cedar,cobalt-12,json-lines,30\nTR-102,ridge,pine-23,json-lines,60\nTR-103,harbor,wheat-02,compact-csv,15\nTR-104,quarry,slate-13,json-lines,30\nTR-105,cedar,amber-24,json-lines,60\nTR-106,ridge,cobalt-03,compact-csv,15\nTR-107,harbor,pine-14,json-lines,30\nTR-108,quarry,wheat-25,json-lines,60\nTR-109,cedar,slate-04,compa…",
+            "id": "b6"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先定位补录站号",
+                "text": "在路由表末尾找到 TR-317 那一行，确认它确实是单独补录进去的。"
+              },
+              {
+                "title": "检查整行是否匹配",
+                "text": "比对第一列时确认没有只匹配站号前缀，避免落到邻站的行上。"
+              },
+              {
+                "title": "单独复制队列名称",
+                "text": "从同一行取出第三列，保留短横线和数字后缀，再提交给队列查看器。"
+              },
+              {
+                "title": "间隔从最后一列读",
+                "text": "发送间隔要读最后一列，不能把队列名字里的数字当成秒数。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "不要从相邻站点推断目标队列，补录的记录在末尾，邻站那行的队列跟它没有关系。",
+            "label": "别偷懒 ⚠️",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "h2",
+            "text": "查到路由还不够\n要两头对记录",
+            "section": "送达确认",
+            "id": "b9",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里，要确认它是否真的送达，还得比对发送端和接收端两头的记录。",
+            "id": "ba"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "发送端",
+                "title": "查站号和时间批次",
+                "text": "在发送端按站号、采集时间和批次号找到这条记录，记下它的时间戳。"
+              },
+              {
+                "label": "接收端",
+                "title": "按相同条件筛选",
+                "text": "接收端用同样的站号、采集时间和批次号筛选，再核对原始消息的编码格式。"
+              },
+              {
+                "label": "看板",
+                "title": "最后才怀疑过滤条件",
+                "text": "如果发送端已完成且队列已经接收，问题就可能出在看板的过滤条件上。"
+              }
+            ],
+            "id": "bb"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "发送端查记录",
+                "text": "用站号、采集时间和批次号找到这条消息。"
+              },
+              {
+                "title": "等待一个周期",
+                "text": "如果还有待发批次，先按配置中的间隔等一个周期。"
+              },
+              {
+                "title": "接收端核对",
+                "text": "按相同条件筛选，核对原始消息的编码格式。"
+              },
+              {
+                "title": "统一时区算延迟",
+                "text": "把两份时间戳换成同一个时区再判断延迟。"
+              },
+              {
+                "title": "确认是否入队",
+                "text": "区分入队成功和看板可见这两种情况。"
+              }
+            ],
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "保留一条原始消息作为对照，**别因为看板没显示就去改仍然有效的路由配置**。",
+            "label": "收尾提醒 ✅",
+            "tone": "dark",
+            "id": "bd"
+          }
+        ],
+        "overlays": [
+          {
+            "id": "ovqw8mx7",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "🔍",
+            "x": 88,
+            "y": 10,
+            "size": 10,
+            "rotate": 0
+          },
+          {
+            "id": "ovsw3ifh",
+            "anchor": "cover",
+            "kind": "icon",
+            "icon": "arrow",
+            "x": 8,
+            "y": 78,
+            "size": 8,
+            "rotate": -10
+          },
+          {
+            "id": "ovfhm8i9",
+            "anchor": "b0",
+            "kind": "emoji",
+            "emoji": "📌",
+            "x": 90,
+            "y": 12,
+            "size": 9,
+            "rotate": 0
+          },
+          {
+            "id": "ov632ixd",
+            "anchor": "b4",
+            "kind": "icon",
+            "icon": "dot",
+            "x": 6,
+            "y": 86,
+            "size": 7,
+            "rotate": 0
+          },
+          {
+            "id": "ovouqdnc",
+            "anchor": "b9",
+            "kind": "emoji",
+            "emoji": "⏱️",
+            "x": 88,
+            "y": 14,
+            "size": 9,
+            "rotate": 0
+          }
+        ],
+        "cover": {
+          "title": "站点数据\n送到了哪条\n队列",
+          "variant": "poster",
+          "kicker": "看板上找不到那条数据，先别急着改配置。",
+          "chips": [],
+          "points": [
+            "五列配置含义",
+            "TR-317 怎么查",
+            "整行抄下来",
+            "别从邻站推断",
+            "统一时区算延迟",
+            "区分入队和可见"
+          ],
+          "flow": {
+            "from": {
+              "title": "原始站号",
+              "lines": [
+                "精确匹配第一列",
+                "拿到整行配置"
+              ]
+            },
+            "to": {
+              "title": "目标队列",
+              "lines": [
+                "第三列取队列名",
+                "再比对收发记录"
+              ]
+            }
+          }
+        },
+        "themeId": "swiss",
+        "accentId": "lime",
+        "topic": "站点数据路由排查",
+        "series": "从站号查到队列，再确认消息是否送达",
+        "metrics": {
+          "latencyMs": 6075,
+          "usage": {
+            "promptTokens": 6789,
+            "completionTokens": 1926
+          },
+          "model": "deepseek-flash",
+          "gapRetries": 0,
+          "flywheel": {
+            "mode": "none",
+            "matchedSamples": 0,
+            "injectedChars": 0
+          }
+        }
+      },
+      "hash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638"
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "decimal-tail",
+      "draft": {
+        "contentType": "tutorial",
+        "targetCards": 8,
+        "rationale": "原文是带代码的对账函数实操教程，三节核心内容分别讲判重、夜间重印规则和核对方法，按 tutorial 定 8 张，覆盖全部核心节和代码。",
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "先看任务\n有没有结过账",
+            "section": "判重规则",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "打印机卡纸后，值班员会从本地日志重新导出一份任务清单，第一次导出的几行可能又出现在第二份里。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "以任务编号判重",
+                "text": "每个批次共享一份已处理编号集合，同一批次里的任务都查它。"
+              },
+              {
+                "title": "重复任务返回零",
+                "text": "只要本次任务的编号已经出现过，函数就立即返回零，不再读取页数和单价。"
+              },
+              {
+                "title": "首次遇到先检查",
+                "text": "第一次遇到的任务必须通过所有检查，才会把编号写入集合。"
+              },
+              {
+                "title": "失败记录可修正",
+                "text": "检查没通过就不写编号，方便修正坏数据后再结算。"
+              },
+              {
+                "title": "重启要另行恢复",
+                "text": "已处理记录在重启后要另行恢复，不能只靠内存里的集合。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "演示程序把两份清单放进同一个批次处理，这样重复的任务才会被同一个集合挡住。",
+            "label": "先记住这一句 👀",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "夜间重印\n有单独规则",
+            "section": "夜间重印",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "判重解决的是重复结算，接下来看积分到底怎么算，对账函数的最后一个有效事件分支就是夜间重印。",
+            "id": "b5"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "普通拒印",
+                "title": "按整单金额补偿",
+                "text": "先用十进制数读入每页积分，再乘实际页数，最后把合计四舍五入到整数。"
+              },
+              {
+                "label": "夜间重印",
+                "title": "免单后单独补偿",
+                "text": "重印本身已经免单，系统还会按一条单独的规则补偿，不能套用普通订单的乘法来估计。"
+              },
+              {
+                "label": "正常打印",
+                "title": "不补积分",
+                "text": "打印成功没有补偿，只有拒印和夜间重印这两类事件会走到补偿分支。"
+              }
+            ],
+            "id": "b6"
+          },
+          {
+            "kind": "stats",
+            "entries": [
+              {
+                "label": "两页拒印应补积分",
+                "value": "5",
+                "text": "单价 2.5 积分、共打印两页，整单取整后合计就是 5 积分。"
+              },
+              {
+                "label": "逐页取整的错误结果",
+                "value": "6",
+                "text": "如果逐页取整，每页 2.5 都进位成 3，结果会被错误地算成 6 积分。"
+              },
+              {
+                "label": "重复任务返回值",
+                "value": "0",
+                "text": "编号已经出现过时函数直接返回零，不进入任何补偿分支。"
+              }
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "单价要用十进制字符串传入，页数必须是正整数，未识别的事件应该报错，不能悄悄返回零。",
+            "label": "边界条件 ⚠️",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "code",
+            "lang": "python",
+            "code": "from decimal import Decimal, ROUND_HALF_UP\n\ndef credit(row, seen):\n    \"\"\"演示用的打印任务对账器，返回应补的积分。\"\"\"\n    if row[\"job_id\"] in seen:\n        return 0\n    pages = row[\"pages\"]\n    if type(pages) is not int or pages < 1:\n        raise ValueError(\"pages must be a positive integer\")\n    rate = Decimal(row[\"unit_points\"])\n    if not rate.is_finite() or rate < 0:\n        raise ValueError(\"bad unit rate\")",
+            "id": "b9"
+          },
+          {
+            "kind": "h2",
+            "text": "用两份清单\n做一次核对",
+            "section": "核对方法",
+            "id": "ba",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "规则和代码都看完了，最后用三笔任务把整个流程核对一遍，确认判重和报错都按预期工作。",
+            "id": "bb"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "准备三笔任务",
+                "text": "第一笔打印成功，第二笔被拒印，第三笔是夜间重印，先分别记录返回值。"
+              },
+              {
+                "title": "同批次重放",
+                "text": "把这三行在同一个批次里重放，第二遍的三个返回值都应为零。"
+              },
+              {
+                "title": "查非零值来源",
+                "text": "若还有非零值，先查清单合并时有没有重新创建集合。"
+              },
+              {
+                "title": "构造拼错事件",
+                "text": "接着构造一笔事件名拼错的任务，首次提交应该报错。"
+              },
+              {
+                "title": "修正后沿用编号",
+                "text": "改好名字后沿用同一编号再次提交，函数应该正常进入对应分支。"
+              }
+            ],
+            "marker": "number",
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "错误事件不能占用编号，修正时沿用原编号能正常结算，**报错和合法的零补偿要分得清**。",
+            "label": "核对通过的标准 ✅",
+            "tone": "dark",
+            "id": "bd"
+          }
+        ],
+        "overlays": [
+          {
+            "id": "ovg8hd4w",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "🧾",
+            "x": 86,
+            "y": 8,
+            "size": 12,
+            "rotate": -8
+          },
+          {
+            "id": "ovlsuehy",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "💡",
+            "x": 10,
+            "y": 78,
+            "size": 10,
+            "rotate": 6
+          },
+          {
+            "id": "ovenlxpz",
+            "anchor": "b0",
+            "kind": "icon",
+            "icon": "check",
+            "x": 90,
+            "y": 12,
+            "size": 8,
+            "rotate": 0
+          },
+          {
+            "id": "oveh5has",
+            "anchor": "b4",
+            "kind": "emoji",
+            "emoji": "🌙",
+            "x": 88,
+            "y": 10,
+            "size": 10,
+            "rotate": 0
+          },
+          {
+            "id": "ovwtajid",
+            "anchor": "ba",
+            "kind": "icon",
+            "icon": "bolt",
+            "x": 90,
+            "y": 12,
+            "size": 8,
+            "rotate": 10
+          }
+        ],
+        "cover": {
+          "title": "重印任务\n积分怎么补\n三节讲清楚",
+          "variant": "poster",
+          "kicker": "打印机一卡纸，重印任务就来了，积分到底补多少？",
+          "lead": "重印任务积分怎么补，先判编号有没有结过账，再看夜间重印的单独规则。",
+          "chips": [],
+          "points": [
+            "编号判重返回零",
+            "夜间重印单独算",
+            "普通拒印整单取整",
+            "错误记录不占编号"
+          ],
+          "flow": {
+            "from": {
+              "title": "两份清单",
+              "lines": [
+                "本地日志导出",
+                "同一笔可能重复"
+              ]
+            },
+            "to": {
+              "title": "对账函数",
+              "lines": [
+                "先判编号重复",
+                "再按规则补积分"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "一个按任务编号判重的打印任务对账函数"
+            },
+            {
+              "label": "怎么做到",
+              "text": "同一批次共享已处理编号集合，重复任务直接返回零"
+            },
+            {
+              "label": "有什么用",
+              "text": "避免同一笔拒印被补偿两次，坏数据还能修正重试"
+            }
+          ],
+          "stats": [
+            {
+              "value": "0",
+              "label": "重复任务返回值"
+            },
+            {
+              "value": "5",
+              "label": "两页拒印应补积分"
+            },
+            {
+              "value": "6",
+              "label": "逐页取整的错误结果"
+            }
+          ],
+          "note": "从判重规则到夜间重印，再到两份清单核对"
+        },
+        "themeId": "neon",
+        "accentId": "cyan",
+        "topic": "重印任务补积分 · 对账函数",
+        "series": "打印任务对账函数怎么补积分",
+        "metrics": {
+          "latencyMs": 6573,
+          "usage": {
+            "promptTokens": 6737,
+            "completionTokens": 2037
+          },
+          "model": "deepseek-flash",
+          "gapRetries": 0,
+          "flywheel": {
+            "mode": "none",
+            "matchedSamples": 0,
+            "injectedChars": 0
+          }
+        }
+      },
+      "hash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b"
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "overflow-window",
+      "draft": {
+        "contentType": "tutorial",
+        "targetCards": 7,
+        "rationale": "原文是带代码和边界验算的实操教程，按 tutorial 定 7 张：封面、去重、窗口边界、代码、边界验算、去重验算、分组验算，三节核心全部覆盖。",
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报\n先按探头去重",
+            "section": "去重",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "网络抖动会让同一条事件再发一次，批处理在统计之前先做去重。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "建一份空集合",
+                "text": "每次读入新批次时先建立一份空集合，用来记录已经见过的记录。"
+              },
+              {
+                "title": "清空白和空行",
+                "text": "先清除输入两侧的空白，空行直接跳过，不参与后面的统计。"
+              },
+              {
+                "title": "拒绝负数时间戳",
+                "text": "时间戳是负数的记录直接拒绝，不进入窗口计算。"
+              },
+              {
+                "title": "联合去重",
+                "text": "用探头编号和事件编号联合去重，相同探头重复上传同一编号只保留第一次。"
+              },
+              {
+                "title": "只在当前批次内去重",
+                "text": "去重范围只限当前批次，不会跨批次保留集合。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "事件编号只在单个传感器内部唯一，两个不同探头发出同样编号的事件应该保留两条。先后顺序以文件顺序为准，不看时间戳。",
+            "label": "容易忽略的细节",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗\n边界归后一个",
+            "section": "窗口边界",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "去重之后，每个传感器按 90 秒窗口计数，满 4 次才告警。",
+            "id": "b5"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "窗口长度",
+                "title": "每个窗口 90 秒",
+                "text": "窗口从批次的零秒开始对齐，相邻窗口共享一条分界线。"
+              },
+              {
+                "label": "告警门槛",
+                "title": "窗口内至少 4 次",
+                "text": "同一传感器在一个窗口内命中达到 4 次就发出一条告警。"
+              },
+              {
+                "label": "边界归属",
+                "title": "分界线只归后窗",
+                "text": "落在分界线上的事件只属于后一个窗口，前一个窗口不再计入。"
+              }
+            ],
+            "id": "b6"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "取整数秒",
+                "text": "从记录里取出事件的整数秒数。"
+              },
+              {
+                "title": "除以窗口长度",
+                "text": "用秒数除以 90 并向下取整。"
+              },
+              {
+                "title": "得到窗口序号",
+                "text": "取整的结果就是当前窗口序号。"
+              },
+              {
+                "title": "乘回窗口长度",
+                "text": "序号乘 90 恢复当前窗口起点。"
+              },
+              {
+                "title": "按探头分组计数",
+                "text": "分组键里还要放探头编号，否则不同探头会被合并。"
+              }
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "程序可以直接\n核对这两项参数",
+            "section": "程序参数",
+            "id": "b8",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "下面这段程序把窗口长度和告警门槛写成了常量，可以直接核对。",
+            "id": "b9"
+          },
+          {
+            "kind": "code",
+            "lang": "python",
+            "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event id\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"negative timestamp\")\n    return Hit(sensor, second, identity)\n\n\ndef window_start(second):\n    return (second // SPAN_SECONDS) * SPAN_SECONDS\n\n\ndef count_hits(records):\n    seen = set()\n    counts = defaultdict(int)\n    for hit in records:\n        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n        seen.add(key)\n        counts[(hit.sensor, window_start(hit.second))] += 1\n    return counts",
+            "id": "ba"
+          },
+          {
+            "kind": "callout",
+            "text": "SPAN_SECONDS 决定窗口长度，MIN_HITS 决定告警门槛，分组键里同时放探头编号和窗口起点。",
+            "label": "核对什么",
+            "tone": "accent",
+            "id": "bb"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件\n来验算一次",
+            "section": "边界验算",
+            "id": "bc",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。",
+            "id": "bd"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "四条不同事件",
+                "text": "四次命中落在同一个窗口，程序发出一条告警。"
+              },
+              {
+                "title": "最后一条改到 90 秒",
+                "text": "第一窗只剩三次，第二窗只有一次，两个窗口都不告警。"
+              },
+              {
+                "title": "恢复到 89 秒",
+                "text": "最后一条回到第一窗，四次命中重新凑齐。"
+              },
+              {
+                "title": "追加一行完全相同的记录",
+                "text": "去重后第一窗仍是四次，不能把它统计成五次。"
+              },
+              {
+                "title": "换一个探头上报",
+                "text": "原探头的次数保持不变，两个探头各自计数。"
+              }
+            ],
+            "marker": "number",
+            "id": "be"
+          },
+          {
+            "kind": "callout",
+            "text": "第 89 秒仍在本窗，第 90 秒归入新窗，重复行不增加次数，不同探头单独计数。",
+            "label": "验算结论",
+            "tone": "dark",
+            "id": "bf"
+          }
+        ],
+        "overlays": [
+          {
+            "id": "ovidv7a2",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "⏱️",
+            "x": 86,
+            "y": 8,
+            "size": 11,
+            "rotate": -8
+          },
+          {
+            "id": "ovv8fejt",
+            "anchor": "b0",
+            "kind": "emoji",
+            "emoji": "🔁",
+            "x": 90,
+            "y": 12,
+            "size": 9,
+            "rotate": 6
+          },
+          {
+            "id": "ov3pyigs",
+            "anchor": "b4",
+            "kind": "icon",
+            "icon": "bolt",
+            "x": 88,
+            "y": 10,
+            "size": 9,
+            "rotate": 0
+          },
+          {
+            "id": "ovqkmv19",
+            "anchor": "bc",
+            "kind": "emoji",
+            "emoji": "✅",
+            "x": 89,
+            "y": 9,
+            "size": 9,
+            "rotate": 0
+          }
+        ],
+        "cover": {
+          "title": "传感器告警\n到底怎么算\n先看这三关",
+          "variant": "poster",
+          "kicker": "温室传感器总误报，我写了个批处理来算告警。",
+          "lead": "网络一抖，同一条事件可能被上报两次。这篇讲清楚去重、窗口边界和验算方法。",
+          "chips": [],
+          "points": [
+            "先按探头去重",
+            "90 秒一个窗口",
+            "分界线归后窗",
+            "满 4 次才告警",
+            "重复行不加次数",
+            "不同探头分开算"
+          ],
+          "flow": {
+            "from": {
+              "title": "原始上报",
+              "lines": [
+                "同一事件重复",
+                "探头编号混在一起"
+              ]
+            },
+            "to": {
+              "title": "告警结果",
+              "lines": [
+                "90 秒窗口",
+                "命中 4 次才发"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "按探头和时间窗统计命中次数的告警程序。"
+            },
+            {
+              "label": "怎么做到",
+              "text": "先联合去重，再按窗口序号和探头分组计数。"
+            },
+            {
+              "label": "有什么用",
+              "text": "避免重复上报把安静的传感器误判成告警。"
+            }
+          ],
+          "stats": [
+            {
+              "value": "90 秒",
+              "label": "每个窗口的长度"
+            },
+            {
+              "value": "4 次",
+              "label": "窗口内告警门槛"
+            },
+            {
+              "value": "2 秒",
+              "label": "验算里的首条时间"
+            }
+          ],
+          "note": "从重复上报怎么处理，到窗口边界和验算"
+        },
+        "themeId": "swiss",
+        "accentId": "lime",
+        "topic": "传感器告警 · 去重与时间窗",
+        "series": "传感器告警统计从去重到时间窗的完整做法",
+        "metrics": {
+          "latencyMs": 6650,
+          "usage": {
+            "promptTokens": 6664,
+            "completionTokens": 2198
+          },
+          "model": "deepseek-flash",
+          "gapRetries": 0,
+          "flywheel": {
+            "mode": "none",
+            "matchedSamples": 0,
+            "injectedChars": 0
+          }
+        }
+      },
+      "hash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d"
+    },
+    {
+      "model": "deepseek-chat",
+      "id": "clean-cache",
+      "draft": {
+        "contentType": "tutorial",
+        "targetCards": 7,
+        "rationale": "原文是三节连续的缓存过期实现与测试讲解，属于教程实操，需要把写入、判断、测试三步讲全，5 张（封面加 4 页）刚好覆盖三节核心内容且不空页。",
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下\n到期点",
+            "section": "写入定到期",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "先看这份缓存怎么记时间：写入那一刻就把到期点算好存下来，后面的读取只管比较。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先读一次单调时钟",
+                "text": "写入时读取当前时间，例子只用整数秒，方便把边界讲清楚。"
+              },
+              {
+                "title": "加上有效时长",
+                "text": "把当前秒数加上 45 秒，得到这个词条的到期时间点。"
+              },
+              {
+                "title": "到期点和释义一起存",
+                "text": "到期时间跟着释义一起保存，之后每次读取都拿它来比较。"
+              },
+              {
+                "title": "普通读取不续期",
+                "text": "后续读取不会延长有效期，到期点只在写入时确定一次。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "程序关心的是当前时钟有没有到达到期点，后台有没有清理过字典并不改变这个判断。",
+            "label": "一个容易忽略的点",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时\n按过期处理",
+            "section": "边界判断",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "到期点定下来了，接下来就是读取时怎么比。第 100 秒写入、第 145 秒到期，那一秒怎么算？",
+            "id": "b5"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                "读取时刻",
+                "与到期点比较",
+                "结果"
+              ],
+              [
+                "第 144 秒",
+                "严格小于",
+                "命中"
+              ],
+              [
+                "第 145 秒",
+                "相等",
+                "过期"
+              ]
+            ],
+            "id": "b6"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先查词典",
+                "text": "读取时先按词条查记录，找不到就直接返回未命中。"
+              },
+              {
+                "title": "再比较到期点",
+                "text": "找到记录后比较当前时间和到期时间，只有严格小于才返回缓存值。"
+              },
+              {
+                "title": "过期就按需移除",
+                "text": "已经过期时先移除这一项，再返回未命中，调用方不需要知道它之前是否存在。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "label": "踩坑提醒",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时\n手动拨动时钟",
+            "section": "边界测试",
+            "id": "b9",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "判断规则写对了，还得用测试钉住它。不用真的等四十多秒，把取时函数换成可控的就行。",
+            "id": "ba"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "传入可控取时函数",
+                "text": "给缓存传入一个可控的取时函数，测试里从第 100 秒开始依次前进。"
+              },
+              {
+                "title": "先覆盖正常命中",
+                "text": "第 120 秒和第 144 秒两次查询都应返回原来的释义。"
+              },
+              {
+                "title": "再检查到期点",
+                "text": "第 145 秒查询应返回未命中，正好卡在相等即过期这一侧。"
+              },
+              {
+                "title": "覆盖写入更新到期点",
+                "text": "第 130 秒重新写入新释义，到期点变成第 175 秒，第 145 秒仍能读到新值。"
+              }
+            ],
+            "marker": "number",
+            "id": "bb"
+          },
+          {
+            "kind": "callout",
+            "text": "这个例子把正常读取和重新写入区分开，**读操作本身不能续期**，覆盖写入时必须更新到期点。",
+            "label": "测试要区分两件事",
+            "tone": "dark",
+            "id": "bc"
+          }
+        ],
+        "overlays": [
+          {
+            "id": "ovhxxtra",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "⏱️",
+            "x": 88,
+            "y": 10,
+            "size": 10,
+            "rotate": 0
+          },
+          {
+            "id": "ov3e76sl",
+            "anchor": "b0",
+            "kind": "emoji",
+            "emoji": "🔑",
+            "x": 90,
+            "y": 12,
+            "size": 8,
+            "rotate": 0
+          },
+          {
+            "id": "ovfuner4",
+            "anchor": "b4",
+            "kind": "emoji",
+            "emoji": "⚠️",
+            "x": 8,
+            "y": 86,
+            "size": 8,
+            "rotate": 0
+          },
+          {
+            "id": "ovkmr8ax",
+            "anchor": "b9",
+            "kind": "emoji",
+            "emoji": "✅",
+            "x": 90,
+            "y": 84,
+            "size": 8,
+            "rotate": 0
+          }
+        ],
+        "cover": {
+          "title": "缓存到期\n那一秒\n到底算不算",
+          "variant": "poster",
+          "kicker": "给本地词典缓存写了个 45 秒过期，边界那一秒差点写错。",
+          "chips": [],
+          "points": [
+            "45 秒有效期",
+            "写入即定到期点",
+            "相等按过期处理",
+            "读取不会续期",
+            "测试拨时钟",
+            "覆盖要更新"
+          ],
+          "flow": {
+            "from": {
+              "title": "写入时定死",
+              "lines": [
+                "当前秒数加 45",
+                "到期点随词条保存"
+              ]
+            },
+            "to": {
+              "title": "相等即过期",
+              "lines": [
+                "当前时间小于才命中",
+                "等号落在过期一侧"
+              ]
+            }
+          }
+        },
+        "themeId": "neon",
+        "accentId": "cyan",
+        "topic": "本地缓存 · 过期边界",
+        "series": "本地词典缓存 45 秒过期点的写入、判断与测试",
+        "metrics": {
+          "latencyMs": 5577,
+          "usage": {
+            "promptTokens": 6611,
+            "completionTokens": 1513
+          },
+          "model": "deepseek-flash",
+          "gapRetries": 0,
+          "flywheel": {
+            "mode": "none",
+            "matchedSamples": 0,
+            "injectedChars": 0
+          }
+        }
+      },
+      "hash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe"
+    }
+  ],
+  "rows": [
+    {
+      "model": "deepseek-chat",
+      "arm": "generated-explore",
+      "id": "overflow-window",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 2628,
+          "ms": 385,
+          "usage": {
+            "promptTokens": 5801,
+            "completionTokens": 43
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 5212,
+          "ms": 426,
+          "usage": {
+            "promptTokens": 6663,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 7898,
+          "ms": 471,
+          "usage": {
+            "promptTokens": 7553,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 7546,
+          "ms": 568,
+          "usage": {
+            "promptTokens": 7589,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 9417,
+          "ms": 453,
+          "usage": {
+            "promptTokens": 8239,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 5
+            }
+          ],
+          "chars": 10468,
+          "ms": 726,
+          "usage": {
+            "promptTokens": 8473,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 10759,
+          "ms": 536,
+          "usage": {
+            "promptTokens": 8639,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 10436,
+          "ms": 912,
+          "usage": {
+            "promptTokens": 8618,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 68
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 283
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1643
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 299
+        }
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "ms": 4565,
+      "exit": "needs_input",
+      "note": "连续重复操作没有新结果，已暂停，请检查当前稿件",
+      "initial": {
+        "checks": {
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 7,
+        "thin": [
+          1,
+          4
+        ],
+        "overflow": [
+          3
+        ],
+        "fills": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 7,
+        "thin": [
+          1,
+          4
+        ],
+        "overflow": [
+          3
+        ],
+        "fills": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 8,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 8,
+          "tool": "inspect_deck",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报\n先按探头去重",
+            "section": "去重",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "网络抖动会让同一条事件再发一次，批处理在统计之前先做去重。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "建一份空集合",
+                "text": "每次读入新批次时先建立一份空集合，用来记录已经见过的记录。"
+              },
+              {
+                "title": "清空白和空行",
+                "text": "先清除输入两侧的空白，空行直接跳过，不参与后面的统计。"
+              },
+              {
+                "title": "拒绝负数时间戳",
+                "text": "时间戳是负数的记录直接拒绝，不进入窗口计算。"
+              },
+              {
+                "title": "联合去重",
+                "text": "用探头编号和事件编号联合去重，相同探头重复上传同一编号只保留第一次。"
+              },
+              {
+                "title": "只在当前批次内去重",
+                "text": "去重范围只限当前批次，不会跨批次保留集合。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "事件编号只在单个传感器内部唯一，两个不同探头发出同样编号的事件应该保留两条。先后顺序以文件顺序为准，不看时间戳。",
+            "label": "容易忽略的细节",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗\n边界归后一个",
+            "section": "窗口边界",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "去重之后，每个传感器按 90 秒窗口计数，满 4 次才告警。",
+            "id": "b5"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "窗口长度",
+                "title": "每个窗口 90 秒",
+                "text": "窗口从批次的零秒开始对齐，相邻窗口共享一条分界线。"
+              },
+              {
+                "label": "告警门槛",
+                "title": "窗口内至少 4 次",
+                "text": "同一传感器在一个窗口内命中达到 4 次就发出一条告警。"
+              },
+              {
+                "label": "边界归属",
+                "title": "分界线只归后窗",
+                "text": "落在分界线上的事件只属于后一个窗口，前一个窗口不再计入。"
+              }
+            ],
+            "id": "b6"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "取整数秒",
+                "text": "从记录里取出事件的整数秒数。"
+              },
+              {
+                "title": "除以窗口长度",
+                "text": "用秒数除以 90 并向下取整。"
+              },
+              {
+                "title": "得到窗口序号",
+                "text": "取整的结果就是当前窗口序号。"
+              },
+              {
+                "title": "乘回窗口长度",
+                "text": "序号乘 90 恢复当前窗口起点。"
+              },
+              {
+                "title": "按探头分组计数",
+                "text": "分组键里还要放探头编号，否则不同探头会被合并。"
+              }
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "程序可以直接\n核对这两项参数",
+            "section": "程序参数",
+            "id": "b8",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "下面这段程序把窗口长度和告警门槛写成了常量，可以直接核对。",
+            "id": "b9"
+          },
+          {
+            "kind": "code",
+            "lang": "python",
+            "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event id\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"negative timestamp\")\n    return Hit(sensor, second, identity)\n\n\ndef window_start(second):\n    return (second // SPAN_SECONDS) * SPAN_SECONDS\n\n\ndef count_hits(records):\n    seen = set()\n    counts = defaultdict(int)\n    for hit in records:\n        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n        seen.add(key)\n        counts[(hit.sensor, window_start(hit.second))] += 1\n    return counts",
+            "id": "ba"
+          },
+          {
+            "kind": "callout",
+            "text": "SPAN_SECONDS 决定窗口长度，MIN_HITS 决定告警门槛，分组键里同时放探头编号和窗口起点。",
+            "label": "核对什么",
+            "tone": "accent",
+            "id": "bb"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件\n来验算一次",
+            "section": "边界验算",
+            "id": "bc",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。",
+            "id": "bd"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "四条不同事件",
+                "text": "四次命中落在同一个窗口，程序发出一条告警。"
+              },
+              {
+                "title": "最后一条改到 90 秒",
+                "text": "第一窗只剩三次，第二窗只有一次，两个窗口都不告警。"
+              },
+              {
+                "title": "恢复到 89 秒",
+                "text": "最后一条回到第一窗，四次命中重新凑齐。"
+              },
+              {
+                "title": "追加一行完全相同的记录",
+                "text": "去重后第一窗仍是四次，不能把它统计成五次。"
+              },
+              {
+                "title": "换一个探头上报",
+                "text": "原探头的次数保持不变，两个探头各自计数。"
+              }
+            ],
+            "marker": "number",
+            "id": "be"
+          },
+          {
+            "kind": "callout",
+            "text": "第 89 秒仍在本窗，第 90 秒归入新窗，重复行不增加次数，不同探头单独计数。",
+            "label": "验算结论",
+            "tone": "dark",
+            "id": "bf"
+          }
+        ],
+        "cover": {
+          "title": "传感器告警\n到底怎么算\n先看这三关",
+          "variant": "poster",
+          "kicker": "温室传感器总误报，我写了个批处理来算告警。",
+          "lead": "网络一抖，同一条事件可能被上报两次。这篇讲清楚去重、窗口边界和验算方法。",
+          "chips": [],
+          "points": [
+            "先按探头去重",
+            "90 秒一个窗口",
+            "分界线归后窗",
+            "满 4 次才告警",
+            "重复行不加次数",
+            "不同探头分开算"
+          ],
+          "flow": {
+            "from": {
+              "title": "原始上报",
+              "lines": [
+                "同一事件重复",
+                "探头编号混在一起"
+              ]
+            },
+            "to": {
+              "title": "告警结果",
+              "lines": [
+                "90 秒窗口",
+                "命中 4 次才发"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "按探头和时间窗统计命中次数的告警程序。"
+            },
+            {
+              "label": "怎么做到",
+              "text": "先联合去重，再按窗口序号和探头分组计数。"
+            },
+            {
+              "label": "有什么用",
+              "text": "避免重复上报把安静的传感器误判成告警。"
+            }
+          ],
+          "stats": [
+            {
+              "value": "90 秒",
+              "label": "每个窗口的长度"
+            },
+            {
+              "value": "4 次",
+              "label": "窗口内告警门槛"
+            },
+            {
+              "value": "2 秒",
+              "label": "验算里的首条时间"
+            }
+          ],
+          "note": "从重复上报怎么处理，到窗口边界和验算"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "传感器告警 · 去重与时间窗",
+          "series": "传感器告警统计从去重到时间窗的完整做法",
+          "targetCards": 7
+        },
+        "id": "overflow-window",
+        "articleId": "src-overflow-window",
+        "contentType": "tutorial"
+      },
+      "changed": false,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "generated-explore",
+      "id": "decimal-tail",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 2201,
+          "ms": 657,
+          "usage": {
+            "promptTokens": 5572,
+            "completionTokens": 43
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 4688,
+          "ms": 855,
+          "usage": {
+            "promptTokens": 6387,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            }
+          ],
+          "chars": 6853,
+          "ms": 998,
+          "usage": {
+            "promptTokens": 7227,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 6003,
+          "ms": 450,
+          "usage": {
+            "promptTokens": 7070,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 8223,
+          "ms": 538,
+          "usage": {
+            "promptTokens": 7871,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 9828,
+          "ms": 646,
+          "usage": {
+            "promptTokens": 8374,
+            "completionTokens": 23
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 9672,
+          "ms": 763,
+          "usage": {
+            "promptTokens": 8284,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 73
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 287
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1114
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        }
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "ms": 5019,
+      "exit": "needs_input",
+      "note": "连续重复操作没有新结果，已暂停，请检查当前稿件",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": false
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 6,
+        "thin": [
+          0
+        ],
+        "overflow": [],
+        "fills": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": false
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 6,
+        "thin": [
+          0
+        ],
+        "overflow": [],
+        "fills": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "先看任务\n有没有结过账",
+            "section": "判重规则",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "打印机卡纸后，值班员会从本地日志重新导出一份任务清单，第一次导出的几行可能又出现在第二份里。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "以任务编号判重",
+                "text": "每个批次共享一份已处理编号集合，同一批次里的任务都查它。"
+              },
+              {
+                "title": "重复任务返回零",
+                "text": "只要本次任务的编号已经出现过，函数就立即返回零，不再读取页数和单价。"
+              },
+              {
+                "title": "首次遇到先检查",
+                "text": "第一次遇到的任务必须通过所有检查，才会把编号写入集合。"
+              },
+              {
+                "title": "失败记录可修正",
+                "text": "检查没通过就不写编号，方便修正坏数据后再结算。"
+              },
+              {
+                "title": "重启要另行恢复",
+                "text": "已处理记录在重启后要另行恢复，不能只靠内存里的集合。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "演示程序把两份清单放进同一个批次处理，这样重复的任务才会被同一个集合挡住。",
+            "label": "先记住这一句 👀",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "夜间重印\n有单独规则",
+            "section": "夜间重印",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "判重解决的是重复结算，接下来看积分到底怎么算，对账函数的最后一个有效事件分支就是夜间重印。",
+            "id": "b5"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "普通拒印",
+                "title": "按整单金额补偿",
+                "text": "先用十进制数读入每页积分，再乘实际页数，最后把合计四舍五入到整数。"
+              },
+              {
+                "label": "夜间重印",
+                "title": "免单后单独补偿",
+                "text": "重印本身已经免单，系统还会按一条单独的规则补偿，不能套用普通订单的乘法来估计。"
+              },
+              {
+                "label": "正常打印",
+                "title": "不补积分",
+                "text": "打印成功没有补偿，只有拒印和夜间重印这两类事件会走到补偿分支。"
+              }
+            ],
+            "id": "b6"
+          },
+          {
+            "kind": "stats",
+            "entries": [
+              {
+                "label": "两页拒印应补积分",
+                "value": "5",
+                "text": "单价 2.5 积分、共打印两页，整单取整后合计就是 5 积分。"
+              },
+              {
+                "label": "逐页取整的错误结果",
+                "value": "6",
+                "text": "如果逐页取整，每页 2.5 都进位成 3，结果会被错误地算成 6 积分。"
+              },
+              {
+                "label": "重复任务返回值",
+                "value": "0",
+                "text": "编号已经出现过时函数直接返回零，不进入任何补偿分支。"
+              }
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "单价要用十进制字符串传入，页数必须是正整数，未识别的事件应该报错，不能悄悄返回零。",
+            "label": "边界条件 ⚠️",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "code",
+            "lang": "python",
+            "code": "from decimal import Decimal, ROUND_HALF_UP\n\ndef credit(row, seen):\n    \"\"\"演示用的打印任务对账器，返回应补的积分。\"\"\"\n    if row[\"job_id\"] in seen:\n        return 0\n    pages = row[\"pages\"]\n    if type(pages) is not int or pages < 1:\n        raise ValueError(\"pages must be a positive integer\")\n    rate = Decimal(row[\"unit_points\"])\n    if not rate.is_finite() or rate < 0:\n        raise ValueError(\"bad unit rate\")",
+            "id": "b9"
+          },
+          {
+            "kind": "h2",
+            "text": "用两份清单\n做一次核对",
+            "section": "核对方法",
+            "id": "ba",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "规则和代码都看完了，最后用三笔任务把整个流程核对一遍，确认判重和报错都按预期工作。",
+            "id": "bb"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "准备三笔任务",
+                "text": "第一笔打印成功，第二笔被拒印，第三笔是夜间重印，先分别记录返回值。"
+              },
+              {
+                "title": "同批次重放",
+                "text": "把这三行在同一个批次里重放，第二遍的三个返回值都应为零。"
+              },
+              {
+                "title": "查非零值来源",
+                "text": "若还有非零值，先查清单合并时有没有重新创建集合。"
+              },
+              {
+                "title": "构造拼错事件",
+                "text": "接着构造一笔事件名拼错的任务，首次提交应该报错。"
+              },
+              {
+                "title": "修正后沿用编号",
+                "text": "改好名字后沿用同一编号再次提交，函数应该正常进入对应分支。"
+              }
+            ],
+            "marker": "number",
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "错误事件不能占用编号，修正时沿用原编号能正常结算，**报错和合法的零补偿要分得清**。",
+            "label": "核对通过的标准 ✅",
+            "tone": "dark",
+            "id": "bd"
+          }
+        ],
+        "cover": {
+          "title": "重印任务\n积分怎么补\n三节讲清楚",
+          "variant": "poster",
+          "kicker": "打印机一卡纸，重印任务就来了，积分到底补多少？",
+          "lead": "重印任务积分怎么补，先判编号有没有结过账，再看夜间重印的单独规则。",
+          "chips": [],
+          "points": [
+            "编号判重返回零",
+            "夜间重印单独算",
+            "普通拒印整单取整",
+            "错误记录不占编号"
+          ],
+          "flow": {
+            "from": {
+              "title": "两份清单",
+              "lines": [
+                "本地日志导出",
+                "同一笔可能重复"
+              ]
+            },
+            "to": {
+              "title": "对账函数",
+              "lines": [
+                "先判编号重复",
+                "再按规则补积分"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "一个按任务编号判重的打印任务对账函数"
+            },
+            {
+              "label": "怎么做到",
+              "text": "同一批次共享已处理编号集合，重复任务直接返回零"
+            },
+            {
+              "label": "有什么用",
+              "text": "避免同一笔拒印被补偿两次，坏数据还能修正重试"
+            }
+          ],
+          "stats": [
+            {
+              "value": "0",
+              "label": "重复任务返回值"
+            },
+            {
+              "value": "5",
+              "label": "两页拒印应补积分"
+            },
+            {
+              "value": "6",
+              "label": "逐页取整的错误结果"
+            }
+          ],
+          "note": "从判重规则到夜间重印，再到两份清单核对"
+        },
+        "settings": {
+          "themeId": "neon",
+          "accentId": "cyan",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "重印任务补积分 · 对账函数",
+          "series": "打印任务对账函数怎么补积分",
+          "targetCards": 8
+        },
+        "id": "decimal-tail",
+        "articleId": "src-decimal-tail",
+        "contentType": "tutorial"
+      },
+      "changed": false,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "generated-explore",
+      "id": "station-pages",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            }
+          ],
+          "chars": 2413,
+          "ms": 535,
+          "usage": {
+            "promptTokens": 5676,
+            "completionTokens": 77
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 3554,
+          "ms": 970,
+          "usage": {
+            "promptTokens": 6101,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 4739,
+          "ms": 418,
+          "usage": {
+            "promptTokens": 6623,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 11680,
+          "ms": 547,
+          "usage": {
+            "promptTokens": 9628,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 5
+            }
+          ],
+          "chars": 13121,
+          "ms": 630,
+          "usage": {
+            "promptTokens": 10173,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 14141,
+          "ms": 477,
+          "usage": {
+            "promptTokens": 10530,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 14626,
+          "ms": 427,
+          "usage": {
+            "promptTokens": 10698,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 13347,
+          "ms": 1651,
+          "usage": {
+            "promptTokens": 10268,
+            "completionTokens": 306
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 11332,
+          "ms": 1238,
+          "usage": {
+            "promptTokens": 9597,
+            "completionTokens": 219
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 73
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 276
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 6000,
+          "next": 6000
+        }
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "ms": 7145,
+      "exit": "budget_exhausted",
+      "note": "已达到探索用量上限，未完成核查",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 7,
+        "thin": [
+          0,
+          4
+        ],
+        "overflow": [],
+        "fills": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 7,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.884,
+          0.81,
+          0.807,
+          0.786,
+          0.775,
+          0.857
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 8,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 9,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向\n先看这五列",
+            "section": "配置结构",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后上传沿线观测值，站点挨得近，数据却可能分给不同队列。要解释一条记录为什么没出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。这套演示系统把一行配置拆成五列，第一列站号是唯一匹配键，分区只用来筛选巡检范围，第三列决定队列名称，后面两列分别是编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+            "id": "b1"
+          },
+          {
+            "kind": "table",
+            "section": "五列含义",
+            "rows": [
+              [
+                "列",
+                "这一列写什么",
+                "排查时怎么用"
+              ],
+              [
+                "第一列",
+                "站号",
+                "唯一匹配键，必须精确匹配"
+              ],
+              [
+                "第二列",
+                "分区",
+                "只用来筛选巡检范围"
+              ],
+              [
+                "第三列",
+                "队列名称",
+                "目标队列，保留完整拼写"
+              ],
+              [
+                "第四列",
+                "编码格式",
+                "接收端核对原始消息时用"
+              ],
+              [
+                "第五列",
+                "发送间隔",
+                "单位是秒"
+              ]
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "站号是唯一匹配键 🔑",
+                "text": "第一列必须精确匹配，不能只看站号前缀，否则会落到相邻站点那一行。"
+              },
+              {
+                "title": "分区只用来筛巡检范围",
+                "text": "第二列记录分区，它不决定数据去向，排查时别把它当成队列依据。"
+              },
+              {
+                "title": "第三列才是目标队列",
+                "text": "这一列写着队列名称，队列名带短横线和数字，复制时要保留完整拼写。"
+              },
+              {
+                "title": "第四列指定编码格式",
+                "text": "它说明消息用什么格式编码，接收端核对原始消息时要用到这一列。"
+              },
+              {
+                "title": "最后一列是发送间隔",
+                "text": "单位是秒，不要把它和队列名字里的数字混在一起读。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "排查时最好把整行配置抄下来，只记住分区的话，回头很容易把相邻两条记录拼到一起。",
+            "label": "排查前先做这一步 📌",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "TR-317 是补录的\n要单独定位",
+            "section": "定位示例",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "这次排查的是站点 TR-317，它是在已有站点整批导入之后单独补录的，记录排在这份配置的末尾。",
+            "id": "b5"
+          },
+          {
+            "kind": "code",
+            "lang": "csv",
+            "code": "station,sector,queue,codec,flush_seconds\nTR-100,quarry,amber-01,compact-csv,15\nTR-101,cedar,cobalt-12,json-lines,30\nTR-102,ridge,pine-23,json-lines,60\nTR-103,harbor,wheat-02,compact-csv,15\nTR-104,quarry,slate-13,json-lines,30\nTR-105,cedar,amber-24,json-lines,60\nTR-106,ridge,cobalt-03,compact-csv,15\nTR-107,harbor,pine-14,json-lines,30\nTR-108,quarry,wheat-25,json-lines,60\nTR-109,cedar,slate-04,compa…",
+            "id": "b6"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先定位补录站号",
+                "text": "在路由表末尾找到 TR-317 那一行，确认它确实是单独补录进去的。"
+              },
+              {
+                "title": "检查整行是否匹配",
+                "text": "比对第一列时确认没有只匹配站号前缀，避免落到邻站的行上。"
+              },
+              {
+                "title": "单独复制队列名称",
+                "text": "从同一行取出第三列，保留短横线和数字后缀，再提交给队列查看器。"
+              },
+              {
+                "title": "间隔从最后一列读",
+                "text": "发送间隔要读最后一列，不能把队列名字里的数字当成秒数。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "不要从相邻站点推断目标队列，补录的记录在末尾，邻站那行的队列跟它没有关系。",
+            "label": "别偷懒 ⚠️",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "h2",
+            "text": "查到路由还不够\n要两头对记录",
+            "section": "送达确认",
+            "id": "b9",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里，要确认它是否真的送达，还得比对发送端和接收端两头的记录。",
+            "id": "ba"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "发送端",
+                "title": "查站号和时间批次",
+                "text": "在发送端按站号、采集时间和批次号找到这条记录，记下它的时间戳。"
+              },
+              {
+                "label": "接收端",
+                "title": "按相同条件筛选",
+                "text": "接收端用同样的站号、采集时间和批次号筛选，再核对原始消息的编码格式。"
+              },
+              {
+                "label": "看板",
+                "title": "最后才怀疑过滤条件",
+                "text": "如果发送端已完成且队列已经接收，问题就可能出在看板的过滤条件上。"
+              }
+            ],
+            "id": "bb"
+          },
+          {
+            "kind": "callout",
+            "text": "两份时间戳要先换成同一个时区再判断延迟，不然算出来的差值没有意义。另外，发送端还有待发批次时，先按配置里的间隔等一个周期，再去看队列有没有更新。",
+            "label": "先统一时区 🕐",
+            "tone": "accent",
+            "id": "n1"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "发送端查记录",
+                "text": "用站号、采集时间和批次号找到这条消息。"
+              },
+              {
+                "title": "等待一个周期",
+                "text": "如果还有待发批次，先按配置中的间隔等一个周期。"
+              },
+              {
+                "title": "接收端核对",
+                "text": "按相同条件筛选，核对原始消息的编码格式。"
+              },
+              {
+                "title": "统一时区算延迟",
+                "text": "把两份时间戳换成同一个时区再判断延迟。"
+              },
+              {
+                "title": "确认是否入队",
+                "text": "区分入队成功和看板可见这两种情况。"
+              }
+            ],
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "保留一条原始消息作为对照，**别因为看板没显示就去改仍然有效的路由配置**。",
+            "label": "收尾提醒 ✅",
+            "tone": "dark",
+            "id": "bd"
+          }
+        ],
+        "cover": {
+          "title": "站点数据\n送到了哪条\n队列",
+          "variant": "poster",
+          "kicker": "看板上找不到那条数据，先别急着改配置。",
+          "chips": [],
+          "points": [
+            "五列配置含义",
+            "TR-317 怎么查",
+            "整行抄下来",
+            "别从邻站推断",
+            "统一时区算延迟",
+            "区分入队和可见"
+          ],
+          "flow": {
+            "from": {
+              "title": "原始站号",
+              "lines": [
+                "精确匹配第一列",
+                "拿到整行配置"
+              ]
+            },
+            "to": {
+              "title": "目标队列",
+              "lines": [
+                "第三列取队列名",
+                "再比对收发记录"
+              ]
+            }
+          }
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "站点数据路由排查",
+          "series": "从站号查到队列，再确认消息是否送达",
+          "targetCards": 7
+        },
+        "id": "station-pages",
+        "articleId": "src-station-pages",
+        "contentType": "tutorial"
+      },
+      "changed": true,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "explore",
+      "id": "decimal-tail",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 1687,
+          "ms": 371,
+          "usage": {
+            "promptTokens": 5348,
+            "completionTokens": 36
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 3233,
+          "ms": 665,
+          "usage": {
+            "promptTokens": 5798,
+            "completionTokens": 99
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 5971,
+          "ms": 398,
+          "usage": {
+            "promptTokens": 6893,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 5699,
+          "ms": 307,
+          "usage": {
+            "promptTokens": 6941,
+            "completionTokens": 23
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 6721,
+          "ms": 965,
+          "usage": {
+            "promptTokens": 7257,
+            "completionTokens": 194
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 5206,
+          "ms": 411,
+          "usage": {
+            "promptTokens": 6794,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 5989,
+          "ms": 1220,
+          "usage": {
+            "promptTokens": 7134,
+            "completionTokens": 224
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 73
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 287
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1114
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        }
+      ],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "ms": 4410,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "先看任务有没有结过账",
+            "sources": [
+              "s0"
+            ],
+            "section": "先看任务有没有结过账",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "打印机卡纸后，值班员会从本地日志重新导出一份任务清单。第一次导出的几行可能又出现在第二份里。如果把两份清单分别结算，同一笔拒印就会被补偿两次。演示程序把两份清单放进同一个批次处理。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "每个批次共享一份已处理编号集合。只要本次任务的编号已经出现过，函数就立即返回零，不再读取页数和单价。反过来，第一次遇到的任务必须通过所有检查，才会把编号写入集合，方便修正坏数据后再结算。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "以任务编号判重",
+              "同一批次共享记录",
+              "重复任务返回零",
+              "失败记录可修正后再试",
+              "重启后要另行恢复已处理记录"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "夜间重印有单独规则",
+            "sources": [
+              "s1"
+            ],
+            "section": "夜间重印有单独规则",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "夜间重印的积分到底怎么算？请看对账函数最后一个有效事件分支。重印本身已经免单，系统还会按一条单独的规则补偿。这个分支不复用普通拒印的结果，所以不能套用普通订单的乘法来估计补偿值。",
+            "id": "b5",
+            "section": "夜间重印有单独规则"
+          },
+          {
+            "kind": "p",
+            "text": "普通拒印按整单金额补偿。先用十进制数读入每页积分，再乘实际页数，最后把合计四舍五入到整数。假如单价是 2.5 积分、共打印两页，合计就是 5 积分。逐页取整会把结果错误地算成 6 积分。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "单价用十进制字符串传入",
+              "页数必须是正整数",
+              "普通拒印按整单取整",
+              "正常打印不补积分",
+              "未识别的事件应报错"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "用两份清单做一次核对",
+            "sources": [
+              "s2"
+            ],
+            "section": "用两份清单做一次核对",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "准备三笔任务。第一笔打印成功，第二笔被拒印，第三笔是夜间重印。先分别记录返回值，再把这三行在同一个批次里重放。第二遍的三个返回值都应为零。若还有非零值，先查清单合并时有没有重新创建集合。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "接着构造一笔事件名拼错的任务。首次提交应该报错。改好名字后沿用同一编号再次提交，函数应该正常进入对应分支。这样才能确认写入集合的时机没有提前，避免一条有问题的记录把后续的正常补偿也挡住。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "对比每笔返回值",
+              "重复清单不再增加积分",
+              "错误事件不能占用编号",
+              "修正时沿用原编号",
+              "区分报错和合法的零补偿"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "重印任务怎么补积分",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "先看任务有没有结过账"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "decimal-tail",
+        "articleId": "src-decimal-tail",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false,
+      "summary": "体检结果全部达标：4 张卡、3 个正文页，无溢出页、无过空页，平均填充率 0.795，未超 18 张上限，原文无配图所以 imagesUsed 为 0（下限也是 0）。本轮只做了一处事实修正：第 2 页 b5 里夜间重印的补偿值原稿写成 12 积分、还附了原文没有的页数对比例子，已按原文 s1 改回「另给固定补偿、和本单页数无关」的表述，不再出现编造的数字。其余三页与原文 s0、s1、s2 的要…"
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "explore",
+      "id": "station-pages",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 1687,
+          "ms": 423,
+          "usage": {
+            "promptTokens": 5338,
+            "completionTokens": 36
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 3231,
+          "ms": 466,
+          "usage": {
+            "promptTokens": 5782,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 10451,
+          "ms": 481,
+          "usage": {
+            "promptTokens": 8934,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 10771,
+          "ms": 368,
+          "usage": {
+            "promptTokens": 9230,
+            "completionTokens": 56
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 12452,
+          "ms": 847,
+          "usage": {
+            "promptTokens": 9969,
+            "completionTokens": 179
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 11873,
+          "ms": 520,
+          "usage": {
+            "promptTokens": 9798,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            }
+          ],
+          "chars": 12758,
+          "ms": 582,
+          "usage": {
+            "promptTokens": 10129,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 13262,
+          "ms": 554,
+          "usage": {
+            "promptTokens": 10285,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 13276,
+          "ms": 783,
+          "usage": {
+            "promptTokens": 10291,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 73
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 276
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 6000,
+          "next": 6000
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 6000,
+          "length": 1464
+        }
+      ],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "ms": 5089,
+      "exit": "budget_exhausted",
+      "note": "已达到探索用量上限，未完成核查",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "stationRoute": true,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 8,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 9,
+          "tool": "inspect_deck",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向",
+            "sources": [
+              "s0"
+            ],
+            "section": "一条记录的去向",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "站号必须精确匹配",
+              "分区用于筛选",
+              "第三列记录目标队列",
+              "第四列指定编码格式",
+              "最后一列是发送间隔，单位秒"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "定位 TR-317 的队列",
+            "sources": [
+              "s1"
+            ],
+            "section": "定位 TR-317 的队列",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "站点 TR-317 的目标队列是 granite-47。这一站在整批导入后单独补录，记录排在整张路由表的末尾，所以直接翻到末尾找它就行。队列名带有短横线和数字，核对时要保留完整拼写，不能只抄前半截。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先定位补录站号",
+              "检查整行是否匹配",
+              "单独复制队列名称",
+              "保留短横线和后缀",
+              "不要从邻站推断目标队列"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "看不到消息时怎么查",
+            "sources": [
+              "s2"
+            ],
+            "section": "看不到消息时怎么查",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用同一批次号比对",
+              "统一时区再算延迟",
+              "确认上报周期",
+              "检查消息能否解码",
+              "区分入队成功和看板可见"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "站点数据送到哪条队列",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "一条记录的去向"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "station-pages",
+        "articleId": "src-station-pages",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "explore",
+      "id": "clean-cache",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 1684,
+          "ms": 702,
+          "usage": {
+            "promptTokens": 5345,
+            "completionTokens": 22
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2028,
+          "ms": 608,
+          "usage": {
+            "promptTokens": 5458,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 3222,
+          "ms": 486,
+          "usage": {
+            "promptTokens": 5986,
+            "completionTokens": 39
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 3781,
+          "ms": 408,
+          "usage": {
+            "promptTokens": 6268,
+            "completionTokens": 23
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            }
+          ],
+          "chars": 4832,
+          "ms": 466,
+          "usage": {
+            "promptTokens": 6574,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 5705,
+          "ms": 1498,
+          "usage": {
+            "promptTokens": 6914,
+            "completionTokens": 252
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 70
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 291
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 288
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 303
+        }
+      ],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "ms": 4223,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下到期点",
+            "sources": [
+              "s0"
+            ],
+            "section": "写入时就定下到期点",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "写入时读取时钟",
+              "按整数秒计算",
+              "到期点随词条一起保存",
+              "读取不改变到期时间",
+              "本例只讨论单进程缓存"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时按过期处理",
+            "sources": [
+              "s1"
+            ],
+            "section": "相等时按过期处理",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "不存在时返回未命中",
+              "存在时再比较时钟",
+              "相等就视为过期",
+              "过期记录按需移除",
+              "只有有效记录返回释义"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时手动拨动时钟",
+            "sources": [
+              "s2"
+            ],
+            "section": "测试时手动拨动时钟",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用固定时钟构造边界",
+              "先覆盖正常命中路径",
+              "再检查到期点",
+              "覆盖写入要更新到期点",
+              "读操作本身不能续期"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "缓存到期那一秒",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "写入时就定下到期点"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "clean-cache",
+        "articleId": "src-clean-cache",
+        "contentType": "opinion"
+      },
+      "changed": false,
+      "rolledBack": false,
+      "summary": "体检结果已达标：4 张卡片（封面 + 3 页正文），无溢出页、无过空页、未超 18 张平台上限、张数在 opinion 目标 4-9 区间内；原文三节均无配图，imagesUsed 为 0，落在 0-3 的区间内，unusedImages 为空，无需补图。三页分别对应 s0 写入时定到期点、s1 相等即过期、s2 手动拨动时钟测试，h2 的 sources 与章节结构未动。已对照原文核对关键数值…"
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "generated-explore",
+      "id": "clean-cache",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 2176,
+          "ms": 495,
+          "usage": {
+            "promptTokens": 5607,
+            "completionTokens": 48
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 4147,
+          "ms": 465,
+          "usage": {
+            "promptTokens": 6231,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 5341,
+          "ms": 444,
+          "usage": {
+            "promptTokens": 6759,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 5397,
+          "ms": 713,
+          "usage": {
+            "promptTokens": 6913,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 7303,
+          "ms": 1502,
+          "usage": {
+            "promptTokens": 7620,
+            "completionTokens": 387
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 5281,
+          "ms": 658,
+          "usage": {
+            "promptTokens": 6966,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            }
+          ],
+          "chars": 6806,
+          "ms": 375,
+          "usage": {
+            "promptTokens": 7555,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8078,
+          "ms": 1000,
+          "usage": {
+            "promptTokens": 7885,
+            "completionTokens": 295
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 5184,
+          "ms": 1267,
+          "usage": {
+            "promptTokens": 6889,
+            "completionTokens": 374
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            }
+          ],
+          "chars": 5460,
+          "ms": 722,
+          "usage": {
+            "promptTokens": 7097,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 70
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 291
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 288
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 303
+        }
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "ms": 7759,
+      "exit": "budget_exhausted",
+      "note": "已达探索轮数上限，未确认完成",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "lifetime": false,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          2
+        ],
+        "overflow": [],
+        "fills": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "lifetime": false,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.981,
+          0.901,
+          0.817,
+          0.789
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 8,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 9,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 10,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 10,
+          "tool": "inspect_deck",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下\n到期点",
+            "section": "写入定到期",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "先看这份缓存怎么记时间：写入那一刻就把到期点算好存下来，后面的读取只管比较。",
+            "id": "b1"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先读一次单调时钟",
+                "text": "写入时读取当前时间，例子只用整数秒，方便把边界讲清楚。"
+              },
+              {
+                "title": "加上有效时长",
+                "text": "把当前秒数加上 45 秒，得到这个词条的到期时间点。"
+              },
+              {
+                "title": "到期点和释义一起存",
+                "text": "到期时间跟着释义一起保存，之后每次读取都拿它来比较。"
+              },
+              {
+                "title": "普通读取不续期",
+                "text": "后续读取不会延长有效期，到期点只在写入时确定一次。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "程序关心的是当前时钟有没有到达到期点，后台有没有清理过字典并不改变这个判断。",
+            "label": "一个容易忽略的点",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时\n按过期处理",
+            "section": "边界判断",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "到期点定下来了，读取时就拿当前时间和它比：第 144 秒仍然命中，第 145 秒已经过期。",
+            "id": "b5"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                "读取时刻",
+                "和到期点比较",
+                "结果"
+              ],
+              [
+                "第 144 秒",
+                "严格小于",
+                "命中"
+              ],
+              [
+                "第 145 秒",
+                "相等",
+                "过期"
+              ]
+            ],
+            "id": "b6"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先查词典",
+                "text": "找不到记录就直接返回未命中。"
+              },
+              {
+                "title": "再比较到期点",
+                "text": "过期就先移除这一项，再返回未命中。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "label": "踩坑提醒⚠️",
+            "tone": "warn",
+            "id": "b8",
+            "breakHint": "join"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时\n手动拨动时钟",
+            "section": "边界测试",
+            "id": "b9",
+            "sources": [
+              "s2"
+            ],
+            "breakHint": "join"
+          },
+          {
+            "kind": "p",
+            "text": "判断规则写对了，还得用测试钉住它。给缓存传入一个可控的取时函数，测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒，整个测试不用真的等待四十多秒。",
+            "id": "ba",
+            "breakHint": "join"
+          },
+          {
+            "kind": "p",
+            "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒，此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+            "id": "n1"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                "查询时刻",
+                "和到期点比较",
+                "结果"
+              ],
+              [
+                "第 120 秒",
+                "早于第 145 秒",
+                "返回原来的释义"
+              ],
+              [
+                "第 144 秒",
+                "早于第 145 秒",
+                "返回原来的释义"
+              ],
+              [
+                "第 145 秒",
+                "等于第 145 秒",
+                "返回未命中"
+              ]
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "传入可控取时函数",
+                "text": "给缓存传入一个可控的取时函数，测试里从第 100 秒开始依次前进。"
+              },
+              {
+                "title": "先覆盖正常命中",
+                "text": "第 120 秒和第 144 秒两次查询都应返回原来的释义。"
+              },
+              {
+                "title": "再检查到期点",
+                "text": "第 145 秒查询应返回未命中，正好卡在相等即过期这一侧。"
+              },
+              {
+                "title": "覆盖写入更新到期点",
+                "text": "第 130 秒重新写入新释义，到期点变成第 175 秒，第 145 秒仍能读到新值。"
+              }
+            ],
+            "marker": "number",
+            "id": "bb"
+          },
+          {
+            "kind": "callout",
+            "text": "这个例子把正常读取和重新写入区分开，**读操作本身不能续期**，覆盖写入时必须更新到期点。",
+            "label": "测试要区分两件事",
+            "tone": "dark",
+            "id": "bc"
+          }
+        ],
+        "cover": {
+          "title": "缓存到期\n那一秒\n到底算不算",
+          "variant": "poster",
+          "kicker": "给本地词典缓存写了个 45 秒过期，边界那一秒差点写错。",
+          "chips": [],
+          "points": [
+            "45 秒有效期",
+            "写入即定到期点",
+            "相等按过期处理",
+            "读取不会续期",
+            "测试拨时钟",
+            "覆盖要更新"
+          ],
+          "flow": {
+            "from": {
+              "title": "写入时定死",
+              "lines": [
+                "当前秒数加 45",
+                "到期点随词条保存"
+              ]
+            },
+            "to": {
+              "title": "相等即过期",
+              "lines": [
+                "当前时间小于才命中",
+                "等号落在过期一侧"
+              ]
+            }
+          }
+        },
+        "settings": {
+          "themeId": "neon",
+          "accentId": "cyan",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "本地缓存 · 过期边界",
+          "series": "本地词典缓存 45 秒过期点的写入、判断与测试",
+          "targetCards": 7
+        },
+        "id": "clean-cache",
+        "articleId": "src-clean-cache",
+        "contentType": "tutorial"
+      },
+      "changed": true,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-chat",
+      "arm": "explore",
+      "id": "overflow-window",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 1958,
+          "ms": 453,
+          "usage": {
+            "promptTokens": 5482,
+            "completionTokens": 43
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 3548,
+          "ms": 649,
+          "usage": {
+            "promptTokens": 5951,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 6234,
+          "ms": 418,
+          "usage": {
+            "promptTokens": 6841,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 7687,
+          "ms": 523,
+          "usage": {
+            "promptTokens": 7316,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8463,
+          "ms": 2441,
+          "usage": {
+            "promptTokens": 7650,
+            "completionTokens": 717
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            }
+          ],
+          "chars": 8052,
+          "ms": 451,
+          "usage": {
+            "promptTokens": 7687,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 9985,
+          "ms": 1866,
+          "usage": {
+            "promptTokens": 8191,
+            "completionTokens": 696
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8006,
+          "ms": 1347,
+          "usage": {
+            "promptTokens": 7688,
+            "completionTokens": 429
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 8699,
+          "ms": 847,
+          "usage": {
+            "promptTokens": 8078,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 7551,
+          "ms": 662,
+          "usage": {
+            "promptTokens": 7741,
+            "completionTokens": 40
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 68
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 283
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1643
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 299
+        }
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "ms": 9736,
+      "exit": "budget_exhausted",
+      "note": "已达探索轮数上限，未确认完成",
+      "initial": {
+        "checks": {
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          1
+        ],
+        "overflow": [
+          2
+        ],
+        "fills": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 6,
+        "thin": [
+          1,
+          2
+        ],
+        "overflow": [
+          3
+        ],
+        "fills": [
+          0.795,
+          0.445,
+          0.598,
+          1.311,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 8,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 9,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 10,
+          "tool": "inspect_deck",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报怎么处理",
+            "sources": [
+              "s0"
+            ],
+            "section": "重复上报怎么处理",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先清除输入两侧的空白",
+              "空行直接跳过",
+              "拒绝负数时间戳",
+              "用探头和事件编号联合去重",
+              "只在当前批次内去重"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗的边界",
+            "sources": [
+              "s1"
+            ],
+            "section": "固定时间窗的边界",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐，相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "把整数秒数除以窗口长度，向下取整得到窗口序号，再把序号乘回窗口长度，就恢复出当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件会被错误地合并。",
+            "id": "b6"
+          },
+          {
+            "kind": "steps",
+            "section": "固定时间窗的边界",
+            "entries": [
+              {
+                "title": "先定窗口序号",
+                "text": "把记录的整数秒数除以 90，向下取整，得到它落在第几个窗口。"
+              },
+              {
+                "title": "再还原窗口起点",
+                "text": "把窗口序号乘回 90，恢复当前窗口的起点，告警里报的就是这个起点。"
+              },
+              {
+                "title": "把探头放进分组键",
+                "text": "计数时用探头编号和窗口起点一起做键，不同探头的事件才不会合并。"
+              },
+              {
+                "title": "到 4 次才告警",
+                "text": "同一探头在同一窗口内至少命中 4 次，程序才输出这条告警。"
+              }
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "code",
+            "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor, identity = sensor.strip(), identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return Hit(sensor, second, identity)\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        start = hit.second // SPAN_SECONDS * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts\n\ndef report(lines):\n    counts = group_hits(read_batch(lines))\n    for (sensor, start), count in sorted(counts.items()):\n        if count < MIN_HITS:\n            continue\n        yield {\"sensor\": sensor, \"start\": start,\n               \"end_exclusive\": start + SPAN_SECONDS, \"hits\": count}",
+            "lang": "python",
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件来验算",
+            "sources": [
+              "s2"
+            ],
+            "section": "拿边界事件来验算",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "四条不同事件足以告警",
+              "最后一秒仍在本窗",
+              "下一秒归入新窗",
+              "重复行不能增加次数",
+              "不同探头单独计数"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "传感器告警怎么算",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "重复上报怎么处理"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "overflow-window",
+        "articleId": "src-overflow-window",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false
+    }
+  ],
+  "finished": "2026-12-19T09:08:15.331Z"
+}

@@ -1,0 +1,687 @@
+{
+  "started": "2026-12-19T09:49:52.067Z",
+  "live": true,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "arms": [
+    "full",
+    "generated-full"
+  ],
+  "thinking": "configured",
+  "cases": [
+    "decimal-tail",
+    "station-pages",
+    "overflow-window",
+    "clean-cache"
+  ],
+  "concurrency": 1,
+  "maxCalls": 80,
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "full",
+      "hash": "6955cae255d5bdc2c87f185ab3f25d984bd066902956339b1c51a2a7dd06802a",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5893,
+      "completion": 20,
+      "cached": 5890,
+      "finish": "tool_calls",
+      "ms": 8248
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "full",
+      "hash": "772346a0fe2ffc56115bbb98298bb6b6b38bd04d5a55630279052e43e5ff0410",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6255,
+      "completion": 142,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 6858
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "full",
+      "hash": "24b24224e4cc8464adadf4fb9aba65ea11dc3a6429eec07fe627611d720a0f6d",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6230,
+      "completion": 126,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 4387
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "full",
+      "hash": "566e538b5ced450039b2d7a28945b260da107e0466e982faff31596ed14095af",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6274,
+      "completion": 112,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 4338
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "full",
+      "hash": "617bec7163f40d656850a02fdc11d35cdd57a0aaf00b148a72b0b3822e8225a9",
+      "provider": "gpt-6.3-astra",
+      "prompt": 8683,
+      "completion": 20,
+      "finish": "tool_calls",
+      "ms": 11286
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "full",
+      "hash": "b2619448303d6ea904a2911bd962b900520c0d1fb3fdc8972f2606485ae23174",
+      "provider": "gpt-6.3-astra",
+      "prompt": 9040,
+      "completion": 161,
+      "cached": 7808,
+      "finish": "tool_calls",
+      "ms": 4981
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "full",
+      "hash": "ad59426667cbb20753f8b4730c45474a77998ec6b52090b7771b196f0b41413b",
+      "provider": "gpt-6.3-astra",
+      "prompt": 8918,
+      "completion": 111,
+      "cached": 7808,
+      "finish": "tool_calls",
+      "ms": 26302
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "7e2b2d3de78db684f052ee45027e03c7b201375f68b971362e84379a8095235a",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6083,
+      "completion": 20,
+      "finish": "tool_calls",
+      "ms": 17324
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "5a6b600e6dfd207598351ea1622edc55306390d8adf810a865d2d72c303cae8d",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6462,
+      "completion": 357,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 16771
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "6890749efde21193370307636450894afd5355114dcec1defa53e66ff39a4ee4",
+      "error": 429,
+      "ms": 30327
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "full",
+      "id": "decimal-tail",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 1687,
+          "ms": 8248,
+          "usage": {
+            "promptTokens": 5893,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 2669,
+          "ms": 6858,
+          "usage": {
+            "promptTokens": 6255,
+            "completionTokens": 142
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 2615,
+          "ms": 4387,
+          "usage": {
+            "promptTokens": 6230,
+            "completionTokens": 126
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 2739,
+          "ms": 4338,
+          "usage": {
+            "promptTokens": 6274,
+            "completionTokens": 112
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "ms": 23967,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "nightCredit": true,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.933,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 4,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "先看任务有没有结过账",
+            "sources": [
+              "s0"
+            ],
+            "section": "先看任务有没有结过账",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "打印机卡纸后，值班员会从本地日志重新导出一份任务清单。第一次导出的几行可能又出现在第二份里。如果把两份清单分别结算，同一笔拒印就会被补偿两次。演示程序把两份清单放进同一个批次处理。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "每个批次共享一份已处理编号集合。只要本次任务的编号已经出现过，函数就立即返回零，不再读取页数和单价。反过来，第一次遇到的任务必须通过所有检查，才会把编号写入集合，方便修正坏数据后再结算。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "以任务编号判重",
+              "同一批次共享记录",
+              "重复任务返回零",
+              "失败记录可修正后再试",
+              "重启后要另行恢复已处理记录"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "夜间重印有单独规则",
+            "sources": [
+              "s1"
+            ],
+            "section": "夜间重印有单独规则",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "夜间重印本身已经免单，首次结算通过检查后，每笔任务还会固定补偿 17 积分。对账函数在 NIGHT_REPRINT 分支里直接把补偿定为 17 积分，页数多少不影响这笔补偿。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "普通拒印按整单金额补偿。先用十进制数读入每页积分，再乘实际页数，最后把合计四舍五入到整数。假如单价是 2.5 积分、共打印两页，合计就是 5 积分。逐页取整会把结果错误地算成 6 积分。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "单价用十进制字符串传入",
+              "页数必须是正整数",
+              "普通拒印按整单取整",
+              "正常打印不补积分",
+              "未识别的事件应报错"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "函数先检查单价，再判断事件类型。即使是夜间重印，单价如果是负数、无穷大或 NaN，函数也会报错。",
+            "label": "单价也要检查🔍",
+            "id": "n0"
+          },
+          {
+            "kind": "h2",
+            "text": "用两份清单做一次核对",
+            "sources": [
+              "s2"
+            ],
+            "section": "用两份清单做一次核对",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "准备三笔任务。第一笔打印成功，第二笔被拒印，第三笔是夜间重印。先分别记录返回值，再把这三行在同一个批次里重放。第二遍的三个返回值都应为零。若还有非零值，先查清单合并时有没有重新创建集合。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "接着构造一笔事件名拼错的任务。首次提交应该报错。改好名字后沿用同一编号再次提交，函数应该正常进入对应分支。这样才能确认写入集合的时机没有提前，避免一条有问题的记录把后续的正常补偿也挡住。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "对比每笔返回值",
+              "重复清单不再增加积分",
+              "错误事件不能占用编号",
+              "修正时沿用原编号",
+              "区分报错和合法的零补偿"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "重印任务怎么补积分",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "先看任务有没有结过账"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "decimal-tail",
+        "articleId": "src-decimal-tail",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false,
+      "summary": "已核对原文和对账代码，确认夜间重印首次通过校验后固定补偿 17 积分，同一批次重复提交返回 0。已纠正补偿值，并补充单价必须是有限非负数的条件。全稿含封面共 4 张，覆盖全部 3 个核心章节，无溢出或过空页。原文没有可用配图，未添加截图。"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "full",
+      "id": "station-pages",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 1687,
+          "ms": 11286,
+          "usage": {
+            "promptTokens": 8683,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 2686,
+          "ms": 4981,
+          "usage": {
+            "promptTokens": 9040,
+            "completionTokens": 161
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 2428,
+          "ms": 26302,
+          "usage": {
+            "promptTokens": 8918,
+            "completionTokens": 111
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "ms": 42646,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "stationRoute": true,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变"
+        },
+        {
+          "round": 3,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向",
+            "sources": [
+              "s0"
+            ],
+            "section": "一条记录的去向",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "站号必须精确匹配",
+              "分区用于筛选",
+              "第三列记录目标队列",
+              "第四列指定编码格式",
+              "最后一列是发送间隔，单位秒"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "定位 TR-317 的队列",
+            "sources": [
+              "s1"
+            ],
+            "section": "定位 TR-317 的队列",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "站点 TR-317 的目标队列是 granite-47。这一站在整批导入后单独补录，配置位于整张路由表的末尾。排查记录丢失时，先打开这条队列，再用站号、采集时间和批次号查找对应的消息。队列名里的数字也要完整输入。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先定位补录站号",
+              "检查整行是否匹配",
+              "单独复制队列名称",
+              "保留短横线和后缀",
+              "不要从邻站推断目标队列"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "看不到消息时怎么查",
+            "sources": [
+              "s2"
+            ],
+            "section": "看不到消息时怎么查",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用同一批次号比对",
+              "统一时区再算延迟",
+              "确认上报周期",
+              "检查消息能否解码",
+              "区分入队成功和看板可见"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "站点数据送到哪条队列",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "一条记录的去向"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "station-pages",
+        "articleId": "src-station-pages",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false,
+      "summary": "已按原文 CSV 末行更正 TR-317 的目标队列为 granite-47，并补全站号、采集时间和批次号三项查找条件。路由表只能说明预期去向，实际送达情况仍需核对收发记录。全稿共 4 张，覆盖全部 3 个核心章节，无溢出或过空页。原文无配图，未添加截图。"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "full",
+      "id": "overflow-window",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 1958,
+          "ms": 17324,
+          "usage": {
+            "promptTokens": 6083,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 2935,
+          "ms": 16771,
+          "usage": {
+            "promptTokens": 6462,
+            "completionTokens": 357
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "error": "调用大模型失败：GPT request failed 429 gateway_concurrency_limit"
+    }
+  ],
+  "transport": {
+    "official": false,
+    "api": "chat.completions",
+    "max_completion_tokens": 8192,
+    "reasoning": "provider-default",
+    "temperature": "provider-default"
+  },
+  "draftRun": "2026-12-19T09-07-47-080Z",
+  "finished": "2026-12-19T09:52:05.450Z"
+}

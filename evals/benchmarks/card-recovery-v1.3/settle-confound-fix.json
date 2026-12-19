@@ -1,0 +1,113 @@
+{
+  "verifiedAt": "2026-12-13T11:37:19.354Z",
+  "splitMergeB60Fixed": "0/4",
+  "layoutOnlyStub_settleTrue": {
+    "fixed": "2/4",
+    "imageGapClosed": "2/4",
+    "perDeck": [
+      {
+        "deckId": "sfshot:6532806/26501027/12956194",
+        "settleFillWithShots": true,
+        "initialDone": false,
+        "finalDone": true,
+        "fixed": true,
+        "initialImageGap": 1,
+        "finalImageGap": 0,
+        "finalScore": 0,
+        "regularMeasures": 4,
+        "round1Sha256": "5294a8ff6f4b38a7b95d04ea7cd4de013b709124503702f247256ef3c7fced6f"
+      },
+      {
+        "deckId": "sfshot:22545779/15659108/2958458",
+        "settleFillWithShots": true,
+        "initialDone": false,
+        "finalDone": false,
+        "fixed": false,
+        "initialImageGap": 1,
+        "finalImageGap": 1,
+        "finalScore": 3.94,
+        "regularMeasures": 3,
+        "round1Sha256": "e867c65ce843cdf86278ae17076e710e458e7074525d1f1b31d4b454afabb48d"
+      },
+      {
+        "deckId": "sfshot:37249641/27437459/5560962",
+        "settleFillWithShots": true,
+        "initialDone": false,
+        "finalDone": false,
+        "fixed": false,
+        "initialImageGap": 1,
+        "finalImageGap": 1,
+        "finalScore": 12.44,
+        "regularMeasures": 4,
+        "round1Sha256": "39bb6cb020dc3d7478f1d88491f78ba08a7a59b17b142f2cae240336e470a8b4"
+      },
+      {
+        "deckId": "sfshot:14566771/5106691/23342686",
+        "settleFillWithShots": true,
+        "initialDone": false,
+        "finalDone": true,
+        "fixed": true,
+        "initialImageGap": 1,
+        "finalImageGap": 0,
+        "finalScore": 0,
+        "regularMeasures": 4,
+        "round1Sha256": "27a95f9bbb393c9c7d3287916a9e32580d8b226cbc78f1a54442d4298aa79507"
+      }
+    ]
+  },
+  "layoutOnlyStub_settleFalse": {
+    "fixed": "0/4",
+    "imageGapClosed": "0/4",
+    "perDeck": [
+      {
+        "deckId": "sfshot:6532806/26501027/12956194",
+        "settleFillWithShots": false,
+        "initialDone": false,
+        "finalDone": false,
+        "fixed": false,
+        "initialImageGap": 1,
+        "finalImageGap": 1,
+        "finalScore": 5.49,
+        "regularMeasures": 3,
+        "round1Sha256": "5294a8ff6f4b38a7b95d04ea7cd4de013b709124503702f247256ef3c7fced6f"
+      },
+      {
+        "deckId": "sfshot:22545779/15659108/2958458",
+        "settleFillWithShots": false,
+        "initialDone": false,
+        "finalDone": false,
+        "fixed": false,
+        "initialImageGap": 1,
+        "finalImageGap": 1,
+        "finalScore": 3.94,
+        "regularMeasures": 3,
+        "round1Sha256": "e867c65ce843cdf86278ae17076e710e458e7074525d1f1b31d4b454afabb48d"
+      },
+      {
+        "deckId": "sfshot:37249641/27437459/5560962",
+        "settleFillWithShots": false,
+        "initialDone": false,
+        "finalDone": false,
+        "fixed": false,
+        "initialImageGap": 1,
+        "finalImageGap": 1,
+        "finalScore": 12.44,
+        "regularMeasures": 4,
+        "round1Sha256": "39bb6cb020dc3d7478f1d88491f78ba08a7a59b17b142f2cae240336e470a8b4"
+      },
+      {
+        "deckId": "sfshot:14566771/5106691/23342686",
+        "settleFillWithShots": false,
+        "initialDone": false,
+        "finalDone": false,
+        "fixed": false,
+        "initialImageGap": 1,
+        "finalImageGap": 1,
+        "finalScore": 4.9,
+        "regularMeasures": 3,
+        "round1Sha256": "27a95f9bbb393c9c7d3287916a9e32580d8b226cbc78f1a54442d4298aa79507"
+      }
+    ]
+  },
+  "round1ByteIdentical": "4/4"
+}

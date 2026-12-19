@@ -1,0 +1,93 @@
+[
+  {
+    "type": "模型连通性",
+    "request": "deepseek-chat",
+    "mode": "configured",
+    "prompt": 9,
+    "completion": 1,
+    "outcome": "ok"
+  },
+  {
+    "type": "工具调用",
+    "request": "deepseek-flash",
+    "mode": "configured",
+    "prompt": 296,
+    "completion": 24,
+    "outcome": "tool_calls"
+  },
+  {
+    "type": "接收工具结果",
+    "request": "deepseek-flash",
+    "mode": "configured",
+    "prompt": 342,
+    "completion": 2,
+    "outcome": "correct"
+  },
+  {
+    "type": "工具调用",
+    "request": "deepseek-v4-pro",
+    "mode": "configured",
+    "prompt": 359,
+    "completion": 52,
+    "outcome": "tool_calls"
+  },
+  {
+    "type": "接收工具结果",
+    "request": "deepseek-v4-pro",
+    "mode": "configured",
+    "prompt": 411,
+    "completion": 48,
+    "outcome": "correct"
+  },
+  {
+    "type": "积分初稿",
+    "request": "deepseek-flash",
+    "mode": "disabled",
+    "prompt": 6737,
+    "completion": 1427,
+    "outcome": "13 blocks"
+  },
+  {
+    "type": "积分初稿",
+    "request": "deepseek-chat",
+    "mode": "configured",
+    "prompt": 6737,
+    "completion": 2547,
+    "outcome": "20 blocks"
+  },
+  {
+    "type": "积分初稿",
+    "request": "deepseek-v4-pro",
+    "mode": "disabled",
+    "prompt": 6734,
+    "completion": 1528,
+    "outcome": "13 blocks"
+  },
+  {
+    "type": "积分初稿",
+    "request": "deepseek-flash",
+    "mode": "configured",
+    "prompt": 6762,
+    "completion": 8192,
+    "outcome": "length",
+    "reasoning": 8192
+  },
+  {
+    "type": "积分初稿",
+    "request": "deepseek-flash",
+    "mode": "low",
+    "prompt": 6762,
+    "completion": 8192,
+    "outcome": "length",
+    "reasoning": 7112
+  },
+  {
+    "type": "积分初稿",
+    "request": "deepseek-v4-pro",
+    "mode": "low",
+    "prompt": 6734,
+    "completion": 8192,
+    "outcome": "length",
+    "reasoning": 5687
+  }
+]

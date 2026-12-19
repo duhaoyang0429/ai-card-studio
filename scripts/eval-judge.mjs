@@ -8,6 +8,28 @@
  * 3. 可配置的业务加权综合分公式：成功率 × 0.5 + 效率分 × 0.3 + 安全护栏分 × 0.2。
  */
 
+import { createHash } from 'node:crypto';
+
+export const REVIEW_INSTRUCTION =
+  'Independently check both answers against the original requirements. Identify the most consequential concrete error or omission before choosing. If neither is meaningfully better, choose tie. Include a brief reason in your JSON.';
+
+// Canonical, content-based order keeps the reviewer blind to the initial A/B allocation.
+export function reviewSwapped(a, b) {
+  const hash = value => createHash('sha256').update(value).digest('hex');
+  return hash(a) > hash(b);
+}
+
+export async function resolveDisagreement(verdict, swapped, review) {
+  if (verdict.consistent) return { ...verdict, reviewed: false };
+  const pass = await review(swapped);
+  if (!['first', 'second', 'tie'].includes(pass?.winner)) throw Error('Invalid review verdict');
+  return {
+    ...verdict, winner: mapWinner(pass.winner, swapped), reviewed: true,
+    reviewWinner: pass.winner, reviewSwapped: swapped,
+    reasons: [pass.reason, ...verdict.reasons].filter(Boolean),
+  };
+}
+
 export const DEFAULT_SCORE_WEIGHTS = {
   completion: 0.5,
   efficiency: 0.3,
@@ -99,7 +121,7 @@ export function buildPairwisePrompt({ articleTitle, articleExcerpt, firstDraft, 
  * 执行一次完整的位置交换 Pairwise LLM-as-a-Judge 评测。
  * @param {(messages: Array<{role: string, content: string}>, opts?: {model?: string, temperature?: number, jsonMode?: boolean}) => Promise<{content: string, usage?: {promptTokens: number, completionTokens: number}, latencyMs: number}>} chatFn
  */
-export async function runPairwiseJudge(chatFn, { model, articleTitle, articleExcerpt, draftA, draftB }) {
+export async function runPairwiseJudge(chatFn, { model, articleTitle, articleExcerpt, draftA, draftB, reviewConflicts = false }) {
   const prompt1 = buildPairwisePrompt({ articleTitle, articleExcerpt, firstDraft: draftA, secondDraft: draftB });
   const prompt2 = buildPairwisePrompt({ articleTitle, articleExcerpt, firstDraft: draftB, secondDraft: draftA });
 
@@ -122,14 +144,28 @@ export async function runPairwiseJudge(chatFn, { model, articleTitle, articleExc
 
   const parsed1 = parseLooseJson(res1.content);
   const parsed2 = parseLooseJson(res2.content);
-  const verdict = aggregatePairwiseVerdict(parsed1, parsed2);
+  let verdict = aggregatePairwiseVerdict(parsed1, parsed2);
+  let review;
+  if (reviewConflicts) {
+    if (![parsed1, parsed2].every(p => ['first','second','tie'].includes(p?.winner))) {
+      throw Error('Invalid initial judge verdict');
+    }
+    const swapped = reviewSwapped(JSON.stringify(compactDraftForJudge(draftA)), JSON.stringify(compactDraftForJudge(draftB)));
+    verdict = await resolveDisagreement(verdict, swapped, async reverse => {
+      review = await chatFn([
+        { role: 'system', content: JUDGE_RUBRIC + '\n' + REVIEW_INSTRUCTION },
+        { role: 'user', content: reverse ? prompt2 : prompt1 },
+      ], { model, temperature: 0.1, jsonMode: true });
+      return parseLooseJson(review.content);
+    });
+  }
 
   return {
     ...verdict,
-    latencyMs: res1.latencyMs + res2.latencyMs,
+    latencyMs: res1.latencyMs + res2.latencyMs + (review?.latencyMs ?? 0),
     usage: {
-      promptTokens: (res1.usage?.promptTokens ?? 0) + (res2.usage?.promptTokens ?? 0),
-      completionTokens: (res1.usage?.completionTokens ?? 0) + (res2.usage?.completionTokens ?? 0),
+      promptTokens: (res1.usage?.promptTokens ?? 0) + (res2.usage?.promptTokens ?? 0) + (review?.usage?.promptTokens ?? 0),
+      completionTokens: (res1.usage?.completionTokens ?? 0) + (res2.usage?.completionTokens ?? 0) + (review?.usage?.completionTokens ?? 0),
     },
   };
 }

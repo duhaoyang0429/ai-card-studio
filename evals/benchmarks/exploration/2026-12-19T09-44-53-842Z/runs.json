@@ -1,0 +1,1564 @@
+{
+  "started": "2026-12-19T09:44:53.842Z",
+  "live": true,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "arms": [
+    "generated-explore",
+    "full",
+    "generated-full"
+  ],
+  "thinking": "configured",
+  "cases": [
+    "decimal-tail",
+    "station-pages",
+    "overflow-window",
+    "clean-cache"
+  ],
+  "concurrency": 2,
+  "maxCalls": 120,
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "3f09136fba8d6bcced6dcd86dfff429ab8da1de66ff751476cbccbf200469291",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5324,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 11016
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "30583a071fdfafac24cc1c169fc14980a5e251a6259a5bcf05cfa5bf1073c788",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5453,
+      "completion": 52,
+      "finish": "tool_calls",
+      "ms": 5188
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "07f28574f6fe2c8a508a5d375270eb8c2cb9e522d6f4e16e90da6ab63fc204dc",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6041,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2990
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "8a5ab930f219c0738050ad1fb1241ded161a735fb07a0000db77b6fb2543285a",
+      "provider": "gpt-6.3-astra",
+      "prompt": 9192,
+      "completion": 25,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2270
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "981d67c349adddd3e5fa6b362b391c9b6e3787226eb55526cc0f53d262cd50be",
+      "provider": "gpt-6.3-astra",
+      "prompt": 9889,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2929
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "d34304b39d6de977bf5b911217184dea08d2b169dbd02eaf0b22eee2b557433b",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6209,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2707
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "5873ba8bf47020a7325971168b91d03c62c57c69e6749c091061000ce04175b2",
+      "provider": "gpt-6.3-astra",
+      "prompt": 10183,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2895
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "10b700008f9eeffb9f6860482a6bdf6d51630f561e477d0dd9bbe760d46a217c",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6828,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2825
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "49fa1fc796ef31dbd3d732f4b6e3d085ebfeedeef8577aca976a97595deb9fbb",
+      "provider": "gpt-6.3-astra",
+      "prompt": 10890,
+      "completion": 52,
+      "finish": "tool_calls",
+      "ms": 2888
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "18b72d1d571d662036731775edc81c5f9efca98dfaffae920c73ce029c9fe92e",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7696,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 5202
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "a855f4f35292bae4acea684c60e2d5ec101d626f1393ab64b28e66022c39225d",
+      "provider": "gpt-6.3-astra",
+      "prompt": 10772,
+      "completion": 485,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 11547
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "86bc11bc7c12ed84af97f022c9d8fb98dd421d5b1de96825db376f0dd86a02b9",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7956,
+      "completion": 20,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2105
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "82bffe5e9ad00891158c7e518a998cdcbaed4a8c7f8f46420f980a5653f3f07c",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7449,
+      "completion": 239,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 6457
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "3343afb6273215f2bb2d6bb03e43be5377276859f75829ac5598695b87705738",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6926,
+      "completion": 52,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 2917
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "label": "generated-explore",
+      "hash": "cc868ed44b7b852acd83b3230cef8d07781423c30b6080b847583737b0b7d71b",
+      "provider": "gpt-6.3-astra",
+      "prompt": 10225,
+      "completion": 312,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 9556
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "7cb00cc40554a1ebb340a5a996060e6b6435c6bb7bf56db1c2de602d5ba06c95",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7755,
+      "completion": 497,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 23799
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "2275713b53d5cebb148d2376e0e11d8e85c9ceb019d044c1c0115c6fe85dbb1b",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5558,
+      "completion": 52,
+      "finish": "tool_calls",
+      "ms": 6134
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "generated-explore",
+      "hash": "e12687ed8740bedbbf95eb5ae7aa6ba272f5d060c6174e380e3432adedca89fe",
+      "error": 429,
+      "ms": 30272
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "e92d1232eec9cfbcea2647e9cf968c3283c188574c5edbedb753f4ce9b0c3623",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7460,
+      "completion": 527,
+      "cached": 4224,
+      "reasoning": 55,
+      "finish": "tool_calls",
+      "ms": 14829
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "label": "generated-explore",
+      "hash": "32464b8fc589b3910447799485cb224173854fbbeca2ca926274aead1eef8cec",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7820,
+      "completion": 185,
+      "cached": 4224,
+      "finish": "tool_calls",
+      "ms": 5651
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "generated-explore",
+      "id": "station-pages",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2413,
+          "ms": 5188,
+          "usage": {
+            "promptTokens": 5453,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 3605,
+          "ms": 2991,
+          "usage": {
+            "promptTokens": 6041,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 11568,
+          "ms": 2270,
+          "usage": {
+            "promptTokens": 9192,
+            "completionTokens": 25
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 13286,
+          "ms": 2929,
+          "usage": {
+            "promptTokens": 9889,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            }
+          ],
+          "chars": 13981,
+          "ms": 2895,
+          "usage": {
+            "promptTokens": 10183,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 5
+            }
+          ],
+          "chars": 15959,
+          "ms": 2889,
+          "usage": {
+            "promptTokens": 10890,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 15707,
+          "ms": 11547,
+          "usage": {
+            "promptTokens": 10772,
+            "completionTokens": 485
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 13695,
+          "ms": 9556,
+          "usage": {
+            "promptTokens": 10225,
+            "completionTokens": 312
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 276
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 6000,
+          "next": 6000
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 6000,
+          "length": 1464
+        }
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "ms": 40580,
+      "exit": "budget_exhausted",
+      "note": "已达到探索用量上限，未完成核查",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 7,
+        "thin": [
+          0,
+          4
+        ],
+        "overflow": [],
+        "fills": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "stationRoute": true,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 7,
+        "thin": [
+          2
+        ],
+        "overflow": [],
+        "fills": [
+          0.824,
+          0.81,
+          0.692,
+          0.786,
+          0.775,
+          0.857
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 8,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向\n先看这五列",
+            "section": "配置结构",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后上传沿线观测值，站点挨得近，数据却可能分给不同队列。要解释一条记录为什么没出现在预期看板里，第一步是拿到原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "查范围🗺️",
+                "title": "哪些站点在巡检范围内？📍",
+                "text": "我们可以按分区筛选站点，但光知道分区，还没法确定这条记录发往哪条队列。"
+              },
+              {
+                "label": "查去向🔎",
+                "title": "这条记录该往哪儿送？📬",
+                "text": "我会拿原始站号逐字核对第一列，找到完全匹配的那一行，再沿着这一行读到第三列。"
+              },
+              {
+                "label": "留底📝",
+                "title": "为什么要抄下整行？📋",
+                "text": "后面要是没找到消息，我们还得回头查它用什么格式编码、隔多久发一次。"
+              }
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "callout",
+            "text": "如果看板里少了一条观测记录，我会先拿到这条记录的原始站号，再找出上传当天生效的路由表。接下来，我们就用这张表看看一行配置里的五列各管什么。",
+            "label": "看哪一天的表？📅",
+            "tone": "accent",
+            "id": "n2"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "站号是唯一匹配键 🔑",
+                "text": "第一列必须精确匹配，不能只看站号前缀，否则会落到相邻站点那一行。"
+              },
+              {
+                "title": "分区只用来筛巡检范围",
+                "text": "第二列记录分区，它不决定数据去向，排查时别把它当成队列依据。"
+              },
+              {
+                "title": "第三列才是目标队列",
+                "text": "这一列写着队列名称，队列名带短横线和数字，复制时要保留完整拼写。"
+              },
+              {
+                "title": "第四列指定编码格式",
+                "text": "它说明消息用什么格式编码，接收端核对原始消息时要用到这一列。"
+              },
+              {
+                "title": "最后一列是发送间隔",
+                "text": "单位是秒，不要把它和队列名字里的数字混在一起读。"
+              }
+            ],
+            "marker": "number",
+            "id": "b2"
+          },
+          {
+            "kind": "h2",
+            "text": "TR-317 是补录的\n要单独定位",
+            "section": "定位示例",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "TR-317 是整批导入后单独补录的。这里省略表头和前面的记录，只摘出末尾三行。你看，最后两行的分区都是 harbor，第三列却不一样，TR-317 的数据要发往 **granite-47**。",
+            "id": "b5"
+          },
+          {
+            "kind": "code",
+            "lang": "csv",
+            "code": "TR-290,ridge,amber-11,json-lines,30\nTR-291,harbor,cobalt-22,json-lines,60\nTR-317,harbor,granite-47,json-lines,30",
+            "id": "b6"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                "站号",
+                "分区",
+                "目标队列"
+              ],
+              [
+                "TR-291",
+                "harbor",
+                "cobalt-22"
+              ],
+              [
+                "TR-317",
+                "harbor",
+                "granite-47"
+              ]
+            ],
+            "id": "n3"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先定位补录站号",
+                "text": "在路由表末尾找到 TR-317 那一行，确认它确实是单独补录进去的。"
+              },
+              {
+                "title": "检查整行是否匹配",
+                "text": "比对第一列时确认没有只匹配站号前缀，避免落到邻站的行上。"
+              },
+              {
+                "title": "单独复制队列名称",
+                "text": "从同一行取出第三列，保留短横线和数字后缀，再提交给队列查看器。"
+              },
+              {
+                "title": "间隔从最后一列读",
+                "text": "发送间隔要读最后一列，不能把队列名字里的数字当成秒数。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "不要从相邻站点推断目标队列，补录的记录在末尾，邻站那行的队列跟它没有关系。",
+            "label": "别偷懒 ⚠️",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "h2",
+            "text": "查到路由还不够\n要两头对记录",
+            "section": "送达确认",
+            "id": "b9",
+            "sources": [
+              "s2"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里，要确认它是否真的送达，还得比对发送端和接收端两头的记录。",
+            "id": "ba"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "发送端",
+                "title": "查站号和时间批次",
+                "text": "在发送端按站号、采集时间和批次号找到这条记录，记下它的时间戳。"
+              },
+              {
+                "label": "接收端",
+                "title": "按相同条件筛选",
+                "text": "接收端用同样的站号、采集时间和批次号筛选，再核对原始消息的编码格式。"
+              },
+              {
+                "label": "看板",
+                "title": "最后才怀疑过滤条件",
+                "text": "如果发送端已完成且队列已经接收，问题就可能出在看板的过滤条件上。"
+              }
+            ],
+            "id": "bb"
+          },
+          {
+            "kind": "callout",
+            "text": "先看看发送端有没有待发批次。如果有，我们就按配置等一个周期，再看队列有没有更新。拿 TR-317 来说，最后一列写的是 30，所以这里要等 30 秒。",
+            "label": "还有批次没发出去怎么办？⏱️",
+            "tone": "accent",
+            "id": "n1"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "发送端查记录",
+                "text": "用站号、采集时间和批次号找到这条消息。"
+              },
+              {
+                "title": "等待一个周期",
+                "text": "如果还有待发批次，先按配置中的间隔等一个周期。"
+              },
+              {
+                "title": "接收端核对",
+                "text": "按相同条件筛选，核对原始消息的编码格式。"
+              },
+              {
+                "title": "统一时区算延迟",
+                "text": "把两份时间戳换成同一个时区再判断延迟。"
+              },
+              {
+                "title": "确认是否入队",
+                "text": "区分入队成功和看板可见这两种情况。"
+              }
+            ],
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "保留一条原始消息作为对照，**别因为看板没显示就去改仍然有效的路由配置**。",
+            "label": "收尾提醒 ✅",
+            "tone": "dark",
+            "id": "bd"
+          }
+        ],
+        "cover": {
+          "title": "站点数据\n送到了哪条\n队列",
+          "variant": "poster",
+          "kicker": "看板上找不到那条数据，先别急着改配置。",
+          "chips": [],
+          "points": [
+            "五列配置含义",
+            "TR-317 怎么查",
+            "整行抄下来",
+            "别从邻站推断",
+            "统一时区算延迟",
+            "区分入队和可见"
+          ],
+          "flow": {
+            "from": {
+              "title": "原始站号",
+              "lines": [
+                "精确匹配第一列",
+                "拿到整行配置"
+              ]
+            },
+            "to": {
+              "title": "目标队列",
+              "lines": [
+                "第三列取队列名",
+                "再比对收发记录"
+              ]
+            }
+          }
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "站点数据路由排查",
+          "series": "从站号查到队列，再确认消息是否送达",
+          "targetCards": 7
+        },
+        "id": "station-pages",
+        "articleId": "src-station-pages",
+        "contentType": "tutorial"
+      },
+      "changed": true,
+      "rolledBack": false
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "generated-explore",
+      "id": "overflow-window",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2628,
+          "ms": 6134,
+          "usage": {
+            "promptTokens": 5558,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1643
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 299
+        }
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "error": "调用大模型失败：GPT request failed 429 gateway_concurrency_limit"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "generated-explore",
+      "id": "decimal-tail",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2201,
+          "ms": 11017,
+          "usage": {
+            "promptTokens": 5324,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 4373,
+          "ms": 2707,
+          "usage": {
+            "promptTokens": 6209,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            }
+          ],
+          "chars": 6000,
+          "ms": 2825,
+          "usage": {
+            "promptTokens": 6828,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 4
+            }
+          ],
+          "chars": 8666,
+          "ms": 5202,
+          "usage": {
+            "promptTokens": 7696,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 9328,
+          "ms": 2105,
+          "usage": {
+            "promptTokens": 7956,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 7621,
+          "ms": 6457,
+          "usage": {
+            "promptTokens": 7449,
+            "completionTokens": 239
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 5872,
+          "ms": 2917,
+          "usage": {
+            "promptTokens": 6926,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8457,
+          "ms": 23799,
+          "usage": {
+            "promptTokens": 7755,
+            "completionTokens": 497
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 7258,
+          "ms": 14829,
+          "usage": {
+            "promptTokens": 7460,
+            "completionTokens": 527
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 7850,
+          "ms": 5651,
+          "usage": {
+            "promptTokens": 7820,
+            "completionTokens": 185
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 287
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1114
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        }
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "ms": 77827,
+      "exit": "budget_exhausted",
+      "note": "已达探索轮数上限，未确认完成",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "nightCredit": false,
+          "rejectedTotal": false
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 6,
+        "thin": [
+          0
+        ],
+        "overflow": [],
+        "fills": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "nightCredit": true,
+          "rejectedTotal": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 7,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.895,
+          0.863,
+          0.831,
+          0.853,
+          0.763,
+          0.881
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 8,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 9,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 10,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "先看任务\n有没有结过账",
+            "section": "判重规则",
+            "id": "b0",
+            "sources": [
+              "s0"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "打印机卡纸后，值班员会从本地日志重新导出一份任务清单，第一次导出的几行可能又出现在第二份里。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "拿两份清单里都出现的那笔拒印来说，值班员只是重新导出了记录，这笔任务到底该补几次积分？",
+            "id": "n1"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "分开结算📂",
+                "title": "同一笔拒印补了两次⚠️",
+                "text": "假如两份清单里都有这笔拒印，我们单独结算第二份时，就会把已经补过积分的任务再算一遍。"
+              },
+              {
+                "label": "同批结算📋",
+                "title": "第二次遇到就返回零🔎",
+                "text": "我们把两份清单放进同一个批次，第一份里结过账的任务，到了第二份还能查到它的编号。"
+              }
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "callout",
+            "text": "同一个编号上次出现时，如果那笔任务没通过检查，程序就没把编号记下来。我们改好数据再交一次，仍然可以用原来的编号结账。接下来看看程序在哪一步记下编号。",
+            "label": "什么才算结过账？🔍",
+            "id": "n2"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "以任务编号判重",
+                "text": "每个批次共享一份已处理编号集合，同一批次里的任务都查它。"
+              },
+              {
+                "title": "重复任务返回零",
+                "text": "只要本次任务的编号已经出现过，函数就立即返回零，不再读取页数和单价。"
+              },
+              {
+                "title": "首次遇到先检查",
+                "text": "第一次遇到的任务必须通过所有检查，才会把编号写入集合。"
+              },
+              {
+                "title": "失败记录可修正",
+                "text": "检查没通过就不写编号，方便修正坏数据后再结算。"
+              },
+              {
+                "title": "重启要另行恢复",
+                "text": "已处理记录在重启后要另行恢复，不能只靠内存里的集合。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "b2"
+          },
+          {
+            "kind": "callout",
+            "text": "演示程序把两份清单放进同一个批次处理，这样重复的任务才会被同一个集合挡住。",
+            "label": "先记住这一句 👀",
+            "tone": "accent",
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "夜间重印\n有单独规则",
+            "section": "夜间重印",
+            "id": "b4",
+            "sources": [
+              "s1"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "排除重复任务后，我们再看这笔任务属于哪种情况。",
+            "id": "b5"
+          },
+          {
+            "kind": "table",
+            "entries": [
+              {
+                "label": "普通拒印📄",
+                "title": "按整单金额补偿🧮",
+                "text": "先用十进制数读入每页积分，再乘实际页数，最后把合计四舍五入到整数。"
+              },
+              {
+                "label": "夜间重印🌙",
+                "title": "免单后固定补 17 积分🎁",
+                "text": "夜间重印本身已经免单，不管重印多少页，系统都另外补 17 积分。"
+              },
+              {
+                "label": "正常打印🖨️",
+                "title": "不补积分✅",
+                "text": "打印成功没有补偿，只有拒印和夜间重印这两类事件会走到补偿分支。"
+              }
+            ],
+            "id": "b6",
+            "rows": [
+              [
+                "任务情况",
+                "首次结算补多少积分？"
+              ],
+              [
+                "普通拒印",
+                "用十进制单价乘页数，合计后再四舍五入到整数。"
+              ],
+              [
+                "夜间重印",
+                "重印已免单，另补 17 积分，和页数无关。"
+              ],
+              [
+                "打印成功",
+                "程序返回 0，不补积分。"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "entries": [
+              {
+                "label": "两页拒印应补积分",
+                "value": "5",
+                "text": "单价 2.5 积分、共打印两页，整单取整后合计就是 5 积分。"
+              },
+              {
+                "label": "逐页取整的错误结果",
+                "value": "6",
+                "text": "如果逐页取整，每页 2.5 都进位成 3，结果会被错误地算成 6 积分。"
+              },
+              {
+                "label": "重复任务返回值",
+                "value": "0",
+                "text": "编号已经出现过时函数直接返回零，不进入任何补偿分支。"
+              }
+            ],
+            "id": "b7",
+            "text": "比如普通拒印每页 2.5 积分，两页合计补 5 积分。要是每页先四舍五入，就会错补成 6 积分。"
+          },
+          {
+            "kind": "callout",
+            "text": "页数必须是正整数，单价要用十进制字符串传入，数值必须有限且非负。事件名不认识，程序就会报错。",
+            "label": "新任务先查什么？🔍",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "code",
+            "lang": "python",
+            "code": "from decimal import Decimal, ROUND_HALF_UP\n\ndef credit(row, seen):\n    \"\"\"演示用的打印任务对账器，返回应补的积分。\"\"\"\n    if row[\"job_id\"] in seen:\n        return 0\n    pages = row[\"pages\"]\n    if type(pages) is not int or pages < 1:\n        raise ValueError(\"pages must be a positive integer\")\n    rate = Decimal(row[\"unit_points\"])\n    if not rate.is_finite() or rate < 0:\n        raise ValueError(\"bad unit rate\")",
+            "id": "b9"
+          },
+          {
+            "kind": "code",
+            "lang": "python",
+            "code": "    amount = rate * pages\n    whole = int(amount.quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))\n    event = row[\"event\"]\n    if event == \"PRINTED\":\n        points = 0\n    elif event == \"REJECTED\":\n        points = whole\n    elif event == \"NIGHT_REPRINT\":\n        # 夜间重印已免单，另给固定补偿，和本单页数无关。\n        points = 17\n    else:\n        raise ValueError(\"unknown event\")\n\n    seen.add(row[\"job_id\"])\n    return points",
+            "id": "n3"
+          },
+          {
+            "kind": "h2",
+            "text": "用两份清单\n做一次核对",
+            "section": "核对方法",
+            "id": "ba",
+            "sources": [
+              "s2"
+            ],
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "规则和代码都看完了，最后用三笔任务把整个流程核对一遍，确认判重和报错都按预期工作。",
+            "id": "bb"
+          },
+          {
+            "kind": "p",
+            "text": "我们先给三笔任务各用一个新编号，再把同样的三行放进第二份清单。两份清单共用一个集合，你可以拿下面的结果逐笔对照。",
+            "id": "n5"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "第一笔🖨️",
+                "title": "打印成功，两遍都返回 0 ✅",
+                "text": "第一遍是打印成功，不需要补积分，第二遍是编号已经记过了。"
+              },
+              {
+                "label": "第二笔📄",
+                "title": "普通拒印，先返回 5，再返回 0 🧮",
+                "text": "我们沿用前面的例子，每页 2.5 积分，一共两页，第二份清单里这笔就不能再补 5 积分了。"
+              },
+              {
+                "label": "第三笔🌙",
+                "title": "夜间重印，先返回 17，再返回 0 🎁",
+                "text": "第一遍按夜间重印的规则给固定补偿，同一批次再交一次，也只能补这一次。"
+              }
+            ],
+            "id": "n4"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "准备三笔任务",
+                "text": "第一笔打印成功，第二笔被拒印，第三笔是夜间重印，先分别记录返回值。"
+              },
+              {
+                "title": "同批次重放",
+                "text": "把这三行在同一个批次里重放，第二遍的三个返回值都应为零。"
+              },
+              {
+                "title": "查非零值来源",
+                "text": "若还有非零值，先查清单合并时有没有重新创建集合。"
+              },
+              {
+                "title": "构造拼错事件",
+                "text": "接着构造一笔事件名拼错的任务，首次提交应该报错。"
+              },
+              {
+                "title": "修正后沿用编号",
+                "text": "改好名字后沿用同一编号再次提交，函数应该正常进入对应分支。"
+              }
+            ],
+            "marker": "number",
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "错误事件不能占用编号，修正时沿用原编号能正常结算，**报错和合法的零补偿要分得清**。",
+            "label": "核对通过的标准 ✅",
+            "tone": "dark",
+            "id": "bd"
+          }
+        ],
+        "cover": {
+          "title": "重印任务\n积分怎么补\n三节讲清楚",
+          "variant": "poster",
+          "kicker": "打印机一卡纸，重印任务就来了，积分到底补多少？",
+          "lead": "重印任务积分怎么补，先判编号有没有结过账，再看夜间重印的单独规则。",
+          "chips": [],
+          "points": [
+            "编号判重返回零",
+            "夜间重印单独算",
+            "普通拒印整单取整",
+            "错误记录不占编号"
+          ],
+          "flow": {
+            "from": {
+              "title": "两份清单",
+              "lines": [
+                "本地日志导出",
+                "同一笔可能重复"
+              ]
+            },
+            "to": {
+              "title": "对账函数",
+              "lines": [
+                "先判编号重复",
+                "再按规则补积分"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "一个按任务编号判重的打印任务对账函数"
+            },
+            {
+              "label": "怎么做到",
+              "text": "同一批次共享已处理编号集合，重复任务直接返回零"
+            },
+            {
+              "label": "有什么用",
+              "text": "避免同一笔拒印被补偿两次，坏数据还能修正重试"
+            }
+          ],
+          "stats": [
+            {
+              "value": "0",
+              "label": "重复任务返回值"
+            },
+            {
+              "value": "5",
+              "label": "两页拒印应补积分"
+            },
+            {
+              "value": "6",
+              "label": "逐页取整的错误结果"
+            }
+          ],
+          "note": "从判重规则到夜间重印，再到两份清单核对"
+        },
+        "settings": {
+          "themeId": "neon",
+          "accentId": "cyan",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "重印任务补积分 · 对账函数",
+          "series": "打印任务对账函数怎么补积分",
+          "targetCards": 8
+        },
+        "id": "decimal-tail",
+        "articleId": "src-decimal-tail",
+        "contentType": "tutorial"
+      },
+      "changed": true,
+      "rolledBack": false
+    }
+  ],
+  "transport": {
+    "official": false,
+    "api": "chat.completions",
+    "max_completion_tokens": 8192,
+    "reasoning": "provider-default",
+    "temperature": "provider-default"
+  },
+  "draftRun": "2026-12-19T09-07-47-080Z",
+  "finished": "2026-12-19T09:46:13.739Z"
+}

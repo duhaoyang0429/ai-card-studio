@@ -1,0 +1,121 @@
+{
+  "seed": 42,
+  "dev": [
+    0,
+    60
+  ],
+  "holdout": [
+    60,
+    93
+  ],
+  "postsPerDeck": 3,
+  "input": [
+    "2f674461a2b14b585b378258e67dd82874e13e1cbd63143de606dc732c55296c",
+    "6a9f5a7340db6f4fd38049d9f276355f240867a8732a98b815174f541306b1a6"
+  ],
+  "width": 936,
+  "tapes": [
+    "042c0e9c4f4db93605d55ecd4c1ec4f7db19beea0bb703e969e9ec0aa7ea0785",
+    "8e508d48035ab583b7f2fdb1c7d14371276cff98cd9c4b04be529bbe217bcaae"
+  ],
+  "budget": {
+    "rounds": 5,
+    "actionsPerRound": 1,
+    "maxOutputTokens": 128,
+    "maxPromptBytes": 32768,
+    "fonts": [
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      42,
+      44,
+      46
+    ],
+    "hints": [
+      "join",
+      "break",
+      "auto"
+    ],
+    "maxPreviewsC": 4,
+    "maxCommitC": 1
+  },
+  "primary": "isRevisionDone on initially failing decks",
+  "repeat": "consecutive equally parameterized failed actions, both executed",
+  "reference": "9 fonts x 4 interior heading masks, evaluation only",
+  "base": "fe24a52e6125e2f0b149c315e7c1c8e8742f7df8",
+  "A": {
+    "apps/web/src/agent/auto-shots.ts": "aa6e7c993dea88abaa9c7b6443e828f80719e8b416357b7a916b7c84f342ebf8",
+    "apps/web/src/agent/context-compactor.ts": "60ac91b57a9b56fb2a5ac2526c7e273e63075dd2cf99ef85faee1b01bd4b5b2e",
+    "apps/web/src/agent/runner.ts": "e0ef18c36fe7dfdce329afd6b18f6aeff7b5c17fcd7b9a9b0a361a8fbca77b07",
+    "apps/web/src/layout/paginate.ts": "cc0493933cf1206e63cc08b7464d3930d15fe0802654025d77b3ce3d867c53aa",
+    "apps/web/src/layout/report.ts": "ec19cd7a2e56e1afbfe2bd8472e7e92dab22aa2e0eef4e5e72300e1f051354fb",
+    "apps/web/src/render/inline.tsx": "8bdb41eccc59edf0b6c53600a0bd76c47d0227c5b5f4d37cba6797df09c38670",
+    "packages/shared/src/article-index.ts": "611c3706851cf891fb7bd595cc1f34ec3a71831f5e5c077f5a0a037653cc83e3",
+    "packages/shared/src/blocks.ts": "81775fe8cdb34995e2458f71d4400537977d7729b54e957cb9db04ff27746b0d",
+    "packages/shared/src/constants/canvas.ts": "283155d8971b0627b4c135cc9fd3cd1ee08e78704274bf52d475d56b5f9a4fb5",
+    "packages/shared/src/constants/platform.ts": "c4e2a344e512e3b80eebd4ab1070dfd421ad8d521be486636189a4939532f28f",
+    "packages/shared/src/context-compactor.ts": "432893f24b6bc3e58bef4e1b7a2eebd68af83aaa6338e1cd27bd5c50ceac0cb4",
+    "packages/shared/src/copy-style.ts": "d0cdcf9611d6905b6deb4d4bd89cdf3ec45b664111b3666943d26b8bff4adb6f",
+    "packages/shared/src/defaults.ts": "e41c986a302517d00dcced37f6d7d5af1536f3a21d8449bfc3cb48e10e19143c",
+    "packages/shared/src/draft.ts": "8f90d71425e8b72e7a68c6f87bbcde6c0b502c535bfd846b948144ec34ba5e45",
+    "packages/shared/src/images.ts": "577268828e39741bb94cd30009cabc0512f2f1088cbe137538620e3677b883c6",
+    "packages/shared/src/index.ts": "7e61d3d20343162063e725bd2bd7ec2763f58b6e7ceeeba83cbad4ecb5561a0d",
+    "packages/shared/src/layout-key.ts": "544dcfceda672aea82eec1b297bf835fd4ba20df8b740fdc382599ca82491454",
+    "packages/shared/src/layout-todo.ts": "717160d3c24aafcabc9a2a3ec29dbeb74694599849598732a6d8f0a848c8ceb9",
+    "packages/shared/src/outline.ts": "b43c99abdc4a5d0926863089918d86287921b6171126b0ba6f0654103c359c7e",
+    "packages/shared/src/overlays.ts": "6148d83766492cb216767325b3561c65049ae610bfcfa0588117e0cf19960660",
+    "packages/shared/src/patches.ts": "735c43dbed37001dae70578778ddc04b63a7bfa31c495bccd6250c52c5c0d30c",
+    "packages/shared/src/themes.ts": "5cbfe4220b62153d85f31e3a1730ae56d351aa1f471172722327a25366a00925",
+    "packages/shared/src/types/agent.ts": "95be98f45cddbbbd04d2872b41141b9f4f03c724d370669c271e2d657a4e320f",
+    "packages/shared/src/types/deck.ts": "dada8c0f29ed7c17ea389b17dac9b3863e81e79233ed9e1832d2c9b19101ce0f",
+    "packages/shared/src/types/flywheel.ts": "5ea3ba22b517071c7b40311c431100fb7257afadb5e12e676f343c98eed15b03",
+    "packages/shared/src/types/layout.ts": "410ee8860b9c0c1ee0c53c9cd502e717d38e06c0aac01f70c836f2c95c278089",
+    "packages/shared/src/types/source.ts": "dc126b8714f677ca6f67bec0d3c7759ead8d0da11fe7e28409646a5d55b2f176",
+    "packages/shared/src/types/theme.ts": "7f74c6884fac10497e507f42da1617787abda5c55173509ed311e74ba3688202"
+  },
+  "BC": {
+    "apps/web/src/agent/auto-shots.ts": "aa6e7c993dea88abaa9c7b6443e828f80719e8b416357b7a916b7c84f342ebf8",
+    "apps/web/src/agent/context-compactor.ts": "60ac91b57a9b56fb2a5ac2526c7e273e63075dd2cf99ef85faee1b01bd4b5b2e",
+    "apps/web/src/agent/font-recovery.ts": "a7ed16a0efce6c7a9818c262307a2f4a96f1bbc3748feaef0e07ba24d0c00694",
+    "apps/web/src/agent/repair-memory.ts": "7a3cf492b198b1eb4badef17bb69a838e05a3556d974c3e49bc72c7f999d7f28",
+    "apps/web/src/agent/runner.ts": "308bb14a2010092f68f061703d55f200e940cfd3aaa56f0136831c72619dd5c0",
+    "apps/web/src/layout/paginate.ts": "cc0493933cf1206e63cc08b7464d3930d15fe0802654025d77b3ce3d867c53aa",
+    "apps/web/src/layout/report.ts": "ec19cd7a2e56e1afbfe2bd8472e7e92dab22aa2e0eef4e5e72300e1f051354fb",
+    "apps/web/src/render/inline.tsx": "8bdb41eccc59edf0b6c53600a0bd76c47d0227c5b5f4d37cba6797df09c38670",
+    "packages/shared/src/article-index.ts": "611c3706851cf891fb7bd595cc1f34ec3a71831f5e5c077f5a0a037653cc83e3",
+    "packages/shared/src/blocks.ts": "81775fe8cdb34995e2458f71d4400537977d7729b54e957cb9db04ff27746b0d",
+    "packages/shared/src/constants/canvas.ts": "283155d8971b0627b4c135cc9fd3cd1ee08e78704274bf52d475d56b5f9a4fb5",
+    "packages/shared/src/constants/platform.ts": "c4e2a344e512e3b80eebd4ab1070dfd421ad8d521be486636189a4939532f28f",
+    "packages/shared/src/context-compactor.ts": "432893f24b6bc3e58bef4e1b7a2eebd68af83aaa6338e1cd27bd5c50ceac0cb4",
+    "packages/shared/src/copy-style.ts": "d0cdcf9611d6905b6deb4d4bd89cdf3ec45b664111b3666943d26b8bff4adb6f",
+    "packages/shared/src/defaults.ts": "e41c986a302517d00dcced37f6d7d5af1536f3a21d8449bfc3cb48e10e19143c",
+    "packages/shared/src/draft.ts": "8f90d71425e8b72e7a68c6f87bbcde6c0b502c535bfd846b948144ec34ba5e45",
+    "packages/shared/src/images.ts": "577268828e39741bb94cd30009cabc0512f2f1088cbe137538620e3677b883c6",
+    "packages/shared/src/index.ts": "7e61d3d20343162063e725bd2bd7ec2763f58b6e7ceeeba83cbad4ecb5561a0d",
+    "packages/shared/src/layout-key.ts": "544dcfceda672aea82eec1b297bf835fd4ba20df8b740fdc382599ca82491454",
+    "packages/shared/src/layout-todo.ts": "717160d3c24aafcabc9a2a3ec29dbeb74694599849598732a6d8f0a848c8ceb9",
+    "packages/shared/src/outline.ts": "b43c99abdc4a5d0926863089918d86287921b6171126b0ba6f0654103c359c7e",
+    "packages/shared/src/overlays.ts": "6148d83766492cb216767325b3561c65049ae610bfcfa0588117e0cf19960660",
+    "packages/shared/src/patches.ts": "735c43dbed37001dae70578778ddc04b63a7bfa31c495bccd6250c52c5c0d30c",
+    "packages/shared/src/themes.ts": "5cbfe4220b62153d85f31e3a1730ae56d351aa1f471172722327a25366a00925",
+    "packages/shared/src/types/agent.ts": "95be98f45cddbbbd04d2872b41141b9f4f03c724d370669c271e2d657a4e320f",
+    "packages/shared/src/types/deck.ts": "dada8c0f29ed7c17ea389b17dac9b3863e81e79233ed9e1832d2c9b19101ce0f",
+    "packages/shared/src/types/flywheel.ts": "5ea3ba22b517071c7b40311c431100fb7257afadb5e12e676f343c98eed15b03",
+    "packages/shared/src/types/layout.ts": "410ee8860b9c0c1ee0c53c9cd502e717d38e06c0aac01f70c836f2c95c278089",
+    "packages/shared/src/types/source.ts": "dc126b8714f677ca6f67bec0d3c7759ead8d0da11fe7e28409646a5d55b2f176",
+    "packages/shared/src/types/theme.ts": "7f74c6884fac10497e507f42da1617787abda5c55173509ed311e74ba3688202"
+  },
+  "editorAdapterOutsideReplay": "1c25a463d999ffc215d4b73e832833bdeb47d2b9a3b7380e46d813ba8bac34b4",
+  "harness": {
+    "card-recovery": "a4e44dc3f35283963b96511759a372336dcde5d90b2fd9d05b56785b3a81cbb1",
+    "card-recovery-episode": "da8a85f2046cf7840e348ba2ca7fe38b9b8f27e58c56a0fec888b86a56c24503",
+    "card-recovery-source": "0ff6e66c31a6a5f9ce4a01bc4bea879052edf0a76d4b1a94575c72154f937b8c",
+    "card-recovery-live": "54c1883796b420fa9d957083cec135b480bf1f38be1af893e52167da55a981db",
+    "card-repair-fixtures": "f5f8ae2f51445fbcf87805189ef5821c82e4b8c187d273b6d88f9071afaba2bb",
+    "git-entry": "8dc5ba64f682543b5a1f4651b2bc3f6cfef90bcb833409f21249983ff2628225",
+    "common": "6adb6df2c349eebb78a1505f8ae2c8f253ca54b1bfeabc96005313d7db0f0fdd"
+  }
+}

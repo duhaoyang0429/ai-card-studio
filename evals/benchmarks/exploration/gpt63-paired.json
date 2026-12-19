@@ -1,0 +1,1549 @@
+{
+  "frozenId": "2026-12-19T09-07-47-080Z",
+  "model": "gpt-6.3-astra",
+  "total": {
+    "requests": 119,
+    "errors": 3,
+    "missingUsage": 3,
+    "input": 846817,
+    "output": 17099,
+    "tokens": 863916,
+    "truncated": 0
+  },
+  "excluded": [
+    {
+      "batch": "2026-12-19T09-44-53-842Z",
+      "arm": "generated-explore",
+      "id": "overflow-window",
+      "errors": 1,
+      "requests": 2,
+      "missingUsage": 1,
+      "input": 5558,
+      "output": 52,
+      "tokens": 5610,
+      "truncated": 0
+    },
+    {
+      "batch": "2026-12-19T09-48-08-849Z",
+      "arm": "full",
+      "id": "decimal-tail",
+      "errors": 1,
+      "requests": 2,
+      "missingUsage": 1,
+      "input": 5893,
+      "output": 20,
+      "tokens": 5913,
+      "truncated": 0
+    },
+    {
+      "batch": "2026-12-19T09-49-52-067Z",
+      "arm": "full",
+      "id": "overflow-window",
+      "errors": 1,
+      "requests": 3,
+      "missingUsage": 1,
+      "input": 12545,
+      "output": 377,
+      "tokens": 12922,
+      "truncated": 0
+    }
+  ],
+  "groups": [
+    {
+      "arm": "explore",
+      "side": "pro",
+      "n": 4,
+      "strict": 3,
+      "attempted": 3,
+      "blocksChanged": 3,
+      "done": 4,
+      "hard": 4,
+      "layout": 4,
+      "fact": 4,
+      "factWithCardLabels": 4,
+      "requests": 23,
+      "tokens": 190273,
+      "truncated": 0
+    },
+    {
+      "arm": "explore",
+      "side": "gpt",
+      "n": 4,
+      "strict": 3,
+      "attempted": 3,
+      "blocksChanged": 3,
+      "done": 4,
+      "hard": 4,
+      "layout": 4,
+      "fact": 4,
+      "factWithCardLabels": 4,
+      "requests": 21,
+      "tokens": 146451,
+      "truncated": 0
+    },
+    {
+      "arm": "full",
+      "side": "pro",
+      "n": 4,
+      "strict": 3,
+      "attempted": 3,
+      "blocksChanged": 3,
+      "done": 4,
+      "hard": 4,
+      "layout": 4,
+      "fact": 4,
+      "factWithCardLabels": 4,
+      "requests": 13,
+      "tokens": 120735,
+      "truncated": 1
+    },
+    {
+      "arm": "full",
+      "side": "gpt",
+      "n": 4,
+      "strict": 3,
+      "attempted": 3,
+      "blocksChanged": 3,
+      "done": 4,
+      "hard": 4,
+      "layout": 4,
+      "fact": 4,
+      "factWithCardLabels": 4,
+      "requests": 16,
+      "tokens": 111037,
+      "truncated": 0
+    },
+    {
+      "arm": "generated-explore",
+      "side": "pro",
+      "n": 4,
+      "strict": null,
+      "attempted": 1,
+      "blocksChanged": 1,
+      "done": 0,
+      "hard": 4,
+      "layout": 0,
+      "fact": 1,
+      "factWithCardLabels": 1,
+      "requests": 22,
+      "tokens": 268559,
+      "truncated": 7
+    },
+    {
+      "arm": "generated-explore",
+      "side": "gpt",
+      "n": 4,
+      "strict": null,
+      "attempted": 4,
+      "blocksChanged": 4,
+      "done": 1,
+      "hard": 4,
+      "layout": 3,
+      "fact": 4,
+      "factWithCardLabels": 4,
+      "requests": 38,
+      "tokens": 291393,
+      "truncated": 0
+    },
+    {
+      "arm": "generated-full",
+      "side": "pro",
+      "n": 4,
+      "strict": null,
+      "attempted": 2,
+      "blocksChanged": 1,
+      "done": 0,
+      "hard": 3,
+      "layout": 0,
+      "fact": 1,
+      "factWithCardLabels": 1,
+      "requests": 13,
+      "tokens": 195583,
+      "truncated": 8
+    },
+    {
+      "arm": "generated-full",
+      "side": "gpt",
+      "n": 4,
+      "strict": null,
+      "attempted": 4,
+      "blocksChanged": 4,
+      "done": 2,
+      "hard": 4,
+      "layout": 3,
+      "fact": 2,
+      "factWithCardLabels": 3,
+      "requests": 37,
+      "tokens": 290590,
+      "truncated": 0
+    }
+  ],
+  "pairs": [
+    {
+      "arm": "explore",
+      "id": "decimal-tail",
+      "hash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "pro": {
+        "batch": "2026-12-19T09-08-18-337Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 6,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 39426,
+        "output": 3723,
+        "tokens": 43149,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 4,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-44-06-637Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 4,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 24240,
+        "output": 388,
+        "tokens": 24628,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 3,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      }
+    },
+    {
+      "arm": "explore",
+      "id": "station-pages",
+      "hash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "pro": {
+        "batch": "2026-12-19T09-08-18-337Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 7,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 59863,
+        "output": 4751,
+        "tokens": 64614,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 5,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-45-00-437Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 6,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 51274,
+        "output": 500,
+        "tokens": 51774,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 3,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      }
+    },
+    {
+      "arm": "explore",
+      "id": "overflow-window",
+      "hash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "pro": {
+        "batch": "2026-12-19T09-08-18-337Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 6,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 42574,
+        "output": 12266,
+        "tokens": 54840,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": false,
+        "firstWriteAttempt": 3,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.882,
+          0.832,
+          0.795
+        ],
+        "codeSame": false,
+        "inOrder": false,
+        "codeLines": 26,
+        "originalLines": 50,
+        "sameAsDraft": false
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-45-00-437Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 7,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 44890,
+        "output": 734,
+        "tokens": 45624,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": false,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.9,
+          0.795
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 7,
+        "originalLines": 50,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "explore",
+      "id": "clean-cache",
+      "hash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "pro": {
+        "batch": "2026-12-19T09-08-18-337Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 4,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 24762,
+        "output": 2908,
+        "tokens": 27670,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-45-00-437Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 4,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 24121,
+        "output": 304,
+        "tokens": 24425,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      }
+    },
+    {
+      "arm": "full",
+      "id": "decimal-tail",
+      "hash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 3,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 18896,
+        "output": 3229,
+        "tokens": 22125,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-49-52-067Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 4,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 24652,
+        "output": 400,
+        "tokens": 25052,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.933,
+          0.795
+        ]
+      }
+    },
+    {
+      "arm": "full",
+      "id": "station-pages",
+      "hash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 3,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 27919,
+        "output": 3893,
+        "tokens": 31812,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-49-52-067Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 3,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 26641,
+        "output": 292,
+        "tokens": 26933,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      }
+    },
+    {
+      "arm": "full",
+      "id": "overflow-window",
+      "hash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 6,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 39706,
+        "output": 20172,
+        "tokens": 59878,
+        "truncated": 1,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": false,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.794,
+          0.782,
+          0.795
+        ],
+        "codeSame": false,
+        "inOrder": false,
+        "codeLines": 24,
+        "originalLines": 50,
+        "sameAsDraft": false
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-53-07-222Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 6,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 39245,
+        "output": 615,
+        "tokens": 39860,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": false,
+        "firstWriteAttempt": 2,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.783,
+          0.795
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 7,
+        "originalLines": 50,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "full",
+      "id": "clean-cache",
+      "hash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 1,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 5817,
+        "output": 1103,
+        "tokens": 6920,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-53-07-222Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 3,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 18949,
+        "output": 243,
+        "tokens": 19192,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": true,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.795,
+          0.795,
+          0.795
+        ],
+        "final": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      }
+    },
+    {
+      "arm": "generated-explore",
+      "id": "decimal-tail",
+      "hash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 5,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 35927,
+        "output": 20327,
+        "tokens": 56254,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ],
+        "final": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 11,
+        "originalLines": 25,
+        "sameAsDraft": true
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-44-53-842Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 10,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 71423,
+        "output": 1728,
+        "tokens": 73151,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "budget_exhausted",
+        "note": "已达探索轮数上限，未确认完成",
+        "done": false,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 6,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ],
+        "final": [
+          0.895,
+          0.863,
+          0.831,
+          0.853,
+          0.763,
+          0.881
+        ],
+        "codeSame": true,
+        "inOrder": true,
+        "codeLines": 25,
+        "originalLines": 25,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "generated-explore",
+      "id": "station-pages",
+      "hash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 7,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 66329,
+        "output": 20155,
+        "tokens": 86484,
+        "truncated": 1,
+        "retries": 0,
+        "exit": "budget_exhausted",
+        "note": "已达到探索用量上限，未完成核查",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ],
+        "final": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ],
+        "codeSame": false,
+        "inOrder": false,
+        "codeLines": 11,
+        "originalLines": 194,
+        "sameAsDraft": true
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-44-53-842Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 8,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 72645,
+        "output": 1082,
+        "tokens": 73727,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "budget_exhausted",
+        "note": "已达到探索用量上限，未完成核查",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 7,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ],
+        "final": [
+          0.824,
+          0.81,
+          0.692,
+          0.786,
+          0.775,
+          0.857
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 3,
+        "originalLines": 194,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "generated-explore",
+      "id": "overflow-window",
+      "hash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 5,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 34910,
+        "output": 27783,
+        "tokens": 62693,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 4,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ],
+        "final": [
+          0.959,
+          0.659,
+          0.917,
+          0.892,
+          0.246,
+          0.862
+        ],
+        "codeSame": false,
+        "inOrder": false,
+        "codeLines": 21,
+        "originalLines": 50,
+        "sameAsDraft": false
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-46-47-342Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 10,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 73250,
+        "output": 1969,
+        "tokens": 75219,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 3,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ],
+        "final": [
+          0.878,
+          0.911,
+          0.883,
+          0.813,
+          0.776,
+          0.862
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 21,
+        "originalLines": 50,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "generated-explore",
+      "id": "clean-cache",
+      "hash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 5,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 32854,
+        "output": 30274,
+        "tokens": 63128,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ],
+        "final": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-46-47-342Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 10,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 67275,
+        "output": 2021,
+        "tokens": 69296,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "budget_exhausted",
+        "note": "已达探索轮数上限，未确认完成",
+        "done": false,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 5,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ],
+        "final": [
+          0.981,
+          0.849,
+          0.812,
+          0.875,
+          0.897,
+          0.776
+        ]
+      }
+    },
+    {
+      "arm": "generated-full",
+      "id": "decimal-tail",
+      "hash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 3,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 24055,
+        "output": 18252,
+        "tokens": 42307,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": 3,
+        "attempted": true,
+        "blocksChanged": false,
+        "initial": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ],
+        "final": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 11,
+        "originalLines": 25,
+        "sameAsDraft": true
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-54-12-135Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 10,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 72446,
+        "output": 1748,
+        "tokens": 74194,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": false,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 5,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.268,
+          0.863,
+          0.865,
+          0.856,
+          0.881
+        ],
+        "final": [
+          0.869,
+          0.863,
+          0.932,
+          0.804,
+          0.928,
+          0.834,
+          0.881
+        ],
+        "codeSame": true,
+        "inOrder": true,
+        "codeLines": 25,
+        "originalLines": 25,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "generated-full",
+      "id": "station-pages",
+      "hash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 5,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 51255,
+        "output": 28855,
+        "tokens": 80110,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": 4,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ],
+        "final": [
+          0.44,
+          0.65,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ],
+        "codeSame": false,
+        "inOrder": false,
+        "codeLines": 11,
+        "originalLines": 194,
+        "sameAsDraft": true
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-54-12-135Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 7,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 70484,
+        "output": 1051,
+        "tokens": 71535,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "budget_exhausted",
+        "note": "已达到探索用量上限，未完成核查",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 5,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.295,
+          0.81,
+          0.807,
+          0.786,
+          0.539,
+          0.857
+        ],
+        "final": [
+          0.834,
+          0.81,
+          0.722,
+          0.786,
+          0.775,
+          0.857
+        ],
+        "codeSame": false,
+        "inOrder": true,
+        "codeLines": 4,
+        "originalLines": 194,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "generated-full",
+      "id": "overflow-window",
+      "hash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 3,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 24265,
+        "output": 20335,
+        "tokens": 44600,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": false,
+        "layout": false,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ],
+        "final": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ],
+        "codeSame": false,
+        "inOrder": false,
+        "codeLines": 31,
+        "originalLines": 50,
+        "sameAsDraft": true
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-54-12-135Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 10,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 73138,
+        "output": 1714,
+        "tokens": 74852,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "completed",
+        "note": "探索修版已结束，排版未溢出",
+        "done": true,
+        "hard": true,
+        "layout": true,
+        "fact": true,
+        "factWithCardLabels": true,
+        "strict": null,
+        "firstWriteAttempt": 3,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.959,
+          0.659,
+          0.917,
+          1.034,
+          0.436,
+          0.862
+        ],
+        "final": [
+          0.924,
+          0.921,
+          0.85,
+          0.842,
+          0.844,
+          0.862
+        ],
+        "codeSame": true,
+        "inOrder": true,
+        "codeLines": 50,
+        "originalLines": 50,
+        "sameAsDraft": false
+      }
+    },
+    {
+      "arm": "generated-full",
+      "id": "clean-cache",
+      "hash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "pro": {
+        "batch": "2026-12-19T09-11-26-047Z",
+        "provider": [
+          "deepseek-v4-pro"
+        ],
+        "requests": 2,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 12182,
+        "output": 16384,
+        "tokens": 28566,
+        "truncated": 2,
+        "retries": 0,
+        "exit": "failed",
+        "note": "模型回复被截断，未执行本轮操作",
+        "done": false,
+        "hard": true,
+        "layout": false,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": null,
+        "attempted": false,
+        "blocksChanged": false,
+        "initial": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ],
+        "final": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ]
+      },
+      "gpt": {
+        "batch": "2026-12-19T09-54-12-135Z",
+        "provider": [
+          "gpt-6.3-astra"
+        ],
+        "requests": 10,
+        "errors": 0,
+        "missingUsage": 0,
+        "input": 68148,
+        "output": 1861,
+        "tokens": 70009,
+        "truncated": 0,
+        "retries": 0,
+        "exit": "budget_exhausted",
+        "note": "已达探索轮数上限，未确认完成",
+        "done": false,
+        "hard": true,
+        "layout": true,
+        "fact": false,
+        "factWithCardLabels": false,
+        "strict": null,
+        "firstWriteAttempt": 5,
+        "attempted": true,
+        "blocksChanged": true,
+        "initial": [
+          0.981,
+          0.92,
+          0.458,
+          0.789
+        ],
+        "final": [
+          0.791,
+          0.909,
+          0.799,
+          0.911,
+          0.83,
+          0.905
+        ]
+      }
+    }
+  ]
+}

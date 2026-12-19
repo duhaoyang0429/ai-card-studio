@@ -1,0 +1,125 @@
+{
+  "verifiedAt": "2026-12-13T11:50:12.007Z",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "results": [
+    {
+      "name": "isolated_improve",
+      "pass": true,
+      "detail": {
+        "blocks": [
+          "h2",
+          "p",
+          "image",
+          "h2",
+          "p",
+          "h2",
+          "p"
+        ],
+        "fills": [
+          0.785,
+          0.767,
+          0.767
+        ],
+        "savedWithImage": true,
+        "aiHasImage": true
+      }
+    },
+    {
+      "name": "isolated_worse",
+      "pass": true,
+      "detail": {
+        "blocks": [
+          "h2",
+          "p",
+          "h2",
+          "p",
+          "h2",
+          "p"
+        ],
+        "fills": [
+          0.67,
+          0.767,
+          0.767
+        ],
+        "savedImage": false,
+        "aiImage": false,
+        "trialActive": false
+      }
+    },
+    {
+      "name": "isolated_cancel_slow_image",
+      "pass": true,
+      "detail": {
+        "deckDuringTrialHasImg": false,
+        "hasImage": false,
+        "savedImage": false,
+        "aiImage": false,
+        "state": "done"
+      }
+    },
+    {
+      "name": "isolated_timeout",
+      "pass": true,
+      "detail": {
+        "phase": "failed",
+        "error": "排版测量超时，尚未确认本次试排的效果，请稍后重试",
+        "hasImage": false,
+        "savedImage": false
+      }
+    },
+    {
+      "name": "isolated_user_edit_preserved",
+      "pass": true,
+      "detail": {
+        "p0Preserved": true,
+        "hasImage": false,
+        "canUndo": true
+      }
+    },
+    {
+      "name": "fallback_inplace_user_edit_not_rolled_back",
+      "pass": true,
+      "detail": {
+        "p0": "用户手改不许回滚",
+        "canUndo": true
+      }
+    },
+    {
+      "name": "stop_and_immediate_restart",
+      "pass": true,
+      "detail": {
+        "firstTitle": "新任务第一章",
+        "phase": "done",
+        "note": "模型判断已改不动，结束迭代；整稿仍有未达标项"
+      }
+    },
+    {
+      "name": "late_measurement_ignored",
+      "pass": true,
+      "detail": {
+        "fill0": 0.524,
+        "settled": true
+      }
+    },
+    {
+      "name": "fallback_inplace_cancel_and_timeout",
+      "pass": true,
+      "detail": {
+        "aiDuringTentativeHasImg": false,
+        "hasImage": false,
+        "savedImage": false,
+        "aiImage": false
+      }
+    },
+    {
+      "name": "fallback_inplace_timeout",
+      "pass": true,
+      "detail": {
+        "phase": "failed",
+        "hasImage": false,
+        "savedImage": false,
+        "aiImage": false
+      }
+    }
+  ]
+}

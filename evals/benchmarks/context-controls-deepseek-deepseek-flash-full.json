@@ -1,0 +1,5596 @@
+{
+  "seed": 42,
+  "provider": "deepseek",
+  "model": "deepseek-flash",
+  "summary": {
+    "head-tail": {
+      "sessions": 100,
+      "correct": 26,
+      "input": 15164,
+      "output": 1981,
+      "p95ms": 794.7105000000001
+    },
+    "C2": {
+      "sessions": 100,
+      "correct": 66,
+      "input": 14843,
+      "output": 2091,
+      "p95ms": 1392.704600000001
+    }
+  },
+  "pairs": {
+    "head-tail-C2": {
+      "gains": 44,
+      "losses": 4,
+      "exactP": 1.5138326148189662e-9
+    }
+  },
+  "rows": [
+    {
+      "id": 901,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "italian",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 20,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 930.4215000000004
+    },
+    {
+      "id": 1195,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "chinese",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 176,
+        "completion_tokens": 20,
+        "total_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 176
+      },
+      "ms": 1099.0029999999997
+    },
+    {
+      "id": 1171,
+      "arm": "head-tail",
+      "pred": {
+        "food": "thai",
+        "area": "01223 354382",
+        "price range": null
+      },
+      "gold": {
+        "food": "thai",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 23,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 235.43120000000005
+    },
+    {
+      "id": 1151,
+      "arm": "head-tail",
+      "pred": {
+        "food": "mexican",
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 22,
+        "total_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 143
+      },
+      "ms": 429.7076
+    },
+    {
+      "id": 887,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "italian",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 18,
+        "total_tokens": 141,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 123
+      },
+      "ms": 447.493
+    },
+    {
+      "id": 944,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "west"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 118,
+        "completion_tokens": 19,
+        "total_tokens": 137,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 118
+      },
+      "ms": 566.4726
+    },
+    {
+      "id": 1188,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental",
+        "price range": "dontcare",
+        "area": "centre"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 20,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 148
+      },
+      "ms": 1291.5748999999996
+    },
+    {
+      "id": 1159,
+      "arm": "C2",
+      "pred": {
+        "food": "lebanese",
+        "area": "dontcare",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "lebanese",
+        "price range": "dontcare",
+        "area": "dontcare"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 25,
+        "total_tokens": 183,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 158
+      },
+      "ms": 1046.7430999999997
+    },
+    {
+      "id": 962,
+      "arm": "head-tail",
+      "pred": {
+        "food": "chinese",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "expensive",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 19,
+        "total_tokens": 170,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151
+      },
+      "ms": 537.544
+    },
+    {
+      "id": 876,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "completion_tokens": 20,
+        "total_tokens": 175,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 155
+      },
+      "ms": 1400.5080000000016
+    },
+    {
+      "id": 917,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 20,
+        "total_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151
+      },
+      "ms": 1037.0354999999981
+    },
+    {
+      "id": 958,
+      "arm": "head-tail",
+      "pred": {
+        "food": "traditional",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "vietnamese",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 17,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 143
+      },
+      "ms": 277.1191
+    },
+    {
+      "id": 1048,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 20,
+        "total_tokens": 143,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 123
+      },
+      "ms": 920.2505000000001
+    },
+    {
+      "id": 1070,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "food": "dontcare",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 140,
+        "completion_tokens": 19,
+        "total_tokens": 159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 140
+      },
+      "ms": 824.3245999999999
+    },
+    {
+      "id": 963,
+      "arm": "head-tail",
+      "pred": {
+        "food": "dontcare",
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north",
+        "food": "dontcare"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 23,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 195
+      },
+      "ms": 340.8277
+    },
+    {
+      "id": 1157,
+      "arm": "C2",
+      "pred": {
+        "food": "japanese",
+        "area": "south",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "portuguese",
+        "price range": "dontcare",
+        "area": "south"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 173,
+        "completion_tokens": 23,
+        "total_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 173
+      },
+      "ms": 427.1095999999998
+    },
+    {
+      "id": 933,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east side",
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 22,
+        "total_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 1302.5735000000022
+    },
+    {
+      "id": 1171,
+      "arm": "C2",
+      "pred": {
+        "food": "thai",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "thai",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 19,
+        "total_tokens": 149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 130
+      },
+      "ms": 543.2239999999999
+    },
+    {
+      "id": 851,
+      "arm": "C2",
+      "pred": {
+        "food": "british",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "british",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 21,
+        "total_tokens": 164,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 143
+      },
+      "ms": 1173.4257999999973
+    },
+    {
+      "id": 815,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "moderate"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 156,
+        "completion_tokens": 20,
+        "total_tokens": 176,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 156
+      },
+      "ms": 804.6275999999998
+    },
+    {
+      "id": 1040,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "chinese",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "completion_tokens": 18,
+        "total_tokens": 173,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 155
+      },
+      "ms": 466.7983
+    },
+    {
+      "id": 1089,
+      "arm": "C2",
+      "pred": {
+        "food": "international",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "international"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 17,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 944.7603999999999
+    },
+    {
+      "id": 910,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "food": "dontcare",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 23,
+        "total_tokens": 187,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 164
+      },
+      "ms": 1089.2379
+    },
+    {
+      "id": 1028,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "west",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "moderate",
+        "area": "west"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 178,
+        "completion_tokens": 22,
+        "total_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 178
+      },
+      "ms": 319.95489999999995
+    },
+    {
+      "id": 890,
+      "arm": "head-tail",
+      "pred": {
+        "food": "basque",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "portuguese",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 18,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 162
+      },
+      "ms": 321.155
+    },
+    {
+      "id": 1125,
+      "arm": "C2",
+      "pred": {
+        "food": "european",
+        "area": null,
+        "price range": "upscale"
+      },
+      "gold": {
+        "food": "european",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 21,
+        "total_tokens": 172,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151
+      },
+      "ms": 1050.2343000000037
+    },
+    {
+      "id": 1178,
+      "arm": "head-tail",
+      "pred": {
+        "food": "european",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "european"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 19,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 413.627
+    },
+    {
+      "id": 940,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 165,
+        "completion_tokens": 20,
+        "total_tokens": 185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 165
+      },
+      "ms": 1019.7129000000023
+    },
+    {
+      "id": 1198,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "south"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 20,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 454.1091
+    },
+    {
+      "id": 1092,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 20,
+        "total_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151
+      },
+      "ms": 229.2742
+    },
+    {
+      "id": 1016,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 129,
+        "completion_tokens": 20,
+        "total_tokens": 149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 129
+      },
+      "ms": 329.37059999999997
+    },
+    {
+      "id": 918,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mexican",
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 171,
+        "completion_tokens": 21,
+        "total_tokens": 192,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 171
+      },
+      "ms": 969.152399999999
+    },
+    {
+      "id": 857,
+      "arm": "head-tail",
+      "pred": {
+        "food": "turkish",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 19,
+        "total_tokens": 132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 113
+      },
+      "ms": 323.64529999999996
+    },
+    {
+      "id": 1087,
+      "arm": "C2",
+      "pred": {
+        "food": "spanish",
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental",
+        "price range": "expensive",
+        "area": "north"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 20,
+        "total_tokens": 186,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 166
+      },
+      "ms": 1156.3898000000008
+    },
+    {
+      "id": 811,
+      "arm": "C2",
+      "pred": {
+        "food": "indian",
+        "area": "dontcare",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "moderate",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 181,
+        "completion_tokens": 23,
+        "total_tokens": 204,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 181
+      },
+      "ms": 480.90139999999997
+    },
+    {
+      "id": 1148,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 20,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 590.1590999999999
+    },
+    {
+      "id": 1057,
+      "arm": "head-tail",
+      "pred": {
+        "food": "singaporean",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "north american"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 19,
+        "total_tokens": 208,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 189
+      },
+      "ms": 304.97090000000003
+    },
+    {
+      "id": 908,
+      "arm": "head-tail",
+      "pred": {
+        "food": "welsh",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "portuguese",
+        "area": "centre",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 187,
+        "completion_tokens": 18,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 187
+      },
+      "ms": 642.8452
+    },
+    {
+      "id": 1092,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": "south",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 150,
+        "completion_tokens": 22,
+        "total_tokens": 172,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 150
+      },
+      "ms": 1026.963300000003
+    },
+    {
+      "id": 1196,
+      "arm": "head-tail",
+      "pred": {
+        "food": "afghan",
+        "area": "south side",
+        "price range": null
+      },
+      "gold": {
+        "food": "portuguese",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 21,
+        "total_tokens": 158,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 825.8903999999999
+    },
+    {
+      "id": 870,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": null
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "west",
+        "food": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 172,
+        "completion_tokens": 17,
+        "total_tokens": 189,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 172
+      },
+      "ms": 509.64710000000014
+    },
+    {
+      "id": 969,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "cheap",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 19,
+        "total_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 383.418
+    },
+    {
+      "id": 955,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 145,
+        "completion_tokens": 23,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 145
+      },
+      "ms": 762.546199999997
+    },
+    {
+      "id": 1198,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 20,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 136
+      },
+      "ms": 832.7109
+    },
+    {
+      "id": 815,
+      "arm": "head-tail",
+      "pred": {
+        "food": "chinese",
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "moderate"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 157,
+        "completion_tokens": 20,
+        "total_tokens": 177,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 157
+      },
+      "ms": 272.61439999999993
+    },
+    {
+      "id": 963,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north",
+        "food": "dontcare"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 23,
+        "total_tokens": 212,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 189
+      },
+      "ms": 1130.6561000000002
+    },
+    {
+      "id": 992,
+      "arm": "head-tail",
+      "pred": {
+        "food": "basque",
+        "area": null,
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "international",
+        "price range": "dontcare",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 21,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 136
+      },
+      "ms": 277.8417999999999
+    },
+    {
+      "id": 887,
+      "arm": "C2",
+      "pred": {
+        "food": "welsh",
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "italian",
+        "area": "north"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 118,
+        "completion_tokens": 20,
+        "total_tokens": 138,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 118
+      },
+      "ms": 1274.698199999999
+    },
+    {
+      "id": 1141,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 20,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 149
+      },
+      "ms": 415.73509999999806
+    },
+    {
+      "id": 1011,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 20,
+        "total_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 141
+      },
+      "ms": 751.9334999999992
+    },
+    {
+      "id": 1016,
+      "arm": "head-tail",
+      "pred": {
+        "food": "dontcare",
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 23,
+        "total_tokens": 159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 136
+      },
+      "ms": 342.73949999999996
+    },
+    {
+      "id": 830,
+      "arm": "head-tail",
+      "pred": {
+        "food": "fusion",
+        "area": "west",
+        "price range": null
+      },
+      "gold": {
+        "food": "vietnamese",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 18,
+        "total_tokens": 159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 141
+      },
+      "ms": 278.4755999999999
+    },
+    {
+      "id": 1075,
+      "arm": "C2",
+      "pred": {
+        "food": "mediterranean",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 112,
+        "completion_tokens": 20,
+        "total_tokens": 132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 112
+      },
+      "ms": 822.4631000000008
+    },
+    {
+      "id": 1185,
+      "arm": "head-tail",
+      "pred": {
+        "food": "bistro",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 138,
+        "completion_tokens": 18,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 138
+      },
+      "ms": 809.5758999999998
+    },
+    {
+      "id": 847,
+      "arm": "head-tail",
+      "pred": {
+        "food": "vietnamese",
+        "area": "dontcare",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "vietnamese",
+        "area": "dontcare",
+        "price range": "dontcare"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 25,
+        "total_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 130
+      },
+      "ms": 598.6839
+    },
+    {
+      "id": 1035,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 145,
+        "completion_tokens": 20,
+        "total_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 145
+      },
+      "ms": 768.716
+    },
+    {
+      "id": 1044,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 161,
+        "completion_tokens": 20,
+        "total_tokens": 181,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 161
+      },
+      "ms": 1190.4029999999984
+    },
+    {
+      "id": 1004,
+      "arm": "head-tail",
+      "pred": {
+        "food": "italian",
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "italian",
+        "area": "north"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 20,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 368.00350000000003
+    },
+    {
+      "id": 945,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mexican",
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 19,
+        "total_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 146
+      },
+      "ms": 514.2285999999999
+    },
+    {
+      "id": 1003,
+      "arm": "C2",
+      "pred": {
+        "food": "north american",
+        "area": "centre",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "north american",
+        "price range": "dontcare",
+        "area": "centre"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 145,
+        "completion_tokens": 23,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 145
+      },
+      "ms": 919.3361000000004
+    },
+    {
+      "id": 909,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 154,
+        "completion_tokens": 20,
+        "total_tokens": 174,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 154
+      },
+      "ms": 876.3592000000001
+    },
+    {
+      "id": 1059,
+      "arm": "C2",
+      "pred": {
+        "food": "turkish",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 21,
+        "total_tokens": 172,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151
+      },
+      "ms": 949.3191999999981
+    },
+    {
+      "id": 820,
+      "arm": "head-tail",
+      "pred": {
+        "food": [
+          "catalan",
+          "asian oriental"
+        ],
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 23,
+        "total_tokens": 189,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 166
+      },
+      "ms": 569.9151999999999
+    },
+    {
+      "id": 988,
+      "arm": "head-tail",
+      "pred": {
+        "food": "welsh",
+        "area": "east",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "british",
+        "price range": "expensive",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 21,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 147
+      },
+      "ms": 395.0472
+    },
+    {
+      "id": 1195,
+      "arm": "head-tail",
+      "pred": {
+        "food": "german",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "chinese",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 179,
+        "completion_tokens": 20,
+        "total_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 179
+      },
+      "ms": 759.6967999999997
+    },
+    {
+      "id": 958,
+      "arm": "C2",
+      "pred": {
+        "food": "vietnamese",
+        "area": "dontcare",
+        "price range": null
+      },
+      "gold": {
+        "food": "vietnamese",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 22,
+        "total_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 143
+      },
+      "ms": 1002.0449000000008
+    },
+    {
+      "id": 890,
+      "arm": "C2",
+      "pred": {
+        "food": "portuguese",
+        "area": "south",
+        "price range": null
+      },
+      "gold": {
+        "food": "portuguese",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 21,
+        "total_tokens": 185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 164
+      },
+      "ms": 924.6836000000003
+    },
+    {
+      "id": 1028,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "moderate",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 181,
+        "completion_tokens": 19,
+        "total_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 181
+      },
+      "ms": 624.1734999999999
+    },
+    {
+      "id": 1182,
+      "arm": "head-tail",
+      "pred": {
+        "food": "vegetarian",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 18,
+        "total_tokens": 180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 162
+      },
+      "ms": 373.52340000000004
+    },
+    {
+      "id": 1185,
+      "arm": "C2",
+      "pred": {
+        "food": "turkish",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 19,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 902.3651
+    },
+    {
+      "id": 1078,
+      "arm": "head-tail",
+      "pred": {
+        "food": "french",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "french",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 19,
+        "total_tokens": 199,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 180
+      },
+      "ms": 300.4167
+    },
+    {
+      "id": 1194,
+      "arm": "C2",
+      "pred": {
+        "food": "vegetarian asian oriental",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 21,
+        "total_tokens": 141,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 120
+      },
+      "ms": 798.7861000000012
+    },
+    {
+      "id": 901,
+      "arm": "head-tail",
+      "pred": {
+        "food": "italian",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "italian",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 20,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 283.2406000000001
+    },
+    {
+      "id": 968,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "price range": "expensive",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 128,
+        "completion_tokens": 17,
+        "total_tokens": 145,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 128
+      },
+      "ms": 309.3324
+    },
+    {
+      "id": 1113,
+      "arm": "head-tail",
+      "pred": {
+        "food": "world",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 165,
+        "completion_tokens": 18,
+        "total_tokens": 183,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 165
+      },
+      "ms": 659.4435999999998
+    },
+    {
+      "id": 947,
+      "arm": "C2",
+      "pred": {
+        "food": "indian",
+        "area": "east",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "dontcare",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 23,
+        "total_tokens": 187,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 164
+      },
+      "ms": 1021.2163
+    },
+    {
+      "id": 844,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 19,
+        "total_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 142
+      },
+      "ms": 284.95140000000015
+    },
+    {
+      "id": 1140,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 20,
+        "total_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 130
+      },
+      "ms": 411.40689999999995
+    },
+    {
+      "id": 1040,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "chinese",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "completion_tokens": 20,
+        "total_tokens": 175,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 155
+      },
+      "ms": 478.60119999999915
+    },
+    {
+      "id": 877,
+      "arm": "C2",
+      "pred": {
+        "food": "vietnamese",
+        "area": "west",
+        "price range": null
+      },
+      "gold": {
+        "food": "vietnamese",
+        "area": "west"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 140,
+        "completion_tokens": 20,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 140
+      },
+      "ms": 787.025999999998
+    },
+    {
+      "id": 930,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "modern european",
+        "price range": "dontcare",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 17,
+        "total_tokens": 175,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 158
+      },
+      "ms": 395.07410000000027
+    },
+    {
+      "id": 1075,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 17,
+        "total_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 113
+      },
+      "ms": 271.81600000000026
+    },
+    {
+      "id": 1163,
+      "arm": "C2",
+      "pred": {
+        "food": "asian oriental",
+        "area": "centre",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "price range": "dontcare",
+        "food": "asian oriental",
+        "area": "centre"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 186,
+        "completion_tokens": 22,
+        "total_tokens": 208,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 186
+      },
+      "ms": 801.4765000000043
+    },
+    {
+      "id": 908,
+      "arm": "C2",
+      "pred": {
+        "food": "portuguese",
+        "area": "dontcare",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "portuguese",
+        "area": "centre",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 25,
+        "total_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 184
+      },
+      "ms": 663.8125
+    },
+    {
+      "id": 1154,
+      "arm": "C2",
+      "pred": {
+        "food": "international",
+        "area": "british",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "british",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 128,
+        "completion_tokens": 21,
+        "total_tokens": 149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 128
+      },
+      "ms": 660.5293999999999
+    },
+    {
+      "id": 1133,
+      "arm": "C2",
+      "pred": {
+        "food": "japanese",
+        "area": null,
+        "price range": "upscale"
+      },
+      "gold": {
+        "food": "japanese",
+        "price range": "expensive",
+        "area": "centre"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 20,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 334.6406999999999
+    },
+    {
+      "id": 927,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "cheap",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 195,
+        "completion_tokens": 18,
+        "total_tokens": 213,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 195
+      },
+      "ms": 398.3532
+    },
+    {
+      "id": 960,
+      "arm": "C2",
+      "pred": {
+        "food": "modern european",
+        "area": "south",
+        "price range": null
+      },
+      "gold": {
+        "food": "modern european",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 21,
+        "total_tokens": 183,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 162
+      },
+      "ms": 1159.1232000000018
+    },
+    {
+      "id": 817,
+      "arm": "C2",
+      "pred": {
+        "food": "eritrean",
+        "area": null,
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "cheap"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 21,
+        "total_tokens": 185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 164
+      },
+      "ms": 769.2111000000004
+    },
+    {
+      "id": 1087,
+      "arm": "head-tail",
+      "pred": {
+        "food": "spanish",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental",
+        "price range": "expensive",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 18,
+        "total_tokens": 188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 170
+      },
+      "ms": 306.27289999999994
+    },
+    {
+      "id": 857,
+      "arm": "C2",
+      "pred": {
+        "food": "turkish",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 106,
+        "completion_tokens": 19,
+        "total_tokens": 125,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 106
+      },
+      "ms": 456.77660000000014
+    },
+    {
+      "id": 988,
+      "arm": "C2",
+      "pred": {
+        "food": "british",
+        "area": "east",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "british",
+        "price range": "expensive",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 22,
+        "total_tokens": 163,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 141
+      },
+      "ms": 765.4816000000001
+    },
+    {
+      "id": 1068,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 18,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 151
+      },
+      "ms": 348.6516999999999
+    },
+    {
+      "id": 1115,
+      "arm": "C2",
+      "pred": {
+        "food": "corsica",
+        "area": "dontcare",
+        "price range": null
+      },
+      "gold": {
+        "food": "mediterranean",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 22,
+        "total_tokens": 186,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 164
+      },
+      "ms": 515.6525
+    },
+    {
+      "id": 940,
+      "arm": "head-tail",
+      "pred": {
+        "food": "indian",
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 22,
+        "total_tokens": 188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 166
+      },
+      "ms": 548.8304000000003
+    },
+    {
+      "id": 802,
+      "arm": "head-tail",
+      "pred": {
+        "food": "vegetarian",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 18,
+        "total_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 124
+      },
+      "ms": 344.6463
+    },
+    {
+      "id": 851,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "british",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 18,
+        "total_tokens": 164,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 146
+      },
+      "ms": 428.84450000000015
+    },
+    {
+      "id": 1188,
+      "arm": "head-tail",
+      "pred": {
+        "food": "mexican",
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental",
+        "price range": "dontcare",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 20,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 149
+      },
+      "ms": 413.39480000000003
+    },
+    {
+      "id": 1182,
+      "arm": "C2",
+      "pred": {
+        "food": "vegetarian",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "completion_tokens": 19,
+        "total_tokens": 174,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 155
+      },
+      "ms": 544.7854000000001
+    },
+    {
+      "id": 1125,
+      "arm": "head-tail",
+      "pred": {
+        "food": "european",
+        "area": null,
+        "price range": "upscale"
+      },
+      "gold": {
+        "food": "european",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 153,
+        "completion_tokens": 21,
+        "total_tokens": 174,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 153
+      },
+      "ms": 355.3896
+    },
+    {
+      "id": 1078,
+      "arm": "C2",
+      "pred": {
+        "food": "french",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "french",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 177,
+        "completion_tokens": 19,
+        "total_tokens": 196,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 177
+      },
+      "ms": 1503.4623000000001
+    },
+    {
+      "id": 1149,
+      "arm": "C2",
+      "pred": {
+        "food": "french",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "french",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 144,
+        "completion_tokens": 19,
+        "total_tokens": 163,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 144
+      },
+      "ms": 253.83979999999974
+    },
+    {
+      "id": 1196,
+      "arm": "C2",
+      "pred": {
+        "food": "portuguese",
+        "area": "south",
+        "price range": null
+      },
+      "gold": {
+        "food": "portuguese",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 135,
+        "completion_tokens": 21,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 135
+      },
+      "ms": 529.3166000000001
+    },
+    {
+      "id": 992,
+      "arm": "C2",
+      "pred": {
+        "food": "basque",
+        "area": null,
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "international",
+        "price range": "dontcare",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 21,
+        "total_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 550.1211
+    },
+    {
+      "id": 927,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "west",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "cheap",
+        "area": "west"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 21,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 184
+      },
+      "ms": 1197.0782000000036
+    },
+    {
+      "id": 1048,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "chesterton",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 127,
+        "completion_tokens": 21,
+        "total_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 127
+      },
+      "ms": 368.6479
+    },
+    {
+      "id": 850,
+      "arm": "head-tail",
+      "pred": {
+        "food": "moroccan",
+        "area": null,
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 21,
+        "total_tokens": 210,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 189
+      },
+      "ms": 422.17769999999996
+    },
+    {
+      "id": 847,
+      "arm": "C2",
+      "pred": {
+        "food": "vietnamese",
+        "area": "dontcare",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "vietnamese",
+        "area": "dontcare",
+        "price range": "dontcare"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 130,
+        "completion_tokens": 25,
+        "total_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 130
+      },
+      "ms": 1369.1692999999996
+    },
+    {
+      "id": 824,
+      "arm": "C2",
+      "pred": {
+        "food": "cantonese",
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "moderate"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 22,
+        "total_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 1279.1630000000005
+    },
+    {
+      "id": 1042,
+      "arm": "head-tail",
+      "pred": {
+        "food": "mediterranean",
+        "area": null,
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "dontcare"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 22,
+        "total_tokens": 192,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 170
+      },
+      "ms": 352.4631999999997
+    },
+    {
+      "id": 1070,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "food": "dontcare",
+        "area": "west"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 19,
+        "total_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 131
+      },
+      "ms": 1206.3342000000011
+    },
+    {
+      "id": 1186,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 20,
+        "total_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 141
+      },
+      "ms": 629.6992
+    },
+    {
+      "id": 801,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north",
+        "food": "chinese"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 188,
+        "completion_tokens": 18,
+        "total_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 188
+      },
+      "ms": 435.8877000000002
+    },
+    {
+      "id": 1023,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 23,
+        "total_tokens": 159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 136
+      },
+      "ms": 533.3069000000005
+    },
+    {
+      "id": 1191,
+      "arm": "head-tail",
+      "pred": {
+        "food": "korean",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "korean",
+        "price range": "expensive",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 150,
+        "completion_tokens": 18,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 150
+      },
+      "ms": 302.71860000000015
+    },
+    {
+      "id": 1160,
+      "arm": "head-tail",
+      "pred": {
+        "food": "swiss",
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "british",
+        "price range": "moderate"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 20,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 571.0484000000001
+    },
+    {
+      "id": 1008,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "thai",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 17,
+        "total_tokens": 166,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 149
+      },
+      "ms": 634.3539999999998
+    },
+    {
+      "id": 819,
+      "arm": "head-tail",
+      "pred": {
+        "food": "vietnamese",
+        "area": null,
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "food": "vietnamese",
+        "price range": "cheap"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 22,
+        "total_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 792.1806999999999
+    },
+    {
+      "id": 945,
+      "arm": "C2",
+      "pred": {
+        "food": "mexican",
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mexican",
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 22,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 146
+      },
+      "ms": 1101.0357999999978
+    },
+    {
+      "id": 1148,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 20,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 340.1329999999998
+    },
+    {
+      "id": 1141,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 154,
+        "completion_tokens": 18,
+        "total_tokens": 172,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 154
+      },
+      "ms": 620.6603
+    },
+    {
+      "id": 967,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 128,
+        "completion_tokens": 20,
+        "total_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 128
+      },
+      "ms": 324.98929999999973
+    },
+    {
+      "id": 936,
+      "arm": "C2",
+      "pred": {
+        "food": "indian",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "indian"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 150,
+        "completion_tokens": 18,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 150
+      },
+      "ms": 363.76929999999993
+    },
+    {
+      "id": 910,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "price range": "cheap",
+        "food": "dontcare",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 18,
+        "total_tokens": 185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 167
+      },
+      "ms": 700.0803999999998
+    },
+    {
+      "id": 1164,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "dontcare",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "cheap"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 23,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 1113.0501000000004
+    },
+    {
+      "id": 1194,
+      "arm": "head-tail",
+      "pred": {
+        "food": "vegetarian",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 18,
+        "total_tokens": 141,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 123
+      },
+      "ms": 575.4749999999999
+    },
+    {
+      "id": 860,
+      "arm": "head-tail",
+      "pred": {
+        "food": "canapes or indian",
+        "area": "westside",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "dontcare",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 192,
+        "completion_tokens": 26,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 192
+      },
+      "ms": 759.6981999999998
+    },
+    {
+      "id": 832,
+      "arm": "C2",
+      "pred": {
+        "food": "portuguese",
+        "area": "south",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "portuguese",
+        "price range": "cheap"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 119,
+        "completion_tokens": 23,
+        "total_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 119
+      },
+      "ms": 568.3089000000004
+    },
+    {
+      "id": 909,
+      "arm": "C2",
+      "pred": {
+        "food": "indian",
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 22,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 147
+      },
+      "ms": 962.4092999999993
+    },
+    {
+      "id": 860,
+      "arm": "C2",
+      "pred": {
+        "food": "canapes or indian",
+        "area": "westside",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "dontcare",
+        "area": "west"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 188,
+        "completion_tokens": 25,
+        "total_tokens": 213,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 188
+      },
+      "ms": 900.1841999999997
+    },
+    {
+      "id": 1044,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 161,
+        "completion_tokens": 20,
+        "total_tokens": 181,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 161
+      },
+      "ms": 271.8760000000002
+    },
+    {
+      "id": 830,
+      "arm": "C2",
+      "pred": {
+        "food": "vietnamese",
+        "area": "west",
+        "price range": null
+      },
+      "gold": {
+        "food": "vietnamese",
+        "area": "west"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 140,
+        "completion_tokens": 20,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 140
+      },
+      "ms": 908.7275999999993
+    },
+    {
+      "id": 1004,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "italian",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 20,
+        "total_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 131
+      },
+      "ms": 673.8513000000021
+    },
+    {
+      "id": 962,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "east",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "expensive",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 21,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 147
+      },
+      "ms": 694.9947
+    },
+    {
+      "id": 918,
+      "arm": "head-tail",
+      "pred": {
+        "food": "mexican",
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "mexican",
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 173,
+        "completion_tokens": 22,
+        "total_tokens": 195,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 173
+      },
+      "ms": 681.5234
+    },
+    {
+      "id": 1063,
+      "arm": "head-tail",
+      "pred": {
+        "food": "corsica",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "british",
+        "area": "west",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 165,
+        "completion_tokens": 19,
+        "total_tokens": 184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 165
+      },
+      "ms": 352.5874
+    },
+    {
+      "id": 1023,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 20,
+        "total_tokens": 157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 137
+      },
+      "ms": 693.9378000000002
+    },
+    {
+      "id": 1163,
+      "arm": "head-tail",
+      "pred": {
+        "food": "belgian",
+        "area": "centre",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "price range": "dontcare",
+        "food": "asian oriental",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 22,
+        "total_tokens": 212,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 190
+      },
+      "ms": 243.37289999999985
+    },
+    {
+      "id": 1149,
+      "arm": "head-tail",
+      "pred": {
+        "food": "french",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "french",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 146,
+        "completion_tokens": 19,
+        "total_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 146
+      },
+      "ms": 775.1849000000002
+    },
+    {
+      "id": 1160,
+      "arm": "C2",
+      "pred": {
+        "food": "british",
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "british",
+        "price range": "moderate"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 21,
+        "total_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 131
+      },
+      "ms": 983.7602999999945
+    },
+    {
+      "id": 876,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 20,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 158
+      },
+      "ms": 420.73239999999987
+    },
+    {
+      "id": 1117,
+      "arm": "C2",
+      "pred": {
+        "food": "korean",
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "korean",
+        "area": "centre"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 19,
+        "total_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 131
+      },
+      "ms": 1551.5881000000008
+    },
+    {
+      "id": 936,
+      "arm": "head-tail",
+      "pred": {
+        "food": "swiss",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "indian"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 152,
+        "completion_tokens": 18,
+        "total_tokens": 170,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 152
+      },
+      "ms": 239.42340000000013
+    },
+    {
+      "id": 969,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "south",
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "cheap",
+        "area": "south"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 23,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 131
+      },
+      "ms": 759.9607999999971
+    },
+    {
+      "id": 832,
+      "arm": "head-tail",
+      "pred": {
+        "food": "portuguese",
+        "area": "south",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "portuguese",
+        "price range": "cheap"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 23,
+        "total_tokens": 143,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 120
+      },
+      "ms": 873.4257999999995
+    },
+    {
+      "id": 1115,
+      "arm": "head-tail",
+      "pred": {
+        "food": "corsica",
+        "area": "dontcare",
+        "price range": null
+      },
+      "gold": {
+        "food": "mediterranean",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 22,
+        "total_tokens": 184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 162
+      },
+      "ms": 311.96140000000014
+    },
+    {
+      "id": 817,
+      "arm": "head-tail",
+      "pred": {
+        "food": "italian",
+        "area": null,
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "cheap"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 165,
+        "completion_tokens": 20,
+        "total_tokens": 185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 165
+      },
+      "ms": 459.9398000000001
+    },
+    {
+      "id": 881,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": null
+      },
+      "gold": {
+        "price range": "moderate",
+        "food": "italian",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 17,
+        "total_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 189
+      },
+      "ms": 485.4598
+    },
+    {
+      "id": 960,
+      "arm": "head-tail",
+      "pred": {
+        "food": "greek",
+        "area": "south",
+        "price range": null
+      },
+      "gold": {
+        "food": "modern european",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 20,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 158
+      },
+      "ms": 500.3018000000002
+    },
+    {
+      "id": 933,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 19,
+        "total_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 142
+      },
+      "ms": 326.8714
+    },
+    {
+      "id": 1154,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "british",
+        "price range": "expensive"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 131,
+        "completion_tokens": 17,
+        "total_tokens": 148,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 131
+      },
+      "ms": 247.6176000000005
+    },
+    {
+      "id": 1117,
+      "arm": "head-tail",
+      "pred": {
+        "food": "korean",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "korean",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 18,
+        "total_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 132
+      },
+      "ms": 294.93569999999954
+    },
+    {
+      "id": 1042,
+      "arm": "C2",
+      "pred": {
+        "food": "mediterranean",
+        "area": null,
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "dontcare"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 22,
+        "total_tokens": 188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 166
+      },
+      "ms": 988.7692000000025
+    },
+    {
+      "id": 811,
+      "arm": "head-tail",
+      "pred": {
+        "food": [
+          "mediterranean",
+          "indian"
+        ],
+        "area": "dontcare",
+        "price range": "reasonably priced"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "moderate",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 189,
+        "completion_tokens": 29,
+        "total_tokens": 218,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 189
+      },
+      "ms": 593.1152999999999
+    },
+    {
+      "id": 802,
+      "arm": "C2",
+      "pred": {
+        "food": "vegetarian",
+        "area": "dontcare",
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 125,
+        "completion_tokens": 21,
+        "total_tokens": 146,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 125
+      },
+      "ms": 461.3725999999997
+    },
+    {
+      "id": 968,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "expensive"
+      },
+      "gold": {
+        "price range": "expensive",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 19,
+        "total_tokens": 143,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 124
+      },
+      "ms": 677.1670999999988
+    },
+    {
+      "id": 1159,
+      "arm": "head-tail",
+      "pred": {
+        "food": "dontcare",
+        "area": "dontcare",
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "food": "lebanese",
+        "price range": "dontcare",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 157,
+        "completion_tokens": 25,
+        "total_tokens": 182,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 157
+      },
+      "ms": 395.1202000000003
+    },
+    {
+      "id": 1063,
+      "arm": "C2",
+      "pred": {
+        "food": "british",
+        "area": "west",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "british",
+        "area": "west",
+        "price range": "dontcare"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "completion_tokens": 23,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 155
+      },
+      "ms": 885.9687999999999
+    },
+    {
+      "id": 844,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 19,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 134
+      },
+      "ms": 1287.238300000001
+    },
+    {
+      "id": 1157,
+      "arm": "head-tail",
+      "pred": {
+        "food": "japanese",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "portuguese",
+        "price range": "dontcare",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 18,
+        "total_tokens": 202,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 184
+      },
+      "ms": 627.4351999999999
+    },
+    {
+      "id": 917,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 161,
+        "completion_tokens": 18,
+        "total_tokens": 179,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 161
+      },
+      "ms": 342.72110000000066
+    },
+    {
+      "id": 1024,
+      "arm": "C2",
+      "pred": {
+        "food": "indian",
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 22,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 147
+      },
+      "ms": 659.9311000000016
+    },
+    {
+      "id": 825,
+      "arm": "C2",
+      "pred": {
+        "food": "turkish",
+        "area": "dontcare",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "cheap",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 163,
+        "completion_tokens": 24,
+        "total_tokens": 187,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 163
+      },
+      "ms": 1136.0448000000033
+    },
+    {
+      "id": 861,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "centre",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "spanish",
+        "price range": "moderate"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 19,
+        "total_tokens": 145,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 126
+      },
+      "ms": 775.7303000000002
+    },
+    {
+      "id": 1011,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 20,
+        "total_tokens": 162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 142
+      },
+      "ms": 334.1713
+    },
+    {
+      "id": 1057,
+      "arm": "C2",
+      "pred": {
+        "food": "north american",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "north american"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 19,
+        "total_tokens": 203,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 184
+      },
+      "ms": 1015.9261000000042
+    },
+    {
+      "id": 819,
+      "arm": "C2",
+      "pred": {
+        "food": "vietnamese",
+        "area": null,
+        "price range": "inexpensive"
+      },
+      "gold": {
+        "food": "vietnamese",
+        "price range": "cheap"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 22,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 132
+      },
+      "ms": 968.9439999999959
+    },
+    {
+      "id": 820,
+      "arm": "C2",
+      "pred": {
+        "food": "catalan",
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "asian oriental",
+        "area": "north"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 160,
+        "completion_tokens": 21,
+        "total_tokens": 181,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 160
+      },
+      "ms": 1492.1504999999997
+    },
+    {
+      "id": 1089,
+      "arm": "head-tail",
+      "pred": {
+        "food": "international",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "international"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 139,
+        "completion_tokens": 17,
+        "total_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 139
+      },
+      "ms": 754.9256999999998
+    },
+    {
+      "id": 881,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": "west",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "food": "italian",
+        "area": "west"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 21,
+        "total_tokens": 205,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 184
+      },
+      "ms": 352.8712
+    },
+    {
+      "id": 944,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "west"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 120,
+        "completion_tokens": 19,
+        "total_tokens": 139,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 120
+      },
+      "ms": 398.05129999999997
+    },
+    {
+      "id": 824,
+      "arm": "head-tail",
+      "pred": {
+        "food": "cantonese",
+        "area": "north",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "moderate"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 139,
+        "completion_tokens": 22,
+        "total_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 139
+      },
+      "ms": 262.39729999999963
+    },
+    {
+      "id": 825,
+      "arm": "head-tail",
+      "pred": {
+        "food": "turkish",
+        "area": "centre of town",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "cheap",
+        "area": "dontcare"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 24,
+        "total_tokens": 190,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 166
+      },
+      "ms": 361.33550000000014
+    },
+    {
+      "id": 1151,
+      "arm": "C2",
+      "pred": {
+        "food": "dontcare",
+        "area": "south",
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "expensive",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 22,
+        "total_tokens": 163,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 141
+      },
+      "ms": 713.3465999999999
+    },
+    {
+      "id": 967,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 125,
+        "completion_tokens": 20,
+        "total_tokens": 145,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 125
+      },
+      "ms": 1007.553899999999
+    },
+    {
+      "id": 1178,
+      "arm": "C2",
+      "pred": {
+        "food": "european",
+        "area": null,
+        "price range": null
+      },
+      "gold": {
+        "food": "european"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 19,
+        "total_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 132
+      },
+      "ms": 1121.9881000000023
+    },
+    {
+      "id": 870,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "west",
+        "food": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 19,
+        "total_tokens": 185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 166
+      },
+      "ms": 1286.3762000000006
+    },
+    {
+      "id": 861,
+      "arm": "C2",
+      "pred": {
+        "food": "spanish",
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "spanish",
+        "price range": "moderate"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 124,
+        "completion_tokens": 20,
+        "total_tokens": 144,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 124
+      },
+      "ms": 1027.1803
+    },
+    {
+      "id": 877,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "west",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "vietnamese",
+        "area": "west"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 19,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 141
+      },
+      "ms": 704.5504000000001
+    },
+    {
+      "id": 1008,
+      "arm": "C2",
+      "pred": {
+        "food": "thai",
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "thai",
+        "area": "centre"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 19,
+        "total_tokens": 166,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 147
+      },
+      "ms": 632.0428000000029
+    },
+    {
+      "id": 994,
+      "arm": "head-tail",
+      "pred": {
+        "food": "italian",
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 140,
+        "completion_tokens": 22,
+        "total_tokens": 162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 140
+      },
+      "ms": 549.1366999999991
+    },
+    {
+      "id": 1059,
+      "arm": "head-tail",
+      "pred": {
+        "food": "turkish",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "turkish",
+        "area": "east"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 156,
+        "completion_tokens": 21,
+        "total_tokens": 177,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 156
+      },
+      "ms": 487.0123000000003
+    },
+    {
+      "id": 1191,
+      "arm": "C2",
+      "pred": {
+        "food": "korean",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "korean",
+        "price range": "expensive",
+        "area": "centre"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 19,
+        "total_tokens": 167,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 148
+      },
+      "ms": 1150.1067000000003
+    },
+    {
+      "id": 1068,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "south",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 20,
+        "total_tokens": 169,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 149
+      },
+      "ms": 951.3972999999969
+    },
+    {
+      "id": 989,
+      "arm": "head-tail",
+      "pred": {
+        "food": "indonesian",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "dontcare",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 185,
+        "completion_tokens": 21,
+        "total_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 185
+      },
+      "ms": 400.73499999999996
+    },
+    {
+      "id": 947,
+      "arm": "head-tail",
+      "pred": {
+        "food": "scandinavian",
+        "area": "east",
+        "price range": null
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "dontcare",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 171,
+        "completion_tokens": 21,
+        "total_tokens": 192,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 171
+      },
+      "ms": 693.5998
+    },
+    {
+      "id": 994,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 138,
+        "completion_tokens": 22,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 138
+      },
+      "ms": 1245.3958999999995
+    },
+    {
+      "id": 1003,
+      "arm": "head-tail",
+      "pred": {
+        "food": "corsica",
+        "area": "centre",
+        "price range": null
+      },
+      "gold": {
+        "food": "north american",
+        "price range": "dontcare",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 150,
+        "completion_tokens": 20,
+        "total_tokens": 170,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 150
+      },
+      "ms": 794.7105000000001
+    },
+    {
+      "id": 1140,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "cheap"
+      },
+      "gold": {
+        "price range": "cheap",
+        "area": "east"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 18,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 136
+      },
+      "ms": 446.0680999999995
+    },
+    {
+      "id": 1035,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": null,
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "south"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 18,
+        "total_tokens": 167,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 149
+      },
+      "ms": 478.77739999999994
+    },
+    {
+      "id": 930,
+      "arm": "C2",
+      "pred": {
+        "food": "modern european",
+        "area": "centre",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "modern european",
+        "price range": "dontcare",
+        "area": "centre"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 160,
+        "completion_tokens": 23,
+        "total_tokens": 183,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 160
+      },
+      "ms": 881.5440999999992
+    },
+    {
+      "id": 801,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "fair"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "north",
+        "food": "chinese"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 181,
+        "completion_tokens": 19,
+        "total_tokens": 200,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 181
+      },
+      "ms": 1392.704600000001
+    },
+    {
+      "id": 955,
+      "arm": "head-tail",
+      "pred": {
+        "food": null,
+        "area": "north",
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "dontcare",
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 145,
+        "completion_tokens": 20,
+        "total_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 145
+      },
+      "ms": 357.8093999999992
+    },
+    {
+      "id": 1164,
+      "arm": "head-tail",
+      "pred": {
+        "food": "chinese",
+        "area": null,
+        "price range": "cheap"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "cheap"
+      },
+      "exact": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "completion_tokens": 20,
+        "total_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 133
+      },
+      "ms": 312.90499999999975
+    },
+    {
+      "id": 850,
+      "arm": "C2",
+      "pred": {
+        "food": "moroccan",
+        "area": null,
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "mediterranean",
+        "price range": "dontcare"
+      },
+      "exact": false,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 188,
+        "completion_tokens": 21,
+        "total_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 188
+      },
+      "ms": 391.37570000000005
+    },
+    {
+      "id": 1186,
+      "arm": "C2",
+      "pred": {
+        "food": null,
+        "area": "east",
+        "price range": "moderate"
+      },
+      "gold": {
+        "price range": "moderate",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 20,
+        "total_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 132
+      },
+      "ms": 954.2429000000011
+    },
+    {
+      "id": 1113,
+      "arm": "C2",
+      "pred": {
+        "food": "italian",
+        "area": null,
+        "price range": "expensive"
+      },
+      "gold": {
+        "food": "italian",
+        "price range": "expensive"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 163,
+        "completion_tokens": 19,
+        "total_tokens": 182,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 163
+      },
+      "ms": 1619.2282999999989
+    },
+    {
+      "id": 1024,
+      "arm": "head-tail",
+      "pred": {
+        "food": "indian",
+        "area": "north",
+        "price range": null
+      },
+      "gold": {
+        "food": "indian",
+        "price range": "cheap",
+        "area": "north"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 20,
+        "total_tokens": 168,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 148
+      },
+      "ms": 401.02759999999944
+    },
+    {
+      "id": 989,
+      "arm": "C2",
+      "pred": {
+        "food": "chinese",
+        "area": "east",
+        "price range": "dontcare"
+      },
+      "gold": {
+        "food": "chinese",
+        "price range": "dontcare",
+        "area": "east"
+      },
+      "exact": true,
+      "sameAsDirectConcatenation": true,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 184,
+        "completion_tokens": 23,
+        "total_tokens": 207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 184
+      },
+      "ms": 534.4146
+    },
+    {
+      "id": 1133,
+      "arm": "head-tail",
+      "pred": {
+        "food": "japanese",
+        "area": "centre",
+        "price range": "upscale"
+      },
+      "gold": {
+        "food": "japanese",
+        "price range": "expensive",
+        "area": "centre"
+      },
+      "exact": false,
+      "actualModel": "deepseek-flash",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 139,
+        "completion_tokens": 21,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 139
+      },
+      "ms": 415.96470000000045
+    }
+  ]
+}

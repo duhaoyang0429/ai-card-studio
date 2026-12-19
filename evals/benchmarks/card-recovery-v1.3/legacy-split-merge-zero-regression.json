@@ -1,0 +1,22 @@
+{
+  "verifiedAt": "2026-12-13T11:46:05.351Z",
+  "zeroRegressionVerified": true,
+  "suitesEvaluated": [
+    "diag-dev",
+    "diag-holdout",
+    "fresh-scifact"
+  ],
+  "totalDecks": 153,
+  "budgetsEvaluated": [
+    20,
+    40,
+    60,
+    80,
+    160
+  ],
+  "v12SuitesCanonicalSha256": "f4c72eab5931a99b22d19dd827be223764cb1e4cf8d99b903b31de7a5dd4d8ad",
+  "v13SuitesCanonicalSha256": "f4c72eab5931a99b22d19dd827be223764cb1e4cf8d99b903b31de7a5dd4d8ad",
+  "v12PagReqCanonicalSha256": "5b522ae9ad7091fe06e33f0d100d6cce35a8dd2075946cfab53896cca8ccf92a",
+  "v13PagReqCanonicalSha256": "5b522ae9ad7091fe06e33f0d100d6cce35a8dd2075946cfab53896cca8ccf92a",
+  "byteIdenticalExcludingTimestamps": true
+}

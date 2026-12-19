@@ -1,0 +1,580 @@
+{
+  "verifiedAt": "2026-12-13T09:29:03.845Z",
+  "onlineEffectTested": false,
+  "paidCalls": 0,
+  "paidGateBlocked": true,
+  "targetStratum": "fresh-scifact:image_gap_unfillable_by_font_break (4 frozen decks where SplitMerge-B60 gets 0/4)",
+  "controlledConstants": {
+    "feedbackMode": "none",
+    "previewFont": "disabled (C OFF)",
+    "alternativeSuggestions": "disabled",
+    "maxRounds": 5,
+    "staleRounds": 2,
+    "vetImageAndStructureViolation": "production @rcs/shared/patches.ts verbatim"
+  },
+  "deterministicControl": {
+    "strategy": "SplitMerge-B60",
+    "decks": 4,
+    "fixed": 0,
+    "totalLayouts": 236,
+    "modelCalls": 0,
+    "perDeck": [
+      {
+        "deckId": "sfshot:6532806/26501027/12956194",
+        "fixed": false,
+        "initialScore": 14.22,
+        "finalScore": 14.22,
+        "totalLayouts": 59,
+        "modelCalls": 0
+      },
+      {
+        "deckId": "sfshot:22545779/15659108/2958458",
+        "fixed": false,
+        "initialScore": 9.83,
+        "finalScore": 9.83,
+        "totalLayouts": 59,
+        "modelCalls": 0
+      },
+      {
+        "deckId": "sfshot:37249641/27437459/5560962",
+        "fixed": false,
+        "initialScore": 12.44,
+        "finalScore": 12.44,
+        "totalLayouts": 59,
+        "modelCalls": 0
+      },
+      {
+        "deckId": "sfshot:14566771/5106691/23342686",
+        "fixed": false,
+        "initialScore": 14.42,
+        "finalScore": 14.42,
+        "totalLayouts": 59,
+        "modelCalls": 0
+      }
+    ]
+  },
+  "byteIdentityChecks": [
+    {
+      "deckId": "sfshot:6532806/26501027/12956194",
+      "round1ByteIdenticalAcrossAllArms": true,
+      "promptSha256": "5294a8ff6f4b38a7b95d04ea7cd4de013b709124503702f247256ef3c7fced6f",
+      "promptBytes": 6598
+    },
+    {
+      "deckId": "sfshot:22545779/15659108/2958458",
+      "round1ByteIdenticalAcrossAllArms": true,
+      "promptSha256": "e867c65ce843cdf86278ae17076e710e458e7074525d1f1b31d4b454afabb48d",
+      "promptBytes": 5472
+    },
+    {
+      "deckId": "sfshot:37249641/27437459/5560962",
+      "round1ByteIdenticalAcrossAllArms": true,
+      "promptSha256": "39bb6cb020dc3d7478f1d88491f78ba08a7a59b17b142f2cae240336e470a8b4",
+      "promptBytes": 6709
+    },
+    {
+      "deckId": "sfshot:14566771/5106691/23342686",
+      "round1ByteIdenticalAcrossAllArms": true,
+      "promptSha256": "27a95f9bbb393c9c7d3287916a9e32580d8b226cbc78f1a54442d4298aa79507",
+      "promptBytes": 8207
+    }
+  ],
+  "stubs": {
+    "layout_only_stub": {
+      "arm": "layout_only_stub",
+      "decks": 4,
+      "fixed": 2,
+      "imageGapClosed": 2,
+      "totalLayouts": 15,
+      "totalSteps": 11,
+      "perDeck": [
+        {
+          "deckId": "sfshot:6532806/26501027/12956194",
+          "fixed": true,
+          "initialScore": 14.22,
+          "finalScore": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "totalLayouts": 4,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 5.49
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              },
+              "status": "executed",
+              "reason": "实测分页与填充未变",
+              "afterScore": 5.49
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "finish"
+              },
+              "status": "executed",
+              "afterScore": 5.49
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:22545779/15659108/2958458",
+          "fixed": false,
+          "initialScore": 9.83,
+          "finalScore": 3.94,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 3.94
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              },
+              "status": "executed",
+              "reason": "实测分页与填充未变",
+              "afterScore": 3.94
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "finish"
+              },
+              "status": "executed",
+              "afterScore": 3.94
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:37249641/27437459/5560962",
+          "fixed": false,
+          "initialScore": 12.44,
+          "finalScore": 12.44,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "totalLayouts": 4,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局已变，分数未改善",
+              "afterScore": 12.98
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              },
+              "status": "executed",
+              "reason": "实测分页与填充未变",
+              "afterScore": 12.98
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:14566771/5106691/23342686",
+          "fixed": true,
+          "initialScore": 14.42,
+          "finalScore": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "totalLayouts": 4,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 4.9
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              },
+              "status": "executed",
+              "reason": "实测分页与填充未变",
+              "afterScore": 4.9
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "finish"
+              },
+              "status": "executed",
+              "afterScore": 4.9
+            }
+          ]
+        }
+      ]
+    },
+    "semantic_invalid_stub": {
+      "arm": "semantic_invalid_stub",
+      "decks": 4,
+      "fixed": 0,
+      "imageGapClosed": 0,
+      "totalLayouts": 12,
+      "totalSteps": 8,
+      "perDeck": [
+        {
+          "deckId": "sfshot:6532806/26501027/12956194",
+          "fixed": false,
+          "initialScore": 14.22,
+          "finalScore": 14.22,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p1-0",
+                "imageId": "shot-0-0",
+                "text": "hallucinated 999% metric"
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 14.22
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "fake-shot-999",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 14.22
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:22545779/15659108/2958458",
+          "fixed": false,
+          "initialScore": 9.83,
+          "finalScore": 9.83,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p1-0",
+                "imageId": "shot-1-0",
+                "text": "hallucinated 999% metric"
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 9.83
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "fake-shot-999",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 9.83
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:37249641/27437459/5560962",
+          "fixed": false,
+          "initialScore": 12.44,
+          "finalScore": 12.44,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p1-0",
+                "imageId": "shot-2-0",
+                "text": "hallucinated 999% metric"
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 12.44
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "fake-shot-999",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 12.44
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:14566771/5106691/23342686",
+          "fixed": false,
+          "initialScore": 14.42,
+          "finalScore": 14.42,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p1-0",
+                "imageId": "shot-3-0",
+                "text": "hallucinated 999% metric"
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 14.42
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "fake-shot-999",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "补丁被拒绝",
+              "afterScore": 14.42
+            }
+          ]
+        }
+      ]
+    },
+    "semantic_valid_stub": {
+      "arm": "semantic_valid_stub",
+      "decks": 4,
+      "fixed": 2,
+      "imageGapClosed": 4,
+      "totalLayouts": 18,
+      "totalSteps": 12,
+      "perDeck": [
+        {
+          "deckId": "sfshot:6532806/26501027/12956194",
+          "fixed": true,
+          "initialScore": 14.22,
+          "finalScore": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "shot-0-0",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 13.22
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 0
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:22545779/15659108/2958458",
+          "fixed": false,
+          "initialScore": 9.83,
+          "finalScore": 8.31,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "totalLayouts": 6,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "shot-1-0",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 8.83
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 8.31
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              },
+              "status": "executed",
+              "reason": "实测分页与填充未变",
+              "afterScore": 8.31
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "font",
+                "size": 34
+              },
+              "status": "executed",
+              "reason": "布局已变，分数未改善",
+              "afterScore": 12.34
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:37249641/27437459/5560962",
+          "fixed": false,
+          "initialScore": 12.44,
+          "finalScore": 8.82,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "totalLayouts": 6,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "shot-2-0",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "布局已变，分数未改善",
+              "afterScore": 18.54
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 8.82
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "setBreak",
+                "blockId": "h1",
+                "hint": "join"
+              },
+              "status": "executed",
+              "reason": "实测分页与填充未变",
+              "afterScore": 8.82
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "font",
+                "size": 34
+              },
+              "status": "executed",
+              "reason": "布局已变，分数未改善",
+              "afterScore": 20.4
+            }
+          ]
+        },
+        {
+          "deckId": "sfshot:14566771/5106691/23342686",
+          "fixed": true,
+          "initialScore": 14.42,
+          "finalScore": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "totalLayouts": 3,
+          "steps": [
+            {
+              "round": 1,
+              "action": {
+                "op": "insertImage",
+                "blockId": "p0-0",
+                "imageId": "shot-3-0",
+                "text": ""
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 9.33
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "font",
+                "size": 30
+              },
+              "status": "executed",
+              "reason": "布局改善",
+              "afterScore": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

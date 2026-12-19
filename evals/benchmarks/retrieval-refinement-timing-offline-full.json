@@ -1,0 +1,1418 @@
+{
+  "seed": 42,
+  "provider": "offline",
+  "summary": {
+    "original": {
+      "queries": 100,
+      "candidates": 100,
+      "p95ms": 8.651699999999892
+    },
+    "rerank": {
+      "queries": 100,
+      "candidates": 100,
+      "p95ms": 9.278099999999995
+    }
+  },
+  "rows": [
+    {
+      "id": "1746",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.571300000000065,
+      "hits": 0
+    },
+    {
+      "id": "1746",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.05359999999996,
+      "hits": 0
+    },
+    {
+      "id": "298",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.654700000000048,
+      "hits": 3
+    },
+    {
+      "id": "298",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.4679000000001,
+      "hits": 3
+    },
+    {
+      "id": "36",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.874900000000025,
+      "hits": 0
+    },
+    {
+      "id": "36",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.485599999999977,
+      "hits": 0
+    },
+    {
+      "id": "3279",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.129899999999907,
+      "hits": 0
+    },
+    {
+      "id": "3279",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.223300000000108,
+      "hits": 0
+    },
+    {
+      "id": "1852",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.098600000000033,
+      "hits": 0
+    },
+    {
+      "id": "1852",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.530799999999999,
+      "hits": 0
+    },
+    {
+      "id": "7571",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.102499999999964,
+      "hits": 0
+    },
+    {
+      "id": "7571",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.425200000000132,
+      "hits": 0
+    },
+    {
+      "id": "554",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.674600000000055,
+      "hits": 3
+    },
+    {
+      "id": "554",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.923000000000002,
+      "hits": 3
+    },
+    {
+      "id": "10913",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.953099999999949,
+      "hits": 1
+    },
+    {
+      "id": "10913",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.49369999999999,
+      "hits": 1
+    },
+    {
+      "id": "911",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.990700000000061,
+      "hits": 2
+    },
+    {
+      "id": "911",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.848899999999958,
+      "hits": 2
+    },
+    {
+      "id": "478",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.856700000000046,
+      "hits": 3
+    },
+    {
+      "id": "478",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.976699999999937,
+      "hits": 3
+    },
+    {
+      "id": "830",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.621900000000096,
+      "hits": 1
+    },
+    {
+      "id": "830",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.25240000000008,
+      "hits": 1
+    },
+    {
+      "id": "540",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 8.326900000000023,
+      "hits": 0
+    },
+    {
+      "id": "540",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 8.20399999999995,
+      "hits": 0
+    },
+    {
+      "id": "4260",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 8.71550000000002,
+      "hits": 0
+    },
+    {
+      "id": "4260",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.726200000000063,
+      "hits": 0
+    },
+    {
+      "id": "50",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.929300000000012,
+      "hits": 0
+    },
+    {
+      "id": "50",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.073900000000094,
+      "hits": 0
+    },
+    {
+      "id": "2737",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.877300000000105,
+      "hits": 0
+    },
+    {
+      "id": "2737",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 10.403499999999894,
+      "hits": 0
+    },
+    {
+      "id": "1395",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 9.278099999999995,
+      "hits": 3
+    },
+    {
+      "id": "1395",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 8.651699999999892,
+      "hits": 3
+    },
+    {
+      "id": "51",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.688100000000077,
+      "hits": 1
+    },
+    {
+      "id": "51",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.6819000000000415,
+      "hits": 1
+    },
+    {
+      "id": "847",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.944299999999885,
+      "hits": 0
+    },
+    {
+      "id": "847",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.835499999999911,
+      "hits": 0
+    },
+    {
+      "id": "8051",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.4679000000001,
+      "hits": 0
+    },
+    {
+      "id": "8051",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.897799999999961,
+      "hits": 0
+    },
+    {
+      "id": "6004",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.544300000000021,
+      "hits": 0
+    },
+    {
+      "id": "6004",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.095499999999902,
+      "hits": 0
+    },
+    {
+      "id": "198",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.135300000000143,
+      "hits": 0
+    },
+    {
+      "id": "198",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 5.852499999999964,
+      "hits": 0
+    },
+    {
+      "id": "879",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.24149999999986,
+      "hits": 0
+    },
+    {
+      "id": "879",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 5.9922999999998865,
+      "hits": 0
+    },
+    {
+      "id": "1990",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.996699999999919,
+      "hits": 0
+    },
+    {
+      "id": "1990",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.079299999999876,
+      "hits": 0
+    },
+    {
+      "id": "327",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.610900000000129,
+      "hits": 0
+    },
+    {
+      "id": "327",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.823399999999992,
+      "hits": 0
+    },
+    {
+      "id": "865",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.078700000000026,
+      "hits": 0
+    },
+    {
+      "id": "865",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 10.052199999999857,
+      "hits": 0
+    },
+    {
+      "id": "5",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 5.973099999999931,
+      "hits": 0
+    },
+    {
+      "id": "5",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.501500000000078,
+      "hits": 0
+    },
+    {
+      "id": "6814",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.988600000000133,
+      "hits": 0
+    },
+    {
+      "id": "6814",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.842200000000048,
+      "hits": 0
+    },
+    {
+      "id": "6803",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.756599999999935,
+      "hits": 1
+    },
+    {
+      "id": "6803",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.498299999999972,
+      "hits": 1
+    },
+    {
+      "id": "1204",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.74369999999999,
+      "hits": 0
+    },
+    {
+      "id": "1204",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.819600000000037,
+      "hits": 0
+    },
+    {
+      "id": "4425",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.406099999999924,
+      "hits": 0
+    },
+    {
+      "id": "4425",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.863200000000006,
+      "hits": 0
+    },
+    {
+      "id": "549",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.703999999999951,
+      "hits": 0
+    },
+    {
+      "id": "549",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.7971,
+      "hits": 0
+    },
+    {
+      "id": "10736",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.76299999999992,
+      "hits": 0
+    },
+    {
+      "id": "10736",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.517000000000053,
+      "hits": 0
+    },
+    {
+      "id": "1363",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.072300000000041,
+      "hits": 0
+    },
+    {
+      "id": "1363",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.061699999999973,
+      "hits": 0
+    },
+    {
+      "id": "1272",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.035799999999881,
+      "hits": 1
+    },
+    {
+      "id": "1272",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.182000000000016,
+      "hits": 1
+    },
+    {
+      "id": "185",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 9.381000000000085,
+      "hits": 1
+    },
+    {
+      "id": "185",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 8.7808,
+      "hits": 1
+    },
+    {
+      "id": "1359",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 10.953800000000001,
+      "hits": 3
+    },
+    {
+      "id": "1359",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.666300000000092,
+      "hits": 3
+    },
+    {
+      "id": "2407",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.913199999999961,
+      "hits": 0
+    },
+    {
+      "id": "2407",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.310200000000123,
+      "hits": 0
+    },
+    {
+      "id": "236",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.718699999999899,
+      "hits": 3
+    },
+    {
+      "id": "236",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 13.423299999999927,
+      "hits": 3
+    },
+    {
+      "id": "6452",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.164899999999989,
+      "hits": 0
+    },
+    {
+      "id": "6452",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.395200000000159,
+      "hits": 0
+    },
+    {
+      "id": "7430",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.170499999999947,
+      "hits": 0
+    },
+    {
+      "id": "7430",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.572900000000118,
+      "hits": 0
+    },
+    {
+      "id": "1185",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.747200000000021,
+      "hits": 2
+    },
+    {
+      "id": "1185",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.128000000000156,
+      "hits": 2
+    },
+    {
+      "id": "1121",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.397299999999632,
+      "hits": 0
+    },
+    {
+      "id": "1121",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.365399999999681,
+      "hits": 0
+    },
+    {
+      "id": "767",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.4486000000001695,
+      "hits": 0
+    },
+    {
+      "id": "767",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 8.14220000000023,
+      "hits": 0
+    },
+    {
+      "id": "386",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 9.8757999999998,
+      "hits": 3
+    },
+    {
+      "id": "386",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.8551000000002205,
+      "hits": 3
+    },
+    {
+      "id": "142",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 8.47019999999975,
+      "hits": 3
+    },
+    {
+      "id": "142",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 8.551400000000285,
+      "hits": 3
+    },
+    {
+      "id": "1437",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.912299999999959,
+      "hits": 1
+    },
+    {
+      "id": "1437",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.103900000000067,
+      "hits": 1
+    },
+    {
+      "id": "1199",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 8.297299999999723,
+      "hits": 3
+    },
+    {
+      "id": "1199",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 8.385399999999663,
+      "hits": 3
+    },
+    {
+      "id": "636",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.566299999999956,
+      "hits": 0
+    },
+    {
+      "id": "636",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.045800000000327,
+      "hits": 0
+    },
+    {
+      "id": "1213",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.79509999999982,
+      "hits": 3
+    },
+    {
+      "id": "1213",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 8.214699999999993,
+      "hits": 3
+    },
+    {
+      "id": "1337",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.404500000000098,
+      "hits": 0
+    },
+    {
+      "id": "1337",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.315399999999954,
+      "hits": 0
+    },
+    {
+      "id": "1335",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.16150000000016,
+      "hits": 2
+    },
+    {
+      "id": "1335",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.593499999999949,
+      "hits": 2
+    },
+    {
+      "id": "527",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.070999999999913,
+      "hits": 3
+    },
+    {
+      "id": "527",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.98070000000007,
+      "hits": 3
+    },
+    {
+      "id": "1964",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.396299999999883,
+      "hits": 0
+    },
+    {
+      "id": "1964",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.126600000000053,
+      "hits": 0
+    },
+    {
+      "id": "8292",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.4328999999997905,
+      "hits": 0
+    },
+    {
+      "id": "8292",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.328199999999924,
+      "hits": 0
+    },
+    {
+      "id": "628",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.918500000000222,
+      "hits": 3
+    },
+    {
+      "id": "628",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.800099999999929,
+      "hits": 3
+    },
+    {
+      "id": "507",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.301200000000335,
+      "hits": 3
+    },
+    {
+      "id": "507",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.396100000000388,
+      "hits": 3
+    },
+    {
+      "id": "6211",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.282999999999902,
+      "hits": 0
+    },
+    {
+      "id": "6211",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 9.802500000000236,
+      "hits": 0
+    },
+    {
+      "id": "661",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.343499999999949,
+      "hits": 0
+    },
+    {
+      "id": "661",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.7908000000002176,
+      "hits": 0
+    },
+    {
+      "id": "751",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.780899999999747,
+      "hits": 0
+    },
+    {
+      "id": "751",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.120400000000245,
+      "hits": 0
+    },
+    {
+      "id": "3962",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.333799999999883,
+      "hits": 0
+    },
+    {
+      "id": "3962",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.6723000000001775,
+      "hits": 0
+    },
+    {
+      "id": "1194",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.330000000000382,
+      "hits": 2
+    },
+    {
+      "id": "1194",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.76929999999993,
+      "hits": 2
+    },
+    {
+      "id": "1110",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.181300000000192,
+      "hits": 1
+    },
+    {
+      "id": "1110",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.855399999999918,
+      "hits": 1
+    },
+    {
+      "id": "7040",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.324799999999868,
+      "hits": 0
+    },
+    {
+      "id": "7040",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.352699999999913,
+      "hits": 0
+    },
+    {
+      "id": "743",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.301499999999578,
+      "hits": 0
+    },
+    {
+      "id": "743",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.576399999999921,
+      "hits": 0
+    },
+    {
+      "id": "702",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.80849999999964,
+      "hits": 0
+    },
+    {
+      "id": "702",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.567700000000059,
+      "hits": 0
+    },
+    {
+      "id": "180",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.4353000000000975,
+      "hits": 3
+    },
+    {
+      "id": "180",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.625700000000052,
+      "hits": 3
+    },
+    {
+      "id": "230",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.869500000000244,
+      "hits": 0
+    },
+    {
+      "id": "230",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.2608000000000175,
+      "hits": 0
+    },
+    {
+      "id": "1146",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.869200000000092,
+      "hits": 0
+    },
+    {
+      "id": "1146",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.922100000000228,
+      "hits": 0
+    },
+    {
+      "id": "303",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.864000000000033,
+      "hits": 0
+    },
+    {
+      "id": "303",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.798000000000229,
+      "hits": 0
+    },
+    {
+      "id": "7308",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.7159999999998945,
+      "hits": 0
+    },
+    {
+      "id": "7308",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.3840000000000146,
+      "hits": 0
+    },
+    {
+      "id": "805",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.089100000000144,
+      "hits": 0
+    },
+    {
+      "id": "805",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.615099999999984,
+      "hits": 0
+    },
+    {
+      "id": "7041",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.678300000000036,
+      "hits": 0
+    },
+    {
+      "id": "7041",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.518099999999777,
+      "hits": 0
+    },
+    {
+      "id": "237",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.463100000000395,
+      "hits": 0
+    },
+    {
+      "id": "237",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.52330000000029,
+      "hits": 0
+    },
+    {
+      "id": "2880",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.305699999999888,
+      "hits": 0
+    },
+    {
+      "id": "2880",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.6216999999996915,
+      "hits": 0
+    },
+    {
+      "id": "300",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.359699999999975,
+      "hits": 0
+    },
+    {
+      "id": "300",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.881399999999758,
+      "hits": 0
+    },
+    {
+      "id": "6631",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.870199999999841,
+      "hits": 0
+    },
+    {
+      "id": "6631",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.129799999999705,
+      "hits": 0
+    },
+    {
+      "id": "880",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.0172999999999774,
+      "hits": 0
+    },
+    {
+      "id": "880",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.417200000000321,
+      "hits": 0
+    },
+    {
+      "id": "269",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.021799999999985,
+      "hits": 0
+    },
+    {
+      "id": "269",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.227399999999761,
+      "hits": 0
+    },
+    {
+      "id": "49",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.392199999999775,
+      "hits": 0
+    },
+    {
+      "id": "49",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.6884000000000015,
+      "hits": 0
+    },
+    {
+      "id": "532",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.022099999999682,
+      "hits": 0
+    },
+    {
+      "id": "532",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 7.1574999999998,
+      "hits": 0
+    },
+    {
+      "id": "8482",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.140900000000329,
+      "hits": 0
+    },
+    {
+      "id": "8482",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.425099999999929,
+      "hits": 0
+    },
+    {
+      "id": "834",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.816299999999956,
+      "hits": 1
+    },
+    {
+      "id": "834",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.253999999999905,
+      "hits": 1
+    },
+    {
+      "id": "1648",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.92430000000013,
+      "hits": 0
+    },
+    {
+      "id": "1648",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.2327000000000226,
+      "hits": 0
+    },
+    {
+      "id": "1362",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.928899999999885,
+      "hits": 0
+    },
+    {
+      "id": "1362",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.825000000000273,
+      "hits": 0
+    },
+    {
+      "id": "9936",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.558100000000195,
+      "hits": 0
+    },
+    {
+      "id": "9936",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.211499999999887,
+      "hits": 0
+    },
+    {
+      "id": "756",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.790999999999713,
+      "hits": 3
+    },
+    {
+      "id": "756",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 8.851599999999962,
+      "hits": 3
+    },
+    {
+      "id": "921",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.392499999999927,
+      "hits": 0
+    },
+    {
+      "id": "921",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 8.023200000000088,
+      "hits": 0
+    },
+    {
+      "id": "6012",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.253600000000006,
+      "hits": 0
+    },
+    {
+      "id": "6012",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.5668000000000575,
+      "hits": 0
+    },
+    {
+      "id": "6237",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.356600000000071,
+      "hits": 0
+    },
+    {
+      "id": "6237",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.548899999999776,
+      "hits": 0
+    },
+    {
+      "id": "882",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.047699999999622,
+      "hits": 0
+    },
+    {
+      "id": "882",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.421100000000024,
+      "hits": 0
+    },
+    {
+      "id": "384",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 9.49539999999979,
+      "hits": 0
+    },
+    {
+      "id": "384",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.746599999999944,
+      "hits": 0
+    },
+    {
+      "id": "8094",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.919300000000021,
+      "hits": 0
+    },
+    {
+      "id": "8094",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.334800000000087,
+      "hits": 0
+    },
+    {
+      "id": "1197",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.5473000000001775,
+      "hits": 3
+    },
+    {
+      "id": "1197",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 7.32129999999961,
+      "hits": 3
+    },
+    {
+      "id": "882",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.982500000000073,
+      "hits": 0
+    },
+    {
+      "id": "882",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.623000000000047,
+      "hits": 0
+    },
+    {
+      "id": "6134",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 8.373599999999897,
+      "hits": 0
+    },
+    {
+      "id": "6134",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 7.096799999999803,
+      "hits": 0
+    },
+    {
+      "id": "718",
+      "source": "SciFact",
+      "arm": "rerank",
+      "ms": 6.829699999999775,
+      "hits": 0
+    },
+    {
+      "id": "718",
+      "source": "SciFact",
+      "arm": "original",
+      "ms": 6.93100000000004,
+      "hits": 0
+    },
+    {
+      "id": "7417",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.910900000000311,
+      "hits": 0
+    },
+    {
+      "id": "7417",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 9.208000000000084,
+      "hits": 0
+    },
+    {
+      "id": "5918",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 8.228900000000067,
+      "hits": 0
+    },
+    {
+      "id": "5918",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 7.278399999999692,
+      "hits": 0
+    },
+    {
+      "id": "5379",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.780099999999948,
+      "hits": 0
+    },
+    {
+      "id": "5379",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.147399999999834,
+      "hits": 0
+    },
+    {
+      "id": "9288",
+      "source": "FiQA",
+      "arm": "rerank",
+      "ms": 6.753500000000258,
+      "hits": 0
+    },
+    {
+      "id": "9288",
+      "source": "FiQA",
+      "arm": "original",
+      "ms": 6.58199999999988,
+      "hits": 0
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "started": "2026-12-19T09:53:07.222Z",
+  "live": true,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "arms": [
+    "full"
+  ],
+  "thinking": "configured",
+  "cases": [
+    "overflow-window",
+    "clean-cache"
+  ],
+  "concurrency": 1,
+  "maxCalls": 24,
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "7e2b2d3de78db684f052ee45027e03c7b201375f68b971362e84379a8095235a",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6083,
+      "completion": 20,
+      "cached": 6080,
+      "finish": "tool_calls",
+      "ms": 10627
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "47a3bd4505ca92c176bbf1679995ef943a924e5134533f854fe308112c79bf32",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6462,
+      "completion": 343,
+      "cached": 6459,
+      "finish": "tool_calls",
+      "ms": 17779
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "ba152d8bb54b268799aeacd0bf76e32b1ea6ad9a276cef974d81eb680d52f615",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6359,
+      "completion": 15,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 2225
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "70183ccb78482d5bf92f3e1fa777e7fd40274a9f04f9f2c159f0d99bad4843f0",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6618,
+      "completion": 20,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 2516
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "1dc02232be09c90bdf53ce3111105b81368a25e9b82cb505d782f5538897bf64",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6648,
+      "completion": 52,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 6592
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "f3c146927becb544d5a95d0ae80f8d30db0e21324d76eaafc8c59dad406bdfa2",
+      "provider": "gpt-6.3-astra",
+      "prompt": 7075,
+      "completion": 165,
+      "finish": "tool_calls",
+      "ms": 5683
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "label": "full",
+      "hash": "3c8f63f26ec57aecd99b718514cc66a59f4d101c0a0d69ce915aa84df653f8f0",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5639,
+      "completion": 52,
+      "finish": "tool_calls",
+      "ms": 5612
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "label": "full",
+      "hash": "535adbdde669943e76dc9e7ed9e21e5f880b059aeffc51841b68eec4d4e78ec8",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6335,
+      "completion": 49,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 2558
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "label": "full",
+      "hash": "5aed8cbed49764d067a276cff02dd3d33efa1a9ea67e5863e95b2e23f852896f",
+      "provider": "gpt-6.3-astra",
+      "prompt": 6975,
+      "completion": 142,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 7327
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "full",
+      "id": "overflow-window",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 1958,
+          "ms": 10629,
+          "usage": {
+            "promptTokens": 6083,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 2935,
+          "ms": 17780,
+          "usage": {
+            "promptTokens": 6462,
+            "completionTokens": 343
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 2989,
+          "ms": 2225,
+          "usage": {
+            "promptTokens": 6359,
+            "completionTokens": 15
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 4043,
+          "ms": 2516,
+          "usage": {
+            "promptTokens": 6618,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            }
+          ],
+          "chars": 4322,
+          "ms": 6593,
+          "usage": {
+            "promptTokens": 6648,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 5005,
+          "ms": 5683,
+          "usage": {
+            "promptTokens": 7075,
+            "completionTokens": 165
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "ms": 45549,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          1
+        ],
+        "overflow": [
+          2
+        ],
+        "fills": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.783,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报怎么处理",
+            "sources": [
+              "s0"
+            ],
+            "section": "重复上报怎么处理",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先清除输入两侧的空白",
+              "空行直接跳过",
+              "拒绝负数时间戳",
+              "用探头和事件编号联合去重",
+              "只在当前批次内去重"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗的边界",
+            "sources": [
+              "s1"
+            ],
+            "section": "固定时间窗的边界",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "去重后，我们从批次的第 0 秒起，每 90 秒划一个窗口。同一探头在同一窗口内至少命中 4 次才告警，正好落在分界线上的事件算进后一个窗口。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "我们用事件的秒数除以 90，向下取整得到窗口序号，再乘以 90 算出窗口起点。程序按探头编号和窗口起点分组计数，这样不同探头的命中次数就不会混在一起。",
+            "id": "b6"
+          },
+          {
+            "kind": "p",
+            "text": "这里只摘出分组函数，省略了导入、参数定义、输入处理和告警输出等代码。函数里的 SPAN_SECONDS 是 90。",
+            "id": "n0"
+          },
+          {
+            "kind": "code",
+            "code": "def group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        index = hit.second // SPAN_SECONDS\n        start = index * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts",
+            "lang": "python",
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件来验算",
+            "sources": [
+              "s2"
+            ],
+            "section": "拿边界事件来验算",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "四条不同事件足以告警",
+              "最后一秒仍在本窗",
+              "下一秒归入新窗",
+              "重复行不能增加次数",
+              "不同探头单独计数"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "传感器告警怎么算",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "重复上报怎么处理"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "overflow-window",
+        "articleId": "src-overflow-window",
+        "contentType": "opinion"
+      },
+      "changed": true,
+      "rolledBack": false,
+      "summary": "已核对三页正文和原文代码。批内按探头和事件编号去重、按文件顺序保留首条、每 90 秒分窗、同一探头在同一窗内至少命中 4 次才告警，均与原文一致。第 89 秒和第 90 秒的验算结果正确，分组函数保留原文并注明了省略范围。含封面共 4 张，正文平均填充率约 79%，无溢出或过空页。原文无可用配图，未补图。本轮未发现需要再改的错误；代码仅作文本核对，未运行。"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "full",
+      "id": "clean-cache",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 0
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 1
+            }
+          ],
+          "chars": 1684,
+          "ms": 5612,
+          "usage": {
+            "promptTokens": 5639,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": "overview"
+            }
+          ],
+          "chars": 3608,
+          "ms": 2558,
+          "usage": {
+            "promptTokens": 6335,
+            "completionTokens": 49
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 5802,
+          "ms": 7328,
+          "usage": {
+            "promptTokens": 6975,
+            "completionTokens": 142
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "ms": 15566,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 2,
+          "tool": "inspect_deck",
+          "status": "executed"
+        },
+        {
+          "round": 3,
+          "tool": "finish",
+          "status": "executed"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下到期点",
+            "sources": [
+              "s0"
+            ],
+            "section": "写入时就定下到期点",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "写入时读取时钟",
+              "按整数秒计算",
+              "到期点随词条一起保存",
+              "读取不改变到期时间",
+              "本例只讨论单进程缓存"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时按过期处理",
+            "sources": [
+              "s1"
+            ],
+            "section": "相等时按过期处理",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "不存在时返回未命中",
+              "存在时再比较时钟",
+              "相等就视为过期",
+              "过期记录按需移除",
+              "只有有效记录返回释义"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时手动拨动时钟",
+            "sources": [
+              "s2"
+            ],
+            "section": "测试时手动拨动时钟",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用固定时钟构造边界",
+              "先覆盖正常命中路径",
+              "再检查到期点",
+              "覆盖写入要更新到期点",
+              "读操作本身不能续期"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "缓存到期那一秒",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "写入时就定下到期点"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "id": "clean-cache",
+        "articleId": "src-clean-cache",
+        "contentType": "opinion"
+      },
+      "changed": false,
+      "rolledBack": false,
+      "summary": "已对照原文核实三页正文：第 100 秒写入，有效期 45 秒，第 144 秒命中，第 145 秒过期；另一次测试在第 130 秒覆盖写入，到期点更新为第 175 秒，第 145 秒仍能读到新值。三个核心章节均已覆盖，未发现需要修改的事实错误。含封面共 4 张，正文平均填充率 79.5%，无溢出或过空页。原文没有可用配图，未添加截图。保留当前稿。"
+    }
+  ],
+  "transport": {
+    "official": false,
+    "api": "chat.completions",
+    "max_completion_tokens": 8192,
+    "reasoning": "provider-default",
+    "temperature": "provider-default"
+  },
+  "draftRun": "2026-12-19T09-07-47-080Z",
+  "finished": "2026-12-19T09:54:10.845Z"
+}

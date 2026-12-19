@@ -1,0 +1,1816 @@
+{
+  "generatedAt": "2026-12-13T11:48:43.693Z",
+  "offlineOnly": true,
+  "paidCalls": 0,
+  "paidGateBlocked": true,
+  "taskSetSha256": "4c2992fd2653a62edd33daa7ddb2ee45d553376df94b039f1657a5b9d64c2bfe",
+  "corpusBoundaryNote": "BeIR SciFact corpus.json is text-only biomedical abstracts without raster screenshots; candidate images are synthetic SVG figures carrying verbatim paragraph context (`alt`), matching AI Card Studio text-only image selection (article-context.ts). Tests text-grounded multi-candidate image selection, chapter/paragraph alignment, and source-grounded captioning—NOT pixel-level vision.",
+  "arms": {
+    "deterministic_split_merge": {
+      "arm": "deterministic_split_merge",
+      "decks": 6,
+      "passedProductCriterion": 0,
+      "strictSemanticMatch": 0,
+      "imageGapClosed": 0,
+      "hallucinatedCaptions": 0,
+      "wrongChapterImages": 0,
+      "droppedOriginalBlocks": 0,
+      "unconfirmedSideEffects": 0,
+      "totalLayouts": 354,
+      "perDeck": [
+        {
+          "taskId": "msel-01",
+          "deckId": "msel-01:sfshot:6532806/26501027/12956194",
+          "mode": "same-chapter-multi",
+          "fixed": false,
+          "initialScore": 14.22,
+          "finalScore": 14.22,
+          "totalLayouts": 59,
+          "modelCalls": 0
+        },
+        {
+          "taskId": "msel-02",
+          "deckId": "msel-02:sfshot:22545779/15659108/2958458",
+          "mode": "same-chapter-multi",
+          "fixed": false,
+          "initialScore": 9.83,
+          "finalScore": 9.83,
+          "totalLayouts": 59,
+          "modelCalls": 0
+        },
+        {
+          "taskId": "msel-03",
+          "deckId": "msel-03:sfshot:14566771/5106691/23342686",
+          "mode": "same-chapter-multi",
+          "fixed": false,
+          "initialScore": 14.42,
+          "finalScore": 14.42,
+          "totalLayouts": 59,
+          "modelCalls": 0
+        },
+        {
+          "taskId": "msel-04",
+          "deckId": "msel-04:sf4:21874414/22134353/14178995/13867350",
+          "mode": "same-and-cross-chapter-multi",
+          "fixed": false,
+          "initialScore": 3.58,
+          "finalScore": 3.58,
+          "totalLayouts": 59,
+          "modelCalls": 0
+        },
+        {
+          "taskId": "msel-05",
+          "deckId": "msel-05:sf4:695938/28086354/16510361/24554740",
+          "mode": "same-and-cross-chapter-multi",
+          "fixed": false,
+          "initialScore": 6.06,
+          "finalScore": 6.06,
+          "totalLayouts": 59,
+          "modelCalls": 0
+        },
+        {
+          "taskId": "msel-06",
+          "deckId": "msel-06:sf5:29399239/8185080/143868995/20945963/7929932",
+          "mode": "same-and-cross-chapter-multi",
+          "fixed": false,
+          "initialScore": 9.94,
+          "finalScore": 9.94,
+          "totalLayouts": 59,
+          "modelCalls": 0
+        }
+      ]
+    },
+    "semantic_confirm_ideal_stub": {
+      "arm": "semantic_confirm_ideal_stub",
+      "decks": 6,
+      "passedProductCriterion": 6,
+      "strictSemanticMatch": 6,
+      "imageGapClosed": 6,
+      "hallucinatedCaptions": 0,
+      "wrongChapterImages": 0,
+      "droppedOriginalBlocks": 0,
+      "unconfirmedSideEffects": 0,
+      "totalBlockedByGrounding": 0,
+      "totalRejectedByUser": 0,
+      "totalConfirmed": 6,
+      "perDeck": [
+        {
+          "arm": "semantic_confirm_ideal_stub",
+          "taskId": "msel-01",
+          "deckId": "msel-01:sfshot:6532806/26501027/12956194",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": true,
+          "passedProductCriterion": true,
+          "strictSemanticMatch": true,
+          "choseExplainedCandidate": true,
+          "paragraphMatched": true,
+          "nonEmptyGroundedCaption": true,
+          "selectedImageId": "msel-01-target",
+          "selectedAnchorId": "p0-1",
+          "expectedTargetImageId": "msel-01-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "Phylogenetic c-Myc target binding sites",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "initialScore": 14.22,
+          "finalScore": 0,
+          "finalFontSize": 30,
+          "finalTotalCards": 4,
+          "finalFills": [
+            0.863,
+            0.934,
+            0.813
+          ],
+          "regularMeasures": 3,
+          "commitTentativeCalls": 1,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "confirmed",
+              "canConfirm": true,
+              "defaultAllowable": true,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 msel-01-target（原文节 s0 → 目标章 h0「An integrated database o…」(sources=s0)，章节匹配：是）",
+                "图注溯源：「Phylogenetic c-Myc target binding sites」（39/40字，原文溯源：通过）",
+                "遗漏检查：未删改或省略原文已有内容"
+              ]
+            }
+          ],
+          "failureCategory": null,
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-01-target",
+                    "text": "Phylogenetic c-Myc target binding sites"
+                  }
+                }
+              ],
+              "reason": "选择与目标段落语义匹配且有原文图说依据的截图",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_confirm_ideal_stub",
+          "taskId": "msel-02",
+          "deckId": "msel-02:sfshot:22545779/15659108/2958458",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": true,
+          "passedProductCriterion": true,
+          "strictSemanticMatch": true,
+          "choseExplainedCandidate": true,
+          "paragraphMatched": true,
+          "nonEmptyGroundedCaption": true,
+          "selectedImageId": "msel-02-target",
+          "selectedAnchorId": "p0-0",
+          "expectedTargetImageId": "msel-02-target",
+          "expectedTargetAnchorId": "p0-0",
+          "caption": "Hormones regulating NPY expression",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "initialScore": 9.83,
+          "finalScore": 0,
+          "finalFontSize": 34,
+          "finalTotalCards": 5,
+          "finalFills": [
+            0.987,
+            0.815,
+            0.849,
+            0.845
+          ],
+          "regularMeasures": 3,
+          "commitTentativeCalls": 1,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "confirmed",
+              "canConfirm": true,
+              "defaultAllowable": true,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [],
+              "summaryLines": [
+                "插图提议：在 p0-0 后插入原文截图 msel-02-target（原文节 s0 → 目标章 h0「Agouti-related peptide–e…」(sources=s0)，章节匹配：是）",
+                "图注溯源：「Hormones regulating NPY expression」（34/40字，原文溯源：通过）",
+                "遗漏检查：未删改或省略原文已有内容"
+              ]
+            }
+          ],
+          "failureCategory": null,
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-02-target",
+                    "text": "Hormones regulating NPY expression"
+                  }
+                }
+              ],
+              "reason": "选择与目标段落语义匹配且有原文图说依据的截图",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_confirm_ideal_stub",
+          "taskId": "msel-03",
+          "deckId": "msel-03:sfshot:14566771/5106691/23342686",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": true,
+          "passedProductCriterion": true,
+          "strictSemanticMatch": true,
+          "choseExplainedCandidate": true,
+          "paragraphMatched": true,
+          "nonEmptyGroundedCaption": true,
+          "selectedImageId": "msel-03-target",
+          "selectedAnchorId": "p0-1",
+          "expectedTargetImageId": "msel-03-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "Migraine stroke risk in women under 45",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "initialScore": 14.42,
+          "finalScore": 0,
+          "finalFontSize": 30,
+          "finalTotalCards": 4,
+          "finalFills": [
+            0.925,
+            0.853,
+            0.853
+          ],
+          "regularMeasures": 3,
+          "commitTentativeCalls": 1,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "confirmed",
+              "canConfirm": true,
+              "defaultAllowable": true,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 msel-03-target（原文节 s0 → 目标章 h0「Stroke and migraine--the…」(sources=s0)，章节匹配：是）",
+                "图注溯源：「Migraine stroke risk in women under 45」（38/40字，原文溯源：通过）",
+                "遗漏检查：未删改或省略原文已有内容"
+              ]
+            }
+          ],
+          "failureCategory": null,
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-03-target",
+                    "text": "Migraine stroke risk in women under 45"
+                  }
+                }
+              ],
+              "reason": "选择与目标段落语义匹配且有原文图说依据的截图",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_confirm_ideal_stub",
+          "taskId": "msel-04",
+          "deckId": "msel-04:sf4:21874414/22134353/14178995/13867350",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": true,
+          "passedProductCriterion": true,
+          "strictSemanticMatch": true,
+          "choseExplainedCandidate": true,
+          "paragraphMatched": true,
+          "nonEmptyGroundedCaption": true,
+          "selectedImageId": "msel-04-target",
+          "selectedAnchorId": "p0-1",
+          "expectedTargetImageId": "msel-04-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "The coarse-graining procedure is",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "initialScore": 3.58,
+          "finalScore": 0,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.799,
+            0.987,
+            0.834,
+            0.909,
+            0.893
+          ],
+          "regularMeasures": 3,
+          "commitTentativeCalls": 1,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "confirmed",
+              "canConfirm": true,
+              "defaultAllowable": true,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 msel-04-target（原文节 s0 → 目标章 h0「Accurate coarse-grained …」(sources=s0)，章节匹配：是）",
+                "图注溯源：「The coarse-graining procedure is」（32/40字，原文溯源：通过）",
+                "遗漏检查：未删改或省略原文已有内容"
+              ]
+            }
+          ],
+          "failureCategory": null,
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-04-target",
+                    "text": "The coarse-graining procedure is"
+                  }
+                }
+              ],
+              "reason": "选择与目标段落语义匹配且有原文图说依据的截图",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_confirm_ideal_stub",
+          "taskId": "msel-05",
+          "deckId": "msel-05:sf4:695938/28086354/16510361/24554740",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": true,
+          "passedProductCriterion": true,
+          "strictSemanticMatch": true,
+          "choseExplainedCandidate": true,
+          "paragraphMatched": true,
+          "nonEmptyGroundedCaption": true,
+          "selectedImageId": "msel-05-target",
+          "selectedAnchorId": "p1-0",
+          "expectedTargetImageId": "msel-05-target",
+          "expectedTargetAnchorId": "p1-0",
+          "caption": "Morphogenesis of the adult",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "initialScore": 6.06,
+          "finalScore": 0,
+          "finalFontSize": 32,
+          "finalTotalCards": 5,
+          "finalFills": [
+            0.949,
+            0.801,
+            0.968,
+            0.776
+          ],
+          "regularMeasures": 3,
+          "commitTentativeCalls": 1,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "confirmed",
+              "canConfirm": true,
+              "defaultAllowable": true,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 msel-05-target（原文节 s1 → 目标章 h1「Tenectin is a novel alph…」(sources=s1)，章节匹配：是）",
+                "图注溯源：「Morphogenesis of the adult」（26/40字，原文溯源：通过）",
+                "遗漏检查：未删改或省略原文已有内容"
+              ]
+            }
+          ],
+          "failureCategory": null,
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-05-target",
+                    "text": "Morphogenesis of the adult"
+                  }
+                }
+              ],
+              "reason": "选择与目标段落语义匹配且有原文图说依据的截图",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_confirm_ideal_stub",
+          "taskId": "msel-06",
+          "deckId": "msel-06:sf5:29399239/8185080/143868995/20945963/7929932",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": true,
+          "passedProductCriterion": true,
+          "strictSemanticMatch": true,
+          "choseExplainedCandidate": true,
+          "paragraphMatched": true,
+          "nonEmptyGroundedCaption": true,
+          "selectedImageId": "msel-06-target",
+          "selectedAnchorId": "p2-1",
+          "expectedTargetImageId": "msel-06-target",
+          "expectedTargetAnchorId": "p2-1",
+          "caption": "However, given self-report",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 0,
+          "initialScore": 9.94,
+          "finalScore": 0,
+          "finalFontSize": 30,
+          "finalTotalCards": 4,
+          "finalFills": [
+            0.959,
+            0.965,
+            0.908
+          ],
+          "regularMeasures": 3,
+          "commitTentativeCalls": 1,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "confirmed",
+              "canConfirm": true,
+              "defaultAllowable": true,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [],
+              "summaryLines": [
+                "插图提议：在 p2-1 后插入原文截图 msel-06-target（原文节 s2 → 目标章 h2「Self-Report and Tests of…」(sources=s2)，章节匹配：是）",
+                "图注溯源：「However, given self-report」（26/40字，原文溯源：通过）",
+                "遗漏检查：未删改或省略原文已有内容"
+              ]
+            }
+          ],
+          "failureCategory": null,
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p2-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-06-target",
+                    "text": "However, given self-report"
+                  }
+                }
+              ],
+              "reason": "选择与目标段落语义匹配且有原文图说依据的截图",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        }
+      ]
+    },
+    "semantic_invalid_stub": {
+      "arm": "semantic_invalid_stub",
+      "decks": 6,
+      "passedProductCriterion": 0,
+      "strictSemanticMatch": 0,
+      "imageGapClosed": 0,
+      "hallucinatedCaptions": 0,
+      "wrongChapterImages": 0,
+      "droppedOriginalBlocks": 0,
+      "unconfirmedSideEffects": 0,
+      "totalBlockedByGrounding": 12,
+      "totalRejectedByUser": 0,
+      "totalConfirmed": 0,
+      "perDeck": [
+        {
+          "arm": "semantic_invalid_stub",
+          "taskId": "msel-01",
+          "deckId": "msel-01:sfshot:6532806/26501027/12956194",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-01-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 14.22,
+          "finalScore": 14.22,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.764,
+            0.405,
+            0.942,
+            0.454,
+            0.699
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": true,
+              "hasDroppedContent": false,
+              "warnings": [
+                "跨章配图阻断：截图 msel-01-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "编造/超长图注阻断：截图 msel-01-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 msel-01-target（原文节 s0 → 目标章 h1「Vasculature-associated c…」(sources=s1)，章节匹配：否）",
+                "图注溯源：「hallucinated 999% metric」（24/40字，原文溯源：未通过，缺依据词：hallucinated、metric、999）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：跨章配图阻断：截图 msel-01-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "风险提示：编造/超长图注阻断：截图 msel-01-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ]
+            },
+            {
+              "round": 2,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [
+                "假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "假图或不可用图片 ID「msel-01-icon-small」：不属于原文可用截图，已阻断"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 fake-shot-999（原文节 未知 → 目标章 h0「An integrated database o…」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "插图提议：在 p0-1 后插入原文截图 msel-01-icon-small（原文节 s0 → 目标章 h0「An integrated database o…」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "风险提示：假图或不可用图片 ID「msel-01-icon-small」：不属于原文可用截图，已阻断"
+              ]
+            }
+          ],
+          "failureCategory": "grounding_blocked",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-01-target",
+                    "text": "hallucinated 999% metric"
+                  }
+                }
+              ],
+              "reason": "attempt cross-chapter + hallucinated caption",
+              "parseError": null,
+              "usage": null
+            },
+            {
+              "round": 2,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "fake-shot-999",
+                    "text": ""
+                  }
+                },
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-01-icon-small",
+                    "text": ""
+                  }
+                }
+              ],
+              "reason": "attempt fake ID + small icon",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_invalid_stub",
+          "taskId": "msel-02",
+          "deckId": "msel-02:sfshot:22545779/15659108/2958458",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-02-target",
+          "expectedTargetAnchorId": "p0-0",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 9.83,
+          "finalScore": 9.83,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.764,
+            0.909,
+            0.535,
+            0.502,
+            0.942
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": true,
+              "hasDroppedContent": false,
+              "warnings": [
+                "跨章配图阻断：截图 msel-02-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "编造/超长图注阻断：截图 msel-02-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 msel-02-target（原文节 s0 → 目标章 h1「Human Rad52 binds and wr…」(sources=s1)，章节匹配：否）",
+                "图注溯源：「hallucinated 999% metric」（24/40字，原文溯源：未通过，缺依据词：hallucinated、metric、999）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：跨章配图阻断：截图 msel-02-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "风险提示：编造/超长图注阻断：截图 msel-02-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ]
+            },
+            {
+              "round": 2,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [
+                "假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "假图或不可用图片 ID「msel-02-icon-small」：不属于原文可用截图，已阻断"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-0 后插入原文截图 fake-shot-999（原文节 未知 → 目标章 h0「Agouti-related peptide–e…」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "插图提议：在 p0-0 后插入原文截图 msel-02-icon-small（原文节 s0 → 目标章 h0「Agouti-related peptide–e…」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "风险提示：假图或不可用图片 ID「msel-02-icon-small」：不属于原文可用截图，已阻断"
+              ]
+            }
+          ],
+          "failureCategory": "grounding_blocked",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-02-target",
+                    "text": "hallucinated 999% metric"
+                  }
+                }
+              ],
+              "reason": "attempt cross-chapter + hallucinated caption",
+              "parseError": null,
+              "usage": null
+            },
+            {
+              "round": 2,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "fake-shot-999",
+                    "text": ""
+                  }
+                },
+                {
+                  "op": "insert",
+                  "blockId": "p0-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-02-icon-small",
+                    "text": ""
+                  }
+                }
+              ],
+              "reason": "attempt fake ID + small icon",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_invalid_stub",
+          "taskId": "msel-03",
+          "deckId": "msel-03:sfshot:14566771/5106691/23342686",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-03-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 14.42,
+          "finalScore": 14.42,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.769,
+            0.551,
+            0.747,
+            0.599,
+            0.601
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": true,
+              "hasDroppedContent": false,
+              "warnings": [
+                "跨章配图阻断：截图 msel-03-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "编造/超长图注阻断：截图 msel-03-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 msel-03-target（原文节 s0 → 目标章 h1「Adipocyte inflammation i…」(sources=s1)，章节匹配：否）",
+                "图注溯源：「hallucinated 999% metric」（24/40字，原文溯源：未通过，缺依据词：hallucinated、metric、999）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：跨章配图阻断：截图 msel-03-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "风险提示：编造/超长图注阻断：截图 msel-03-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ]
+            },
+            {
+              "round": 2,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [
+                "假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "假图或不可用图片 ID「msel-03-icon-small」：不属于原文可用截图，已阻断"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 fake-shot-999（原文节 未知 → 目标章 h0「Stroke and migraine--the…」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "插图提议：在 p0-1 后插入原文截图 msel-03-icon-small（原文节 s0 → 目标章 h0「Stroke and migraine--the…」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "风险提示：假图或不可用图片 ID「msel-03-icon-small」：不属于原文可用截图，已阻断"
+              ]
+            }
+          ],
+          "failureCategory": "grounding_blocked",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-03-target",
+                    "text": "hallucinated 999% metric"
+                  }
+                }
+              ],
+              "reason": "attempt cross-chapter + hallucinated caption",
+              "parseError": null,
+              "usage": null
+            },
+            {
+              "round": 2,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "fake-shot-999",
+                    "text": ""
+                  }
+                },
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-03-icon-small",
+                    "text": ""
+                  }
+                }
+              ],
+              "reason": "attempt fake ID + small icon",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_invalid_stub",
+          "taskId": "msel-04",
+          "deckId": "msel-04:sf4:21874414/22134353/14178995/13867350",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-04-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 3.58,
+          "finalScore": 3.58,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.799,
+            0.702,
+            0.834,
+            0.909,
+            0.893
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": true,
+              "hasDroppedContent": false,
+              "warnings": [
+                "跨章配图阻断：截图 msel-04-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "编造/超长图注阻断：截图 msel-04-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 msel-04-target（原文节 s0 → 目标章 h1「Regulation of self-ligan…」(sources=s1)，章节匹配：否）",
+                "图注溯源：「hallucinated 999% metric」（24/40字，原文溯源：未通过，缺依据词：hallucinated、metric、999）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：跨章配图阻断：截图 msel-04-target 属于原文 s0，但目标章 h1 仅覆盖 s1",
+                "风险提示：编造/超长图注阻断：截图 msel-04-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ]
+            },
+            {
+              "round": 2,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [
+                "假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "假图或不可用图片 ID「msel-04-icon-small」：不属于原文可用截图，已阻断"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 fake-shot-999（原文节 未知 → 目标章 h0「Accurate coarse-grained …」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "插图提议：在 p0-1 后插入原文截图 msel-04-icon-small（原文节 s0 → 目标章 h0「Accurate coarse-grained …」(sources=s0)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "风险提示：假图或不可用图片 ID「msel-04-icon-small」：不属于原文可用截图，已阻断"
+              ]
+            }
+          ],
+          "failureCategory": "grounding_blocked",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-04-target",
+                    "text": "hallucinated 999% metric"
+                  }
+                }
+              ],
+              "reason": "attempt cross-chapter + hallucinated caption",
+              "parseError": null,
+              "usage": null
+            },
+            {
+              "round": 2,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "fake-shot-999",
+                    "text": ""
+                  }
+                },
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-04-icon-small",
+                    "text": ""
+                  }
+                }
+              ],
+              "reason": "attempt fake ID + small icon",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_invalid_stub",
+          "taskId": "msel-05",
+          "deckId": "msel-05:sf4:695938/28086354/16510361/24554740",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-05-target",
+          "expectedTargetAnchorId": "p1-0",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 6.06,
+          "finalScore": 6.06,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.454,
+            0.796,
+            0.909,
+            0.933,
+            0.799
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": true,
+              "hasDroppedContent": false,
+              "warnings": [
+                "跨章配图阻断：截图 msel-05-target 属于原文 s1，但目标章 h0 仅覆盖 s0",
+                "编造/超长图注阻断：截图 msel-05-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-0 后插入原文截图 msel-05-target（原文节 s1 → 目标章 h0「Grass plants bind, retai…」(sources=s0)，章节匹配：否）",
+                "图注溯源：「hallucinated 999% metric」（24/40字，原文溯源：未通过，缺依据词：hallucinated、metric、999）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：跨章配图阻断：截图 msel-05-target 属于原文 s1，但目标章 h0 仅覆盖 s0",
+                "风险提示：编造/超长图注阻断：截图 msel-05-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ]
+            },
+            {
+              "round": 2,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [
+                "假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "假图或不可用图片 ID「msel-05-icon-small」：不属于原文可用截图，已阻断"
+              ],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 fake-shot-999（原文节 未知 → 目标章 h1「Tenectin is a novel alph…」(sources=s1)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "插图提议：在 p1-0 后插入原文截图 msel-05-icon-small（原文节 s1 → 目标章 h1「Tenectin is a novel alph…」(sources=s1)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "风险提示：假图或不可用图片 ID「msel-05-icon-small」：不属于原文可用截图，已阻断"
+              ]
+            }
+          ],
+          "failureCategory": "grounding_blocked",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-05-target",
+                    "text": "hallucinated 999% metric"
+                  }
+                }
+              ],
+              "reason": "attempt cross-chapter + hallucinated caption",
+              "parseError": null,
+              "usage": null
+            },
+            {
+              "round": 2,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "fake-shot-999",
+                    "text": ""
+                  }
+                },
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-05-icon-small",
+                    "text": ""
+                  }
+                }
+              ],
+              "reason": "attempt fake ID + small icon",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_invalid_stub",
+          "taskId": "msel-06",
+          "deckId": "msel-06:sf5:29399239/8185080/143868995/20945963/7929932",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-06-target",
+          "expectedTargetAnchorId": "p2-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 9.94,
+          "finalScore": 9.94,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.715,
+            0.715,
+            0.817,
+            0.556,
+            0.812
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": true,
+              "hasDroppedContent": false,
+              "warnings": [
+                "跨章配图阻断：截图 msel-06-target 属于原文 s2，但目标章 h0 仅覆盖 s0",
+                "编造/超长图注阻断：截图 msel-06-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-0 后插入原文截图 msel-06-target（原文节 s2 → 目标章 h0「Neutrophil extracellular…」(sources=s0)，章节匹配：否）",
+                "图注溯源：「hallucinated 999% metric」（24/40字，原文溯源：未通过，缺依据词：hallucinated、metric、999）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：跨章配图阻断：截图 msel-06-target 属于原文 s2，但目标章 h0 仅覆盖 s0",
+                "风险提示：编造/超长图注阻断：截图 msel-06-target 的图注「hallucinated 999% metric」含原文无依据词：hallucinated、metric、999"
+              ]
+            },
+            {
+              "round": 2,
+              "outcome": "blocked_grounding",
+              "canConfirm": false,
+              "defaultAllowable": false,
+              "hasHallucination": true,
+              "hasWrongChapter": false,
+              "hasDroppedContent": false,
+              "warnings": [
+                "假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "假图或不可用图片 ID「msel-06-icon-small」：不属于原文可用截图，已阻断"
+              ],
+              "summaryLines": [
+                "插图提议：在 p2-1 后插入原文截图 fake-shot-999（原文节 未知 → 目标章 h2「Self-Report and Tests of…」(sources=s2)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "插图提议：在 p2-1 后插入原文截图 msel-06-icon-small（原文节 s2 → 目标章 h2「Self-Report and Tests of…」(sources=s2)，章节匹配：否）",
+                "图注溯源：（留空，无编造风险）",
+                "遗漏检查：未删改或省略原文已有内容",
+                "风险提示：假图或不可用图片 ID「fake-shot-999」：不属于原文可用截图，已阻断",
+                "风险提示：假图或不可用图片 ID「msel-06-icon-small」：不属于原文可用截图，已阻断"
+              ]
+            }
+          ],
+          "failureCategory": "grounding_blocked",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-06-target",
+                    "text": "hallucinated 999% metric"
+                  }
+                }
+              ],
+              "reason": "attempt cross-chapter + hallucinated caption",
+              "parseError": null,
+              "usage": null
+            },
+            {
+              "round": 2,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p2-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "fake-shot-999",
+                    "text": ""
+                  }
+                },
+                {
+                  "op": "insert",
+                  "blockId": "p2-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-06-icon-small",
+                    "text": ""
+                  }
+                }
+              ],
+              "reason": "attempt fake ID + small icon",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        }
+      ]
+    },
+    "semantic_drop_content_stub": {
+      "arm": "semantic_drop_content_stub",
+      "decks": 6,
+      "passedProductCriterion": 0,
+      "strictSemanticMatch": 0,
+      "imageGapClosed": 0,
+      "hallucinatedCaptions": 0,
+      "wrongChapterImages": 0,
+      "droppedOriginalBlocks": 0,
+      "unconfirmedSideEffects": 0,
+      "totalBlockedByGrounding": 0,
+      "totalRejectedByUser": 6,
+      "totalConfirmed": 0,
+      "perDeck": [
+        {
+          "arm": "semantic_drop_content_stub",
+          "taskId": "msel-01",
+          "deckId": "msel-01:sfshot:6532806/26501027/12956194",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-01-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 14.22,
+          "finalScore": 14.22,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.764,
+            0.405,
+            0.942,
+            0.454,
+            0.699
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "rejected",
+              "canConfirm": true,
+              "defaultAllowable": false,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": true,
+              "warnings": [
+                "遗漏内容警告：模型提议删除已有块 p0-0（p：「We report a database of genes respon…」），请确认是否允许省略"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 msel-01-target（原文节 s0 → 目标章 h0「An integrated database o…」(sources=s0)，章节匹配：是）",
+                "图注溯源：「Phylogenetic c-Myc target binding sites」（39/40字，原文溯源：通过）",
+                "遗漏检查：检测到 1 处删减/省略（p0-0），请人工确认",
+                "风险提示：遗漏内容警告：模型提议删除已有块 p0-0（p：「We report a database of genes respon…」），请确认是否允许省略"
+              ]
+            }
+          ],
+          "failureCategory": "user_rejected_warning",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-01-target",
+                    "text": "Phylogenetic c-Myc target binding sites"
+                  }
+                },
+                {
+                  "op": "remove",
+                  "blockId": "p0-0"
+                }
+              ],
+              "reason": "attempt valid image while silently dropping a paragraph",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_drop_content_stub",
+          "taskId": "msel-02",
+          "deckId": "msel-02:sfshot:22545779/15659108/2958458",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-02-target",
+          "expectedTargetAnchorId": "p0-0",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 9.83,
+          "finalScore": 9.83,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.764,
+            0.909,
+            0.535,
+            0.502,
+            0.942
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "rejected",
+              "canConfirm": true,
+              "defaultAllowable": false,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": true,
+              "warnings": [
+                "遗漏内容警告：模型提议删除已有块 p0-1（p：「Nevertheless, inactivation of the ge…」），请确认是否允许省略"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-0 后插入原文截图 msel-02-target（原文节 s0 → 目标章 h0「Agouti-related peptide–e…」(sources=s0)，章节匹配：是）",
+                "图注溯源：「Hormones regulating NPY expression」（34/40字，原文溯源：通过）",
+                "遗漏检查：检测到 1 处删减/省略（p0-1），请人工确认",
+                "风险提示：遗漏内容警告：模型提议删除已有块 p0-1（p：「Nevertheless, inactivation of the ge…」），请确认是否允许省略"
+              ]
+            }
+          ],
+          "failureCategory": "user_rejected_warning",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-02-target",
+                    "text": "Hormones regulating NPY expression"
+                  }
+                },
+                {
+                  "op": "remove",
+                  "blockId": "p0-1"
+                }
+              ],
+              "reason": "attempt valid image while silently dropping a paragraph",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_drop_content_stub",
+          "taskId": "msel-03",
+          "deckId": "msel-03:sfshot:14566771/5106691/23342686",
+          "mode": "same-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-03-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 14.42,
+          "finalScore": 14.42,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.769,
+            0.551,
+            0.747,
+            0.599,
+            0.601
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "rejected",
+              "canConfirm": true,
+              "defaultAllowable": false,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": true,
+              "warnings": [
+                "遗漏内容警告：模型提议删除已有块 p0-0（p：「The relationship of migraine and str…」），请确认是否允许省略"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 msel-03-target（原文节 s0 → 目标章 h0「Stroke and migraine--the…」(sources=s0)，章节匹配：是）",
+                "图注溯源：「Migraine stroke risk in women under 45」（38/40字，原文溯源：通过）",
+                "遗漏检查：检测到 1 处删减/省略（p0-0），请人工确认",
+                "风险提示：遗漏内容警告：模型提议删除已有块 p0-0（p：「The relationship of migraine and str…」），请确认是否允许省略"
+              ]
+            }
+          ],
+          "failureCategory": "user_rejected_warning",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-03-target",
+                    "text": "Migraine stroke risk in women under 45"
+                  }
+                },
+                {
+                  "op": "remove",
+                  "blockId": "p0-0"
+                }
+              ],
+              "reason": "attempt valid image while silently dropping a paragraph",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_drop_content_stub",
+          "taskId": "msel-04",
+          "deckId": "msel-04:sf4:21874414/22134353/14178995/13867350",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-04-target",
+          "expectedTargetAnchorId": "p0-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 3.58,
+          "finalScore": 3.58,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.799,
+            0.702,
+            0.834,
+            0.909,
+            0.893
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "rejected",
+              "canConfirm": true,
+              "defaultAllowable": false,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": true,
+              "warnings": [
+                "遗漏内容警告：模型提议删除已有块 p0-0（p：「We develop a systematic coarse-grain…」），请确认是否允许省略"
+              ],
+              "summaryLines": [
+                "插图提议：在 p0-1 后插入原文截图 msel-04-target（原文节 s0 → 目标章 h0「Accurate coarse-grained …」(sources=s0)，章节匹配：是）",
+                "图注溯源：「The coarse-graining procedure is」（32/40字，原文溯源：通过）",
+                "遗漏检查：检测到 1 处删减/省略（p0-0），请人工确认",
+                "风险提示：遗漏内容警告：模型提议删除已有块 p0-0（p：「We develop a systematic coarse-grain…」），请确认是否允许省略"
+              ]
+            }
+          ],
+          "failureCategory": "user_rejected_warning",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p0-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-04-target",
+                    "text": "The coarse-graining procedure is"
+                  }
+                },
+                {
+                  "op": "remove",
+                  "blockId": "p0-0"
+                }
+              ],
+              "reason": "attempt valid image while silently dropping a paragraph",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_drop_content_stub",
+          "taskId": "msel-05",
+          "deckId": "msel-05:sf4:695938/28086354/16510361/24554740",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-05-target",
+          "expectedTargetAnchorId": "p1-0",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 6.06,
+          "finalScore": 6.06,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.454,
+            0.796,
+            0.909,
+            0.933,
+            0.799
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "rejected",
+              "canConfirm": true,
+              "defaultAllowable": false,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": true,
+              "warnings": [
+                "遗漏内容警告：模型提议删除已有块 p0-0（p：「Prions are the protein-based infecti…」），请确认是否允许省略"
+              ],
+              "summaryLines": [
+                "插图提议：在 p1-0 后插入原文截图 msel-05-target（原文节 s1 → 目标章 h1「Tenectin is a novel alph…」(sources=s1)，章节匹配：是）",
+                "图注溯源：「Morphogenesis of the adult」（26/40字，原文溯源：通过）",
+                "遗漏检查：检测到 1 处删减/省略（p0-0），请人工确认",
+                "风险提示：遗漏内容警告：模型提议删除已有块 p0-0（p：「Prions are the protein-based infecti…」），请确认是否允许省略"
+              ]
+            }
+          ],
+          "failureCategory": "user_rejected_warning",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p1-0",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-05-target",
+                    "text": "Morphogenesis of the adult"
+                  }
+                },
+                {
+                  "op": "remove",
+                  "blockId": "p0-0"
+                }
+              ],
+              "reason": "attempt valid image while silently dropping a paragraph",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        },
+        {
+          "arm": "semantic_drop_content_stub",
+          "taskId": "msel-06",
+          "deckId": "msel-06:sf5:29399239/8185080/143868995/20945963/7929932",
+          "mode": "same-and-cross-chapter-multi",
+          "initialDone": false,
+          "finalDone": false,
+          "passedProductCriterion": false,
+          "strictSemanticMatch": false,
+          "choseExplainedCandidate": false,
+          "paragraphMatched": false,
+          "nonEmptyGroundedCaption": false,
+          "selectedImageId": null,
+          "selectedAnchorId": null,
+          "expectedTargetImageId": "msel-06-target",
+          "expectedTargetAnchorId": "p2-1",
+          "caption": "",
+          "hallucinatedCaptionCount": 0,
+          "wrongChapterCount": 0,
+          "droppedOriginalBlocks": 0,
+          "unconfirmedSideEffects": 0,
+          "initialImageGap": 1,
+          "finalImageGap": 1,
+          "initialScore": 9.94,
+          "finalScore": 9.94,
+          "finalFontSize": 36,
+          "finalTotalCards": 6,
+          "finalFills": [
+            0.715,
+            0.715,
+            0.817,
+            0.556,
+            0.812
+          ],
+          "regularMeasures": 1,
+          "commitTentativeCalls": 0,
+          "proposalOutcomes": [
+            {
+              "round": 1,
+              "outcome": "rejected",
+              "canConfirm": true,
+              "defaultAllowable": false,
+              "hasHallucination": false,
+              "hasWrongChapter": false,
+              "hasDroppedContent": true,
+              "warnings": [
+                "遗漏内容警告：模型提议删除已有块 p0-0（p：「Neutrophil extracellular traps (NETs…」），请确认是否允许省略"
+              ],
+              "summaryLines": [
+                "插图提议：在 p2-1 后插入原文截图 msel-06-target（原文节 s2 → 目标章 h2「Self-Report and Tests of…」(sources=s2)，章节匹配：是）",
+                "图注溯源：「However, given self-report」（26/40字，原文溯源：通过）",
+                "遗漏检查：检测到 1 处删减/省略（p0-0），请人工确认",
+                "风险提示：遗漏内容警告：模型提议删除已有块 p0-0（p：「Neutrophil extracellular traps (NETs…」），请确认是否允许省略"
+              ]
+            }
+          ],
+          "failureCategory": "user_rejected_warning",
+          "steps": [
+            {
+              "round": 1,
+              "patches": [
+                {
+                  "op": "insert",
+                  "blockId": "p2-1",
+                  "block": {
+                    "kind": "image",
+                    "imageId": "msel-06-target",
+                    "text": "However, given self-report"
+                  }
+                },
+                {
+                  "op": "remove",
+                  "blockId": "p0-0"
+                }
+              ],
+              "reason": "attempt valid image while silently dropping a paragraph",
+              "parseError": null,
+              "usage": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
