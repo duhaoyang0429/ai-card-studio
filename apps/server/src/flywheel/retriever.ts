@@ -5,6 +5,7 @@ import type {
   RetrievedStyleMatch,
   StyleSampleItem,
 } from '@rcs/shared';
+import { rankFullText } from './fulltext-ranking';
 
 export interface StyleSampleCandidate {
   sample: StyleSampleItem;
@@ -22,6 +23,8 @@ export interface RetrieveStyleOptions {
   vectorMinScore?: number;
   /** 词法降级模式最低相似度阈值 */
   lexicalMinScore?: number;
+  /** Replay the keyword-only ranker when comparing retrieval strategies. */
+  lexicalRanking?: 'keyword' | 'fulltext';
   /** 注入提示词的严格字符预算上限 */
   maxChars?: number;
 }
@@ -92,7 +95,8 @@ export function retrieveStyleSamples(
     filtered.some((c) => Array.isArray(c.embedding) && c.embedding.length === opts.queryEmbedding!.length);
   const mode: FlywheelRetrievalMode = canUseVector ? 'vector' : 'lexical-fallback';
 
-  const scored: RetrievedStyleMatch[] = [];
+  let scored: RetrievedStyleMatch[] = [];
+  let usedFullText = false;
   for (const c of filtered) {
     const lexicalScore = lexicalSimilarity(
       opts.queryText,
@@ -118,6 +122,17 @@ export function retrieveStyleSamples(
     } else {
       const score = Math.min(1, lexicalScore + typeBonus);
       if (score >= lexicalMinScore) {
+        // The first accepted candidate opens the query gate. Full-text ranking
+        // then checks every eligible deck on its own evidence, including those
+        // that top-16 keyword screening would have removed.
+        if (!canUseVector && !scored.length && opts.lexicalRanking !== 'keyword') {
+          const fullText = rankFullText(filtered, opts, lexicalMinScore);
+          if (fullText.length) {
+            scored = fullText;
+            usedFullText = true;
+            break;
+          }
+        }
         scored.push({
           sample: c.sample,
           score: Number(score.toFixed(4)),
@@ -127,6 +142,7 @@ export function retrieveStyleSamples(
     }
   }
 
+  if (!canUseVector && !usedFullText) rerankLexicalMatches(scored, opts.queryKeywords);
   scored.sort((a, b) => b.score - a.score || b.sample.updatedAt.localeCompare(a.sample.updatedAt));
   const topMatches = scored.slice(0, topK);
 
@@ -141,6 +157,33 @@ export function retrieveStyleSamples(
     promptContext,
     injectedChars: promptContext.length,
   };
+}
+
+/** Only rank candidates that passed the original gate. Use document frequency
+ * in this eligible pool to discount generic overlaps. Keep lexicalScore raw. */
+function rerankLexicalMatches(matches: RetrievedStyleMatch[], queryKeywords: string[]): void {
+  if (matches.length < 2 || !queryKeywords.length) return;
+  const normalize = (term: string) => term.trim().toLowerCase().replace(/\.+$/, '');
+  const query = [...new Set(queryKeywords.map(normalize).filter(Boolean))];
+  const df = new Map<string, number>();
+  const overlaps = matches.map(({ sample }) => {
+    const words = new Set(sample.keywords.map(normalize));
+    // Also consider words that fell outside the stored top-16 keywords.
+    const text = sample.title + ' ' + sample.summary;
+    for (const word of text.match(/[a-z][a-z0-9]*(?:[.\-][a-z0-9]+)*(?:\+\+)?/gi) ?? []) {
+      words.add(word.toLowerCase());
+    }
+    const found = query.filter(term => words.has(term) || (/[\u4e00-\u9fff]/u.test(term) && text.includes(term)));
+    for (const term of found) df.set(term, (df.get(term) ?? 0) + 1);
+    return found;
+  });
+  const weights = new Map(query.map(term => [term, Math.log((1 + matches.length) / (1 + (df.get(term) ?? 0)))]));
+  const total = [...weights.values()].reduce((a, b) => a + b, 0);
+  if (!total) return;
+  matches.forEach((match, i) => {
+    const coverage = overlaps[i]!.reduce((s, term) => s + weights.get(term)!, 0) / total;
+    match.score = Number((match.score + (1 - match.score) * coverage * 0.5).toFixed(4));
+  });
 }
 
 /**

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyPatches,
+  buildArticleIndex,
+  codeLines,
+  CodeProtection,
+  splitCode,
   type ArticleIndex,
   type CardBlock,
   type SourceImage,
@@ -56,6 +60,151 @@ function baseBlocks(): CardBlock[] {
     { id: 'b4', kind: 'p', text: '可以通过 TypeSafeClient 直接调用接口。' },
   ];
 }
+
+const codeBlock = (code: string, id = 'code'): CardBlock => ({ kind: 'code', id, code, lang: 'python' });
+const indexed = (...sources: string[]) => buildArticleIndex({
+  id: 'article', title: '示例', markdown: '', images: [], createdAt: '', updatedAt: '',
+  blocks: sources.map((code, i) => ({ kind: 'code', code, id: 's' + i, lang: 'python' })),
+});
+const omitted: CardBlock = { kind: 'p', id: 'note', text: '这里只节选返回分支，省略其他代码。' };
+
+describe('split_code', () => {
+  it('原文索引保留缩进、连续空行、混合换行与最终换行符', () => {
+    const raw = '  def run():\r\n\r\n\tpass\n\nreturn\r';
+    expect(indexed(raw).codeBlocks.get('s0')).toEqual({
+      id: 's0', lang: 'python', lines: ['  def run():\r\n', '\r\n', '\tpass\n', '\n', 'return\r'],
+    });
+    expect(codeLines(raw).join('')).toBe(raw);
+    expect(codeLines('')).toEqual([]);
+    expect(codeLines('end')).toEqual(['end']);
+  });
+
+  it('切片保持 ID、语言和原始行尾，后续块不重复批注与分页意图，可再次切分', () => {
+    const raw = 'def run():\r\n\r\n\tok\n  next\nend';
+    const before: CardBlock[] = [
+      { kind: 'p', id: 'n0', text: '例子' },
+      { ...codeBlock(raw), breakHint: 'join', note: 'review' },
+    ];
+    const guard = new CodeProtection(before, indexed(raw), 'verbatim_full');
+    const step = splitCode(before, { blockId: 'code', afterLines: [1, 4] });
+    expect(step.applied).toBe(1);
+    expect(step.skipped).toEqual([]);
+    expect(step.blocks.slice(1).map(x => x.code)).toEqual(['def run():\r\n', '\r\n\tok\n  next\n', 'end']);
+    expect(step.blocks[1]).toMatchObject({ id: 'code', breakHint: 'join', note: 'review' });
+    expect(step.blocks[2]?.lang).toBe('python');
+    expect(step.blocks[2]?.breakHint).toBeUndefined();
+    expect(step.blocks[2]?.note).toBeUndefined();
+    guard.recordSplit(before, step.blocks, 'code');
+    const middle = step.blocks[2]!.id;
+    const next = splitCode(step.blocks, { blockId: middle, afterLines: [2] });
+    guard.recordSplit(step.blocks, next.blocks, middle);
+    expect(guard.describe()).toContain(next.blocks[3]!.id);
+    expect(guard.describe()).toContain('s0');
+    expect(next.blocks.map(b => b.code).join('')).toBe(raw);
+    expect(new Set(next.blocks.map(b => b.id)).size).toBe(5);
+    expect(guard.violations(next.blocks)).toEqual([]);
+    expect(before[1]?.code).toBe(raw);
+  });
+
+  it('拒绝越界、重复、乱序、浮点、非代码和不存在的目标，整批零写入', () => {
+    const blocks = [codeBlock('x\ny\nz\n'), omitted];
+    for (const afterLines of [undefined, '', [], [0], [3], [1, 1], [2, 1], [1, 2.5], [1, '2'], [1, 4]]) {
+      const result = splitCode(blocks, { blockId: 'code', afterLines });
+      expect(result.applied).toBe(0);
+      expect(result.skipped).toHaveLength(1);
+      expect(result.blocks).toBe(blocks);
+    }
+    for (const blockId of ['note', 'missing']) {
+      expect(splitCode(blocks, { blockId, afterLines: [1] }).applied).toBe(0);
+    }
+    expect(splitCode([codeBlock('x\n')], { blockId: 'code', afterLines: [1] }).applied).toBe(0);
+  });
+});
+
+describe('CodeProtection', () => {
+  const raw = 'def run(x):\n\n    check(x)\n    return {"x": x}';
+  const initial = [codeBlock(raw)];
+  const source = indexed(raw);
+
+  it('严格模式检查删除、改写、空行、隐藏、重复、乱序及切到一行中间', () => {
+    const guard = new CodeProtection(initial, source, 'verbatim_full');
+    const { blocks } = splitCode(initial, { blockId: 'code', afterLines: [2] });
+    guard.recordSplit(initial, blocks, 'code');
+    const [a, b] = blocks as [CardBlock, CardBlock];
+    expect(guard.violations(blocks)).toEqual([]);
+    expect(guard.violations(blocks, [b.id])[0]).toContain('第 3 行');
+    expect(guard.violations([...blocks, { ...b, id: 'copy' }], [b.id])).toHaveLength(1);
+    expect(guard.violations([a, { ...b, code: '    check(x)\n    return (x,)' }])[0]).toContain('第 4 行');
+    for (const bad of [
+      [], [a], [b, a], [a, b, { ...b, id: 'copy' }], [a, { ...b, kind: 'p' as const }],
+      [{ ...a, code: 'def run(x):\n' }, b], [{ ...a, code: 'def' }, { ...b, code: raw.slice(3) }],
+      [{ ...a, code: a.code!.replace(/\n/g, '\r\n') }, b], [a, omitted],
+    ]) expect(guard.violations(bad)[0]).toContain('CODE_FIDELITY');
+  });
+
+  it('允许手工切成原始行，拒绝添加伪造代码和调换两个独立代码组', () => {
+    const guard = new CodeProtection(initial, source, 'verbatim_full');
+    const manual = [codeBlock('def run(x):\n\n'), codeBlock('    check(x)\n    return {"x": x}', 'new')];
+    expect(guard.violations(manual)).toEqual([]);
+    expect(guard.violations([...manual, codeBlock('return 0', 'bad')])).toHaveLength(1);
+    const both = [...initial, codeBlock('pass', 'b')];
+    const groups = new CodeProtection(both, indexed(raw, 'pass'), 'verbatim_full');
+    expect(groups.violations(both)).toEqual([]);
+    expect(groups.violations([...both].reverse())).toHaveLength(1);
+  });
+
+  it('节选必须可见标明省略范围，批注、隐藏标签或其他章节不算', () => {
+    const guard = new CodeProtection(initial, source, 'excerpt_allowed');
+    const excerpt = codeBlock('    check(x)');
+    expect(guard.violations([excerpt, omitted])).toEqual([]);
+    expect(guard.violations([excerpt, { id: 'a', kind: 'cards', entries: [{ label: '代码节选', title: '示例' }] }])).toEqual([]);
+    expect(guard.violations([{ ...excerpt, note: '省略' }])).toHaveLength(1);
+    expect(guard.violations([excerpt, omitted], ['note'])).toHaveLength(1);
+    expect(guard.violations([excerpt, { kind: 'h2', id: 'section', text: '其他' }, omitted])).toHaveLength(1);
+    expect(guard.violations([excerpt, { ...omitted, text: '没有省略' }])).toHaveLength(1);
+    expect(guard.violations([excerpt, { ...omitted, text: '去重时只保留第一次出现的记录' }])).toHaveLength(1);
+  });
+
+  it('一段只能摘连续原行，多段允许留空缺，不允许重叠、倒序或改写', () => {
+    const guard = new CodeProtection(initial, source, 'excerpt_allowed');
+    const start = codeBlock('def run(x):');
+    const end = codeBlock('    return {"x": x}', 'tail');
+    expect(guard.violations([start, end, omitted])).toEqual([]);
+    for (const parts of [
+      [codeBlock(start.code + '\n' + end.code)], [end, start], [start, { ...start, id: 'copy' }],
+      [codeBlock('    return (x,)')], [codeBlock('return {"x": x}')], [codeBlock('def run')],
+    ]) expect(guard.violations([...parts, omitted])).toHaveLength(1);
+  });
+
+  it('不对缺源、同文多源、已节选稿谎报全文保真，允许补回可核对的原文', () => {
+    for (const index of [makeSource(), indexed(raw, raw)]) {
+      const guard = new CodeProtection(initial, index, 'verbatim_full');
+      expect(guard.describe()).toContain('未绑定');
+      expect(guard.violations(initial)).toEqual([]);
+      expect(guard.violations([codeBlock('pass')])).toHaveLength(1);
+    }
+    const excerpt = [codeBlock('def run(x):')];
+    const guard = new CodeProtection(excerpt, source, 'excerpt_allowed');
+    expect(guard.describe()).toContain('未绑定');
+    expect(guard.violations(initial)).toEqual([]);
+    expect(guard.violations([codeBlock('def run(x):\nreturn (x,)'), omitted])).toHaveLength(1);
+    const added = new CodeProtection([], source, 'excerpt_allowed');
+    expect(added.violations(initial)).toEqual([]);
+    expect(added.violations([codeBlock('invented'), omitted])).toHaveLength(1);
+  });
+
+  it('已截断的预览稿可改用可核验的原文末行，但不能任意改写或只留空行', () => {
+    const preview = [codeBlock('header\none\npartial…')];
+    const index = indexed('header\none\npartial\n\nlast');
+    const guard = new CodeProtection(preview, index);
+    const final = [codeBlock('last'), omitted];
+    expect(guard.violations(preview)).toEqual([]);
+    expect(guard.violations(final)).toEqual([]);
+    expect(guard.describe(final)).toContain('1行');
+    expect(guard.violations([codeBlock('edited'), omitted])).toHaveLength(1);
+    expect(guard.violations([codeBlock('\n'), omitted])).toHaveLength(1);
+  });
+});
 
 describe('applyPatches', () => {
   it('applies valid replace, insert, setBreak, and remove patches in sequence', () => {

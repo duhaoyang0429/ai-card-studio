@@ -14,7 +14,13 @@ import {
 /** 人工改动不必每次敲键都打一次接口 */
 const SAVE_DEBOUNCE = 800;
 
-export type UpdateDeck = (updater: (prev: Deck) => Deck, opts?: { history?: boolean }) => void;
+export interface UpdateDeckOptions {
+  history?: boolean;
+  /** 临时试排可设为 false，避免未确认内容写入自动保存；默认 true */
+  persist?: boolean;
+}
+
+export type UpdateDeck = (updater: (prev: Deck) => Deck, opts?: UpdateDeckOptions) => void;
 
 export interface DeckHistory {
   canUndo: boolean;
@@ -94,7 +100,7 @@ export function useDeckEditor(initial: Deck): DeckEditor {
   }, [saveState]);
 
   const commit = useCallback(
-    (prev: Deck, next: Deck, record: boolean) => {
+    (prev: Deck, next: Deck, record: boolean, shouldPersist: boolean) => {
       if (next === prev || sameSnapshot(prev, next)) return prev;
 
       if (record) {
@@ -110,7 +116,7 @@ export function useDeckEditor(initial: Deck): DeckEditor {
         setCanRedo(false);
       }
 
-      persist(next);
+      if (shouldPersist) persist(next);
       return next;
     },
     [persist],
@@ -118,7 +124,7 @@ export function useDeckEditor(initial: Deck): DeckEditor {
 
   const updateDeck = useCallback<UpdateDeck>(
     (updater, opts) => {
-      setDeck((prev) => commit(prev, updater(prev), opts?.history !== false));
+      setDeck((prev) => commit(prev, updater(prev), opts?.history !== false, opts?.persist !== false));
     },
     [commit],
   );

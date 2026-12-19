@@ -2,11 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   defaultDeckSettings,
   type AgentRunState,
+  type AgentToolCall,
   type CardBlock,
   type DraftProposal,
   type LayoutSnapshot,
 } from '@rcs/shared';
-import { runAgent, type AgentContext, type DeckCheckpoint, type RunnerApi } from '../runner';
+import { runAgent, type AgentContext, type DeckCheckpoint, type RunnerApi, type RunOptions } from '../runner';
 
 function makeProposal(blocks: CardBlock[]): DraftProposal {
   return {
@@ -255,5 +256,171 @@ describe('runAgent with context compaction and telemetry', () => {
     expect(final.phase).toBe('done');
     expect(final.note).toContain('已退回最好的一版');
     expect(final.telemetry?.rolledBackToBest).toBe(true);
+  });
+});
+
+describe('finish summary in the final telemetry snapshot', () => {
+  const thin = makeSnapshot({ thinPages: [1], fills: [0.9, 0.6, 0.8] });
+  const measure: AgentToolCall = { id: 'measure', name: 'measure_layout', args: {} };
+  const finish = (summary: unknown, id = 'finish'): AgentToolCall => ({ id, name: 'finish', args: { summary } });
+
+  function run(ctx: AgentContext, toolCalls: AgentToolCall[], options: Partial<RunOptions> = {}) {
+    return runAgent(ctx, {
+      deckId: 'summary',
+      api: {
+        draft: async () => makeProposal([
+          { id: 'b0', kind: 'h2', text: '章节一', sources: ['s0'] },
+          { id: 'b1', kind: 'p', text: '正常段落内容。' },
+        ]),
+        step: async () => ({ message: { role: 'assistant', toolCalls }, finishReason: 'tool_calls' }),
+      },
+      ...options,
+    });
+  }
+
+  it('keeps the last valid summary even when layout passes in the same round, then clears it on rerun', async () => {
+    const h = createHarness([thin, makeSnapshot({})]);
+    await run(h.ctx, [measure, finish('旧摘要', 'f1'), finish('  已调整\n  <b>标题</b>  ', 'f2'), finish(' ')]);
+    expect(h.states.slice(0, -1).every(s => !s.telemetry?.finishSummary)).toBe(true);
+    expect(h.states.at(-1)).toMatchObject({ phase: 'done', telemetry: { finishSummary: '已调整 <b>标题</b>' } });
+    expect(h.states.at(-1)?.note).toContain('全部达标');
+    await run(h.ctx, []);
+    expect(h.states.at(-1)?.telemetry).not.toHaveProperty('finishSummary');
+  });
+
+  it.each([200, 201])('limits %i Unicode code points without splitting emoji', async count => {
+    const h = createHarness([thin]);
+    await run(h.ctx, [finish('📚'.repeat(count))]);
+    expect(h.states.at(-1)?.telemetry?.finishSummary).toBe(count === 200 ? '📚'.repeat(200) : '📚'.repeat(199) + '…');
+  });
+
+  it('ignores malformed, empty and failed calls without changing the stop reason', async () => {
+    const h = createHarness([thin]);
+    await run(h.ctx, [
+      { ...finish('参数损坏', 'f1'), parseError: 'truncated' },
+      { id: 'f2', name: 'finish', args: null },
+      { id: 'f3', name: 'finish', args: {} },
+      finish(42, 'f4'), finish('  \n '),
+    ]);
+    expect(h.states.at(-1)?.note).toContain('结束迭代');
+    expect(h.states.at(-1)?.telemetry).not.toHaveProperty('finishSummary');
+  });
+
+  it('discards the summary when the final layout rolls back', async () => {
+    const h = createHarness([thin, makeSnapshot({ overflowPages: [0] }), thin]);
+    await run(h.ctx, [measure, finish('末稿说明')]);
+    expect(h.states.at(-1)?.telemetry?.rolledBackToBest).toBe(true);
+    expect(h.states.at(-1)?.telemetry).not.toHaveProperty('finishSummary');
+  });
+
+  it('does not publish a captured summary after cancellation', async () => {
+    const h = createHarness([thin]);
+    const controller = new AbortController();
+    await run(h.ctx, [finish('未完成')], { signal: controller.signal, onDecision: () => controller.abort() });
+    expect(h.states.some(s => s.phase === 'done' || s.telemetry?.finishSummary)).toBe(false);
+  });
+
+  it('suppresses an earlier finish when the user rejects an image edit in the same round', async () => {
+    const h = createHarness([thin]);
+    await run(h.ctx, [finish('已配图'), {
+      id: 'insert', name: 'revise_blocks',
+      args: { patches: [{ op: 'insert', blockId: 'b1', block: { kind: 'image', imageId: 'shot' } }] },
+    }], {
+      semanticConfirm: async () => 'reject',
+      source: {
+        images: new Map([['shot', { id: 'shot', origin: 'source', url: 'data:image/svg+xml,<svg/>', width: 936, height: 360 }]]),
+        imageUnits: new Map([['shot', 's0']]),
+        markdown: '正常段落内容。',
+      },
+    });
+    expect(h.states.at(-1)?.note).toContain('拒绝');
+    expect(h.states.every(s => !s.telemetry?.finishSummary)).toBe(true);
+  });
+});
+
+describe('isolated font previews after a stall', () => {
+  const thin = makeSnapshot({ thinPages: [1], fills: [0.9, 0.6, 0.8] });
+  const ok = makeSnapshot({});
+  function setup(text = '保持原文。') {
+    const blocks: CardBlock[] = [
+      { id: 'b0', kind: 'h2', text: '章节一' },
+      { id: 'b1', kind: 'p', text, note: '人工批注', breakHint: 'break' },
+    ];
+    const h = createHarness([thin]);
+    const controller = new AbortController();
+    const writes = vi.spyOn(h.ctx, 'applySettings');
+    const measure = vi.spyOn(h.ctx, 'measure');
+    const preview = vi.fn<NonNullable<RunOptions['previewFont']>>(async () => thin);
+    const run = (finish = false) => runAgent(h.ctx, {
+      deckId: 'deck', signal: controller.signal, previewFont: preview,
+      api: {
+        draft: async () => makeProposal(blocks),
+        step: async () => ({
+          message: { role: 'assistant', toolCalls: [
+            { id: 't', name: finish ? 'finish' : 'adjust_settings', args: { fontSize: 36 } },
+          ] },
+          finishReason: 'tool_calls',
+        }),
+      },
+    });
+    return { ...h, blocks, controller, writes, measure, preview, run };
+  }
+
+  it('uses at most four distinct neighbors and leaves an unsolved checkpoint untouched', async () => {
+    const h = setup();
+    await h.run();
+    expect(h.preview.mock.calls.map(([, size]) => size)).toEqual([38, 34, 40, 32]);
+    expect(h.writes).not.toHaveBeenCalled();
+    expect(h.measure).toHaveBeenCalledTimes(1);
+    expect(h.states.at(-1)?.report).toEqual(thin.report);
+  });
+
+  it('tries a smaller font on overflow, commits only that field, and revalidates', async () => {
+    const h = setup();
+    h.measure.mockResolvedValueOnce(makeSnapshot({ overflowPages: [1] })).mockResolvedValueOnce(ok);
+    h.preview.mockResolvedValueOnce(ok);
+    await h.run();
+    expect(h.preview).toHaveBeenCalledTimes(1);
+    expect(h.writes.mock.calls).toEqual([[{ fontSize: 34 }]]);
+    expect(h.getState().blocks).toEqual(h.blocks);
+    expect(h.getState().settings).toEqual({ ...defaultDeckSettings(), targetCards: 4, fontSize: 34 });
+    expect(h.states.at(-1)?.report).toEqual(ok.report);
+    expect(h.states.at(-1)?.telemetry?.scoreTrajectory.at(-1)).toBe(0);
+  });
+
+  it.each(['mismatch', 'abort', 'timeout'])('undoes a preview commit on %s', async mode => {
+    const h = setup();
+    h.preview.mockResolvedValueOnce(ok);
+    h.measure.mockResolvedValueOnce(thin).mockImplementationOnce(async () => {
+      if (mode === 'timeout') throw Error('timeout');
+      if (mode === 'abort') h.controller.abort();
+      return thin;
+    });
+    if (mode === 'timeout') await expect(h.run()).rejects.toThrow('timeout');
+    else await h.run();
+    expect(h.writes.mock.calls).toEqual([[{ fontSize: 38 }], [{ fontSize: 36 }]]);
+    expect(h.getState().settings.fontSize).toBe(36);
+    expect(h.getState().blocks).toEqual(h.blocks);
+    if (mode === 'mismatch') {
+      expect(h.measure).toHaveBeenCalledTimes(3);
+      expect(h.states.at(-1)?.report).toEqual(thin.report);
+    } else expect(h.states.some(s => s.phase === 'done')).toBe(false);
+  });
+
+  it('does not write a candidate when cancelled during preview', async () => {
+    const h = setup();
+    h.preview.mockImplementationOnce(async () => { h.controller.abort(); return ok; });
+    await h.run();
+    expect(h.preview).toHaveBeenCalledTimes(1);
+    expect(h.writes).not.toHaveBeenCalled();
+    expect(h.states.some(s => s.phase === 'done')).toBe(false);
+  });
+
+  it('respects finish and skips font-only search when the copy cannot pass', async () => {
+    const finish = setup(), copy = setup('赋能');
+    await finish.run(true);
+    await copy.run();
+    expect(finish.preview).not.toHaveBeenCalled();
+    expect(copy.preview).not.toHaveBeenCalled();
   });
 });

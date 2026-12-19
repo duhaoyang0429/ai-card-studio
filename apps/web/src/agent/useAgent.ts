@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { create } from 'zustand';
 import {
   MAX_AGENT_ROUNDS,
   adoptAiCover,
@@ -7,29 +8,132 @@ import {
   applyPatches,
   clampSettings,
   takeAiSnapshot,
+  type AgentMode,
   type AgentRunState,
+  type AiSnapshot,
   type ArticleIndex,
+  type CardBlock,
   type CoverSpec,
   type Deck,
   type DeckSettings,
   type DraftProposal,
   type LayoutSnapshot,
   type ReviseBlocksArgs,
+  type SemanticConfirmDecision,
+  type SemanticConfirmProposal,
 } from '@rcs/shared';
 import type { UpdateDeck } from '../editor/useDeckEditor';
+import { paginate } from '../layout/paginate';
+import { buildSnapshot, imageUsage } from '../layout/report';
 import type { DeckLayout } from '../layout/useDeckLayout';
-import { runAgent, type AgentContext, type DeckCheckpoint } from './runner';
+import type { Measurements } from '../render/Measurer';
+import type { PreviewFont } from './font-recovery';
+import { checkpointKey } from './repair-memory';
+import { explorationKey, runAgent, type AgentContext, type DeckCheckpoint, type PreviewPatches, type RunnerApi, type RunOptions } from './runner';
 
 /** 测高卡住时不能让整个循环无限等下去 */
 const MEASURE_TIMEOUT = 15000;
 
 const IDLE: AgentRunState = { phase: 'idle', round: 0, maxRounds: MAX_AGENT_ROUNDS };
 
+// 新建和编辑台共用本机偏好。仅在启动时读取，切换模式不会触发 autostart。
+const MODE_KEY = 'rcs.agentMode';
+export const useAgentMode = create<{ mode: AgentMode; setMode: (mode: AgentMode) => void }>((set) => {
+  let mode: AgentMode = 'legacy';
+  try {
+    if (localStorage.getItem(MODE_KEY) === 'explore') mode = 'explore';
+  } catch {
+    // 禁用存储时仍可在本次会话内切换。
+  }
+  return {
+    mode,
+    setMode(next) {
+      set({ mode: next });
+      try {
+        localStorage.setItem(MODE_KEY, next);
+      } catch {
+        // 本地存储不可写时保留内存中的选择。
+      }
+    },
+  };
+});
+
+export interface TrialMeasureRequest {
+  id: number;
+  blocks: CardBlock[];
+  settings: DeckSettings;
+  onMeasure: (m: Measurements, blocks: CardBlock[]) => void;
+}
+
+export interface UseAgentOptions extends Pick<RunOptions, 'maxTotalTokens' | 'maxRevisionTokens' |
+  'injectProblemBlocks' | 'reserveFinalCommitRound' | 'codeFidelity'> {
+  /** 启用独立离屏试排通道（需由调用方渲染 agent.trial 对应的 Measurer） */
+  isolatedTrial?: boolean;
+  /** 仅用于测试注入，默认走真实后端 agentApi */
+  api?: RunnerApi;
+  /** 仅用于测试覆盖测量超时毫秒数 */
+  measureTimeoutMs?: number;
+  /** 可选隔离字号试排器 */
+  previewFont?: PreviewFont;
+  /** 是否启用语义选图确认卡（默认 true，fail-closed） */
+  enableSemanticConfirm?: boolean;
+}
+
 export interface UseAgentResult {
   state: AgentRunState;
   running: boolean;
   start: (model?: string) => void;
   stop: () => void;
+  /** 隔离试排请求；仅在自动补图试排期间非空，不触碰正式稿、自动保存与历史 */
+  trial: TrialMeasureRequest | null;
+  /** 语义选图待确认卡（phase === 'awaiting_confirm' 时非空，确认前零副作用） */
+  pendingConfirmation: SemanticConfirmProposal | null;
+  /** 用户确认应用当前语义选图提议 */
+  confirmProposal: () => void;
+  /** 用户拒绝当前语义选图提议并停止（零写入） */
+  rejectProposal: () => void;
+}
+
+interface MeasureWaiter {
+  runId: number;
+  resolve: (s: LayoutSnapshot) => void;
+  reject: (err: Error) => void;
+  timer: ReturnType<typeof setTimeout>;
+  cleanupAbort: () => void;
+}
+
+interface ActiveTrial {
+  id: number;
+  runId: number;
+  blocks: CardBlock[];
+  timer: ReturnType<typeof setTimeout>;
+  cleanupAbort: () => void;
+  resolve: (s: LayoutSnapshot | null) => void;
+  reject: (err: Error) => void;
+}
+
+interface TentativeState {
+  runId: number;
+  beforeDeck: Deck;
+  beforeKey: string;
+  afterKey: string;
+}
+
+interface ConfirmWaiter {
+  runId: number;
+  proposalId: string;
+  resolve: (decision: SemanticConfirmDecision) => void;
+  cleanupAbort: () => void;
+}
+
+function metricsKeyOf(settings: DeckSettings): string {
+  return `${settings.fontSize}|${settings.imageScale}|${settings.themeId}|${settings.marker}`;
+}
+
+function abortError(message = '已取消'): Error {
+  const err = new Error(message);
+  err.name = 'AbortError';
+  return err;
 }
 
 /**
@@ -41,117 +145,479 @@ export function useAgent(
   updateDeck: UpdateDeck,
   layout: DeckLayout,
   source: ArticleIndex,
+  options?: UseAgentOptions,
 ): UseAgentResult {
   const [state, setState] = useState<AgentRunState>(IDLE);
+  const [trial, setTrial] = useState<TrialMeasureRequest | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const userStop = useRef(false);
+  const runSeqRef = useRef(0);
+  const activeRunRef = useRef(0);
 
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
-  const deckRef = useRef(deck);
-  deckRef.current = deck;
   const sourceRef = useRef(source);
   sourceRef.current = source;
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
 
-  // 有改动待重新测量时才需要等；否则 measure() 可以立即拿当前结果返回
-  const dirtyRef = useRef(false);
-  const waiterRef = useRef<((s: LayoutSnapshot) => void) | null>(null);
+  // renderedDeckRef 跟踪最近一次 React 渲染的 deck；liveDeckRef 同步反映当前批次内的最新稿，
+  // 解决 React 19 异步批处理下 applyPatches 同步返回值与连续 checkpoint 读取滞后的问题。
+  const renderedDeckRef = useRef<Deck | null>(deck);
+  const liveDeckRef = useRef<Deck | null>(deck);
+  if (deck !== renderedDeckRef.current) {
+    renderedDeckRef.current = deck;
+    liveDeckRef.current = deck;
+  }
+
+  // staleDeckRef 记录发起布局改动前的已渲染 deck；只有 React 提交新 deck 且 layout.settled 为 true 才放行 measure。
+  const staleDeckRef = useRef<Deck | null>(null);
+  const waiterRef = useRef<MeasureWaiter | null>(null);
+  const trialSeqRef = useRef(0);
+  const activeTrialRef = useRef<ActiveTrial | null>(null);
+  const tentativeRef = useRef<TentativeState | null>(null);
+  const confirmWaiterRef = useRef<ConfirmWaiter | null>(null);
+  const checkpointSnapshotsRef = useRef(new WeakMap<DeckCheckpoint, AiSnapshot | undefined>());
+
+  const clearMeasureWaiter = useCallback((error?: Error) => {
+    const w = waiterRef.current;
+    if (!w) return;
+    waiterRef.current = null;
+    clearTimeout(w.timer);
+    w.cleanupAbort();
+    if (error) w.reject(error);
+  }, []);
+
+  const clearActiveTrial = useCallback((outcome?: { error?: Error; value?: LayoutSnapshot | null }) => {
+    const t = activeTrialRef.current;
+    if (!t) return;
+    activeTrialRef.current = null;
+    clearTimeout(t.timer);
+    t.cleanupAbort();
+    setTrial(null);
+    if (outcome?.error) t.reject(outcome.error);
+    else if (outcome && 'value' in outcome) t.resolve(outcome.value ?? null);
+  }, []);
+
+  const resolveConfirmWaiter = useCallback((decision: SemanticConfirmDecision, expectedRunId?: number) => {
+    const w = confirmWaiterRef.current;
+    if (!w) return;
+    if (expectedRunId !== undefined && w.runId !== expectedRunId) return;
+    confirmWaiterRef.current = null;
+    w.cleanupAbort();
+    w.resolve(decision);
+  }, []);
+
+  const rollbackTentativeIfOwned = useCallback(
+    (runId: number) => {
+      const t = tentativeRef.current;
+      if (!t || t.runId !== runId) return;
+      tentativeRef.current = null;
+      const cur = liveDeckRef.current;
+      if (!cur || checkpointKey({ blocks: cur.blocks, cover: cur.cover, settings: cur.settings }) !== t.afterKey) {
+        return;
+      }
+      liveDeckRef.current = { ...cur, blocks: t.beforeDeck.blocks, cover: t.beforeDeck.cover,
+        settings: t.beforeDeck.settings, aiSnapshot: t.beforeDeck.aiSnapshot };
+      if (t.beforeDeck.blocks !== renderedDeckRef.current?.blocks) {
+        staleDeckRef.current = renderedDeckRef.current;
+      }
+      updateDeck(
+        (prev) => {
+          if (checkpointKey({ blocks: prev.blocks, cover: prev.cover, settings: prev.settings }) !== t.afterKey) {
+            return prev;
+          }
+          return {
+            ...prev,
+            blocks: t.beforeDeck.blocks,
+            cover: t.beforeDeck.cover,
+            settings: t.beforeDeck.settings,
+            aiSnapshot: t.beforeDeck.aiSnapshot,
+          };
+        },
+        { history: false, persist: false },
+      );
+    },
+    [updateDeck],
+  );
 
   useEffect(() => {
-    if (!layout.settled || !waiterRef.current) return;
-    const resolve = waiterRef.current;
+    const w = waiterRef.current;
+    if (!w || !layout.settled) return;
+    if (staleDeckRef.current && deck === staleDeckRef.current) return;
     waiterRef.current = null;
-    dirtyRef.current = false;
-    resolve(layout.snapshot());
-  }, [layout.settled, layout.snapshot]);
-
-  const measure = useCallback((): Promise<LayoutSnapshot> => {
-    if (!dirtyRef.current && layoutRef.current.settled) {
-      return Promise.resolve(layoutRef.current.snapshot());
-    }
-    return new Promise<LayoutSnapshot>((resolve) => {
-      waiterRef.current = resolve;
-      setTimeout(() => {
-        if (waiterRef.current !== resolve) return;
-        waiterRef.current = null;
-        dirtyRef.current = false;
-        resolve(layoutRef.current.snapshot());
-      }, MEASURE_TIMEOUT);
-    });
-  }, []);
+    staleDeckRef.current = null;
+    clearTimeout(w.timer);
+    w.cleanupAbort();
+    w.resolve(layout.snapshot());
+  }, [deck, layout.settled, layout.snapshot]);
 
   const start = useCallback(
     (model?: string) => {
-      if (!deck) return;
+      const initialDeck = liveDeckRef.current;
+      if (!initialDeck) return;
       if (abortRef.current && !abortRef.current.signal.aborted) return;
 
-      userStop.current = false;
+      const runId = ++runSeqRef.current;
+      activeRunRef.current = runId;
       const controller = new AbortController();
       abortRef.current = controller;
+      const timeoutMs = optionsRef.current?.measureTimeoutMs ?? MEASURE_TIMEOUT;
+      const isCurrent = () => activeRunRef.current === runId && !controller.signal.aborted;
+
+      const measure = (): Promise<LayoutSnapshot> => {
+        if (!isCurrent()) return Promise.reject(abortError());
+        if (layoutRef.current.settled && (!staleDeckRef.current || renderedDeckRef.current !== staleDeckRef.current)) {
+          staleDeckRef.current = null;
+          return Promise.resolve(layoutRef.current.snapshot());
+        }
+        return new Promise<LayoutSnapshot>((resolve, reject) => {
+          clearMeasureWaiter(abortError('被新测量请求替换'));
+          const onAbort = () => {
+            if (waiterRef.current !== waiter) return;
+            clearMeasureWaiter(abortError());
+          };
+          const timer = setTimeout(() => {
+            if (waiterRef.current !== waiter) return;
+            waiterRef.current = null;
+            waiter.cleanupAbort();
+            // 超时没有证据说明新设置已完成排版，旧快照不能拿来判定无效或达标。
+            reject(new Error('排版测量超时，尚未确认本次修改的效果，请稍后重试'));
+          }, timeoutMs);
+          const waiter: MeasureWaiter = {
+            runId,
+            resolve,
+            reject,
+            timer,
+            cleanupAbort: () => controller.signal.removeEventListener('abort', onAbort),
+          };
+          waiterRef.current = waiter;
+          controller.signal.addEventListener('abort', onAbort, { once: true });
+        });
+      };
+
+      const previewPatches: PreviewPatches | undefined = optionsRef.current?.isolatedTrial
+        ? (cp, args, signal) => {
+            if (!isCurrent() || signal?.aborted) return Promise.resolve(null);
+            const cur = liveDeckRef.current;
+            if (!cur) return Promise.resolve(null);
+            const res = applyPatches(cp.blocks, args.patches ?? [], sourceRef.current);
+            if (!res.applied) return Promise.resolve(null);
+            const disabled = new Set(cur.disabledBlockIds);
+            const activeBlocks = res.blocks.filter((b) => !disabled.has(b.id));
+            if (!activeBlocks.length) return Promise.resolve(null);
+
+            const trialId = ++trialSeqRef.current;
+            return new Promise<LayoutSnapshot | null>((resolve, reject) => {
+              clearActiveTrial({ value: null });
+              const onAbort = () => {
+                if (activeTrialRef.current?.id !== trialId) return;
+                clearActiveTrial({ value: null });
+              };
+              const timer = setTimeout(() => {
+                if (activeTrialRef.current?.id !== trialId) return;
+                clearActiveTrial({ error: new Error('排版测量超时，尚未确认本次试排的效果，请稍后重试') });
+              }, timeoutMs);
+              const entry: ActiveTrial = {
+                id: trialId,
+                runId,
+                blocks: activeBlocks,
+                timer,
+                cleanupAbort: () => {
+                  controller.signal.removeEventListener('abort', onAbort);
+                  signal?.removeEventListener('abort', onAbort);
+                },
+                resolve,
+                reject,
+              };
+              activeTrialRef.current = entry;
+              controller.signal.addEventListener('abort', onAbort, { once: true });
+              signal?.addEventListener('abort', onAbort, { once: true });
+              setTrial({
+                id: trialId,
+                blocks: activeBlocks,
+                settings: cp.settings,
+                onMeasure: (m, measuredBlocks) => {
+                  if (activeTrialRef.current?.id !== trialId || measuredBlocks !== activeBlocks) return;
+                  if (!isCurrent()) {
+                    clearActiveTrial({ value: null });
+                    return;
+                  }
+                  const pages = paginate(activeBlocks, m);
+                  const usage = imageUsage(activeBlocks, sourceRef.current);
+                  const snap = buildSnapshot(pages, activeBlocks, cur.contentType, cp.settings, usage);
+                  clearActiveTrial({ value: snap });
+                },
+              });
+            });
+          }
+        : undefined;
 
       const ctx: AgentContext = {
         applyDraft: (proposal: DraftProposal) => {
-          dirtyRef.current = true;
-          updateDeck((prev) => applyDraft(prev, proposal));
+          if (!isCurrent()) return;
+          const base = liveDeckRef.current!;
+          const next = applyDraft(base, proposal);
+          liveDeckRef.current = next;
+          staleDeckRef.current = renderedDeckRef.current;
+          tentativeRef.current = null;
+          updateDeck((prev) => (prev === base ? next : applyDraft(prev, proposal)));
         },
         checkpoint: () => {
-          const { blocks, cover, settings } = deckRef.current!;
-          return { blocks, cover, settings };
+          const cur = liveDeckRef.current!;
+          const cp: DeckCheckpoint = { blocks: cur.blocks, cover: cur.cover, settings: cur.settings,
+            disabledBlockIds: cur.disabledBlockIds, overlays: cur.overlays };
+          checkpointSnapshotsRef.current.set(cp, cur.aiSnapshot);
+          return cp;
         },
-        restore: (cp: DeckCheckpoint) => {
-          dirtyRef.current = true;
-          updateDeck((prev) => ({ ...prev, ...cp, aiSnapshot: takeAiSnapshot(cp.cover, cp.blocks) }), { history: false });
+        restore: (cp: DeckCheckpoint, opts) => {
+          const isAbortRollback = activeRunRef.current === 0 && controller.signal.aborted;
+          if (!isCurrent() && !isAbortRollback) return;
+          const base = liveDeckRef.current;
+          if (!base) return;
+          if (opts?.splitBase) {
+            const expected = opts.splitBase;
+            const expectedKey = explorationKey(expected);
+            const unchanged = (d: Deck) => explorationKey(d) === expectedKey;
+            if (!unchanged(base)) return;
+            const adopt = (d: Deck) => ({ ...d, blocks: cp.blocks,
+              aiSnapshot: adoptAiEdits(d.aiSnapshot, d.blocks, cp.blocks) });
+            liveDeckRef.current = adopt(base);
+            staleDeckRef.current = renderedDeckRef.current;
+            updateDeck(prev => unchanged(prev) ? adopt(prev) : prev, { history: false, persist: true });
+            return;
+          }
+          const expectedTentative = tentativeRef.current?.runId === runId ? tentativeRef.current : null;
+          if (isAbortRollback) {
+            if (!expectedTentative) return;
+            const curKey = checkpointKey({ blocks: base.blocks, cover: base.cover, settings: base.settings });
+            if (curKey !== expectedTentative.afterKey) return;
+          }
+          tentativeRef.current = null;
+          const savedAiSnapshot = checkpointSnapshotsRef.current.has(cp)
+            ? checkpointSnapshotsRef.current.get(cp)
+            : takeAiSnapshot(cp.cover, cp.blocks);
+          // 隐藏状态与装饰只参与版本比较，回滚不覆盖用户对它们的修改。
+          const restored = { cover: cp.cover, blocks: cp.blocks, settings: cp.settings, aiSnapshot: savedAiSnapshot };
+          const next: Deck = { ...base, ...restored };
+          const layoutChanged =
+            next.blocks !== base.blocks || metricsKeyOf(next.settings) !== metricsKeyOf(base.settings);
+          liveDeckRef.current = next;
+          if (layoutChanged) staleDeckRef.current = renderedDeckRef.current;
+          updateDeck(
+            (prev) => {
+              if (expectedTentative && isAbortRollback) {
+                const prevKey = checkpointKey({ blocks: prev.blocks, cover: prev.cover, settings: prev.settings });
+                if (prevKey !== expectedTentative.afterKey) return prev;
+              }
+              return { ...prev, ...restored };
+            },
+            { history: false, persist: opts?.persist ?? true },
+          );
         },
-        applyPatches: (args: ReviseBlocksArgs) => {
-          dirtyRef.current = true;
-          let outcome = { applied: 0, skipped: [] as string[] };
-          updateDeck((prev) => {
-            const res = applyPatches(prev.blocks, args.patches ?? [], sourceRef.current);
-            outcome = { applied: res.applied, skipped: res.skipped };
-            return { ...prev, blocks: res.blocks, aiSnapshot: adoptAiEdits(prev.aiSnapshot, prev.blocks, res.blocks) };
-          }, { history: false });
-          return outcome;
+        applyPatches: (args: ReviseBlocksArgs, opts) => {
+          if (!isCurrent()) return { applied: 0, skipped: [] };
+          const base = liveDeckRef.current!;
+          const res = applyPatches(base.blocks, args.patches ?? [], sourceRef.current);
+          if (!res.applied) return { applied: res.applied, skipped: res.skipped };
+          const tentative = opts?.tentative === true;
+          const next: Deck = {
+            ...base,
+            blocks: res.blocks,
+            aiSnapshot: tentative ? base.aiSnapshot : adoptAiEdits(base.aiSnapshot, base.blocks, res.blocks),
+          };
+          liveDeckRef.current = next;
+          staleDeckRef.current = renderedDeckRef.current;
+          if (tentative) {
+            tentativeRef.current = {
+              runId,
+              beforeDeck: base,
+              beforeKey: checkpointKey({ blocks: base.blocks, cover: base.cover, settings: base.settings }),
+              afterKey: checkpointKey({ blocks: next.blocks, cover: next.cover, settings: next.settings }),
+            };
+          } else {
+            tentativeRef.current = null;
+          }
+          updateDeck(
+            (prev) => {
+              if (prev === base) return next;
+              if (tentative) return prev;
+              const appliedPrev = applyPatches(prev.blocks, args.patches ?? [], sourceRef.current);
+              return {
+                ...prev,
+                blocks: appliedPrev.blocks,
+                aiSnapshot: adoptAiEdits(prev.aiSnapshot, prev.blocks, appliedPrev.blocks),
+              };
+            },
+            { history: false, persist: !tentative },
+          );
+          return { applied: res.applied, skipped: res.skipped };
+        },
+        commitTentative: () => {
+          if (!isCurrent()) return;
+          const t = tentativeRef.current;
+          if (!t || t.runId !== runId) return;
+          tentativeRef.current = null;
+          const base = liveDeckRef.current;
+          if (!base) return;
+          const curKey = checkpointKey({ blocks: base.blocks, cover: base.cover, settings: base.settings });
+          if (curKey !== t.afterKey) return;
+          const next: Deck = {
+            ...base,
+            aiSnapshot: adoptAiEdits(base.aiSnapshot, t.beforeDeck.blocks, base.blocks),
+          };
+          liveDeckRef.current = next;
+          updateDeck(
+            (prev) => {
+              const prevKey = checkpointKey({ blocks: prev.blocks, cover: prev.cover, settings: prev.settings });
+              if (prevKey !== t.afterKey) return prev;
+              return {
+                ...prev,
+                aiSnapshot: adoptAiEdits(prev.aiSnapshot, t.beforeDeck.blocks, prev.blocks),
+              };
+            },
+            { history: false, persist: true },
+          );
         },
         applyCover: (cover: Partial<CoverSpec>) => {
-          updateDeck((prev) => {
-            const next = { ...prev.cover, ...cover };
-            return { ...prev, cover: next, aiSnapshot: adoptAiCover(prev.aiSnapshot, next, prev.blocks) };
-          }, { history: false });
+          if (!isCurrent()) return;
+          const base = liveDeckRef.current!;
+          const nextCover = { ...base.cover, ...cover };
+          const next: Deck = {
+            ...base,
+            cover: nextCover,
+            aiSnapshot: adoptAiCover(base.aiSnapshot, nextCover, base.blocks),
+          };
+          liveDeckRef.current = next;
+          updateDeck(
+            (prev) => {
+              const merged = { ...prev.cover, ...cover };
+              return { ...prev, cover: merged, aiSnapshot: adoptAiCover(prev.aiSnapshot, merged, prev.blocks) };
+            },
+            { history: false },
+          );
         },
         applySettings: (settings: Partial<DeckSettings>) => {
-          dirtyRef.current = true;
+          if (!isCurrent()) return;
+          const base = liveDeckRef.current!;
+          const clamped = clampSettings({ ...base.settings, ...settings });
+          const layoutChanged = metricsKeyOf(clamped) !== metricsKeyOf(base.settings);
+          const next: Deck = { ...base, settings: clamped };
+          liveDeckRef.current = next;
+          if (layoutChanged) staleDeckRef.current = renderedDeckRef.current;
           updateDeck((prev) => ({ ...prev, settings: clampSettings({ ...prev.settings, ...settings }) }), {
             history: false,
           });
         },
         measure,
-        onState: setState,
+        onState: (nextState) => {
+          if (!isCurrent()) return;
+          setState(nextState);
+        },
       };
 
-      runAgent(ctx, { deckId: deck.id, model, signal: controller.signal })
+      const semanticConfirm =
+        optionsRef.current?.enableSemanticConfirm === false
+          ? undefined
+          : (proposal: SemanticConfirmProposal, signal?: AbortSignal) => {
+              if (!isCurrent() || signal?.aborted) return Promise.resolve<SemanticConfirmDecision>('reject');
+              return new Promise<SemanticConfirmDecision>((resolve) => {
+                resolveConfirmWaiter('reject');
+                const onAbort = () => {
+                  if (confirmWaiterRef.current?.proposalId !== proposal.id) return;
+                  resolveConfirmWaiter('reject', runId);
+                };
+                confirmWaiterRef.current = {
+                  runId,
+                  proposalId: proposal.id,
+                  resolve,
+                  cleanupAbort: () => {
+                    controller.signal.removeEventListener('abort', onAbort);
+                    signal?.removeEventListener('abort', onAbort);
+                  },
+                };
+                controller.signal.addEventListener('abort', onAbort, { once: true });
+                signal?.addEventListener('abort', onAbort, { once: true });
+              });
+            };
+
+      runAgent(ctx, {
+        deckId: initialDeck.id,
+        mode: useAgentMode.getState().mode,
+        maxTotalTokens: optionsRef.current?.maxTotalTokens,
+        maxRevisionTokens: optionsRef.current?.maxRevisionTokens,
+        reserveFinalCommitRound: optionsRef.current?.reserveFinalCommitRound,
+        injectProblemBlocks: optionsRef.current?.injectProblemBlocks,
+        codeFidelity: optionsRef.current?.codeFidelity,
+        model,
+        signal: controller.signal,
+        api: optionsRef.current?.api,
+        previewFont: optionsRef.current?.previewFont,
+        previewPatches,
+        source: sourceRef.current,
+        semanticConfirm,
+      })
         .catch((err: Error) => {
-          if (userStop.current) {
-            setState((prev) => ({ ...prev, phase: 'done', note: '已手动停止' }));
-            return;
-          }
+          if (activeRunRef.current !== runId) return;
           if (controller.signal.aborted || err.name === 'AbortError' || err.message === '已取消') return;
-          setState({ phase: 'failed', round: 0, maxRounds: MAX_AGENT_ROUNDS, error: err.message });
+          setState((prev) => ({ ...prev, phase: 'failed', exitStatus: 'failed', pendingConfirmation: undefined, error: err.message }));
         })
         .finally(() => {
           if (abortRef.current === controller) abortRef.current = null;
+          if (waiterRef.current?.runId === runId) clearMeasureWaiter();
+          if (activeTrialRef.current?.runId === runId) clearActiveTrial({ value: null });
+          if (confirmWaiterRef.current?.runId === runId) resolveConfirmWaiter('reject', runId);
+          if (tentativeRef.current?.runId === runId) tentativeRef.current = null;
         });
     },
-    [deck, updateDeck, measure],
+    [updateDeck, clearMeasureWaiter, clearActiveTrial, resolveConfirmWaiter],
   );
 
+  const confirmProposal = useCallback(() => {
+    const curRun = activeRunRef.current;
+    if (!curRun) return;
+    resolveConfirmWaiter('confirm', curRun);
+  }, [resolveConfirmWaiter]);
+
+  const rejectProposal = useCallback(() => {
+    const curRun = activeRunRef.current;
+    if (!curRun) return;
+    resolveConfirmWaiter('reject', curRun);
+  }, [resolveConfirmWaiter]);
+
   const stop = useCallback(() => {
-    userStop.current = true;
-    abortRef.current?.abort();
+    const prevRunId = activeRunRef.current;
+    activeRunRef.current = 0;
+    const controller = abortRef.current;
     abortRef.current = null;
-    setState((prev) => ({ ...prev, phase: 'done', note: '已手动停止' }));
-  }, []);
+    resolveConfirmWaiter('reject');
+    if (prevRunId) rollbackTentativeIfOwned(prevRunId);
+    controller?.abort();
+    clearMeasureWaiter(abortError('已手动停止'));
+    clearActiveTrial({ value: null });
+    setState((prev) => ({ ...prev, phase: 'done', exitStatus: 'cancelled', pendingConfirmation: undefined, note: '已手动停止' }));
+  }, [clearMeasureWaiter, clearActiveTrial, rollbackTentativeIfOwned, resolveConfirmWaiter]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(
+    () => () => {
+      const prevRunId = activeRunRef.current;
+      activeRunRef.current = 0;
+      resolveConfirmWaiter('reject');
+      if (prevRunId) rollbackTentativeIfOwned(prevRunId);
+      abortRef.current?.abort();
+      clearMeasureWaiter(abortError('组件已卸载'));
+      clearActiveTrial({ value: null });
+    },
+    [clearMeasureWaiter, clearActiveTrial, rollbackTentativeIfOwned, resolveConfirmWaiter],
+  );
 
-  return { state, running: state.phase !== 'idle' && state.phase !== 'done' && state.phase !== 'failed', start, stop };
+  return {
+    state,
+    running: state.phase !== 'idle' && state.phase !== 'done' && state.phase !== 'failed',
+    start,
+    stop,
+    trial,
+    pendingConfirmation: state.phase === 'awaiting_confirm' ? (state.pendingConfirmation ?? null) : null,
+    confirmProposal,
+    rejectProposal,
+  };
 }

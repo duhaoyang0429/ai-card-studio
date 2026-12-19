@@ -11,7 +11,7 @@ const LOG_DIR = resolve(process.cwd(), 'logs/llm');
 
 export interface ChatOptions {
   model?: string;
-  tools?: typeof import('./tools').AGENT_TOOLS;
+  tools?: OpenAI.Chat.ChatCompletionTool[];
   /** 要求模型只输出 JSON。不是所有厂商都支持，不支持时退回靠提示词约束 */
   jsonMode?: boolean;
   temperature?: number;
@@ -28,10 +28,13 @@ export class LlmService {
   private readonly defaultModel: string;
   /** 思考模式开关，undefined 表示不传这个参数，由厂商决定 */
   private readonly thinking: boolean | undefined;
+  private readonly deepSeek: boolean;
 
   constructor(config: ConfigService) {
+    const baseURL = normalizeBaseUrl(config.get<string>('LLM_BASE_URL'));
+    this.deepSeek = !!baseURL && /^https:\/\/api\.deepseek\.com(?:\/|$)/i.test(baseURL);
     this.client = new OpenAI({
-      baseURL: normalizeBaseUrl(config.get<string>('LLM_BASE_URL')),
+      baseURL,
       apiKey: config.get<string>('LLM_API_KEY') ?? '',
       timeout: 180_000,
       maxRetries: 1,
@@ -53,7 +56,9 @@ export class LlmService {
         ...(opts.tools ? { tools: opts.tools, tool_choice: 'auto' as const } : {}),
         ...(opts.jsonMode ? { response_format: { type: 'json_object' as const } } : {}),
         // 通义 Qwen 这类带思考模式的模型用 enable_thinking 开关，思考模式下很多厂商不支持 JSON mode
-        ...(this.thinking !== undefined ? { enable_thinking: this.thinking } : {}),
+        ...(this.thinking === undefined ? {} : this.deepSeek
+          ? { thinking: { type: this.thinking ? 'enabled' : 'disabled' } }
+          : { enable_thinking: this.thinking }),
       });
     } catch (err) {
       throw new InternalServerErrorException(describeLlmError(err));

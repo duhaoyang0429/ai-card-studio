@@ -101,7 +101,7 @@ function Workspace({
   const index = useMemo(() => buildArticleIndex(article), [article]);
   const { images } = index;
   const layout = useDeckLayout(editor.deck, index);
-  const agent = useAgent(editor.deck, editor.updateDeck, layout, index);
+  const agent = useAgent(editor.deck, editor.updateDeck, layout, index, { isolatedTrial: true });
   useLayoutUpload(editor.deck, layout);
 
   useEffect(() => {
@@ -140,6 +140,16 @@ function Workspace({
         settings={editor.deck.settings}
         onMeasure={layout.onMeasure}
       />
+      {/* 自动补图隔离试排容器：独立离屏测高，不触碰正式稿、自动保存、历史与 AI 快照 */}
+      {agent.trial && (
+        <Measurer
+          key={agent.trial.id}
+          blocks={agent.trial.blocks}
+          images={images}
+          settings={agent.trial.settings}
+          onMeasure={agent.trial.onMeasure}
+        />
+      )}
     </>
   );
 }

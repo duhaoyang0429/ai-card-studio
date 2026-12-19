@@ -1,7 +1,8 @@
+import type OpenAI from 'openai';
 import { CARD_BLOCK_KINDS, COVER_VARIANTS } from '@rcs/shared';
 
 /**
- * Agent 可调用的工具。全部在浏览器里执行——
+ * 旧版修版工具。全部在浏览器里执行——
  * 测高依赖真实 DOM，后端没有渲染环境也不需要有。
  */
 export const AGENT_TOOLS = [
@@ -158,3 +159,84 @@ export const AGENT_TOOLS = [
     },
   },
 ];
+
+const offset = { type: 'integer', minimum: 0, description: '首次省略，续读时原样传入上次返回的 nextOffset。' };
+
+/** 仅探索模式开放按需阅读。原文由服务端按归属读取，画布由浏览器读取。 */
+export const EXPLORE_TOOLS: OpenAI.Chat.ChatCompletionTool[] = [
+  ...AGENT_TOOLS.map((tool) => {
+    const fn = tool.function;
+    if (fn.name === 'measure_layout') {
+      return { ...tool, function: { ...fn, description: '复测页数、填充率和溢出情况。修改后会自动复测，无需重复调用。' } };
+    }
+    if (fn.name === 'revise_blocks') {
+      return { ...tool, function: { ...fn, description: fn.description + '根据 changes 核对真实落稿差异，过长代码优先用 split_code 原样切分。' } };
+    }
+    if (fn.name === 'finish') {
+      return { ...tool, function: { ...fn, description: '单独调用，提交完成申请。总结已核查和修改的内容，说明仍无法确认的问题。' } };
+    }
+    return tool;
+  }),
+  {
+    type: 'function',
+    function: {
+      name: 'outline_source',
+      description: '按原文顺序列出章节编号、标题和块数，包括纯代码章。用章节编号调用 read_source。',
+      parameters: { type: 'object', properties: { offset }, additionalProperties: false },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'read_source',
+      description: '按章节读取原文，保留代码、图片 ID 和图说。返回 text 片段。hasMore 为真时可用同一 unitId 和 nextOffset 续读。',
+      parameters: {
+        type: 'object',
+        properties: { unitId: { type: 'string', description: '原文章节编号，例如 s0' }, offset },
+        required: ['unitId'],
+        additionalProperties: false,
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'inspect_deck',
+      description: '传 pageIndex 查看单页，或传 pageIndexes 批量查看多页，二者互斥。按快照正文页 index（从 0 开始）取块 JSON。都省略时查看概览。续读时保持原页号、顺序不变，传入 nextOffset 作为 offset。',
+      parameters: {
+        type: 'object',
+        properties: {
+          pageIndex: { type: 'integer', minimum: 0 },
+          pageIndexes: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'integer', minimum: 0 } },
+          offset,
+        },
+        additionalProperties: false,
+      },
+    },
+  },
+  {
+    type: 'function',
+    function: {
+      name: 'split_code',
+      description: '在当前画布代码块的指定行后原样切分，保留缩进、空行、换行符和语言。选择切点即可，不要重抄代码。可按新块 ID 继续拆分。',
+      parameters: {
+        type: 'object',
+        properties: {
+          blockId: { type: 'string', description: '当前稿件的 code 块 ID，非原文 ID' },
+          afterLines: {
+            type: 'array', minItems: 1, uniqueItems: true,
+            items: { type: 'integer', minimum: 1 },
+            description: '相对于当前块的行号，首行为 1，空行计入。严格递增，每个切点均须小于该块行数。',
+          },
+        },
+        required: ['blockId', 'afterLines'],
+        additionalProperties: false,
+      },
+    },
+  },
+];
+
+// 最后一轮只开放已知的只读工具和提交，新增工具不会意外获得写入权限。
+export const COMMIT_ONLY_TOOLS = EXPLORE_TOOLS.filter(({ function: fn }) =>
+  ['measure_layout', 'outline_source', 'read_source', 'inspect_deck', 'finish'].includes(fn.name),
+);

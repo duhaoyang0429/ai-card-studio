@@ -1,0 +1,263 @@
+import 'reflect-metadata';
+import { BadRequestException, NotFoundException, ValidationPipe } from '@nestjs/common';
+import { describe, expect, it, vi } from 'vitest';
+import { MAX_EXPLORATION_CHARS } from '@rcs/shared';
+import type { AgentMessage, SourceArticle, SourceBlock, SourceToolName } from '@rcs/shared';
+import { DEFAULT_PROMPTS } from '../../prompts/default-prompts';
+import { AgentController, StepDto } from '../agent.controller';
+import { AgentService } from '../agent.service';
+import { LlmService } from '../llm.service';
+import { observeSource } from '../source-observation';
+import { AGENT_TOOLS, EXPLORE_TOOLS } from '../tools';
+
+const create = vi.hoisted(() => vi.fn());
+vi.mock('openai', () => ({
+  default: class {
+    chat = { completions: { create } };
+  },
+}));
+
+const source: SourceArticle = {
+  id: 'article-1', title: '重试机制', markdown: '', images: [], createdAt: '', updatedAt: '',
+  blocks: [
+    { id: 'a', kind: 'h2', text: '重试条件' },
+    { id: 'b', kind: 'code', lang: 'ts', code: 'const sample = 1;\n'.repeat(34) + 'return attempts < 3;' },
+    { id: 'c', kind: 'h3', text: '反例' },
+    { id: 'd', kind: 'image', imageId: 'img1', text: '尝试次数耗尽' },
+    { id: 'e', kind: 'ul', items: ['第一条', '第二条'] },
+  ],
+};
+
+function readAll(blocks: SourceBlock[], name: SourceToolName): string {
+  let text = '';
+  for (;;) {
+    const result = observeSource({ ...source, blocks }, name, { unitId: 's0', offset: text.length });
+    if (!result.ok) throw new Error(result.error);
+    const page = result.data;
+    expect(page.offset).toBe(text.length);
+    expect(page.text.length).toBeLessThanOrEqual(6000);
+    expect(page.text).not.toMatch(/^[\uDC00-\uDFFF]|[\uD800-\uDBFF]$/);
+    text += page.text;
+    if (!page.hasMore) return text;
+    expect(page.text.length).toBeGreaterThan(0);
+    expect(page.nextOffset).toBe(text.length);
+  }
+}
+
+describe('source observation', () => {
+  it('paginates a single long line without splitting a surrogate pair or losing the tail', () => {
+    const prefix = '[s0] 开篇\n[code|b|ts]\n';
+    const code = 'a'.repeat(5999 - prefix.length) + '🔍' + 'z'.repeat(7100) + 'return attempts < 3;';
+    expect(readAll([{ id: 'b', kind: 'code', lang: 'ts', code }], 'read_source')).toBe(prefix + code);
+  });
+
+  it('paginates the outline including code-only sections with zero prose characters', () => {
+    const blocks: SourceBlock[] = [];
+    for (let i = 0; i < 500; i++) {
+      blocks.push({ id: 'h' + i, kind: 'h2', text: '第' + i + '章' }, { id: 'c' + i, kind: 'code', code: 'function f(){}' });
+    }
+    const text = readAll(blocks, 'outline_source');
+    expect(text.length).toBeGreaterThan(6000);
+    expect(text).toContain('[s499] 第499章');
+    expect(text).not.toContain('function f(){}');
+  });
+
+  it('keeps section names, image IDs and lists isolated by unit', () => {
+    const result = observeSource(source, 'read_source', { unitId: 's1' });
+    if (!result.ok) throw new Error(result.error);
+    expect(result.data.text).toContain('重试条件 / 反例');
+    expect(result.data.text).toContain('img1');
+    expect(result.data.text).toContain('第二条');
+    expect(result.data.text).not.toContain('attempts');
+  });
+
+  it('returns tool errors for unknown units, invalid offsets and malformed arguments', () => {
+    for (const args of [null, [], {}, { unitId: 's9' }, ...[-1, 0.5, '2', 99999].map(offset => ({ unitId: 's0', offset }))]) {
+      expect(observeSource(source, 'read_source', args)).toMatchObject({ ok: false, error: expect.any(String) });
+    }
+  });
+});
+
+function harness() {
+  const chat = vi.fn().mockResolvedValue({ message: { role: 'assistant', content: 'ok' } });
+  const getArticle = vi.fn().mockResolvedValue(source);
+  const getDeck = vi.fn().mockResolvedValue({ articleId: source.id });
+  const get = (key: string) => DEFAULT_PROMPTS.find(p => p.key === key)!.content;
+  const flywheel = { retrieveForArticle: async () => ({ mode: 'none', matches: [], injectedChars: 0, promptContext: '' }) };
+  const args = [{ chat }, { get }, { get: getArticle }, { get: getDeck }, flywheel] as unknown as ConstructorParameters<typeof AgentService>;
+  const service = new AgentService(...args);
+  const controller = new AgentController(service, {} as ConstructorParameters<typeof AgentController>[1]);
+  return { chat, getArticle, getDeck, service, controller };
+}
+
+const user = { id: 'user-1', username: 'tester', role: 'user' };
+const call: AgentMessage = {
+  role: 'assistant', toolCalls: [
+    { id: 'a', name: 'outline_source', args: {} },
+    { id: 'b', name: 'read_source', args: {}, parseError: 'Invalid JSON' },
+  ],
+};
+const a: AgentMessage = { role: 'tool', toolCallId: 'a', content: '{"ok":true}' };
+const b: AgentMessage = { role: 'tool', toolCallId: 'b', content: '{"ok":false,"error":"Invalid JSON"}' };
+
+describe('explore /step and /observe (mock stores + LLM)', () => {
+  it('distinguishes a truncated draft from an empty answer and never parses it', async () => {
+    const { chat, service } = harness();
+    chat.mockResolvedValueOnce({ message: { role: 'assistant' }, finishReason: 'length' });
+    await expect(service.draft('deck-1', user.id)).rejects.toThrow('初稿达到模型输出上限');
+    expect(chat).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['https://api.deepseek.com/v1', 'false', { thinking: { type: 'disabled' } }],
+    ['https://api.deepseek.com', 'true', { thinking: { type: 'enabled' } }],
+    ['https://api.deepseek.com', '', {}],
+    ['https://example.test/v1', 'false', { enable_thinking: false }],
+  ] as const)('sends explicit thinking settings to the configured provider %s (%s)', async (base, value, expected) => {
+    const llm = new LlmService({ get: (name: string) => name === 'LLM_BASE_URL' ? base :
+      name === 'LLM_ENABLE_THINKING' ? value : undefined } as unknown as ConstructorParameters<typeof LlmService>[0]);
+    create.mockResolvedValueOnce({ model: 'offline', choices: [{ finish_reason: 'stop', message: { content: 'ok' } }] });
+    await llm.chat([]);
+    const params = create.mock.calls[0][0];
+    expect(Object.fromEntries(Object.entries(params).filter(([key]) => key.includes('thinking')))).toEqual(expected);
+  });
+
+  it('scopes both lookups to the current user and returns code beyond the legacy 400-character preview', async () => {
+    const { controller, chat, getDeck, getArticle } = harness();
+    const dto = { name: 'read_source' as const, args: { unitId: 's0', articleId: 'ignored' } };
+    const read = await controller.observe(user, 'deck-1', dto);
+    expect(read).toMatchObject({ ok: true, data: { text: expect.stringContaining('return attempts < 3;') } });
+    expect(getDeck).toHaveBeenCalledWith('deck-1', user.id);
+    expect(getArticle).toHaveBeenCalledWith(source.id, user.id);
+    getDeck.mockRejectedValueOnce(new NotFoundException());
+    await expect(controller.observe(user, 'other-deck', dto)).rejects.toThrow(NotFoundException);
+    expect(getArticle).toHaveBeenCalledTimes(1);
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it('keeps the original tools and context by default and with explicit legacy mode', async () => {
+    const { controller, chat } = harness();
+    for (const mode of [undefined, 'legacy'] as const) {
+      await controller.step(user, 'deck-1', { mode, messages: [] });
+    }
+    expect(chat.mock.calls[0]).toEqual(chat.mock.calls[1]);
+    const [messages, opts] = chat.mock.calls[0];
+    expect(messages[1].content).toContain('代码已截断');
+    expect(opts.tools).toBe(AGENT_TOOLS);
+    expect(opts.tools).toHaveLength(5);
+  });
+
+  it('passes paired calls and error results through unchanged without prepending article content', async () => {
+    const { controller, chat } = harness();
+    const group = [call, a, b];
+    await controller.step(user, 'deck-1', { mode: 'explore', messages: group, model: 'test' });
+    const [messages, opts] = chat.mock.calls[0];
+    expect(messages[0].content).toContain('必须单独调用 finish');
+    expect(messages[0].content).not.toContain('立刻 finish');
+    expect(messages[1].content).toContain('重试机制');
+    expect(JSON.stringify(messages)).not.toContain('const sample');
+    expect(messages.slice(2)).toEqual(group);
+    expect(opts.tools).toBe(EXPLORE_TOOLS);
+    expect(opts.tools.map((t: typeof EXPLORE_TOOLS[number]) => t.function.name)).toEqual([
+      ...AGENT_TOOLS.map(t => t.function.name), 'outline_source', 'read_source', 'inspect_deck', 'split_code',
+    ]);
+  });
+
+  it('validates the optional control phase at the HTTP boundary and preserves it through whitelisting', async () => {
+    const pipe = new ValidationPipe({ whitelist: true, transform: true });
+    const parse = (stepPhase?: unknown) => pipe.transform(
+      { mode: 'explore', messages: [], stepPhase, extra: 'discard' }, { type: 'body', metatype: StepDto },
+    );
+    for (const phase of ['work', 'commit_only', undefined]) {
+      const dto = await parse(phase);
+      expect(dto.stepPhase).toEqual(phase);
+      expect(dto).not.toHaveProperty('extra');
+    }
+    for (const phase of ['commit', '', false, ['commit_only'], 1, null]) {
+      await expect(parse(phase)).rejects.toThrow(BadRequestException);
+    }
+  });
+
+  it('exposes the batch and split schemas in work mode without mutating the legacy tools', async () => {
+    const { controller, chat } = harness();
+    await controller.step(user, 'deck-1', { mode: 'explore', stepPhase: 'work', messages: [] });
+    const [messages, opts] = chat.mock.calls[0];
+    expect(opts.tools).toBe(EXPLORE_TOOLS);
+    const schema = (name: string) => EXPLORE_TOOLS.find(t => t.function.name === name)!.function.parameters;
+    expect(schema('inspect_deck')).toMatchObject({ properties: {
+      pageIndex: { type: 'integer', minimum: 0 }, offset: { type: 'integer', minimum: 0 },
+      pageIndexes: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'integer', minimum: 0 } },
+    } });
+    expect(schema('split_code')).toMatchObject({
+      required: ['blockId', 'afterLines'], additionalProperties: false,
+      properties: {
+        blockId: { type: 'string' },
+        afterLines: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'integer', minimum: 1 } },
+      },
+    });
+    for (const rule of ['必须修复·硬阻断', '可选优化·不阻断提交', 'verbatim_full', 'excerpt_allowed', 'changes']) {
+      expect(messages[0].content).toContain(rule);
+    }
+    expect(JSON.stringify(AGENT_TOOLS)).not.toMatch(/split_code|pageIndexes|changes/);
+  });
+
+  it('restricts the final exploration step to read-only tools and finish, without leaking the phase', async () => {
+    const { controller, chat } = harness();
+    const messages: AgentMessage[] = [
+      { role: 'assistant', toolCalls: [{ id: 'edit', name: 'split_code', args: { blockId: 'b', afterLines: [2] } }] },
+      { role: 'tool', toolCallId: 'edit', content: '{"ok":true}' },
+    ];
+    await controller.step(user, 'deck-1', { mode: 'explore', stepPhase: 'commit_only', messages });
+    const [prompt, opts] = chat.mock.calls[0];
+    expect(prompt[0].content).toContain('commit_only');
+    expect(prompt.slice(2)).toEqual(messages);
+    expect(opts.tools.map((t: typeof EXPLORE_TOOLS[number]) => t.function.name)).toEqual([
+      'measure_layout', 'finish', 'outline_source', 'read_source', 'inspect_deck',
+    ]);
+    await controller.step(user, 'deck-1', { mode: 'explore', messages: [] });
+    expect(chat.mock.calls[1][1].tools).toBe(EXPLORE_TOOLS);
+    expect(chat.mock.calls[1][0][0].content).not.toContain('commit_only');
+    await expect(controller.step(user, 'deck-1', { stepPhase: 'commit_only', messages: [] }))
+      .rejects.toThrow(BadRequestException);
+    expect(chat).toHaveBeenCalledTimes(2);
+  });
+
+  it('serializes a malformed model argument and paired tool error on the next provider request', async () => {
+    const llm = new LlmService({ get: () => undefined } as unknown as ConstructorParameters<typeof LlmService>[0]);
+    create.mockResolvedValueOnce({
+      model: 'offline', choices: [{ finish_reason: 'tool_calls', message: {
+        tool_calls: [{ type: 'function', id: 'broken', function: { name: 'read_source', arguments: '{"unitId":' } }],
+      } }],
+    }).mockResolvedValueOnce({ model: 'offline', choices: [{ finish_reason: 'stop', message: { content: 'ok' } }] });
+    const { service, chat } = harness();
+    chat.mockImplementation(llm.chat.bind(llm));
+    const first = await service.step('deck-1', user.id, [], undefined, 'explore');
+    expect(first.message.toolCalls?.[0].parseError).toBeTruthy();
+    const reply = { ...b, toolCallId: 'broken' };
+    await service.step('deck-1', user.id, [first.message, reply], undefined, 'explore');
+    expect(create.mock.calls[1][0].messages.slice(-2)).toMatchObject([
+      { role: 'assistant', tool_calls: [{ id: 'broken', function: { name: 'read_source', arguments: '{}' } }] },
+      { role: 'tool', tool_call_id: 'broken', content: reply.content },
+    ]);
+  });
+
+  it('rejects oversized messages before calling the model', async () => {
+    const { service, chat } = harness();
+    const messages: AgentMessage[] = [{ role: 'user', content: '文'.repeat(MAX_EXPLORATION_CHARS) }];
+    await expect(service.step('deck-1', user.id, messages, undefined, 'explore')).rejects.toThrow('超出上下文预算');
+    expect(chat).not.toHaveBeenCalled();
+  });
+
+  it('refuses orphan, incomplete, duplicate, unmatched or interleaved messages before any model call', async () => {
+    const { service, chat } = harness();
+    const duplicate = { role: 'assistant' as const, toolCalls: [call.toolCalls![0], call.toolCalls![0]] };
+    const invalid: AgentMessage[][] = [
+      [a], [call, a], [call, a, a], [call, a, { ...b, toolCallId: 'x' }],
+      [duplicate, a], [call, a, { role: 'user', content: 'next' }, b],
+    ];
+    for (const messages of invalid) {
+      await expect(service.step('deck-1', user.id, messages, undefined, 'explore')).rejects.toThrow(BadRequestException);
+    }
+    expect(chat).not.toHaveBeenCalled();
+  });
+});

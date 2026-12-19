@@ -33,7 +33,8 @@ import { confirmDialog, errorText, toast } from '../ui/feedback';
 import { Icon, type IconName } from '../ui/icons';
 import { Spinner } from '../ui/Logo';
 import { ExportBar } from './ExportBar';
-import { AgentLock, AgentStatus } from './studio/AgentStatus';
+import { AgentModeToggle } from './AgentModeToggle';
+import { AgentLock, AgentStatus, SemanticConfirmCard } from './studio/AgentStatus';
 import { BlockMenu } from './studio/BlockMenu';
 import { DeckOverview } from './studio/DeckOverview';
 import { PageTag, pageLabel } from './studio/PageTag';
@@ -531,6 +532,7 @@ export function CardStudio({
               <Icon name="redo" />
             </button>
           </div>
+          <AgentModeToggle compact disabled={agent.running || busy} />
           {agent.running || busy ? (
             <button className="sb" onClick={agent.running ? agent.stop : undefined} disabled={busy && !agent.running}>
               {busy && !agent.running ? <Spinner size={14} /> : <Icon name="stop" />}
@@ -624,6 +626,7 @@ export function CardStudio({
         <div className={`st-view${agent.running || busy ? ' is-locked' : ''}`}>
           <div className="st-stage">
             <AgentLock agent={agent} />
+            <SemanticConfirmCard agent={agent} />
             <div
               className="st-canvas"
               ref={stageRef}

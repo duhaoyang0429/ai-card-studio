@@ -1,8 +1,27 @@
 import type { CardBlock, CardBlockKind, ContentType, CoverSpec, BreakHint, PageOverlay } from './deck.js';
 import type { LayoutReport } from './layout.js';
+import type { SemanticImageSelectionDiff } from '../semantic-confirm.js';
 
 /** 迭代轮次上限。Agent 每轮都是一次完整的模型往返，不设上限会把等待和成本拖垮 */
 export const MAX_AGENT_ROUNDS = 5;
+
+export type AgentMode = 'legacy' | 'explore';
+export type AgentStepPhase = 'work' | 'commit_only';
+export type CodeFidelity = 'excerpt_allowed' | 'verbatim_full';
+export type AgentExitStatus = 'completed' | 'needs_input' | 'budget_exhausted' | 'failed' | 'cancelled';
+export type SourceToolName = 'outline_source' | 'read_source';
+
+export interface ObservationPage {
+  text: string;
+  offset: number;
+  hasMore: boolean;
+  nextOffset?: number;
+  unitId?: string;
+}
+
+export type ReadObservation =
+  | { ok: true; data: ObservationPage }
+  | { ok: false; error: string };
 
 export interface AgentTokenUsage {
   promptTokens: number;
@@ -92,6 +111,9 @@ export interface BlockPatch {
 }
 
 export type AgentToolName =
+  | SourceToolName
+  | 'inspect_deck'
+  | 'split_code'
   | 'measure_layout'
   | 'revise_blocks'
   | 'revise_cover'
@@ -217,6 +239,8 @@ export interface AgentMessage {
 }
 
 export interface AgentStepRequest {
+  mode?: AgentMode;
+  stepPhase?: AgentStepPhase;
   deckId: string;
   messages: AgentMessage[];
   model?: string;
@@ -230,10 +254,25 @@ export interface AgentStepResponse {
   model?: string;
 }
 
-export type AgentPhase = 'idle' | 'drafting' | 'measuring' | 'revising' | 'done' | 'failed';
+export type AgentPhase = 'idle' | 'drafting' | 'measuring' | 'revising' | 'awaiting_confirm' | 'done' | 'failed';
+
+export type SemanticConfirmDecision = 'confirm' | 'reject';
+
+export interface SemanticConfirmProposal {
+  id: string;
+  deckId: string;
+  round: number;
+  baseCheckpointKey: string;
+  patches: BlockPatch[];
+  reason: string;
+  diff: SemanticImageSelectionDiff;
+  previewReport?: LayoutReport;
+  createdAt: number;
+}
 
 /** 单轮修版的可观测性记录 */
 export interface AgentRoundMetric {
+  toolNames?: string[];
   round: number;
   latencyMs: number;
   usage?: AgentTokenUsage;
@@ -251,11 +290,16 @@ export interface AgentRoundMetric {
 
 /** 一次完整 Agent 生成与修版循环的运行诊断快照 */
 export interface AgentRunTelemetry {
+  mode?: AgentMode;
   startedAt: number;
   totalLatencyMs: number;
   draftLatencyMs: number;
   draftGapRetries: number;
   draftUsage?: AgentTokenUsage;
+  revisionPromptTokens?: number;
+  revisionCompletionTokens?: number;
+  /** 存在未报告用量的轮次时，累计值只代表已报告部分。 */
+  revisionUsageIncomplete?: boolean;
   totalPromptTokens: number;
   totalCompletionTokens: number;
   /** 初稿及每轮修订后的 layoutScore 轨迹（越小越好） */
@@ -268,11 +312,14 @@ export interface AgentRunTelemetry {
   compactionRatio: number;
   /** 是否因末轮劣化触发 Best-of-N 回退 */
   rolledBackToBest: boolean;
+  /** 本次正常收尾时模型给出的纯文本摘要，回退后省略。 */
+  finishSummary?: string;
   model?: string;
   flywheel?: DraftMetrics['flywheel'];
 }
 
 export interface AgentRunState {
+  exitStatus?: AgentExitStatus;
   phase: AgentPhase;
   round: number;
   maxRounds: number;
@@ -280,6 +327,8 @@ export interface AgentRunState {
   /** 当前在做什么，直接展示给用户 */
   note?: string;
   error?: string;
+  /** 语义选图待确认卡（phase === 'awaiting_confirm' 时非空，确认前零副作用） */
+  pendingConfirmation?: SemanticConfirmProposal;
   /** 运行耗时、Token、上下文压缩与分数轨迹诊断数据 */
   telemetry?: AgentRunTelemetry;
 }

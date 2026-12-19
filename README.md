@@ -33,22 +33,11 @@ flowchart LR
 2. **修版 Agent 滑动上下文压缩 + 时延/Token 可观测性**
    - 解决多轮修版持续追加全量 `LayoutSnapshot` 导致的上下文线性膨胀：将历史轮次折叠为紧凑状态台账（工具、生效/跳过 Patch、分数变化、余留问题），仅最新一轮保留完整快照与问题页块详情。
    - 后端透出 `draft / step` 真实 `latencyMs` 与 `usage`，前端编辑台新增轻量「运行诊断」浮层，可视化展示总耗时、累计 Token、上下文压缩节省比例、`layoutScore` 收敛轨迹及 Best-of-N 劣化回退状态。
-   - 基于仓库真实 14 张卡片初稿样本（`examples/jev-deck-draft.json`）的 5 轮离线基准（`pnpm bench:compaction`）：
-
-     | 轮次 | 旧版全量追加 (字符) | 新版滑动压缩 (字符) | 节省字符 | 压缩率 | 估算省 Token |
-     | --- | ---: | ---: | ---: | ---: | ---: |
-     | 第 1 轮 | 4,516 | 7,451 | -0 | 0.0% | ~0 |
-     | 第 2 轮 | 9,326 | 6,296 | -3,030 | 32.5% | ~1,683 |
-     | 第 3 轮 | 14,046 | 5,735 | -8,311 | 59.2% | ~4,617 |
-     | 第 4 轮 | 19,092 | 5,353 | -13,739 | 72.0% | ~7,633 |
-     | 第 5 轮 | 23,681 | 4,660 | -19,021 | 80.3% | ~10,567 |
-     | **5 轮累计** | **70,661** | **29,495** | **-41,166** | **58.3%** | **~22,870** |
-
-     > 第 1 轮新版主动注入问题页完整块以降低 `replace` 丢字段风险；随轮次收敛，上下文体积单调下降，第 5 轮压缩率达 **80.3%**，5 轮累计降低 **58.3%**。
+   - 在 WOZ 的同一批 60 段、249 轮对话上，DeepSeek Flash / V4 Pro 累计输入 Token 分别减少 17.2% / 17.5%，末轮减少 28.6% / 29.1%；三段式末轮三槽全对分别为 37/60、40/60，对应全历史为 39/60、43/60。检索、压缩与裁判的逐项消融见[公开 Benchmark 报告](docs/benchmark-report.md)。历史提交回放、偏好注入对生成质量的影响和发布链路的对照结果见[工程改动扩展评测](docs/benchmark-engineering.md)。
 
 3. **Context Data 数据飞轮（人工精修 Diff 沉淀 + 混合检索与平滑降级）**
    - **写闭环**：利用 `Deck.aiSnapshot`（AI 初稿）与人工精修终稿 `blocks/cover`，在编辑台点击「定稿沉淀」或调用 MCP `finalize_deck_sample` 时，自动计算结构化 Edit Diff（增删改块分布、篇幅增减趋势、封面打磨与组件偏好）并持久化至 `StyleSample` 表（完全兼容 `postgres:16-alpine`，无需额外向量扩展）。
-   - **读闭环**：在 `AgentService.draft()` 与外部 `get_draft_brief` 中自动检索 Top-K 历史精修样本与高频改稿偏好；支持配置 OpenAI 兼容 Embeddings API 执行 `0.7*cosine + 0.3*lexical` 混合检索，**未配置 Embedding Key 时零报错平滑降级为本地中英文关键词 Jaccard + Bigram Dice 混合检索**，并强制执行相似度阈值过滤与严格 Token/字符预算截断（防无关样本污染上下文）。
+   - **读闭环**：在 `AgentService.draft()` 与外部 `get_draft_brief` 中自动检索 Top-K 历史精修样本与高频改稿偏好；支持配置 OpenAI 兼容 Embeddings API 执行 `0.7*cosine + 0.3*lexical` 混合检索，**未配置 Embedding Key 时零报错平滑降级为本地中英文关键词 Dice + Bigram Dice 混合检索**，并强制执行相似度阈值过滤与严格 Token/字符预算截断（防无关样本污染上下文）。
 4. **MCP + Skill 双层协议联动 & GEO/SEO 友好导出**
    - MCP Server（`apps/mcp`）同步透出飞轮偏好上下文，并新增 `search_style_samples` 与 `finalize_deck_sample` 工具，打包为单文件 `.cursor/skills/rednote-studio/scripts/rednote-studio-mcp.mjs`，配套更新 `.cursor/skills/rednote-studio/SKILL.md`。
    - 浏览器端导出 ZIP 在保留全部 2160×2880 高清 PNG 的同时，自动附带 `publish-meta.json`（多风格标题候选、1000 字红线摘要、话题标签、逐张卡片语义化 Alt Text 及 Schema.org `Article + ImageObject + ItemList` JSON-LD 结构化元数据）与 `summary.md`。

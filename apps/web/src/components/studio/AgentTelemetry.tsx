@@ -13,7 +13,15 @@ function formatTokens(n: number): string {
 }
 
 /** 顶栏右侧的轻量「运行诊断」胶囊按钮与展开浮层，展示耗时、Token、滑动压缩与分数轨迹 */
-export function AgentTelemetryBadge({ telemetry }: { telemetry?: AgentRunTelemetry }) {
+export function AgentTelemetryBadge({
+  telemetry,
+  exitText,
+  showSummary,
+}: {
+  telemetry?: AgentRunTelemetry;
+  exitText?: string;
+  showSummary: boolean;
+}) {
   const [open, setOpen] = useState(false);
 
   if (!telemetry) return null;
@@ -31,6 +39,7 @@ export function AgentTelemetryBadge({ telemetry }: { telemetry?: AgentRunTelemet
         className={`st-diag-btn${open ? ' is-open' : ''}${telemetry.rolledBackToBest ? ' is-warn' : ''}`}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
+        aria-label={`运行诊断 · ${summaryParts.join(' · ')}`}
         title="查看本次 Agent 运行耗时、Token 用量与上下文压缩诊断"
       >
         <Icon name="chart" size={13} />
@@ -68,13 +77,29 @@ export function AgentTelemetryBadge({ telemetry }: { telemetry?: AgentRunTelemet
               <em>省 {telemetry.totalSavedContextChars.toLocaleString()} 字符</em>
             </div>
             <div className="st-diag-kpi">
-              <span>Best-of-N 回退</span>
-              <b className={telemetry.rolledBackToBest ? 'is-warn' : 'is-ok'}>
-                {telemetry.rolledBackToBest ? '已触发回退' : '未劣化'}
-              </b>
+              {telemetry.mode === 'explore' ? (
+                <>
+                  <span>探索修版</span>
+                  <b>{exitText ?? '进行中'}</b>
+                </>
+              ) : (
+                <>
+                  <span>Best-of-N 回退</span>
+                  <b className={telemetry.rolledBackToBest ? 'is-warn' : ''}>
+                    {telemetry.rolledBackToBest ? '已触发回退' : '未触发'}
+                  </b>
+                </>
+              )}
               <em>{telemetry.rounds.length} 轮修订</em>
             </div>
           </div>
+
+          {showSummary && telemetry.finishSummary && !telemetry.rolledBackToBest ? (
+            <div className="st-diag-sec">
+              <div className="st-diag-label">模型收尾摘要</div>
+              <p className="st-diag-summary">{telemetry.finishSummary}</p>
+            </div>
+          ) : null}
 
           {telemetry.scoreTrajectory.length > 0 ? (
             <div className="st-diag-sec">
@@ -118,7 +143,10 @@ export function AgentTelemetryBadge({ telemetry }: { telemetry?: AgentRunTelemet
                     const tok = (r.usage?.promptTokens ?? 0) + (r.usage?.completionTokens ?? 0);
                     return (
                       <tr key={r.round}>
-                        <td>#{r.round}</td>
+                        <td>
+                          #{r.round}
+                          {r.toolNames?.length ? <code className="st-diag-tools">{r.toolNames.join(' · ')}</code> : null}
+                        </td>
                         <td>{formatMs(r.latencyMs)}</td>
                         <td>{tok > 0 ? formatTokens(tok) : '—'}</td>
                         <td>

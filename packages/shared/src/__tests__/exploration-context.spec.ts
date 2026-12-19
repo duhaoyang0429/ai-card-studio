@@ -1,0 +1,257 @@
+import { describe, expect, it } from 'vitest';
+import { ExplorationContext, MAX_EXPLORATION_CHARS } from '../exploration-context.js';
+import type { AgentMessage, AgentToolCall, LayoutSnapshot } from '../types/agent.js';
+import type { CardBlock } from '../types/deck.js';
+
+const snapshot: LayoutSnapshot = {
+  report: {
+    totalCards: 2, contentPages: 1, overflowPages: [], thinPages: [], avgFill: 0.8, fills: [0.8],
+    exceedsPlatformLimit: false, withinTarget: true, imagesUsed: 0, imagesMin: 0, imagesMax: 0,
+  },
+  pages: [{ index: 0, fill: 0.8, overflow: false, blocks: [{ id: 'b', kind: 'p', text: '当前段落' }] }],
+  unusedImages: [],
+};
+const input = { contentType: 'tutorial' as const, targetCards: 8, snapshot, todo: '检查代码', constraints: '保留原始数字' };
+
+function call(id: string, name: AgentToolCall['name'], args: unknown = {}): AgentToolCall {
+  return { id, name, args };
+}
+
+function assistant(...toolCalls: AgentToolCall[]): AgentMessage {
+  return { role: 'assistant', toolCalls };
+}
+
+function tool(toolCallId: string, data: unknown): AgentMessage {
+  return { role: 'tool', toolCallId, content: JSON.stringify(data) };
+}
+
+describe('ExplorationContext', () => {
+  const blocks: CardBlock[] = [
+    { id: 'style', kind: 'p', text: '各位，这是文案全文' },
+    { id: 'ok', kind: 'p', text: '健康段落全文' },
+    { id: 'thin', kind: 'cards', entries: [{ label: '重印', title: '17 积分', text: '固定补偿' }] },
+    { id: 'code', kind: 'code', lang: 'ts', code: 'a();\r\n\r\n  b();\n' },
+  ];
+  const problems: LayoutSnapshot = {
+    ...snapshot,
+    report: { ...snapshot.report, overflowPages: [3], thinPages: [2] },
+    pages: blocks.map(({ id, kind }, index) => ({
+      index, fill: [0.8, 0.8, 0.4, 1.5][index]!, overflow: index === 3,
+      blocks: [{ id, kind, text: id + '摘要' }],
+    })),
+  };
+
+  it('优先展示溢出、偏空、文案问题块的原始字段，健康页仅保留摘要，可关闭注入', () => {
+    const ctx = new ExplorationContext();
+    const params = { ...input, blocks, snapshot: problems };
+    const content = ctx.build(params).at(-1)!.content!;
+    const details = JSON.parse(content.split('\n')[1]!.split('：').at(-1)!);
+    expect(details).toEqual([
+      { pageIndex: 3, issue: '溢出', blocks: [{ ...blocks[3], lineCount: 3, afterLinesRange: [1, 2] }] },
+      { pageIndex: 2, issue: '偏空', blocks: [blocks[2]] },
+      { pageIndex: 0, issue: '文案', blocks: [blocks[0]] },
+    ]);
+    expect(content).toContain('ok摘要');
+    expect(content).not.toContain('健康段落全文');
+    expect(content).not.toContain('thin摘要');
+    expect(ctx.build({ ...params, injectProblemBlocks: false })).toEqual(ctx.build({ ...input, snapshot: problems }));
+    expect(ctx.build({ ...params, blocks: blocks.map(b => b.id === 'thin' ? { ...b, entries: [] } : b) }).at(-1)!.content)
+      .not.toContain('17 积分');
+  });
+
+  it('超长代码只附行数和可切范围，保留同一轮工具对及其他完整问题块', () => {
+    const ctx = new ExplorationContext();
+    const read = assistant(call('r', 'read_source'));
+    const evidence = tool('r', { text: '完整证据' });
+    ctx.record(read, [evidence]);
+    const huge = blocks.map(b => b.id === 'code' ? { ...b, code: '超长代码\n'.repeat(20_000) } : b);
+    const out = ctx.build({ ...input, blocks: huge, snapshot: problems });
+    const content = out.at(-1)!.content!;
+    expect(JSON.stringify(out).length).toBeLessThanOrEqual(MAX_EXPLORATION_CHARS);
+    expect(out.slice(-3, -1)).toEqual([read, evidence]);
+    expect(content).not.toContain('超长代码');
+    expect(content).toContain('"blockId":"code","omitted":true,"lineCount":20000,"afterLinesRange":[1,19999]');
+    expect(content).toContain('inspect_deck');
+    expect(content).toContain('17 积分');
+  });
+
+  it('按两层 JSON 转义后的实际体积取舍整块，预算不足时先保留溢出代码', () => {
+    const crowded = blocks.map(b => {
+      if (b.id === 'code') return { ...b, code: '首行\n' + '"'.repeat(12_000) + '末行' };
+      if (b.id === 'thin') return { ...b, entries: [{ label: '偏空内容'.repeat(5_000) }] };
+      return b;
+    });
+    const out = new ExplorationContext().build({ ...input, blocks: crowded, snapshot: problems });
+    expect(JSON.stringify(out).length).toBeLessThanOrEqual(MAX_EXPLORATION_CHARS);
+    const content = out.at(-1)!.content!;
+    expect(content).toContain('末行');
+    expect(content).not.toContain('偏空内容');
+    expect(content).toContain('"blockId":"thin","omitted":true');
+    expect(content).toContain('文案全文');
+  });
+
+  it('切分成功使旧查页结果失效，切分失败则保留', () => {
+    for (const applied of [0, 1]) {
+      const ctx = new ExplorationContext();
+      ctx.record(assistant(call('a', 'inspect_deck')), [tool('a', { ok: true, data: '之前的代码块' })]);
+      ctx.record(assistant(call('b', 'split_code')), [tool('b', { applied })]);
+      const result = ctx.build(input).find(m => m.toolCallId === 'a');
+      expect(result?.content).toContain(applied ? 'stale' : '之前的代码块');
+    }
+  });
+
+  it('retains long evidence across the outline → read → inspect sequence without duplicating recent calls', () => {
+    const ctx = new ExplorationContext();
+    ctx.record(assistant(call('1', 'outline_source')), [tool('1', { sections: ['订单校验'] })]);
+    const read = assistant(call('2', 'read_source', { unitId: 's1' }));
+    const evidence = tool('2', { ok: true, data: '//'.repeat(300) + 'shouldRetry: false' });
+    ctx.record(read, [evidence]);
+    const inspect = assistant(call('3', 'inspect_deck'));
+    const page = tool('3', { page: '正在核查' });
+    ctx.record(inspect, [page]);
+    const messages = ctx.build(input);
+    expect(messages.slice(-5, -1)).toEqual([read, evidence, inspect, page]);
+    expect(messages.at(-1)).toMatchObject({ role: 'user', content: expect.stringContaining('当前段落') });
+    expect(messages.at(-1)?.content).toContain(input.todo);
+    const text = messages.map(m => m.content).join('\n');
+    expect(text).toContain('订单校验');
+    expect(text.match(/shouldRetry: false/g)).toHaveLength(1);
+    expect(text).toContain('保留原始数字');
+    expect(text).toContain('当前段落');
+    expect(text).not.toContain('请一次性精准提交');
+    expect(messages.some(m => m.role === 'system')).toBe(false);
+  });
+
+  it('orders parallel results by call id and rejects malformed groups without partially recording them', () => {
+    const ctx = new ExplorationContext();
+    const a = call('a', 'read_source');
+    const group = assistant(a, call('b', 'inspect_deck'));
+    const left = tool('a', { text: '原文' });
+    const right = tool('b', { ok: false, error: '页不存在' });
+    expect(() => ctx.record(group, [left])).toThrow();
+    expect(() => ctx.record(group, [left, left])).toThrow();
+    expect(() => ctx.record(group, [left, tool('c', {})])).toThrow();
+    expect(() => ctx.record(assistant(a, a), [left, right])).toThrow();
+    expect(() => ctx.record(group, [left, { ...right, role: 'user' }])).toThrow();
+    expect(() => ctx.record({ ...group, role: 'user' }, [left, right])).toThrow();
+    ctx.record(group, [right, left]);
+    expect(ctx.build(input).filter(m => m.role !== 'user')).toEqual([group, left, right]);
+  });
+
+  it('folds only superseded snapshots and keeps every result paired, including failures', () => {
+    const ctx = new ExplorationContext();
+    const view = assistant(call('a', 'inspect_deck'), call('b', 'read_source'));
+    const error = tool('b', { ok: false, error: '原文节不存在' });
+    ctx.record(view, [tool('a', { page: '已经过期的段落' }), error]);
+    const write = assistant(call('c', 'revise_blocks'));
+    const result = tool('c', { applied: 1 });
+    ctx.record(write, [result]);
+    const messages = ctx.build(input);
+    expect(messages.slice(-6, -1)).toEqual([
+      view, expect.objectContaining({ role: 'tool', toolCallId: 'a', content: expect.stringContaining('stale') }),
+      error, write, result,
+    ]);
+    expect(JSON.stringify(messages)).not.toContain('已经过期的段落');
+  });
+
+  it('keeps both canvas observations when every patch was skipped', () => {
+    const ctx = new ExplorationContext();
+    const view = assistant(call('a', 'measure_layout'), call('b', 'inspect_deck'));
+    const results = [tool('a', { ok: true, report: snapshot.report }), tool('b', { data: '刚读到的内容' })];
+    ctx.record(view, results);
+    const write = assistant(call('c', 'revise_blocks'));
+    const skipped = tool('c', { applied: 0, skipped: ['找不到目标块'] });
+    ctx.record(write, [skipped]);
+    expect(ctx.build(input).filter(m => m.role !== 'user')).toEqual([view, ...results, write, skipped]);
+  });
+
+  it('invalidates only reads before a partially applied batch in the same turn', () => {
+    const ctx = new ExplorationContext();
+    const group = assistant(call('a', 'inspect_deck'), call('b', 'revise_blocks'), call('c', 'inspect_deck'));
+    const partial = tool('b', { applied: 1, skipped: ['第二条补丁失败'] });
+    const latest = tool('c', { data: '更新后的结果' });
+    ctx.record(group, [tool('a', { data: '失效内容' }), partial, latest]);
+    expect(ctx.build(input).filter(m => m.role !== 'user')).toEqual([
+      group, expect.objectContaining({ toolCallId: 'a', content: expect.stringContaining('stale') }), partial, latest,
+    ]);
+  });
+
+  it('keeps one copy of each older source, ignoring argument order and unsuccessful reads', () => {
+    const ctx = new ExplorationContext();
+    for (const [id, args] of [['a', { start: 1, end: 20 }], ['b', { end: 20, start: 1 }]] as const) {
+      ctx.record(assistant(call(id, 'read_source', args)), [tool(id, { data: '证据' + id })]);
+    }
+    ctx.record(assistant(call('c', 'read_source', { start: 1, end: 20 })), [tool('c', { ok: false, error: '网络失败' })]);
+    for (const id of ['d', 'e']) ctx.record(assistant(call(id, 'measure_layout')), [tool(id, {})]);
+    const output = JSON.stringify(ctx.build(input));
+    expect(output).toContain('证据b');
+    expect(output).not.toContain('证据a');
+    expect(output).not.toContain('网络失败');
+  });
+
+  it('deduplicates omitted and zero offsets but keeps distinct pages and nested filters', () => {
+    const ctx = new ExplorationContext();
+    const read = (id: string, args: unknown) => ctx.record(assistant(call(id, 'read_source', args)), [tool(id, { text: id })]);
+    ctx.record(assistant(call('o1', 'outline_source')), [tool('o1', { text: '旧大纲' })]);
+    ctx.record(assistant(call('o2', 'outline_source', { offset: 0 })), [tool('o2', { text: '新大纲' })]);
+    read('旧原文', { unitId: 's0' });
+    read('新原文', { offset: 0, unitId: 's0' });
+    read('续页', { offset: 6000, unitId: 's0' });
+    read('甲旧', { unitId: 's0', filter: { tag: 'a', keys: [1, 2] } });
+    read('甲新', { filter: { keys: [1, 2], tag: 'a' }, unitId: 's0' });
+    read('乙新', { filter: { keys: [2, 1], tag: 'a' }, unitId: 's0' });
+    for (const id of ['d', 'e']) ctx.record(assistant(call(id, 'measure_layout')), [tool(id, {})]);
+    const text = JSON.stringify(ctx.build(input));
+    expect(text).not.toContain('旧大纲');
+    expect(text).toContain('新大纲');
+    expect(text).not.toContain('旧原文');
+    expect(text).not.toContain('甲旧');
+    for (const marker of ['新原文', '续页', '甲新', '乙新']) expect(text).toContain(marker);
+  });
+
+  it('keeps the longest known prefix of a source page when a later tool result was clipped for budget', () => {
+    const ctx = new ExplorationContext();
+    const read = (id: string, text: string, hasMore: boolean) => {
+      const data = { unitId: 's0', text, offset: 0, hasMore, ...(hasMore && { nextOffset: text.length }) };
+      ctx.record(assistant(call(id, 'read_source', { unitId: 's0' })), [tool(id, { ok: true, data })]);
+    };
+    read('a', '段', true);
+    read('b', '段落尾部', false);
+    read('c', '段落', true);
+    for (const id of ['d', 'e']) ctx.record(assistant(call(id, 'measure_layout')), [tool(id, {})]);
+    const text = JSON.stringify(ctx.build(input));
+    expect(text.match(/段落尾部/g)).toHaveLength(1);
+    expect(text).not.toContain('nextOffset');
+    read('f', '新内容', true);
+    for (const id of ['g', 'h']) ctx.record(assistant(call(id, 'measure_layout')), [tool(id, {})]);
+    const updated = JSON.stringify(ctx.build(input));
+    expect(updated).toContain('新内容');
+    expect(updated).not.toContain('段落尾部');
+  });
+
+  it('bounds the serialized window, retains the latest complete turn, and leaves reread handles', () => {
+    const ctx = new ExplorationContext();
+    const text = '"'.repeat(8_000);
+    for (let i = 0; i < 6; i++) {
+      const id = String(i);
+      ctx.record(assistant(call(id, 'read_source', { unitId: 's' + id })), [tool(id, { text })]);
+    }
+    const page = { ...snapshot.pages[0]!, advice: '大'.repeat(100_000) };
+    const out = ctx.build({ ...input, snapshot: { ...snapshot, pages: [page] } });
+    expect(JSON.stringify(out).length).toBeLessThanOrEqual(64_000);
+    expect(out[0]?.content).toContain(input.constraints);
+    expect(out.at(-1)).toMatchObject({ role: 'user', content: expect.stringContaining(input.todo) });
+    expect(out.some(m => m.content?.includes('可重读'))).toBe(true);
+    expect(out.filter(m => m.role !== 'user')).toEqual([
+      assistant(call('5', 'read_source', { unitId: 's5' })), tool('5', { text }),
+    ]);
+  });
+
+  it('fails explicitly if an indispensable constraint or the latest group alone exceeds the budget', () => {
+    const ctx = new ExplorationContext();
+    const huge = 'x'.repeat(65_000);
+    expect(() => ctx.build({ ...input, constraints: huge })).toThrow(RangeError);
+    ctx.record(assistant(call('z', 'read_source')), [tool('z', { text: huge })]);
+    expect(() => ctx.build(input)).toThrow(RangeError);
+  });
+});

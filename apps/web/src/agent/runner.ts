@@ -1,14 +1,22 @@
 import {
   MAX_AGENT_ROUNDS,
+  CodeProtection,
+  splitCode,
+  type CodeFidelity,
+  buildSemanticImageDiff,
+  containsImageInsertPatch,
+  imageGap,
   isRevisionDone,
   layoutScore,
   layoutTodo,
   type AdjustSettingsArgs,
   type AgentMessage,
+  type AgentMode,
   type AgentRoundMetric,
   type AgentRunState,
   type AgentRunTelemetry,
   type AgentToolCall,
+  type ArticleIndex,
   type CoverSpec,
   type Deck,
   type DeckSettings,
@@ -16,9 +24,14 @@ import {
   type LayoutSnapshot,
   type ReviseBlocksArgs,
   type ReviseCoverArgs,
+  type SemanticConfirmDecision,
+  type SemanticConfirmProposal,
 } from '@rcs/shared';
 import { agentApi } from '../api/endpoints';
 import { nextShotPatch } from './auto-shots';
+import { checkpointKey, RepairMemory, type FeedbackMode } from './repair-memory';
+import { FontRecovery, type PreviewFont } from './font-recovery';
+import { blockChanges, ExplorationRun, ExplorationTurn, MAX_EXPLORE_ROUNDS, type ExplorationExit } from './exploration';
 import {
   buildSlidingMessages,
   estimateMessagesChars,
@@ -27,19 +40,42 @@ import {
 } from './context-compactor';
 
 const STALE_ROUNDS = 2;
+const FINISH_SUMMARY_LIMIT = 200;
+
+function readFinishSummary(args: unknown): string | undefined {
+  if (!args || typeof args !== 'object' || !('summary' in args) || typeof args.summary !== 'string') return;
+  const summary = args.summary.trim().replace(/\s+/gu, ' ');
+  if (!summary) return;
+  const chars = Array.from(summary);
+  return chars.length > FINISH_SUMMARY_LIMIT ? chars.slice(0, FINISH_SUMMARY_LIMIT - 1).join('') + '…' : summary;
+}
 
 /**
  * Agent 与卡片稿之间的全部接触面。
  * 循环本身不碰 React，所有状态改动都通过这几个回调交出去。
  */
-export type DeckCheckpoint = Pick<Deck, 'blocks' | 'cover' | 'settings'>;
+export type DeckCheckpoint = Pick<Deck, 'blocks' | 'cover' | 'settings'> & Partial<Pick<Deck, 'disabledBlockIds' | 'overlays'>>;
+
+/** 用户隐藏或装饰卡片也会改变本轮编辑依据。 */
+export function explorationKey(deck: DeckCheckpoint) {
+  return checkpointKey(deck) + JSON.stringify([deck.disabledBlockIds ?? [], deck.overlays ?? []]);
+}
+
+/** 隔离试排补丁：在离屏通道测高与分页，不写入正式稿、自动保存、撤销栈与 AI 快照。 */
+export type PreviewPatches = (
+  checkpoint: DeckCheckpoint,
+  args: ReviseBlocksArgs,
+  signal?: AbortSignal,
+) => Promise<LayoutSnapshot | null>;
 
 export interface AgentContext {
   applyDraft: (proposal: DraftProposal) => void;
   /** 修版可能越改越差，循环结束时要能退回得分最好的那一版 */
   checkpoint: () => DeckCheckpoint;
-  restore: (cp: DeckCheckpoint) => void;
-  applyPatches: (args: ReviseBlocksArgs) => { applied: number; skipped: string[] };
+  restore: (cp: DeckCheckpoint, opts?: { persist?: boolean; splitBase?: DeckCheckpoint }) => void;
+  applyPatches: (args: ReviseBlocksArgs, opts?: { tentative?: boolean }) => { applied: number; skipped: string[] };
+  /** 仅在无隔离试排、退回原地暂写模式时用于确认暂写生效（落盘并更新 AI 快照） */
+  commitTentative?: () => void;
   applyCover: (cover: Partial<CoverSpec>) => void;
   applySettings: (settings: Partial<DeckSettings>) => void;
   /** 等重新测高和分页落定后返回真实排版结果 */
@@ -47,31 +83,97 @@ export interface AgentContext {
   onState: (state: AgentRunState) => void;
 }
 
-export type RunnerApi = Pick<typeof agentApi, 'draft' | 'step'>;
+export type RunnerApi = Pick<typeof agentApi, 'draft' | 'step'> & Partial<Pick<typeof agentApi, 'observe'>>;
+
+/** 语义选图确认卡处理器（fail-closed：仅返回 'confirm' 才落盘，其余均停止并保持原稿不变） */
+export type SemanticConfirmHandler = (
+  proposal: SemanticConfirmProposal,
+  signal?: AbortSignal,
+) => Promise<SemanticConfirmDecision>;
+
+export type SemanticProposalOutcome =
+  | 'blocked_grounding'
+  | 'confirmed'
+  | 'rejected'
+  | 'stale_user_edit'
+  | 'aborted';
 
 export interface RunOptions {
   deckId: string;
+  mode?: AgentMode;
+  /** 探索模式在每次调用前检查已报告的累计用量（含初稿），不预估供应商计费。 */
+  maxTotalTokens?: number;
+  /** 默认仅对修版设置 8 万阈值。若显式给出总预算，保留其语义，同时传两者时取更严者。 */
+  maxRevisionTokens?: number;
+  injectProblemBlocks?: boolean;
+  reserveFinalCommitRound?: boolean;
+  codeFidelity?: CodeFidelity;
   model?: string;
   signal?: AbortSignal;
   /** 仅用于测试注入，默认走真实后端 agentApi */
   api?: RunnerApi;
+  /** 实验项。仅允许在调用方授权改全稿字号且可独立试排时注入。 */
+  previewFont?: PreviewFont;
+  /** 优先使用的隔离补丁试排器（如独立离屏 Measurer），避免临时补图触碰正式稿 */
+  previewPatches?: PreviewPatches;
+  /** 提示反馈模式：默认 full；none 与 specific-only 用于单变量对照实验 */
+  feedbackMode?: FeedbackMode;
+  /** 收尾时是否再执行一次自动补图；默认 true 保留生产行为，对照实验可设为 false 对齐基线 */
+  settleFillWithShots?: boolean;
+  /** 原文索引，供语义选图确认卡执行 grounding 差异摘要与硬规则校验 */
+  source?: ArticleIndex;
+  /**
+   * 语义选图确认卡回调。注入后，含插图的 revise_blocks（或 imageGap > 0 时的内容改删补丁）
+   * 必须先通过 grounding 校验并经用户显式确认后才执行 commitTentative() 落盘。
+   */
+  semanticConfirm?: SemanticConfirmHandler;
+  /** 为 true 时，要求语义选图提议至少包含一条通过校验的原文插图补丁 */
+  semanticRequireImageInsert?: boolean;
+  /** 确认落盘后的确定性排版收尾（如 SplitMerge），不经模型 */
+  deterministicPostConfirm?: (
+    ctx: AgentContext,
+    snapshot: LayoutSnapshot,
+    signal?: AbortSignal,
+  ) => Promise<LayoutSnapshot>;
+  /** 语义确认卡提议与裁决可观测回调 */
+  onSemanticProposal?: (event: {
+    proposal: SemanticConfirmProposal;
+    outcome: SemanticProposalOutcome;
+  }) => void;
+  /** 仅传递判定结果，不记录模型原文或稿件内容。 */
+  onDecision?: (event: {
+    round: number;
+    tool: AgentToolCall['name'];
+    status: 'executed' | 'blocked' | 'invalid';
+    changed?: boolean;
+    reason?: string;
+  }) => void;
 }
 
 /**
  * 先出初稿，再按真实测高迭代。
  * 每轮使用滑动上下文压缩折叠历史全量快照，并记录耗时、Token 与 layoutScore 轨迹；
- * 末轮劣化时自动回退至历史最优版本（Best-of-N）。
+ * 旧模式按排版分回退。探索模式按真实工具结果继续核查，两者共用写入和人工确认路径。
  */
 export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<void> {
   const { deckId, model, signal, api = agentApi } = opts;
+  const explore = opts.mode === 'explore' ? new ExplorationRun() : undefined;
+  const maxRounds = explore ? MAX_EXPLORE_ROUNDS : MAX_AGENT_ROUNDS;
+  const reserve = opts.reserveFinalCommitRound ?? true;
+  const fidelity = opts.codeFidelity ?? 'excerpt_allowed';
+  const revisionLimit = opts.maxRevisionTokens ?? (opts.maxTotalTokens === undefined ? 80_000 : Infinity);
   const aborted = () => signal?.aborted ?? false;
+  if (aborted()) return;
   const runStartedAt = Date.now();
 
-  const telemetry: AgentRunTelemetry = {
+  const telemetry: AgentRunTelemetry & { revisionPromptTokens: number; revisionCompletionTokens: number } = {
+    mode: explore ? 'explore' : 'legacy',
     startedAt: runStartedAt,
     totalLatencyMs: 0,
     draftLatencyMs: 0,
     draftGapRetries: 0,
+    revisionPromptTokens: 0,
+    revisionCompletionTokens: 0,
     totalPromptTokens: 0,
     totalCompletionTokens: 0,
     scoreTrajectory: [],
@@ -99,14 +201,21 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     };
   };
 
+  // 外部编辑发生后，旧快照和旧摘要都不再代表当前稿。
+  const stopForEdit = (round: number) => ctx.onState({
+    phase: 'done', exitStatus: 'needs_input', round, maxRounds,
+    note: '稿件已更新，未应用过期的探索结果', telemetry: snapshotTelemetry(),
+  });
+
   ctx.onState({
     phase: 'drafting',
     round: 0,
-    maxRounds: MAX_AGENT_ROUNDS,
+    maxRounds,
     note: '正在通读全文并生成初稿',
     telemetry: snapshotTelemetry(),
   });
 
+  const draftKey = explore && explorationKey(ctx.checkpoint());
   const draftStart = Date.now();
   const proposal = await api.draft(deckId, model, signal);
   if (aborted()) return;
@@ -121,16 +230,22 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     telemetry.totalCompletionTokens += proposal.metrics.usage.completionTokens;
   }
 
+  if (explore && explorationKey(ctx.checkpoint()) !== draftKey) return stopForEdit(0);
   ctx.applyDraft(proposal);
+  const code = explore && new CodeProtection(ctx.checkpoint().blocks, opts.source, fidelity);
 
   ctx.onState({
     phase: 'measuring',
     round: 0,
-    maxRounds: MAX_AGENT_ROUNDS,
+    maxRounds,
     note: '正在测量真实排版',
     telemetry: snapshotTelemetry(),
   });
-  let snapshot = await fillWithShots(ctx, await ctx.measure(), aborted);
+  const initialKey = explore && explorationKey(ctx.checkpoint());
+  const initialMeasured = await ctx.measure();
+  if (aborted()) return;
+  if (explore && explorationKey(ctx.checkpoint()) !== initialKey) return stopForEdit(0);
+  let snapshot = explore ? initialMeasured : await fillWithShots(ctx, initialMeasured, aborted, signal, opts.previewPatches);
   if (aborted()) return;
 
   const initialScore = Number(layoutScore(snapshot.report).toFixed(2));
@@ -139,11 +254,11 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   const done = () => isRevisionDone(snapshot, ctx.checkpoint().blocks);
   const todo = () => layoutTodo(snapshot, ctx.checkpoint().blocks);
 
-  if (done()) {
+  if (!explore && done()) {
     ctx.onState({
       phase: 'done',
       round: 0,
-      maxRounds: MAX_AGENT_ROUNDS,
+      maxRounds,
       report: snapshot.report,
       note: '初稿排版已达标，无需迭代',
       telemetry: snapshotTelemetry(),
@@ -161,43 +276,111 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   ];
 
   const history: CompactedRoundSummary[] = [];
+  const feedbackMode = opts.feedbackMode ?? 'full';
+  // 两种模式都校验非法写入、识别同态无效重试。探索模式由 tool 回报原因，不再叠加旧版修稿建议。
+  const memory = new RepairMemory(explore ? 'none' : feedbackMode);
+  const recovery = opts.previewFont && new FontRecovery(opts.previewFont);
+  recovery?.record(ctx.checkpoint());
   let stalledLastRound = false;
   let best = { score: layoutScore(snapshot.report), checkpoint: ctx.checkpoint() };
   let stale = 0;
+  let proposalSeq = 0;
+  let finishSummary: string | undefined;
 
-  const settle = async (round: number, note: string) => {
-    if (layoutScore(snapshot.report) > best.score) {
-      ctx.restore(best.checkpoint);
-      snapshot = await ctx.measure();
-      telemetry.rolledBackToBest = true;
-      telemetry.scoreTrajectory.push(Number(layoutScore(snapshot.report).toFixed(2)));
-      note = `${note}；最后几轮越改越差，已退回最好的一版`;
+  const exitExploration = (round: number, { status, note }: ExplorationExit) => {
+    if (aborted()) return;
+    const finalTelemetry = snapshotTelemetry();
+    if (status === 'completed') {
+      if (finishSummary) finalTelemetry.finishSummary = finishSummary;
+      if (!done()) note += '，仍有排版或文案建议';
     }
-    // 修版可能又挤出了新的空页，收尾前再补一遍截图
-    snapshot = await fillWithShots(ctx, snapshot, aborted);
     ctx.onState({
-      phase: 'done',
-      round,
-      maxRounds: MAX_AGENT_ROUNDS,
-      report: snapshot.report,
-      note,
-      telemetry: snapshotTelemetry(),
+      phase: status === 'failed' ? 'failed' : 'done',
+      exitStatus: status, round, maxRounds, note, report: snapshot.report, telemetry: finalTelemetry,
     });
   };
 
-  for (let round = 1; round <= MAX_AGENT_ROUNDS; round++) {
+  const settle = async (round: number, note: string, stalled = false, preserveUntouched = false) => {
     if (aborted()) return;
+    if (!preserveUntouched) {
+      if (layoutScore(snapshot.report) > best.score) {
+        ctx.restore(best.checkpoint);
+        snapshot = await ctx.measure();
+        if (aborted()) return;
+        telemetry.rolledBackToBest = true;
+        telemetry.scoreTrajectory.push(Number(layoutScore(snapshot.report).toFixed(2)));
+        note = `${note}；最后几轮越改越差，已退回最好的一版`;
+      }
+      // 修版可能又挤出了新的空页，收尾前再补一遍截图（对照实验可关闭以对齐确定性基线）
+      if (opts.settleFillWithShots !== false) {
+        snapshot = await fillWithShots(ctx, snapshot, aborted, signal, opts.previewPatches);
+        if (aborted()) return;
+      }
+      if (stalled && recovery && !done()) {
+        snapshot = await recovery.recover(ctx, snapshot, signal);
+        if (aborted()) return;
+        telemetry.scoreTrajectory.push(Number(layoutScore(snapshot.report).toFixed(2)));
+        if (done()) note = '停滞后试排统一字号，整稿复测已达标';
+      }
+    }
+    if (!done()) note += '；整稿仍有未达标项';
+    // 仅在最终快照附上摘要，避免将被回退的稿件或待确认的修改描述为当前结果。
+    const finalTelemetry = snapshotTelemetry();
+    if (finishSummary && !preserveUntouched && !telemetry.rolledBackToBest) {
+      finalTelemetry.finishSummary = finishSummary;
+    }
+    ctx.onState({
+      phase: 'done',
+      round,
+      maxRounds,
+      report: snapshot.report,
+      note,
+      telemetry: finalTelemetry,
+    });
+  };
+
+  for (let round = 1; round <= maxRounds; round++) {
+    if (aborted()) return;
+    const remaining = Math.min(
+      revisionLimit - telemetry.revisionPromptTokens - telemetry.revisionCompletionTokens,
+      (opts.maxTotalTokens ?? Infinity) - telemetry.totalPromptTokens - telemetry.totalCompletionTokens,
+    );
+    const commitOnly = !!explore && reserve && round === maxRounds;
+    if (explore && remaining <= 0) {
+      return exitExploration(round - 1, { status: 'budget_exhausted', note: '已达到探索用量上限，未完成核查' });
+    }
 
     const scoreBefore = Number(layoutScore(snapshot.report).toFixed(2));
-    const { messages: compactedMessages, compactedChars } = buildSlidingMessages({
-      contentType: proposal.contentType,
-      targetCards: proposal.targetCards,
-      history,
-      latestSnapshot: snapshot,
-      blocks: ctx.checkpoint().blocks,
-      todo: todo(),
-      stalledLastRound,
-    });
+    const beforeRequest = ctx.checkpoint();
+    const requestKey = explore && explorationKey(beforeRequest);
+    let compactedMessages: AgentMessage[];
+    if (explore && code) {
+      try {
+        compactedMessages = explore.context.build({
+          contentType: proposal.contentType,
+          targetCards: beforeRequest.settings.targetCards ?? proposal.targetCards,
+          snapshot,
+          blocks: beforeRequest.blocks,
+          injectProblemBlocks: opts.injectProblemBlocks,
+          todo: explore.todo(snapshot, beforeRequest, round, remaining, reserve, code, fidelity),
+        });
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        return exitExploration(round - 1, { status: 'failed', note: error.message });
+      }
+    } else {
+      const guidance = memory.guidance(beforeRequest, snapshot);
+      compactedMessages = buildSlidingMessages({
+        contentType: proposal.contentType,
+        targetCards: proposal.targetCards,
+        history,
+        latestSnapshot: snapshot,
+        blocks: beforeRequest.blocks,
+        todo: guidance ? [todo(), guidance].join('\n') : todo(),
+        stalledLastRound,
+      }).messages;
+    }
+    const compactedChars = estimateMessagesChars(compactedMessages);
     const rawContextChars = Math.max(compactedChars, estimateMessagesChars(naiveMessages));
     const savedContextChars = Math.max(0, rawContextChars - compactedChars);
 
@@ -208,14 +391,16 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     ctx.onState({
       phase: 'revising',
       round,
-      maxRounds: MAX_AGENT_ROUNDS,
+      maxRounds,
       report: snapshot.report,
-      note: `第 ${round} 轮修订`,
+      note: explore ? `第 ${round} 轮探索修版` : `第 ${round} 轮修订`,
       telemetry: snapshotTelemetry(),
     });
 
     const stepStart = Date.now();
-    const res = await api.step(deckId, compactedMessages, model, signal);
+    const res = explore
+      ? await api.step(deckId, compactedMessages, model, signal, 'explore', commitOnly ? 'commit_only' : 'work')
+      : await api.step(deckId, compactedMessages, model, signal);
     if (aborted()) return;
 
     const stepLatencyMs = res.latencyMs ?? Date.now() - stepStart;
@@ -223,12 +408,15 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     if (res.usage) {
       telemetry.totalPromptTokens += res.usage.promptTokens;
       telemetry.totalCompletionTokens += res.usage.completionTokens;
-    }
+      telemetry.revisionPromptTokens += res.usage.promptTokens;
+      telemetry.revisionCompletionTokens += res.usage.completionTokens;
+    } else telemetry.revisionUsageIncomplete = true;
 
     const calls = res.message.toolCalls ?? [];
     naiveMessages.push(res.message);
-
-    if (!calls.length) {
+    if (explore && explorationKey(ctx.checkpoint()) !== requestKey) return stopForEdit(round);
+    const truncated = explore && res.finishReason === 'length';
+    if (truncated || !calls.length) {
       const roundMetric: AgentRoundMetric = {
         round,
         latencyMs: stepLatencyMs,
@@ -242,36 +430,263 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         savedContextChars,
       };
       telemetry.rounds.push(roundMetric);
-      break;
+      if (explore) {
+        // 即使前几条调用看上去完整，也不执行半轮。只重试一次，计入用量与轮次。
+        if (truncated) {
+          if (commitOnly) return exitExploration(round, { status: 'needs_input', note: '最终提交被截断，已保留当前稿，未确认完成' });
+          if (explore.retryTruncated(round)) continue;
+          return exitExploration(round, { status: 'failed', note: '模型回复被截断，未执行本轮操作' });
+        }
+        return exitExploration(round, { status: 'needs_input', note: '模型未返回工具调用，未确认完成' });
+      }
+      return settle(round, '模型未返回工具调用，结束迭代');
     }
 
     let finished = false;
+    let semanticStopNote: string | null = null;
+    let preserveUntouchedOnStop = false;
     let appliedPatches = 0;
     const skippedReasons: string[] = [];
     const toolNames: string[] = [];
+    const turn = explore ? ExplorationTurn.create(calls) : undefined;
+    if (turn && 'status' in turn) return exitExploration(round, turn);
 
     for (const call of calls) {
+      if (aborted()) return;
       toolNames.push(call.name);
-      const { result, done: toolDone } = await executeTool(call, ctx, () => snapshot);
-      if (call.name === 'revise_blocks' && result && typeof result === 'object') {
+      const before = snapshot;
+      const prev = ctx.checkpoint();
+      const priorKey = turn && explorationKey(prev);
+      const beforeBlocks = turn && call.name === 'revise_blocks' ? structuredClone(prev.blocks) : undefined;
+      const attempt = memory.check(call, prev, before);
+      const blocked = attempt?.blocked;
+      const blockedNote = feedbackMode === 'full' ? blocked : '动作未生效';
+
+      let result: unknown;
+      let toolDone = false;
+      let alreadyMeasured = false;
+
+      if (commitOnly && !['outline_source', 'read_source', 'inspect_deck', 'measure_layout', 'finish'].includes(call.name)) {
+        const reason = '已进入最终提交轮，禁止继续写入，请核对当前画布并单独调用 finish';
+        opts.onDecision?.({ round, tool: call.name, status: 'blocked', changed: false, reason });
+        return exitExploration(round, { status: 'needs_input', note: reason });
+      } else if (turn && code && !call.parseError && call.name === 'split_code') {
+        const target = (call.args as { blockId?: string } | null)?.blockId;
+        const split = splitCode(prev.blocks, call.args);
+        if (!split.applied || !target || prev.disabledBlockIds?.includes(target)) {
+          result = { applied: 0, skipped: split.applied ? ['目标代码已隐藏'] : split.skipped };
+          alreadyMeasured = true;
+        } else {
+          if (explorationKey(ctx.checkpoint()) !== priorKey) return stopForEdit(round);
+          const next = { ...prev, blocks: split.blocks };
+          ctx.restore(next, { splitBase: prev });
+          if (explorationKey(ctx.checkpoint()) !== explorationKey(next)) return stopForEdit(round);
+          code.recordSplit(prev.blocks, split.blocks, target);
+          result = { applied: 1, skipped: [], blockIds: split.blocks
+            .slice(prev.blocks.findIndex(b => b.id === target))
+            .slice(0, split.blocks.length - prev.blocks.length + 1).map(b => b.id) };
+        }
+      } else if (turn && !call.parseError && ['outline_source', 'read_source', 'inspect_deck'].includes(call.name)) {
+        result = await turn.observe(call, api, deckId, snapshot, prev, signal);
+        if (aborted()) return;
+        if (explorationKey(ctx.checkpoint()) !== priorKey) return stopForEdit(round);
+      } else if (turn && !call.parseError && call.name === 'finish' && (calls.length !== 1 || !readFinishSummary(call.args))) {
+        result = { ok: false, error: '请先核对最新画布，再单独调用 finish 并提供 summary。' };
+      } else if (blocked) {
+        result =
+          call.name === 'revise_blocks'
+            ? { applied: 0, skipped: [blockedNote!] }
+            : { ok: false, error: blockedNote! };
+      } else if (
+        !call.parseError &&
+        call.name === 'revise_blocks' &&
+        opts.semanticConfirm &&
+        opts.source &&
+        shouldGateSemanticImageConfirm(call.args as ReviseBlocksArgs, before, opts.semanticRequireImageInsert)
+      ) {
+        const args = call.args as ReviseBlocksArgs;
+        const beforeCp = ctx.checkpoint();
+        const version = explore ? explorationKey : checkpointKey;
+        const beforeKey = version(beforeCp);
+        const diff = buildSemanticImageDiff(beforeCp.blocks, args.patches ?? [], opts.source, {
+          reason: args.reason,
+          requireImageInsert: opts.semanticRequireImageInsert,
+        });
+        const proposal: SemanticConfirmProposal = {
+          id: `sc-${round}-${++proposalSeq}`,
+          deckId,
+          round,
+          baseCheckpointKey: beforeKey,
+          patches: structuredClone(args.patches ?? []),
+          reason: args.reason ?? '',
+          diff,
+          createdAt: Date.now(),
+        };
+
+        if (diff.blockedByGrounding || !diff.canConfirm) {
+          opts.onSemanticProposal?.({ proposal, outcome: 'blocked_grounding' });
+          result = {
+            applied: 0,
+            skipped: diff.warnings.length ? [...diff.warnings] : ['语义选图提议未通过 grounding 校验，已阻断'],
+          };
+          alreadyMeasured = true;
+        } else {
+          if (opts.previewPatches) {
+            const preview = await opts.previewPatches(structuredClone(beforeCp), args, signal);
+            if (aborted()) return;
+            if (explore && version(ctx.checkpoint()) !== beforeKey) return stopForEdit(round);
+            if (preview) proposal.previewReport = preview.report;
+          }
+
+          ctx.onState({
+            phase: 'awaiting_confirm',
+            round,
+            maxRounds,
+            report: snapshot.report,
+            note: diff.hasDroppedContent
+              ? '检测到内容遗漏风险，请核对语义选图确认卡'
+              : '已生成语义选图确认卡，等待用户确认',
+            pendingConfirmation: proposal,
+            telemetry: snapshotTelemetry(),
+          });
+
+          let decision: SemanticConfirmDecision = 'reject';
+          try {
+            decision = await opts.semanticConfirm(proposal, signal);
+          } catch {
+            decision = 'reject';
+          }
+
+          if (aborted()) {
+            opts.onSemanticProposal?.({ proposal, outcome: 'aborted' });
+            return;
+          }
+
+          if (decision !== 'confirm') {
+            opts.onSemanticProposal?.({ proposal, outcome: 'rejected' });
+            result = { applied: 0, skipped: ['用户已拒绝语义选图提议'] };
+            toolDone = true;
+            alreadyMeasured = true;
+            semanticStopNote = '用户已拒绝语义选图提议，稿件保持原状';
+            preserveUntouchedOnStop = true;
+          } else if (version(ctx.checkpoint()) !== beforeKey) {
+            opts.onSemanticProposal?.({ proposal, outcome: 'stale_user_edit' });
+            result = {
+              applied: 0,
+              skipped: ['确认前用户已手动修改稿件，已取消应用本次提议以保护手改内容'],
+            };
+            toolDone = true;
+            alreadyMeasured = true;
+            semanticStopNote = '确认前检测到用户手动修改，已保护手改内容并停止';
+            preserveUntouchedOnStop = true;
+          } else {
+            const patchOutcome = ctx.applyPatches(args, { tentative: true });
+            if (!patchOutcome.applied) {
+              opts.onSemanticProposal?.({ proposal, outcome: 'blocked_grounding' });
+              result = patchOutcome;
+              alreadyMeasured = true;
+            } else {
+              const tentative = ctx.checkpoint();
+              const afterPatchKey = version(tentative);
+              const ownedKey = checkpointKey(tentative);
+              let committed = false;
+              try {
+                const measured = await ctx.measure();
+                if (!aborted() && version(ctx.checkpoint()) === afterPatchKey) {
+                  ctx.commitTentative?.();
+                  committed = true;
+                  snapshot = measured;
+                  recovery?.record(ctx.checkpoint());
+                  opts.onSemanticProposal?.({ proposal, outcome: 'confirmed' });
+                }
+              } finally {
+                // 若用户仅调整了可见性或浮层，撤销属于本次提议的暂写，保留用户设置。
+                if (!committed && checkpointKey(ctx.checkpoint()) === ownedKey) {
+                  ctx.restore(beforeCp, { persist: false });
+                }
+              }
+
+              if (aborted()) {
+                opts.onSemanticProposal?.({ proposal, outcome: 'aborted' });
+                return;
+              }
+              if (!committed) {
+                opts.onSemanticProposal?.({ proposal, outcome: 'stale_user_edit' });
+                result = {
+                  applied: 0,
+                  skipped: ['测高期间用户已手动修改稿件，已保护手改内容'],
+                };
+                toolDone = true;
+                alreadyMeasured = true;
+                semanticStopNote = '确认后测高期间检测到用户手改，已保护手改内容并停止';
+                preserveUntouchedOnStop = true;
+              } else {
+                if (opts.deterministicPostConfirm && !done()) {
+                  snapshot = await opts.deterministicPostConfirm(ctx, snapshot, signal);
+                  if (aborted()) return;
+                }
+                result = patchOutcome;
+                alreadyMeasured = true;
+              }
+            }
+          }
+        }
+      } else {
+        const exec = await executeTool(call, ctx, () => snapshot);
+        result = exec.result;
+        toolDone = exec.done;
+        if (toolDone && call.name === 'finish') {
+          finishSummary = readFinishSummary(call.args) ?? finishSummary;
+        }
+      }
+
+      if ((call.name === 'revise_blocks' || call.name === 'split_code') && result && typeof result === 'object') {
         const outcome = result as { applied?: number; skipped?: string[] };
         appliedPatches += outcome.applied ?? 0;
         if (Array.isArray(outcome.skipped)) skippedReasons.push(...outcome.skipped);
       }
       if (call.parseError) skippedReasons.push(`参数 JSON 截断：${call.parseError}`);
 
-      if (call.name === 'measure_layout' || call.name === 'revise_blocks' || call.name === 'adjust_settings') {
+      if (aborted()) return;
+      if (
+        !blocked &&
+        !call.parseError &&
+        !alreadyMeasured &&
+        (call.name === 'measure_layout' || call.name === 'revise_blocks' || call.name === 'split_code' || call.name === 'adjust_settings')
+      ) {
+        const measureKey = explore && explorationKey(ctx.checkpoint());
         snapshot = await ctx.measure();
+        if (aborted()) return;
+        if (explore && explorationKey(ctx.checkpoint()) !== measureKey) return stopForEdit(round);
+        recovery?.record(ctx.checkpoint());
       }
+      const current = ctx.checkpoint();
+      if (beforeBlocks && !call.parseError && !preserveUntouchedOnStop) {
+        const outcome = result as { applied: number; skipped: string[] };
+        const changes = outcome.applied ? blockChanges(beforeBlocks, current.blocks) : [];
+        result = { ...outcome, changes, changed: changes.length > 0 };
+      }
+      const reason = attempt && memory.observe(attempt, before, snapshot, prev, current,
+        result as { applied?: number; skipped?: string[] });
+      opts.onDecision?.({
+        round, tool: call.name, status: call.parseError ? 'invalid' : blocked ? 'blocked' : 'executed', reason,
+        ...(turn && { changed: !preserveUntouchedOnStop && explorationKey(current) !== priorKey }),
+      });
       finished ||= toolDone;
 
-      naiveMessages.push({
-        role: 'tool',
-        toolCallId: call.id,
-        content: JSON.stringify(
-          call.name === 'finish' ? result : { ...(result as Record<string, unknown>), report: snapshot.report },
-        ),
-      });
+      if (turn) {
+        // 完整快照由上下文单独注入。避免每条查询都带上整份重复的排版结果。
+        turn.add(call, call.name === 'measure_layout' && !call.parseError ? { ok: true, report: snapshot.report } : result);
+      } else {
+        naiveMessages.push({
+          role: 'tool',
+          toolCallId: call.id,
+          content: JSON.stringify(
+            call.name === 'finish' ? result : { ...(result as Record<string, unknown>), report: snapshot.report },
+          ),
+        });
+      }
+      if (preserveUntouchedOnStop) break;
     }
 
     // 容忍一轮没进步：合并页常常要先拆再并，头一轮分数反而会变差
@@ -282,6 +697,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     telemetry.scoreTrajectory.push(scoreAfter);
     telemetry.rounds.push({
       round,
+      ...(explore && { toolNames }),
       latencyMs: stepLatencyMs,
       usage: res.usage,
       scoreBefore,
@@ -292,6 +708,24 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       compactedContextChars: compactedChars,
       savedContextChars,
     });
+
+    if (explore && turn && code) {
+      if (preserveUntouchedOnStop) {
+        return exitExploration(round, { status: 'needs_input', note: semanticStopNote ?? '用户已停止本次修订' });
+      }
+      if (finished) {
+        snapshot = await ctx.measure();
+        if (aborted()) return;
+        if (explorationKey(ctx.checkpoint()) !== requestKey) return stopForEdit(round);
+        const exit = explore.finish(snapshot, turn, code, ctx.checkpoint(), round === maxRounds);
+        if (exit) return exitExploration(round, exit);
+        finishSummary = undefined;
+      }
+      naiveMessages.push(...turn.replies);
+      const stop = explore.record(res.message, turn, explorationKey(ctx.checkpoint()) !== requestKey);
+      if (stop) return exitExploration(round, stop);
+      continue;
+    }
 
     history.push(
       summarizeRound({
@@ -311,19 +745,37 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       stale = 0;
       stalledLastRound = false;
     }
+    if (preserveUntouchedOnStop) {
+      return settle(round, semanticStopNote ?? '已停止语义选图修订，稿件保持原状', false, true);
+    }
     if (done()) return settle(round, '排版指标和文案检查已全部达标');
     if (finished) return settle(round, '模型判断已改不动，结束迭代');
     if (improved) continue;
 
     stalledLastRound = true;
-    if (++stale >= STALE_ROUNDS) return settle(round, `连续 ${STALE_ROUNDS} 轮没有更好，停止迭代`);
+    if (++stale >= STALE_ROUNDS) return settle(round, `连续 ${STALE_ROUNDS} 轮没有更好，停止迭代`, true);
     naiveMessages.push({
       role: 'user',
       content: `这一轮排版没有变好：${JSON.stringify(snapshot.report)}。换个办法再做一次：\n${todo()}\n内容只从原文这一节里找，不许编原文没有的数据；不要改标题、不要跨章节挪块。`,
     });
   }
 
-  await settle(MAX_AGENT_ROUNDS, '已达迭代上限，剩余问题请人工调整');
+  if (explore) return exitExploration(maxRounds, { status: 'budget_exhausted', note: '已达探索轮数上限，未确认完成' });
+  await settle(maxRounds, '已达迭代上限，剩余问题请人工调整', true);
+}
+
+function shouldGateSemanticImageConfirm(
+  args: ReviseBlocksArgs | undefined,
+  snapshot: LayoutSnapshot,
+  requireImageInsert?: boolean,
+): boolean {
+  const patches = args?.patches ?? [];
+  if (containsImageInsertPatch(patches)) return true;
+  if (requireImageInsert && imageGap(snapshot.report) > 0) return true;
+  if (imageGap(snapshot.report) > 0 && patches.some((p) => p.op === 'remove' || p.op === 'replace')) {
+    return true;
+  }
+  return false;
 }
 
 /** 自动补图最多试几次，每试一次都要重新测一次高 */
@@ -333,7 +785,13 @@ const MAX_AUTO_SHOT_TRIES = 8;
  * 偏空又没图的页，先由代码从这一章的原文截图里补一张，每补一张都实测：分数没变好就退回、换下一张。
  * 不指望模型去补：它常常宁可扩写一段空话，或者干脆什么都不改
  */
-async function fillWithShots(ctx: AgentContext, snapshot: LayoutSnapshot, aborted: () => boolean): Promise<LayoutSnapshot> {
+async function fillWithShots(
+  ctx: AgentContext,
+  snapshot: LayoutSnapshot,
+  aborted: () => boolean,
+  signal?: AbortSignal,
+  previewPatches?: PreviewPatches,
+): Promise<LayoutSnapshot> {
   const skip = new Set<string>();
   let current = snapshot;
 
@@ -342,16 +800,46 @@ async function fillWithShots(ctx: AgentContext, snapshot: LayoutSnapshot, aborte
     if (!next) break;
     skip.add(next.key);
 
+    const patchArgs: ReviseBlocksArgs = { patches: [next.patch], reason: '偏空页补截图' };
     const before = ctx.checkpoint();
-    const { applied } = ctx.applyPatches({ patches: [next.patch], reason: '偏空页补截图' });
+    const beforeKey = checkpointKey(before);
+
+    if (previewPatches) {
+      const trial = await previewPatches(structuredClone(before), patchArgs, signal);
+      if (aborted()) return current;
+      if (!trial || layoutScore(trial.report) >= layoutScore(current.report)) continue;
+      // 隔离试排期间若用户手改或新任务改动了正式稿，放弃本次补图，不覆盖当前稿件
+      if (checkpointKey(ctx.checkpoint()) !== beforeKey) break;
+    }
+
+    const { applied } = ctx.applyPatches(patchArgs, { tentative: true });
     if (!applied) continue;
 
-    const measured = await ctx.measure();
-    if (layoutScore(measured.report) < layoutScore(current.report)) {
-      current = measured;
-      continue;
+    const afterPatchKey = checkpointKey(ctx.checkpoint());
+    let accepted = false;
+    let rolledBack = false;
+    try {
+      const measured = await ctx.measure();
+      if (
+        !aborted() &&
+        checkpointKey(ctx.checkpoint()) === afterPatchKey &&
+        layoutScore(measured.report) < layoutScore(current.report)
+      ) {
+        ctx.commitTentative?.();
+        accepted = true;
+        current = measured;
+        continue;
+      }
+    } finally {
+      // 取消、超时或变差时仅在当前稿件仍属于本次临时尝试时撤销，避免回滚用户手改或新任务结果
+      if (!accepted && checkpointKey(ctx.checkpoint()) === afterPatchKey) {
+        ctx.restore(before, { persist: false });
+        rolledBack = true;
+      }
     }
-    ctx.restore(before);
+
+    if (aborted()) return current;
+    if (!rolledBack) break;
     current = await ctx.measure();
   }
   return current;
@@ -366,7 +854,8 @@ async function executeTool(
     return {
       result: {
         ok: false,
-        error: `参数不是完整的 JSON（${call.parseError}），这次调用没有生效。多半是一次写得太长被截断了：一次最多提交 4 个补丁，分几次调用。`,
+        error: `参数不是完整的 JSON（${call.parseError}），这次调用没有生效。` +
+          (call.name === 'revise_blocks' ? '一次最多提交 4 个补丁，分几次调用。' : '请使用完整的参数重新调用。'),
       },
       done: false,
     };

@@ -3,6 +3,7 @@ import { MIN_LENGTH, useCreate, useCreateArticle, type CreateMode } from '../sto
 import { Dialog } from '../ui/feedback';
 import { Icon } from '../ui/icons';
 import { Spinner } from '../ui/Logo';
+import { AgentModeToggle } from './AgentModeToggle';
 
 const ACCEPT = '.md,.markdown,.txt,text/markdown,text/plain';
 
@@ -114,6 +115,7 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
             </div>
           )}
 
+          <AgentModeToggle />
           {error ? (
             <div className="form-error" role="alert">
               <Icon name="warn" />

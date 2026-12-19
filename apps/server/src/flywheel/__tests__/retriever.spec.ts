@@ -45,6 +45,31 @@ function makeSample(overrides: Partial<StyleSampleItem> & { id: string; title: s
 }
 
 describe('flywheel hybrid RAG retriever', () => {
+  it('finds full-text evidence outside the accepted keyword pool only when the query gate is open', () => {
+    const distractor = makeSample({ id: 'tag', title: '项目概览', keywords: ['光谱', '校准'] });
+    const relevant = makeSample({ id: 'text', title: '光谱校准', keywords: ['实验记录'],
+      summary: '光谱校准 光谱校准 光谱校准 ' + '附录记录。'.repeat(15) });
+    const candidates = [{ sample: distractor }, { sample: relevant }];
+    const opts = { queryText: '光谱校准', queryKeywords: ['光谱', '校准'], lexicalMinScore: 0.3 };
+    expect(retrieveStyleSamples(candidates, { ...opts, lexicalRanking: 'keyword' }).matches.map(m=>m.sample.id))
+      .toEqual(['tag']);
+    expect(retrieveStyleSamples(candidates, opts).matches[0]?.sample.id).toBe('text');
+    expect(retrieveStyleSamples([{ sample: relevant }], opts).matches).toEqual([]);
+    expect(retrieveStyleSamples(candidates, { ...opts, excludeDeckId: relevant.deckId }).matches.map(m=>m.sample.id))
+      .toEqual(['tag']);
+  });
+  it('breaks a lexical tie using distinctive terms in eligible documents, including terms missing from stored keywords', () => {
+    const candidates = ['overview', 'Node.js', 'roundup'].map((title) => ({
+      sample: makeSample({ id: title, title, keywords: ['release'] }),
+    }));
+    const opts = { queryKeywords: ['release', 'node.js.'], queryText: '', lexicalMinScore: 0.15 };
+    const hits = retrieveStyleSamples(candidates, opts).matches;
+    expect(hits).toHaveLength(3);
+    expect(new Set(hits.map(h => h.lexicalScore)).size).toBe(1);
+    expect(hits[0]?.sample.id).toBe('Node.js');
+    expect(hits[0]!.score).toBeGreaterThan(hits[1]!.score);
+    expect(retrieveStyleSamples(candidates, { ...opts, lexicalMinScore: 0.8 }).matches).toHaveLength(0);
+  });
   it('computes cosine similarity safely across identical, orthogonal, mismatched, and zero vectors', () => {
     expect(cosineSimilarity([1, 0, 1], [1, 0, 1])).toBeCloseTo(1, 5);
     expect(cosineSimilarity([1, 0], [0, 1])).toBe(0);

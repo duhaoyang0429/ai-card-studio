@@ -1,4 +1,8 @@
 import type {
+  AgentMode,
+  AgentStepPhase,
+  ReadObservation,
+  SourceToolName,
   AgentMessage,
   AgentStepResponse,
   Deck,
@@ -110,8 +114,10 @@ export const deckApi = {
 export const agentApi = {
   draft: (deckId: string, model?: string, signal?: AbortSignal) =>
     api.post<DraftProposal>(`/agent/decks/${deckId}/draft`, { model }, { signal }),
-  step: (deckId: string, messages: AgentMessage[], model?: string, signal?: AbortSignal) =>
-    api.post<AgentStepResponse>(`/agent/decks/${deckId}/step`, { messages, model }, { signal }),
+  step: (deckId: string, messages: AgentMessage[], model?: string, signal?: AbortSignal, mode?: AgentMode, stepPhase?: AgentStepPhase) =>
+    api.post<AgentStepResponse>(`/agent/decks/${deckId}/step`, { messages, model, mode, stepPhase }, { signal }),
+  observe: (deckId: string, name: SourceToolName, args: unknown, signal?: AbortSignal) =>
+    api.post<ReadObservation>(`/agent/decks/${deckId}/observe`, { name, args }, { signal }),
   rewritePages: (deckId: string, pages: RewritePageInput[], model?: string, signal?: AbortSignal) =>
     api.post<RewritePagesResult>(`/agent/decks/${deckId}/rewrite-pages`, { pages, model }, { signal }),
   rewriteBlock: (deckId: string, blockId: string, model?: string, signal?: AbortSignal) =>

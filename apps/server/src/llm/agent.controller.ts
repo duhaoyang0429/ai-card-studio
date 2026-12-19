@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsInt, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
-import type { AgentMessage, BlockPatch } from '@rcs/shared';
+import { Allow, IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
+import type { AgentMessage, AgentMode, AgentStepPhase, BlockPatch, SourceToolName } from '@rcs/shared';
 import { AgentService } from './agent.service';
 import { ExternalDraftService } from './external-draft.service';
 import type { RawBlock } from './draft-blocks';
@@ -16,13 +16,30 @@ class DraftDto {
   model?: string;
 }
 
-class StepDto {
+export class StepDto {
   @IsArray()
   messages: AgentMessage[];
 
   @IsOptional()
   @IsString()
   model?: string;
+
+  @IsOptional()
+  @IsIn(['legacy', 'explore'])
+  mode?: AgentMode;
+
+  @ValidateIf((_dto, phase) => phase !== undefined)
+  @IsIn(['work', 'commit_only'])
+  stepPhase?: AgentStepPhase;
+}
+
+class ObserveDto {
+  @IsIn(['outline_source', 'read_source'])
+  name: SourceToolName;
+
+  // 模型参数由具体工具校验，失败时作为工具结果回传给模型。
+  @Allow()
+  args: unknown;
 }
 
 class ImportDraftDto {
@@ -87,7 +104,12 @@ export class AgentController {
 
   @Post('decks/:deckId/step')
   step(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: StepDto) {
-    return this.agent.step(deckId, user.id, dto.messages, dto.model);
+    return this.agent.step(deckId, user.id, dto.messages, dto.model, dto.mode, dto.stepPhase);
+  }
+
+  @Post('decks/:deckId/observe')
+  observe(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: ObserveDto) {
+    return this.agent.observe(deckId, user.id, dto.name, dto.args);
   }
 
   @Get('decks/:deckId/brief')

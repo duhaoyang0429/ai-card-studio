@@ -91,19 +91,10 @@ export function formatHistoryLedger(history: CompactedRoundSummary[]): string {
  * - 仅最新一轮保留完整 LayoutSnapshot、问题页块详情与待办清单。
  */
 export function buildSlidingMessages(input: SlidingWindowInput): SlidingWindowResult {
-  const messages: AgentMessage[] = [
-    {
-      role: 'assistant',
-      content: JSON.stringify({ contentType: input.contentType, targetCards: input.targetCards }),
-    },
-  ];
-
-  if (input.history.length > 0) {
-    messages.push({
-      role: 'user',
-      content: formatHistoryLedger(input.history),
-    });
-  }
+  const anchor: AgentMessage = {
+    role: 'assistant',
+    content: JSON.stringify({ contentType: input.contentType, targetCards: input.targetCards }),
+  };
 
   const problemBlocks = extractProblemBlocks(input.blocks, input.latestSnapshot);
   const latestSections = [
@@ -129,15 +120,29 @@ export function buildSlidingMessages(input: SlidingWindowInput): SlidingWindowRe
     '请一次性精准提交 revise_blocks 补丁，或确认无须修改时调用 finish。',
   );
 
-  messages.push({
-    role: 'user',
-    content: latestSections.join('\n'),
-  });
+  const messages = buildTrajectoryWindow(
+    [anchor],
+    input.history,
+    formatHistoryLedger,
+    [{ role: 'user', content: latestSections.join('\n') }],
+  );
 
   return {
     messages,
     compactedChars: estimateMessagesChars(messages),
   };
+}
+
+/** Anchors and the current turn stay verbatim. The caller defines a deterministic
+ * ledger over completed rounds using only observations available at that turn. */
+export function buildTrajectoryWindow<T>(
+  anchors: AgentMessage[],
+  history: T[],
+  formatLedger: (rounds: T[]) => string,
+  latest: AgentMessage[],
+): AgentMessage[] {
+  const ledger = history.length ? formatLedger(history) : '';
+  return ledger ? [...anchors, { role: 'user', content: ledger }, ...latest] : [...anchors, ...latest];
 }
 
 export function summarizeRound(params: {
