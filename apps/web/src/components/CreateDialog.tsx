@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { MIN_LENGTH, useCreate, useCreateArticle, type CreateMode } from '../store/create';
-import { Dialog } from '../ui/feedback';
+import { MIN_LENGTH, readJavaFile, useCreate, useCreateArticle, type CreateMode } from '../store/create';
+import { Dialog, errorText } from '../ui/feedback';
 import { Icon } from '../ui/icons';
 import { Spinner } from '../ui/Logo';
 import { AgentModeToggle } from './AgentModeToggle';
 
 const ACCEPT = '.md,.markdown,.txt,text/markdown,text/plain';
+const JAVA_ACCEPT = '.java,text/x-java-source,text/plain';
 
 /** 新建图文的对话框和忙碌遮罩，整个应用只挂一份 */
 export function CreateHost() {
@@ -27,20 +28,47 @@ export function useFilePicker() {
 }
 
 function CreateDialog({ mode }: { mode: CreateMode }) {
-  const { busy, error, close, open } = useCreate();
-  const { fromText, fromFile } = useCreateArticle();
+  const { busy, error, close, open, fail } = useCreate();
+  const { fromText, fromFile, fromJava } = useCreateArticle();
   const pick = useFilePicker();
   const [text, setText] = useState('');
   const [over, setOver] = useState(false);
+  const [javaCode, setJavaCode] = useState('');
+  const [javaName, setJavaName] = useState('Source.java');
+  const [instruction, setInstruction] = useState('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const javaInputRef = useRef<HTMLTextAreaElement>(null);
   const length = text.trim().length;
   const ready = length >= MIN_LENGTH;
+  const javaLength = javaCode.trim().length;
+  const javaReady = javaLength > 0;
 
   useEffect(() => {
     if (mode === 'paste') inputRef.current?.focus();
+    if (mode === 'java') javaInputRef.current?.focus();
   }, [mode]);
 
   const submit = () => ready && !busy && void fromText(text);
+  const submitJava = () => javaReady && !busy && void fromJava(javaCode, javaName.trim() || 'Source.java', instruction);
+
+  const loadJava = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      const loaded = await readJavaFile(file);
+      setJavaCode(loaded.text);
+      setJavaName(loaded.fileName);
+    } catch (err) {
+      fail(errorText(err));
+    }
+  };
+
+  const pickJava = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = JAVA_ACCEPT;
+    input.onchange = () => void loadJava(input.files?.[0]);
+    input.click();
+  };
 
   return (
     <Dialog onClose={close} width={640} label="新建图文">
@@ -67,9 +95,84 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
               <Icon name="doc" />
               粘贴正文
             </button>
+            <button type="button" role="tab" aria-selected={mode === 'java'} onClick={() => open('java')}>
+              <Icon name="code" />
+              源码讲解（Java）
+            </button>
           </div>
 
-          {mode === 'file' ? (
+          {mode === 'java' ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'stretch' }}>
+                <button
+                  type="button"
+                  className={`dropzone${over ? ' is-over' : ''}`}
+                  style={{ minHeight: 150, flex: '0 0 220px' }}
+                  onClick={pickJava}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setOver(true);
+                  }}
+                  onDragLeave={() => setOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setOver(false);
+                    void loadJava(e.dataTransfer.files[0]);
+                  }}
+                >
+                  <span className="dropzone-icon">
+                    <Icon name="upload" size={22} />
+                  </span>
+                  <strong>{javaName && javaCode ? '更换 .java 文件' : '拖入 .java 文件'}</strong>
+                  <span>
+                    或 <u>点击选择文件</u>
+                  </span>
+                </button>
+                <div className="paste" style={{ flex: 1, display: 'flex' }}>
+                  <textarea
+                    ref={javaInputRef}
+                    className="paste-input"
+                    style={{ minHeight: 150 }}
+                    placeholder={'或直接粘贴 Java 源码，例如：\npublic class OrderService {\n  @Transactional\n  public void create(Order order) { ... }\n}'}
+                    value={javaCode}
+                    onChange={(e) => setJavaCode(e.target.value)}
+                    onKeyDown={(e) => {
+                      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') submitJava();
+                    }}
+                  />
+                </div>
+              </div>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--text-2)' }}>
+                <span>文件名（sourceRef.file 将使用它）</span>
+                <input
+                  value={javaName}
+                  onChange={(e) => setJavaName(e.target.value)}
+                  placeholder="OrderService.java"
+                  style={{
+                    height: 36, padding: '0 12px', border: '1px solid var(--line-strong)',
+                    borderRadius: 8, background: 'var(--surface)', fontFamily: 'var(--font-mono)', fontSize: 13,
+                  }}
+                />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--text-2)' }}>
+                <span>创作要求（可选）</span>
+                <textarea
+                  className="paste-input"
+                  style={{ minHeight: 66 }}
+                  placeholder="例如：面向有基础的 Java 开发者讲清楚事务自调用为什么会失效，标出源码依据"
+                  value={instruction}
+                  onChange={(e) => setInstruction(e.target.value)}
+                />
+              </label>
+              <div className="paste-foot" style={{ border: '1px solid var(--line)', borderRadius: 10 }}>
+                <span className={javaReady ? 'is-ok' : ''}>
+                  {javaReady ? <Icon name="check" size={14} /> : null}
+                  {javaLength} 字符{javaReady ? '' : '，请导入或粘贴 Java 源码'}
+                </span>
+                <span>AST 解析符号大纲，按需读取源码</span>
+              </div>
+            </div>
+          ) : mode === 'file' ? (
             <button
               type="button"
               className={`dropzone${over ? ' is-over' : ''}`}
@@ -126,10 +229,18 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
           <div className="create-foot">
             <span>
               <Icon name="info" size={14} />
-              文中配图会由服务端转存，公众号防盗链不影响导出
+              {mode === 'java'
+                ? '源码原样保存，AST 与行号引用均离线确定性生成'
+                : '文中配图会由服务端转存，公众号防盗链不影响导出'}
             </span>
             {mode === 'paste' ? (
               <button type="button" className="btn is-primary" disabled={!ready} onClick={submit}>
+                <Icon name="generate" />
+                开始生成
+                <kbd>⌘↵</kbd>
+              </button>
+            ) : mode === 'java' ? (
+              <button type="button" className="btn is-primary" disabled={!javaReady} onClick={submitJava}>
                 <Icon name="generate" />
                 开始生成
                 <kbd>⌘↵</kbd>

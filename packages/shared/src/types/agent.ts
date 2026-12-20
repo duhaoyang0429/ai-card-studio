@@ -24,6 +24,17 @@ export type ReadObservation =
   | { ok: true; data: ObservationPage }
   | { ok: false; error: string };
 
+/** 探索模式 read_source 参数：Markdown 按 unitId，源码模式按 symbolId / startLine+endLine / query。 */
+export interface ReadSourceArgs {
+  unitId?: string;
+  offset?: number;
+  symbolId?: string;
+  startLine?: number;
+  endLine?: number;
+  query?: string;
+  contextLines?: number;
+}
+
 export interface AgentTokenUsage {
   promptTokens: number;
   completionTokens: number;

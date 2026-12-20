@@ -30,6 +30,41 @@ export interface SourceImage {
   alt?: string;
 }
 
+export type SourceKind = 'markdown' | 'code';
+export type CodeLanguage = 'java';
+
+export interface CodeSymbol {
+  /** 稳定符号编号，如 "sym_0" */
+  id: string;
+  kind: 'package' | 'class' | 'interface' | 'enum' | 'record' | 'constructor' | 'method' | 'field';
+  /** 如 "OrderService" 或 "OrderService.createOrder" */
+  name: string;
+  /** 紧凑签名，不含方法体 */
+  signature: string;
+  /** 1-based inclusive */
+  startLine: number;
+  /** 1-based inclusive */
+  endLine: number;
+  parentId?: string;
+  /** 如 ["@Transactional", "@Override"] */
+  annotations?: string[];
+  /** 仅 AST method_invocation 提取的语法调用名，非跨文件语义解析 */
+  calls?: string[];
+}
+
+export interface CodeSourceMeta {
+  language: CodeLanguage;
+  /** 如 "OrderService.java" */
+  fileName: string;
+  /** 用户自然语言创作要求 */
+  instruction?: string;
+  lineCount: number;
+  hasSyntaxError: boolean;
+  /** 最多保留前 40 条 import 语句摘要 */
+  imports: string[];
+  symbols: CodeSymbol[];
+}
+
 export interface SourceArticle {
   id: string;
   title: string;
@@ -38,4 +73,6 @@ export interface SourceArticle {
   images: SourceImage[];
   createdAt: string;
   updatedAt: string;
+  sourceKind?: SourceKind;
+  sourceMeta?: CodeSourceMeta;
 }

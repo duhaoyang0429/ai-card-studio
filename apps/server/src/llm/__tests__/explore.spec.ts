@@ -362,3 +362,145 @@ it.each(['page','block'])('快捷改写入口在模型调用前检查 %s 锁', a
   await expect(service.rewritePages('deck-1',user.id,[{index:1,isCover:false,blockIds:['b']}])).rejects.toThrow('保护修版');
   expect(chat).not.toHaveBeenCalled();
 });
+
+describe('M3.1 源码模式按需读码与扁平 schema', () => {
+  const javaRaw = [
+    'package demo;', // 1
+    'import java.util.List;', // 2
+    '', // 3
+    'public class Demo {', // 4
+    '  private int count;', // 5
+    '  public Demo() {}', // 6
+    '  @Override', // 7
+    '  public String run(int n) {', // 8
+    '    return helper(n);', // 9
+    '  }', // 10
+    '  private String helper(int n) {', // 11
+    '    return "v" + n;', // 12
+    '  }', // 13
+    '}', // 14
+  ].join('\n');
+  const codeSource: SourceArticle = {
+    id: 'article-code', title: 'Demo', markdown: javaRaw, images: [], createdAt: '', updatedAt: '',
+    sourceKind: 'code', sourceMeta: {
+      language: 'java', fileName: 'Demo.java', instruction: '讲清楚调用链',
+      lineCount: 14, hasSyntaxError: false, imports: ['import java.util.List;'],
+      symbols: [
+        { id: 'sym_0', kind: 'package', name: 'demo', signature: 'package demo;', startLine: 1, endLine: 1 },
+        { id: 'sym_1', kind: 'class', name: 'Demo', signature: 'public class Demo', startLine: 4, endLine: 14 },
+        { id: 'sym_2', kind: 'field', name: 'Demo.count', signature: 'private int count;', startLine: 5, endLine: 5, parentId: 'sym_1' },
+        { id: 'sym_3', kind: 'constructor', name: 'Demo.Demo', signature: 'public Demo()', startLine: 6, endLine: 6, parentId: 'sym_1' },
+        {
+          id: 'sym_4', kind: 'method', name: 'Demo.run', signature: 'public String run(int n)',
+          startLine: 7, endLine: 10, parentId: 'sym_1', annotations: ['@Override'], calls: ['helper'],
+        },
+        {
+          id: 'sym_5', kind: 'method', name: 'Demo.helper', signature: 'private String helper(int n)',
+          startLine: 11, endLine: 13, parentId: 'sym_1',
+        },
+      ],
+    },
+    blocks: [
+      { id: 'sb0', kind: 'h2', text: 'Demo.java' },
+      { id: 'sb1', kind: 'code', lang: 'java', code: javaRaw },
+    ],
+  };
+
+  it('outline_source returns file info, instruction, imports and AST symbols with 1-based lines', () => {
+    const result = observeSource(codeSource, 'outline_source', {});
+    if (!result.ok) throw new Error(result.error);
+    expect(result.data.sourceVersion).toBe(computeSourceVersion(codeSource));
+    expect(result.data.text).toContain('Demo.java');
+    expect(result.data.text).toContain('共 14 行');
+    expect(result.data.text).toContain('讲清楚调用链');
+    expect(result.data.text).toContain('import java.util.List;');
+    expect(result.data.text).toContain('[sym_4] method Demo.run L7-L10 @Override');
+    expect(result.data.text).toContain('调用：helper');
+  });
+
+  it('read_source supports symbolId, startLine+endLine and query with real 1-based line prefixes', () => {
+    const bySymbol = observeSource(codeSource, 'read_source', { symbolId: 'sym_4', contextLines: 1 });
+    if (!bySymbol.ok) throw new Error(bySymbol.error);
+    expect(bySymbol.data.sourceVersion).toBe(computeSourceVersion(codeSource));
+    expect(bySymbol.data.text).toContain('6 |   public Demo() {}');
+    expect(bySymbol.data.text).toContain('8 |   public String run(int n) {');
+    expect(bySymbol.data.text).toContain('11 |   private String helper(int n) {');
+
+    const byRange = observeSource(codeSource, 'read_source', { startLine: 7, endLine: 10 });
+    if (!byRange.ok) throw new Error(byRange.error);
+    expect(byRange.data.text).toContain('7 |   @Override');
+    expect(byRange.data.text).toContain('10 |   }');
+    expect(byRange.data.text).not.toContain('11 |');
+
+    const byQuery = observeSource(codeSource, 'read_source', { query: 'helper' });
+    if (!byQuery.ok) throw new Error(byQuery.error);
+    expect(byQuery.data.text).toContain('命中 2 行');
+    expect(byQuery.data.text).toContain('9 |     return helper(n);');
+    expect(byQuery.data.text).toContain('11 |   private String helper(int n) {');
+    expect(byQuery.data.unitId).toContain('query:helper');
+  });
+
+  it('rejects oversized ranges, unknown symbols, mixed modes and empty queries without crashing', () => {
+    const longRaw = Array.from({ length: 150 }, (_, i) => `line ${i + 1}`).join('\n');
+    const longSource: SourceArticle = {
+      ...codeSource, markdown: longRaw,
+      sourceMeta: { ...codeSource.sourceMeta!, lineCount: 150 },
+    };
+    for (const [article, args] of [
+      [longSource, { startLine: 1, endLine: 121 }],
+      [longSource, { startLine: 1, endLine: 150 }],
+      [codeSource, { startLine: 0, endLine: 2 }],
+      [codeSource, { startLine: 5, endLine: 4 }],
+      [codeSource, { startLine: 1 }],
+      [codeSource, { symbolId: 'sym_404' }],
+      [codeSource, { symbolId: 'sym_4', query: 'helper' }],
+      [codeSource, { query: '   ' }],
+      [codeSource, { symbolId: 'sym_4', contextLines: 6 }],
+      [codeSource, {}],
+    ] as const) {
+      expect(observeSource(article, 'read_source', args)).toMatchObject({ ok: false, error: expect.any(String) });
+    }
+    const capped = observeSource(longSource, 'read_source', { startLine: 1, endLine: 120 });
+    expect(capped.ok).toBe(true);
+  });
+
+  it('caps query hits at 20 while reporting total matches', () => {
+    const raw = Array.from({ length: 30 }, (_, i) => `row ${i + 1} needle`).join('\n');
+    const article: SourceArticle = {
+      ...codeSource, markdown: raw,
+      sourceMeta: { ...codeSource.sourceMeta!, lineCount: 30 },
+    };
+    const result = observeSource(article, 'read_source', { query: 'needle', contextLines: 0 });
+    if (!result.ok) throw new Error(result.error);
+    expect(result.data.text).toContain('命中 30 行（仅显示前 20 条命中）');
+    expect(result.data.text).toContain('20 | row 20 needle');
+    expect(result.data.text).not.toContain('21 | row 21 needle');
+  });
+
+  it('keeps tool schemas flat without if/then/oneOf/anyOf and exposes source query fields', () => {
+    const forbidden = new Set(['if', 'then', 'oneOf', 'anyOf']);
+    const walk = (value: unknown): void => {
+      if (!value || typeof value !== 'object') return;
+      if (Array.isArray(value)) { value.forEach(walk); return; }
+      for (const [key, child] of Object.entries(value)) {
+        expect(forbidden.has(key)).toBe(false);
+        walk(child);
+      }
+    };
+    walk(EXPLORE_TOOLS);
+    const readParams = EXPLORE_TOOLS.find(t => t.function.name === 'read_source')!.function.parameters as Record<string, unknown>;
+    expect(readParams.properties).toMatchObject({
+      unitId: { type: 'string' },
+      symbolId: { type: 'string' },
+      startLine: { type: 'integer', minimum: 1 },
+      endLine: { type: 'integer', minimum: 1 },
+      query: { type: 'string', minLength: 1 },
+      contextLines: { type: 'integer', minimum: 0, maximum: 5 },
+    });
+    const revise = EXPLORE_TOOLS.find(t => t.function.name === 'revise_blocks')!.function.parameters as {
+      properties: { patches: { items: { properties: { block: { properties: Record<string, unknown> } } } } };
+    };
+    expect(revise.properties.patches.items.properties.block.properties).toHaveProperty('sourceRef');
+    expect(revise.properties.patches.items.properties.block.properties).toHaveProperty('highlightLines');
+  });
+});

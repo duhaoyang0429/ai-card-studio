@@ -1,9 +1,25 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { uploadOrigin, type SourceArticle, type SourceBlock, type SourceImage } from '@rcs/shared';
+import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  uploadOrigin,
+  type CodeLanguage,
+  type CodeSourceMeta,
+  type SourceArticle,
+  type SourceBlock,
+  type SourceImage,
+  type SourceKind,
+} from '@rcs/shared';
 import { PrismaService } from '../prisma/prisma.service';
 import { ImageFetcherService } from '../storage/image-fetcher.service';
 import { newId } from '../common/id';
 import { parseMarkdown } from './markdown-parser';
+import { initJavaAst, parseJavaSource } from './java-ast';
+
+export interface CreateCodeArticleOptions {
+  sourceKind?: SourceKind;
+  fileName?: string;
+  language?: CodeLanguage;
+  instruction?: string;
+}
 
 @Injectable()
 export class ArticlesService {
@@ -14,7 +30,38 @@ export class ArticlesService {
     private readonly images: ImageFetcherService,
   ) {}
 
-  async create(userId: string, markdown: string, titleOverride?: string): Promise<SourceArticle> {
+  async create(
+    userId: string,
+    markdown: string,
+    titleOverride?: string,
+    options?: CreateCodeArticleOptions,
+  ): Promise<SourceArticle> {
+    if (options?.sourceKind === 'code') {
+      if (typeof markdown !== 'string' || !markdown.trim()) throw new BadRequestException('Java 源码不能为空');
+      const fileName = normalizeJavaFileName(options.fileName);
+      const rawSource = markdown;
+      await initJavaAst();
+      const sourceMeta = parseJavaSource(rawSource, fileName, options.instruction);
+      const blocks: SourceBlock[] = [
+        { id: 'sb0', kind: 'h2', text: fileName },
+        { id: 'sb1', kind: 'code', lang: 'java', code: rawSource },
+      ];
+      const title = titleOverride?.trim() || fileName.replace(/\.java$/i, '') || fileName;
+      const row = await this.prisma.article.create({
+        data: {
+          id: newId('a'),
+          userId,
+          title,
+          markdown: rawSource,
+          blocks: blocks as unknown as object,
+          images: [] as unknown as object,
+          sourceKind: 'code',
+          sourceMeta: sourceMeta as unknown as object,
+        },
+      });
+      return toArticle(row);
+    }
+
     const parsed = parseMarkdown(markdown);
     const images = await this.transferImages(parsed.imageOrigins);
 
@@ -26,6 +73,7 @@ export class ArticlesService {
         markdown,
         blocks: parsed.blocks as unknown as object,
         images: images as unknown as object,
+        sourceKind: 'markdown',
       },
     });
     return toArticle(row);
@@ -142,6 +190,8 @@ type ArticleRow = {
   markdown: string;
   blocks: unknown;
   images: unknown;
+  sourceKind?: string | null;
+  sourceMeta?: unknown;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -153,6 +203,12 @@ export interface NewImage {
   alt?: string;
 }
 
+function normalizeJavaFileName(name: string | undefined): string {
+  const base = (name ?? '').trim().split(/[\\/]/).pop()?.trim() ?? '';
+  if (!base) return 'Source.java';
+  return /\.java$/i.test(base) ? base : `${base}.java`;
+}
+
 function nextImageId(images: SourceImage[], prefix: string): string {
   const used = new Set(images.map((i) => i.id));
   let n = images.length;
@@ -162,6 +218,7 @@ function nextImageId(images: SourceImage[], prefix: string): string {
 }
 
 function toArticle(row: ArticleRow): SourceArticle {
+  const isCode = row.sourceKind === 'code';
   return {
     id: row.id,
     title: row.title,
@@ -170,5 +227,9 @@ function toArticle(row: ArticleRow): SourceArticle {
     images: row.images as SourceImage[],
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
+    ...(isCode ? {
+      sourceKind: 'code' as const,
+      ...(row.sourceMeta != null ? { sourceMeta: row.sourceMeta as CodeSourceMeta } : {}),
+    } : {}),
   };
 }

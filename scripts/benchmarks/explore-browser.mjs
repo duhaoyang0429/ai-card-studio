@@ -108,8 +108,17 @@ function browserMain() {
       // Measure again after rollback or settings changes, independently from the
       // last recorded state. Return the evaluated fields, not a stale aiSnapshot.
       const snapshot = await measure();
+      const domCodeLines = Array.from(host.querySelectorAll('[data-block-id]')).flatMap(el => {
+        const rows = Array.from(el.querySelectorAll('.b-code-line'));
+        if (!rows.length) return [];
+        return [{
+          blockId: el.dataset.blockId,
+          count: rows.length,
+          lineNumbers: rows.map(row => Number(row.dataset.line)),
+        }];
+      });
       const finalDeck = { ...checkpoint(), id, articleId: article.id, contentType: deck.contentType };
-      await send('result', { state, deck: finalDeck, snapshot, initialSnapshot, decisions, trialPages, commits, committedStates });
+      await send('result', { state, deck: finalDeck, snapshot, initialSnapshot, decisions, trialPages, commits, committedStates, domCodeLines });
     } catch (err) {
       await send('failure', { message: err.message }).catch(() => {});
     } finally {

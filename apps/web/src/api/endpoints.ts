@@ -13,7 +13,9 @@ import type {
   SourceArticle,
   SourceImage,
   CardBlock,
+  CodeLanguage,
   ContentType,
+  SourceKind,
   CoverArtRequest,
   CoverArtResult,
   CoverSpec,
@@ -74,9 +76,16 @@ export const authApi = {
   me: () => api.get<AuthUser>('/auth/me'),
 };
 
+export interface CreateArticleExtra {
+  sourceKind?: SourceKind;
+  fileName?: string;
+  language?: CodeLanguage;
+  instruction?: string;
+}
+
 export const articleApi = {
-  create: (markdown: string, title?: string) =>
-    api.post<SourceArticle>('/articles', { markdown, title }),
+  create: (markdown: string, title?: string, extra?: CreateArticleExtra) =>
+    api.post<SourceArticle>('/articles', { markdown, title, ...extra }),
   list: () => api.get<ArticleSummary[]>('/articles'),
   get: (id: string) => api.get<SourceArticle>(`/articles/${id}`),
   retryImages: (id: string) => api.post<SourceArticle>(`/articles/${id}/retry-images`),

@@ -5,6 +5,7 @@ import {
   codeLines,
   CodeProtection,
   splitCode,
+  verifyCodeGrounding,
   type ArticleIndex,
   type CardBlock,
   type SourceImage,
@@ -355,6 +356,84 @@ describe('applyPatches', () => {
     expect(res.applied).toBe(0);
     expect(res.skipped).toHaveLength(3);
   });
+});
+
+it('M3.1 回归：Markdown 模式 replace 代码块仅改 lang 时保留原有 code', () => {
+  const source = makeSource();
+  const blocks: CardBlock[] = [codeBlock('print("keep")\nreturn 0', 'c')];
+  const res = applyPatches(blocks, [
+    { op: 'replace', blockId: 'c', block: { lang: 'python3' } },
+  ], source);
+  expect(res.applied).toBe(1);
+  expect(res.skipped).toEqual([]);
+  expect(res.blocks[0]).toMatchObject({
+    id: 'c', kind: 'code', lang: 'python3', code: 'print("keep")\nreturn 0',
+  });
+});
+
+it('M3.1 源码模式：revise_blocks 仅传 sourceRef 自动水合，篡改 code 硬拒写', () => {
+  const raw = 'line1\nline2\nline3\nline4\nline5';
+  const meta = {
+    language: 'java' as const, fileName: 'Demo.java', lineCount: 5, hasSyntaxError: false,
+    imports: [], symbols: [],
+  };
+  const source = buildArticleIndex({
+    id: 'a', title: 'Demo.java', markdown: raw, images: [], createdAt: '', updatedAt: '',
+    sourceKind: 'code', sourceMeta: meta,
+    blocks: [{ id: 'sb0', kind: 'h2', text: 'Demo.java' }, { id: 'sb1', kind: 'code', lang: 'java', code: raw }],
+  });
+  const blocks: CardBlock[] = [{ id: 'p', kind: 'p', text: '讲解' }];
+  const inserted = applyPatches(blocks, [
+    { op: 'insert', blockId: 'p', block: { kind: 'code', sourceRef: { file: 'Demo.java', startLine: 2, endLine: 4 } } },
+  ], source);
+  expect(inserted.applied).toBe(1);
+  const created = inserted.blocks[1]!;
+  expect(created).toMatchObject({ code: 'line2\nline3\nline4', lang: 'java' });
+  expect(created.sourceRef).toEqual({ file: 'Demo.java', startLine: 2, endLine: 4 });
+
+  const tampered = applyPatches(inserted.blocks, [
+    { op: 'replace', blockId: created.id, block: { code: 'line2\nHACKED\nline4' } },
+  ], source);
+  expect(tampered.applied).toBe(0);
+  expect(tampered.skipped[0]).toContain('不一致');
+  expect(tampered.blocks[1]!.code).toBe('line2\nline3\nline4');
+
+  const wrongFile = applyPatches(inserted.blocks, [
+    { op: 'insert', blockId: 'p', block: { kind: 'code', sourceRef: { file: 'Other.java', startLine: 1, endLine: 2 } } },
+  ], source);
+  expect(wrongFile.applied).toBe(0);
+  expect(wrongFile.skipped[0]).toContain('Other.java');
+});
+
+it('M3.1 源码模式：split_code 切分 sourceRef 区间并分流 highlightLines', () => {
+  const raw = 'a\nb\nc\nd\ne\nf';
+  const meta = {
+    language: 'java' as const, fileName: 'Demo.java', lineCount: 6, hasSyntaxError: false,
+    imports: [], symbols: [],
+  };
+  const source = buildArticleIndex({
+    id: 'a', title: 'Demo.java', markdown: raw, images: [], createdAt: '', updatedAt: '',
+    sourceKind: 'code', sourceMeta: meta,
+    blocks: [{ id: 'sb1', kind: 'code', lang: 'java', code: raw }],
+  });
+  const before: CardBlock[] = [{
+    id: 'code', kind: 'code', lang: 'java', code: raw,
+    sourceRef: { file: 'Demo.java', startLine: 1, endLine: 6, symbol: 'Demo.run' },
+    highlightLines: [2, 6],
+  }];
+  const result = splitCode(before, { blockId: 'code', afterLines: [2, 4] });
+  expect(result.applied).toBe(1);
+  const parts = result.blocks as CardBlock[];
+  expect(parts.map((b) => b.code)).toEqual(['a\nb\n', 'c\nd\n', 'e\nf']);
+  expect(parts.map((b) => b.sourceRef)).toEqual([
+    { file: 'Demo.java', startLine: 1, endLine: 2, symbol: 'Demo.run' },
+    { file: 'Demo.java', startLine: 3, endLine: 4, symbol: 'Demo.run' },
+    { file: 'Demo.java', startLine: 5, endLine: 6, symbol: 'Demo.run' },
+  ]);
+  expect(parts[0]!.highlightLines).toEqual([2]);
+  expect(parts[1]!.highlightLines).toBeUndefined();
+  expect(parts[2]!.highlightLines).toEqual([6]);
+  expect(verifyCodeGrounding(parts, source)).toEqual([]);
 });
 
 it('CodeProtection 保存和恢复都深拷贝行、成员及长度，恢复后可选择不同切点', () => {

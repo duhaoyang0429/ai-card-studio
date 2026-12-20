@@ -1,5 +1,6 @@
 import { codeLines, type ArticleIndex, type IndexedCode } from './article-index.js';
 import { CARD_BLOCK_KINDS, hasContent, tidyBlock } from './blocks.js';
+import { hydrateCodeBlock, isCodeSource } from './code-grounding.js';
 import { groundedCaption, isShot } from './images.js';
 import type { BlockPatch, CodeFidelity } from './types/agent.js';
 import type { CardBlock, CardBlockKind } from './types/deck.js';
@@ -150,12 +151,25 @@ export function splitCode(blocks: CardBlock[], args: unknown): PatchResult {
 
   const nextId = makeIdFactory(blocks);
   const { breakHint: _hint, note: _note, ...continuation } = block;
+  const ref = block.sourceRef;
+  const highlights = block.highlightLines;
   let start = 0;
   const parts = [...afterLines, lines.length].map(end => {
     const base = start ? { ...continuation, id: nextId() } : block;
     const code = lines.slice(start, end).join('');
+    const part: CardBlock = { ...base, code };
+    if (ref) {
+      const absStart = ref.startLine + start;
+      const absEnd = ref.startLine + end - 1;
+      part.sourceRef = { ...ref, startLine: absStart, endLine: absEnd };
+      if (highlights) {
+        const kept = highlights.filter((n) => n >= absStart && n <= absEnd);
+        if (kept.length) part.highlightLines = kept;
+        else delete part.highlightLines;
+      }
+    }
     start = end;
-    return { ...base, code };
+    return part;
   });
   return { blocks: [...blocks.slice(0, index), ...parts, ...blocks.slice(index + 1)], applied: 1, skipped: [] };
 }
@@ -370,13 +384,25 @@ export function applyPatches(blocks: CardBlock[], patches: BlockPatch[], source:
           break;
         }
         const prev = out[index]!;
-        const violation = structureViolation(out, prev, p.block ?? {});
+        const sanitized = sanitize(p.block);
+        const hydrationInput: Partial<CardBlock> = { ...prev, ...sanitized, id: prev.id };
+        // 仅源码模式下携带 sourceRef 的代码块允许省略 code 交由真实切片水合；其余场景保留旧 code
+        if (sanitized.code === undefined && isCodeSource(source) && hydrationInput.sourceRef != null) {
+          delete hydrationInput.code;
+        }
+        const hydrated = hydrateCodeBlock(hydrationInput, sanitized.kind ?? prev.kind, source);
+        if (!hydrated.ok) {
+          skipped.push(hydrated.error);
+          break;
+        }
+        const violation = structureViolation(out, prev, hydrated.block);
         if (violation) {
           skipped.push(violation);
           break;
         }
         const others = out.filter((_, i) => i !== index);
-        const next = vetted({ ...prev, ...sanitize(p.block), id: prev.id }, others, index);
+        const hydratedBlock = { ...hydrated.block, id: prev.id, kind: hydrated.block.kind ?? prev.kind } as CardBlock;
+        const next = vetted(hydratedBlock, others, index);
         if (!next) break;
         out[index] = next;
         applied++;
@@ -403,7 +429,13 @@ export function applyPatches(blocks: CardBlock[], patches: BlockPatch[], source:
           skipped.push(`insert 缺少合法的 kind`);
           break;
         }
-        if (!hasContent(sanitize(p.block))) {
+        const hydrated = hydrateCodeBlock({ kind, ...sanitize(p.block) }, kind, source);
+        if (!hydrated.ok) {
+          skipped.push(hydrated.error);
+          break;
+        }
+        const candidate: Partial<CardBlock> = { ...hydrated.block, kind };
+        if (!hasContent(candidate)) {
           skipped.push(`insert 的 ${kind} 块没有内容，组件块要带 entries 或 rows`);
           break;
         }
@@ -411,12 +443,12 @@ export function applyPatches(blocks: CardBlock[], patches: BlockPatch[], source:
           skipped.push(`insert 的锚点块 ${p.blockId} 不存在`);
           break;
         }
-        const violation = structureViolation(out, undefined, p.block ?? {});
+        const violation = structureViolation(out, undefined, candidate);
         if (violation) {
           skipped.push(violation);
           break;
         }
-        const block = vetted({ kind, ...sanitize(p.block), id: nextId() }, out, index + 1);
+        const block = vetted({ ...candidate, kind, id: nextId() } as CardBlock, out, index + 1);
         if (!block) break;
         out.splice(index + 1, 0, block);
         applied++;

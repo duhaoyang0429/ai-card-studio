@@ -236,4 +236,92 @@ await withExploreBrowser(async run => {
   assert.equal(restoredSplit.deck.blocks.filter(b => b.kind === 'code').map(b => b.code).join(''), code.code);
   assert.deepEqual(restoredSplit.snapshot.report.fills, repaired.snapshot.report.fills);
   console.log('PASS checkpoint save -> split -> restore -> split -> finish, exact source and layout');
+
+  // M3.1 Java 源码讲解：带 sourceRef / highlightLines 的代码块在真实 Edge DOM 中渲染、测高与按 sourceRef 水合。
+  const javaLines = [
+    'package demo;', '',
+    'public class OrderService {',
+    '  @Transactional',
+    '  public void create(Order order) {',
+    '    save(order);',
+    '    audit(order);',
+    '  }',
+    '  private void save(Order order) {}',
+    '  private void audit(Order order) {}',
+    '}',
+  ];
+  const javaRaw = javaLines.join('\n');
+  const javaCode = {
+    id: 'code', kind: 'code', lang: 'java', code: javaRaw,
+    sourceRef: { file: 'OrderService.java', startLine: 1, endLine: javaLines.length, symbol: 'OrderService.create' },
+    highlightLines: [5, 6],
+  };
+  const javaBlocks = [
+    { id: 'h', kind: 'h2', text: '事务自调用', sources: ['s0'] },
+    { id: 'p', kind: 'p', text: '下单方法在同一个类内调用 save 与 audit，这里节选核心实现并高亮关键行。' },
+    javaCode,
+  ];
+  const javaArticle = {
+    id: 'java-source-1', title: 'OrderService', markdown: javaRaw, images: [], createdAt: '', updatedAt: '',
+    sourceKind: 'code', sourceMeta: {
+      language: 'java', fileName: 'OrderService.java', instruction: '讲清楚事务自调用',
+      lineCount: javaLines.length, hasSyntaxError: false, imports: [],
+      symbols: [
+        { id: 'sym_0', kind: 'class', name: 'OrderService', signature: 'public class OrderService', startLine: 3, endLine: 11 },
+        { id: 'sym_1', kind: 'method', name: 'OrderService.create', signature: 'public void create(Order order)', startLine: 5, endLine: 8, parentId: 'sym_0', annotations: ['@Transactional'], calls: ['save', 'audit'] },
+      ],
+    },
+    blocks: [
+      { id: 'sb0', kind: 'h2', text: 'OrderService.java' },
+      { id: 'sb1', kind: 'code', lang: 'java', code: javaRaw },
+    ],
+  };
+  const satisfy = {
+    label: '聚焦核心行',
+    patches: [{
+      op: 'replace', blockId: 'code',
+      block: { kind: 'code', sourceRef: { file: 'OrderService.java', startLine: 5, endLine: 8 }, highlightLines: [6] },
+    }],
+  };
+  let javaDraft = { cover: defaultCover('事务自调用'), contentType: 'opinion', targetCards: 4, blocks: javaBlocks };
+  const splitJava = { name: 'split_code', args: { blockId: 'code', afterLines: [2] } };
+  const javaResult = await scenario({
+    id: 'java-source-ref', article: javaArticle,
+    draft: javaDraft,
+    checks: r => {
+      const codeBlocks = r.deck.blocks.filter(b => b.kind === 'code');
+      const head = codeBlocks.find(b => b.sourceRef?.startLine === 5);
+      const tail = codeBlocks.find(b => b.sourceRef?.startLine === 7);
+      return {
+        keyFact: codeBlocks.length === 2 &&
+          head?.lang === 'java' &&
+          head?.code === javaLines.slice(4, 6).join('\n') + '\n' &&
+          head?.sourceRef?.file === 'OrderService.java' &&
+          head?.sourceRef?.startLine === 5 && head?.sourceRef?.endLine === 6 &&
+          JSON.stringify(head?.highlightLines) === '[6]' &&
+          tail?.lang === 'java' &&
+          tail?.code === javaLines.slice(6, 8).join('\n') &&
+          tail?.sourceRef?.startLine === 7 && tail?.sourceRef?.endLine === 8 &&
+          tail?.highlightLines === undefined,
+      };
+    },
+  }, [
+    { name: 'revise_blocks', args: { reason: '聚焦核心行', patches: satisfy.patches } },
+    splitJava,
+    finish,
+  ]);
+  assert.deepEqual(javaResult.initialSnapshot.report.overflowPages, []);
+  assert.ok(javaResult.snapshot.report.fills.every(fill => fill > 0));
+  const renderedCodeBlocks = javaResult.deck.blocks.filter(b => b.kind === 'code');
+  assert.equal(renderedCodeBlocks.length, 2);
+  assert.ok(renderedCodeBlocks.some(b => b.code.endsWith('\n')), 'expected a split code block ending with newline');
+  for (const block of renderedCodeBlocks) {
+    const dom = javaResult.domCodeLines?.find(item => item.blockId === block.id);
+    const expectedLineCount = block.sourceRef.endLine - block.sourceRef.startLine + 1;
+    assert.ok(dom, 'missing rendered .b-code-line rows for ' + block.id);
+    assert.equal(dom.count, expectedLineCount, 'ghost or missing .b-code-line rows for ' + block.id);
+    assert.deepEqual(dom.lineNumbers,
+      Array.from({ length: expectedLineCount }, (_, i) => block.sourceRef.startLine + i));
+  }
+  console.log('PASS Java sourceRef/highlightLines rendered in Edge DOM, hydrated from real source', javaResult.snapshot.report.fills);
 });

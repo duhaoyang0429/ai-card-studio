@@ -75,8 +75,28 @@ export const AGENT_TOOLS = [
                     marker: { type: 'string', enum: ['number', 'arrow'] },
                     highlight: { type: 'number', description: 'cards / flow / chart 里高亮的那一项，从 0 开始' },
                     imageId: { type: 'string', description: '只能用 unusedImages 里的截图，同一张图全篇只能用一次' },
-                    code: { type: 'string' },
+                    code: {
+                      type: 'string',
+                      description: 'code 块源码。源码模式下携带 sourceRef 时可省略，由系统按真实源码切片原样水合；手传内容必须与真实切片一致',
+                    },
                     lang: { type: 'string' },
+                    sourceRef: {
+                      type: 'object',
+                      description:
+                        '源码讲解模式：声明对应的真实源码行范围（1-based 绝对行号）。file 必须等于 sourceMeta.fileName；code 块必须携带，讲解正文块可按需携带以声明结论依据',
+                      properties: {
+                        file: { type: 'string' },
+                        startLine: { type: 'integer', minimum: 1, description: '1-based 源码绝对起始行（含）' },
+                        endLine: { type: 'integer', minimum: 1, description: '1-based 源码绝对结束行（含），>= startLine' },
+                        symbol: { type: 'string', description: '可选：关联符号名或 symbolId' },
+                      },
+                      required: ['file', 'startLine', 'endLine'],
+                    },
+                    highlightLines: {
+                      type: 'array',
+                      items: { type: 'integer', minimum: 1 },
+                      description: '源码讲解模式：需要高亮的 1-based 源码绝对行号，必须全部落在 sourceRef.startLine..endLine 内',
+                    },
                     section: { type: 'string', description: '章节中文短名，2 到 6 字，印在卡片页眉' },
                     sources: {
                       type: 'array',
@@ -181,7 +201,7 @@ const exploreBase: OpenAI.Chat.ChatCompletionTool[] = [
     type: 'function',
     function: {
       name: 'outline_source',
-      description: '按原文顺序列出章节编号、标题和块数，包括纯代码章。用章节编号调用 read_source。',
+      description: 'Markdown 原文：按原文顺序列出章节编号、标题和块数，包括纯代码章。源码模式（Java）：返回文件名、总行数、创作要求、imports 摘要和带行号/注解/调用清单的 AST 符号大纲。',
       parameters: { type: 'object', properties: { offset }, additionalProperties: false },
     },
   },
@@ -189,11 +209,18 @@ const exploreBase: OpenAI.Chat.ChatCompletionTool[] = [
     type: 'function',
     function: {
       name: 'read_source',
-      description: '按章节读取原文，保留代码、图片 ID 和图说。返回 text 片段。hasMore 为真时可用同一 unitId 和 nextOffset 续读。',
+      description: 'Markdown 原文：按 unitId 读取章节，保留代码、图片 ID 和图说。源码模式（Java）：三选一传 symbolId（可配 contextLines）、startLine+endLine（单次最多 120 行）或 query（纯字面量搜索，最多 20 条命中），返回带真实 1-based 行号前缀的文本。hasMore 为真时原样传入 nextOffset 续读。',
       parameters: {
         type: 'object',
-        properties: { unitId: { type: 'string', description: '原文章节编号，例如 s0' }, offset },
-        required: ['unitId'],
+        properties: {
+          unitId: { type: 'string', description: 'Markdown 原文章节编号，例如 s0；源码模式改用 symbolId、startLine+endLine 或 query' },
+          symbolId: { type: 'string', description: '源码模式：AST 符号编号，例如 sym_2' },
+          startLine: { type: 'integer', minimum: 1, description: '源码模式：1-based 源码起始行，需与 endLine 成对，单次最多 120 行' },
+          endLine: { type: 'integer', minimum: 1, description: '源码模式：1-based 源码结束行（含）' },
+          query: { type: 'string', minLength: 1, description: '源码模式：纯字面量子串搜索，最多返回 20 条命中行及上下文' },
+          contextLines: { type: 'integer', minimum: 0, maximum: 5, description: '源码模式：附加前后上下文行数 0 到 5' },
+          offset,
+        },
         additionalProperties: false,
       },
     },

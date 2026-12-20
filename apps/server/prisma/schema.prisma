@@ -26,6 +26,10 @@ model Article {
   blocks    Json
   /// SourceImage[]，url 指向转存后的地址，origin 保留原始地址以便重新抓取
   images    Json
+  /// 'markdown' | 'code'
+  sourceKind String   @default("markdown")
+  /// CodeSourceMeta（sourceKind === 'code' 时），存量 Markdown 记录为 null
+  sourceMeta Json?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

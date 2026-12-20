@@ -14,6 +14,7 @@ export * from './copy-style.js';
 export * from './images.js';
 export * from './outline.js';
 export * from './article-index.js';
+export * from './code-grounding.js';
 export * from './patches.js';
 export * from './locks.js';
 export * from './layout-key.js';

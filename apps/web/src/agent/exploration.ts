@@ -4,6 +4,7 @@ import {
   type CodeProtectionSnapshot, type ReviseBlocksArgs, type ReviseCoverArgs, type AdjustSettingsArgs,
   truncatedFromSourceUnit, type ArticleIndex,
   ExplorationContext, observationPage, isLayoutHealthy, layoutTodo, hasContent,
+  verifyCodeGrounding, formatCodeGroundingIssue,
   type CardBlock, type CodeFidelity, type CodeProtection,
   type AgentMessage, type AgentToolCall, type AgentExitStatus, type AgentTokenUsage,
   type LayoutSnapshot, type LayoutPage, type LayoutReport, type ReadObservation,
@@ -111,9 +112,12 @@ function compactDiff(result: { changes: Change[]; applied?: number; skipped?: st
   return compact.length <= limit ? compact : JSON.stringify({ ...meta, truncated: true, hint: '结果超限，请用 inspect_deck 复核' });
 }
 
-function hardErrors(snapshot: LayoutSnapshot, code: CodeProtection, deck: DeckCheckpoint) {
+function hardErrors(snapshot: LayoutSnapshot, code: CodeProtection, deck: DeckCheckpoint, source?: ArticleIndex) {
   const report = snapshot.report;
   const violations = code.violations(deck.blocks, deck.disabledBlockIds);
+  for (const issue of verifyCodeGrounding(deck.blocks, source, deck.disabledBlockIds)) {
+    violations.push(formatCodeGroundingIssue(issue));
+  }
   const hidden = new Set(deck.disabledBlockIds);
   if (!report.contentPages || !deck.blocks.some(b => !hidden.has(b.id) &&
       b.kind !== 'h2' && b.kind !== 'h3' && (b.kind === 'code' ? b.code?.trim() : hasContent(b)))) {
@@ -230,12 +234,13 @@ export class ExplorationRun {
   }
 
   todo(snapshot: LayoutSnapshot, deck: DeckCheckpoint, budget: RoundBudget,
-       code: CodeProtection, mode: CodeFidelity): string {
+       code: CodeProtection, mode: CodeFidelity, source?: ArticleIndex): string {
     const { round, remaining, commitOnly, lastEdit } = budget;
-    const violations = hardErrors(snapshot, code, deck);
+    const violations = hardErrors(snapshot, code, deck, source);
     const soft = layoutTodo({ ...snapshot, report: { ...snapshot.report,
       overflowPages: [], exceedsPlatformLimit: false } }, deck.blocks);
-    const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report);
+    // 按需探索模式尚未调用过任何原文/源码读工具时，禁止早收提示，消除首轮跳步 finish。
+    const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report) && this.reads.size > 0;
     let timing = suggestFinish ? '' : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
     if (commitOnly) {
       timing = this.dynamic
@@ -271,8 +276,8 @@ export class ExplorationRun {
   }
 
   finish(snapshot: LayoutSnapshot, turn: ExplorationTurn, code: CodeProtection, deck: DeckCheckpoint,
-         finalRound: boolean, lockFailure?: string): ExplorationExit | undefined {
-    const violations = hardErrors(snapshot, code, deck);
+         finalRound: boolean, lockFailure?: string, source?: ArticleIndex): ExplorationExit | undefined {
+    const violations = hardErrors(snapshot, code, deck, source);
     if (lockFailure) violations.push('LOCK_VIOLATION ' + lockFailure);
     if (!violations.length) return { status: 'completed', note: '探索修版已结束，排版未溢出' };
     if (++this.rejects >= 2 || finalRound) {
@@ -533,10 +538,17 @@ export class CandidateWriter {
           blockedReason = pageLock.code + ' ' + pageLock.reason;
         }
         const errors = this.code.violations(next.blocks, next.disabledBlockIds);
-        codeOk = errors.length === 0;
+        const grounding = verifyCodeGrounding(next.blocks, this.source, next.disabledBlockIds);
+        codeOk = errors.length === 0 && grounding.length === 0;
         if (!codeOk) {
-          blockedCode ??= 'CODE_FIDELITY';
-          blockedReason = [blockedReason, errors[0]].filter(Boolean).join('、');
+          if (errors.length) {
+            blockedCode ??= 'CODE_FIDELITY';
+            blockedReason = [blockedReason, errors[0]].filter(Boolean).join('、');
+          }
+          if (grounding.length) {
+            blockedCode ??= 'CODE_GROUNDING';
+            blockedReason = [blockedReason, 'CODE_GROUNDING ' + formatCodeGroundingIssue(grounding[0]!)].filter(Boolean).join('、');
+          }
         }
       }
       if (!this.current(canvasVersion, userEditSeq, baseKey)) return writeError('STALE_OBSERVATION', '试排期间画布或素材已变化');
@@ -614,6 +626,8 @@ export class CandidateWriter {
       next.settings = settings;
       if (variant.semanticArgs.patches.length) next.aiSnapshot = adoptAiEdits(base.aiSnapshot, base.blocks, next.blocks);
       if (this.code.violations(next.blocks, next.disabledBlockIds).length) return writeError('CODE_FIDELITY', '代码保真复核失败');
+      const grounding = verifyCodeGrounding(next.blocks, this.source, next.disabledBlockIds);
+      if (grounding.length) return writeError('CODE_GROUNDING', formatCodeGroundingIssue(grounding[0]!));
       result = { ok:true, action:'apply_variant', variantId:args.variantId };
     } else if (saved) {
       const { blocks, cover, settings, aiSnapshot } = saved;

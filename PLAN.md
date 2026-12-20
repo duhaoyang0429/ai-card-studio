@@ -1,177 +1,231 @@
-# AI Card Studio · M2-P0 低成本多方案试错环境计划
+# AI Card Studio · M3.1 Java 单文件源码讲解模式计划
 
 **状态｜待用户确认，尚未开工**　　2026 年 12 月 20 日
 
-本次仅起草计划。收到用户明确确认后，分 **Batch 1 → Batch 2** 两批实施并先跑全量离线验收（零付费调用）；付费效率实测待离线验收全绿后再单独确认启动。
+本次仅起草计划。收到用户明确确认后，分 **Batch 1 → Batch 2** 两批实施并先跑全量离线验收（零付费调用）；真实模型验证与 `delegate_review` 开关消融待离线验收全绿后再单独确认启动。
 
 ---
 
-## 1. 阶段定位、M1 遗留瓶颈与实验止损线
+## 1. 阶段定位、承接关系与目标
 
-**核心研究问题**：在 M1 已经打通成功率与安全底线（CAS 乐观锁、双层锁定、`checkpoint`、代码保真）的基础上，能否通过**动态预算治理 + 本地并行沙箱试错 + 紧凑差异对比 + 句柄原子落盘**，在**不牺牲成稿质量与零违规底线**的前提下，显著降低推理轮次与 Token 成本？
+**承接 M2-P0 实测结论**：[M2-P0 效率对照报告](evals/benchmarks/exploration/M2-P0效率对照/验收报告.md) 证实，仅靠物理版面健康信号催促模型早收，会诱导模型跳过核对原文直接提交（工作轮响应早收提交的稿件事实通过率仅 77.8%）。按止损线暂缓 M2-P1 视觉截图，直接转入 **M3 源码讲解模式**，补齐本项目最核心的第二条业务线与**确定性源码级验证**。
 
-本轮直接针对 [M1封板验收报告](evals/benchmarks/exploration/M1封板/验收报告.md) 暴露的两个真实问题：
-1. **轮数预算与 Token 预算不协调**：GPT-6.3 在站点生成稿第 7～8 轮已把事实与版面全部改达标，却因累计用量刚过 80K 阈值被提前踢出、没能进入第 10 轮 `commit_only`（综合通过停在按需 `7/8`、全文 `6/8`，修版消耗 `45.7 万 / 39.3 万 Token`）。
-2. **多轮串行盲试与单次大改截断**：DeepSeek V4 Pro（关思考）在冻结生成稿上综合通过仅 `0/4`（按需）/ `1/4`（全文），一半撞 80K 预算、一半撞 8192 输出截断，四份稿最终均留有偏空页；且 M1 阶段 Prompt 占总消耗 **97.6%**，主要源于多轮串行试探与重传大上下文。
+**产品目标（极简交互原则）**：用户只需上传或粘贴一份 `.java` 源码文件，附上一句自然语言创作要求（例如“面向有基础的 Java 开发者讲清楚事务自调用为什么会失效，标出源码依据”），其余 AST 索引、按需读码、代码行号绑定、排版与核验全部由 Agent 在后台自动完成。
 
-### 实验验证目标与止损红线（待实测验证，不预设结论）
-
-对照 `M1封板` 同批 8 份初稿（4 篇合成文章 × 固定稿/冻结生成稿）及同口径验收标准：
-- **成稿达标率**：保持不低于 M1 封板水平（GPT-6.3 按需维持 `8/8`、综合通过冲击 `8/8`）；
-- **效率目标**：平均修版 Token 降低 **~30%**、平均模型请求轮数降低 **~30%**；
-- **弱/中模型收益**：提升 DeepSeek V4 Pro 冻结生成稿的正常完成率与综合通过率（M1 基线按需 `0/4`、全文 `1/4`）；
-- **安全红线**：锁定违规（内容锁 + 页面锁）与代码篡改 **0 放行**；
-- **止损原则**：若 M2-P0 实测无法证明显著效率收益，**不继续堆视觉或审查功能，直接进入 M3 源码讲解模式**。
+**M3.1 范围边界（严格控范围）**：
+- **先做单文件 Java**（M3.2 再扩展到 TypeScript，支持把本项目 `runner.ts` 喂给工作台做现场演示）；
+- Tree-sitter 仅提供**确定性的单文件语法结构大纲**（类/接口/枚举/record/构造器/方法/字段、注解、1-based 行号与语法级方法调用名），**不宣称**跨文件重载、多态或完整类型推导；
+- **独立技术审查 Sub-Agent（`delegate_review`）作为可开关实验特性**（`enableDelegateReview`），不预设立场，待后续实测消融检验其真实收益与误报代价。
 
 ---
 
-## 2. 优先级切分与功能契约
+## 2. 共享契约、字段设计与兼容策略
 
-> 组织方式：外层按 **优先级与依赖顺序** 拆成 **M2-P0 Batch 1** 和 **M2-P0 Batch 2**；内层按 4 个功能模块定死契约，并全部通过独立能力开关控制，支持单变量消融归因。
+### 2.1 数据库与素材契约（向下 100% 兼容存量 Markdown）
 
-### M2-P0 Batch 1（P0 · 轻量先验）：动态预算管理与收敛信号
+1. **Prisma `Article` 增量字段**（[schema.prisma](apps/server/prisma/schema.prisma)）：
+   - `sourceKind String @default("markdown")`：取值 `'markdown' | 'code'`；
+   - `sourceMeta Json?`：`sourceKind === 'code'` 时保存 `CodeSourceMeta`，存量 Markdown 记录为 `null`。
+2. **`SourceArticle` 共享类型扩展**（[source.ts](packages/shared/src/types/source.ts)）：
+   ```ts
+   export type SourceKind = 'markdown' | 'code';
+   export type CodeLanguage = 'java'; // M3.2 扩展为 'java' | 'typescript'
 
-1. **按剩余 Token 动态提前保留提交轮**（开关 `enableDynamicBudget?: boolean`，探索模式默认 `true`）：
-   - [exploration.ts](apps/web/src/agent/exploration.ts) 与 [runner.ts](apps/web/src/agent/runner.ts) 维护修版单轮估算成本 `estimatedNextRoundTokens`（取最近一轮实际 `prompt + completion` 与保底值 `10_000` 的较大值）；
-   - 在发起下一轮请求前检查：若 `remainingTokens > 0` 且 `remainingTokens <= estimatedNextRoundTokens * 1.25`（或已到第 10 轮），**提前将该轮切换为 `stepPhase = 'commit_only'`**（不再死等第 10 轮），并在前一轮 `todo` 预告「剩余额度即将进入提交轮，请收拢最后一轮修改」；
-   - 若本轮开始前剩余额度已耗尽（`<= 0`）且当前尚有至少 1 轮余量、上轮刚完成有效改稿且尚无硬错误，仍严格遵守硬预算边界不超发请求，而是通过前述提前切换机制**在触线前 1 轮留出合法提交机会**。
-2. **显式达标早收信号（非强杀）**：
-   - 当 `hardErrors === 0` 且 `isLayoutHealthy(snapshot.report) === true` 时，`todo` 在最显眼位置输出收敛提示：「当前硬校验与版面指标已全部达标；如已核对关键事实无遗漏，请本轮直接单独调用 `finish`，避免无意义微调消耗预算」；
-   - 严禁通过缩紧总轮数上限或放宽 Finish Gate 来制造“省 Token”假象。
-3. **非思考输出截断单块降级**：
-   - 针对 DeepSeek 关思考仍触发 `finishReason === 'length'`（8192 输出上限）的问题：截断重试轮次明确提示「上轮因输出过长截断，本轮仅允许修改单个块（最多 1～2 条精简补丁），或优先使用 `split_code` / `preview_variants` 代替手抄重写」。
+   export interface CodeSymbol {
+     id: string;            // 稳定符号编号，如 "sym_0", "sym_1"
+     kind: 'package' | 'class' | 'interface' | 'enum' | 'record' | 'constructor' | 'method' | 'field';
+     name: string;          // 如 "OrderService" 或 "OrderService.createOrder"
+     signature: string;     // 紧凑签名，不含方法体
+     startLine: number;     // 1-based inclusive
+     endLine: number;       // 1-based inclusive
+     parentId?: string;
+     annotations?: string[];// 如 ["@Transactional", "@Override"]
+     /** 仅 AST method_invocation 提取的语法调用名，非跨文件语义解析 */
+     calls?: string[];
+   }
 
----
+   export interface CodeSourceMeta {
+     language: CodeLanguage;
+     fileName: string;      // 如 "OrderService.java"
+     instruction?: string;  // 用户自然语言创作要求
+     lineCount: number;
+     hasSyntaxError: boolean;
+     imports: string[];     // 最多保留前 40 条 import 语句摘要
+     symbols: CodeSymbol[];
+   }
+   ```
+   - `SourceArticle` 新增可选字段 `sourceKind?: SourceKind`、`sourceMeta?: CodeSourceMeta`。
+   - **原始源码存放**：`code` 素材将原始 `.java` 完整文本原样存入 `Article.markdown`，并同步构造基础 `blocks: [{ id: 'sb0', kind: 'h2', text: fileName }, { id: 'sb1', kind: 'code', lang: 'java', code: rawSource }]`，让既有 `CodeProtection`、`ArticleIndex`、作品库与编辑器平滑复用。
+   - **哈希零破坏兼容**：[article-index.ts](packages/shared/src/article-index.ts) 的 `computeSourceVersion(article)` 仅在 `article.sourceKind === 'code' || article.sourceMeta !== undefined` 时将 `[sourceKind, sourceMeta]` 纳入指纹；存量 Markdown 稿的哈希值逐字符不变，确保 M1/M2 历史评测与 `draftHash` 100% 兼容。
 
-### M2-P0 Batch 2（P0 · 核心沙箱闭环）：批量候选试排 + 紧凑差异对比 + 句柄原子落盘 + `variant` 记忆
+### 2.2 卡片源码引用与高亮契约（统一 1-based 绝对行号）
 
-1. **产品化 `SplitMerge` 结构搜索算子**：
-   - 将 [card-recovery-split-merge.mjs](scripts/benchmarks/card-recovery-split-merge.mjs) 的结构搜索逻辑抽离为共享/前端纯函数模块 `packages/shared/src/split-merge.ts`（或 `apps/web/src/layout/split-merge.ts`），不依赖 benchmark 夹具；
-   - 接收 `(blocks, currentSnapshot, measureAtCurrentFont, lockedPages)`，在**当前字号下纯 CPU 零 DOM 耗时（< 2ms）**评估多组 `breakHint`（拆组-合并）候选，并过滤掉破坏 `lockedPages` 的方案，按排版健康度与差异化选出 Top-2 结构候选；可选附加 1 个统一字号微调候选（走离屏测高）。
-2. **升级离屏试排为 FIFO 串行队列（`TrialQueue`）**：
-   - 在 [useAgent.ts](apps/web/src/agent/useAgent.ts) 中将单槽 `activeTrialRef` 升级为受 `AbortSignal` 与超时保护的串行队列，单次 `preview_variants` 最多执行 **3 次**离屏 DOM 测高，严守**零副作用**（不写正式稿、不触碰自动保存、撤销栈与 `aiSnapshot`），超时或取消严格 fail-closed。
-3. **新增 `preview_variants` 工具（探索模式 `work` 阶段开放，`commit_only` 移除）**：
-   - 工具入参（在 [tools.ts](apps/server/src/llm/tools.ts) 声明，总候选数上限 `3`）：
-     ```ts
-     export interface PreviewVariantsArgs {
-       /** true 时自动加入 1~2 个 SplitMerge 同字号结构候选（可选字号试探） */
-       includeSplitMerge?: boolean;
-       /** 可选：模型自定义的 1~3 组候选方案，每组可含 patches 和/或 settings 微调 */
-       candidates?: Array<{
-         label: string;
-         patches?: BlockPatch[];
-         settings?: Partial<Pick<DeckSettings, 'fontSize' | 'imageScale' | 'targetCards'>>;
-       }>;
-       reason: string;
-     }
-     ```
-   - 浏览器沙箱对每个候选依次执行：**内容锁校验 → 应用补丁/结构提示 → 离屏测高与 `paginate()` 产出原始 `LayoutPage[]` → 页面锁校验 → `CodeProtection` 预检**；
-   - 内存中为每个通过基础构建的候选登记短句柄 `variantId`（如 `v1_1`、`v1_2`，最多保留最新一批 6 个），同时绑定 `{ canvasVersion, userEditSeq, sourceVersion, candidateDeck, codeProtectionSnapshot, lockOk, codeOk }`。
-4. **紧凑候选差异对比表（Candidate Diff Table）**：
-   - **严禁返回完整 `LayoutSnapshot`！** `preview_variants` 工具结果只返回极简结构化对比表（单次体积严格控制在 ~1,500–3,000 字符内）：
-     ```ts
-     export interface VariantSummary {
-       variantId: string;
-       label: string;
-       source: 'split_merge' | 'patches';
-       cards: number;
-       cardsDelta: number;
-       overflowPages: number[];
-       thinPages: number[];
-       minFill: number;          // 如 0.78
-       avgFill: number;
-       fontSize: number;
-       layoutHealthy: boolean;
-       lockOk: boolean;
-       codeOk: boolean;
-       blockedReason?: string;   // 若触碰锁页或代码保真红线，明确列出原因
-       changeBrief: string;      // 如 "改 2 块，调整 b4=break / b7=join"
-     }
-     ```
-5. **句柄原子落盘（复用 `checkpoint` 的 `apply_variant` 动作，零抄写漂移）**：
-   - 扩展 M1.3 已有的 `checkpoint` 工具：`action: 'save' | 'restore' | 'apply_variant'`，当 `action === 'apply_variant'` 时必填 `variantId`（`commit_only` 阶段自动禁用）；
-   - 应用前严格走 M1.3 统一写入校验流水线：
-     1. 校验 `variantId` 存在且绑定的 `canvasVersion / userEditSeq / sourceVersion` 与当前画布 100% 一致（否则返回 `STALE_OBSERVATION`）；
-     2. 校验 `lockOk && codeOk`（被标红的候选禁止直接应用），并在提交前再次复核当前内容锁、离屏页面锁与 `userEditSeq`；
-     3. 原子提交正式稿、同步更新 `CodeProtection` 快照、递增 `canvasVersion`、重新实测排版，并返回真实落稿变化摘要 `changes`；
-     4. 提交成功后立即将上下文中所有旧 `inspect_deck / measure_layout / preview_variants` 标为 `stale`。
-6. **补齐 `ExplorationContext` 第 4 类记忆（`variant` 试排候选）**：
-   - [exploration-context.ts](packages/shared/src/exploration-context.ts)：未过期的最近一次 `preview_variants` 紧凑对比表可保留在工作集中供跨轮决策；一旦画布发生任意有效写入、`checkpoint(restore)`、`checkpoint(apply_variant)` 或 `sourceVersion` 变化，旧候选立即失效并替换为紧凑过期占位，避免模型引用失效 `variantId`。
+在 [deck.ts](packages/shared/src/types/deck.ts) 的 `CardBlock` 新增两个可选字段：
+```ts
+export interface SourceRef {
+  file: string;         // 必须等于 sourceMeta.fileName
+  startLine: number;    // 1-based 源码绝对起始行（含）
+  endLine: number;      // 1-based 源码绝对结束行（含），>= startLine
+  symbol?: string;      // 可选：关联符号名或 symbolId
+}
+```
+- `sourceRef?: SourceRef`：`code` 模式下，每个可见 `code` 块**必须**携带合法 `sourceRef`；讲解正文块（`p`、`callout`、`steps`、`h2` 等）可按需携带 `sourceRef` 声明结论依据。
+- `highlightLines?: number[]`：**统一采用 1-based 源码绝对行号**（必须全部落在 `sourceRef.startLine..sourceRef.endLine` 内）。
+  - **设计理由**：模型从 `read_source` 看到的本身就是 `42 | ...` 绝对行号，直接引用无需做容易出错的相对行号减法；`split_code` 拆块时，自动将父块的 `sourceRef` 切成两段连续行范围，并按新区间直接过滤分流 `highlightLines`，零坐标偏移错位。
+
+### 2.3 确定性原样水合与源码溯源硬门禁（`verifyCodeGrounding`）
+
+1. **原样水合（免抄写漂移）**：
+   - 在 `sourceKind === 'code'` 时，模型通过 `revise_blocks`（或初稿 JSON）提交 `kind: 'code'` 且携带合法 `sourceRef` 的块时，允许省略 `code` 字段，由执行器直接从真实源码 `rawLines.slice(startLine - 1, endLine)` 确定性填入 `code`（并自动补齐 `lang: 'java'`）。
+   - 若模型同时传入了 `code` 字段，则严格逐行比对真实切片（仅忽略 `\r\n`/`\n` 与末行尾换行差异），不符直接拒写并提示改用纯 `sourceRef` 引用。
+2. **确定性源码溯源校验器**（新增 `packages/shared/src/code-grounding.ts`）：
+   - 接入 `hardErrors`、`preview_variants` 候选预检、以及单出口 Finish Gate，仅对 `sourceKind === 'code'` 生效（不影响 Markdown 稿）：
+     - `MISSING_SOURCE_REF`：可见 `code` 块缺少 `sourceRef`；
+     - `INVALID_SOURCE_REF_FILE`：`sourceRef.file !== sourceMeta.fileName`；
+     - `INVALID_SOURCE_REF_RANGE`：`startLine`/`endLine` 非正整数、倒挂或越界 `> lineCount`；
+     - `SOURCE_REF_CODE_MISMATCH`：`code` 块实际文本与真实源码 `[startLine..endLine]` 切片不一致；
+     - `INVALID_HIGHLIGHT_LINES`：`highlightLines` 存在非整数或越出 `[startLine, endLine]` 的行号。
+3. **顺手修复 M2-P0 早收误导缺陷**：
+   - 在 [exploration.ts](apps/web/src/agent/exploration.ts) 中，按需探索模式（未预先注入全文）下，若本轮尚未调用过原文/源码读取工具（`this.reads.size === 0`），**禁止发送 `suggestFinish` 早收提示**，彻底消除模型首轮未查证就跳步 `finish` 的漏洞。
 
 ---
 
-### M2-P1（条件触发，本轮不动工）与暂缓项
+## 3. 两批实施切分
 
-- **M2-P1 · 视觉截图（`capture_page` + 第 5 类 `visual` 记忆）**：仅在 M2-P0 效率实验过线、且确认需要解决「DOM 指标看不出来的视觉审美缺陷」时单立计划启动；本轮不改 `LlmService` 图片消息协议。
-- **暂缓 · 多 Agent 独立审查**：继续暂缓至 M3 源码场景再按消融数据决定。
+### M3.1 Batch 1（P0 · 基础设施、AST 按需读码、溯源硬门禁与前端入口）
+
+1. **Java WASM AST 解析器**（`apps/server/src/articles/java-ast.ts`）：
+   - 引入 **`web-tree-sitter`**（纯 WASM，零 Windows C++ 编译依赖）与 Java `.wasm` 语法包（确认版本兼容性并做进程级单例初始化缓存）；
+   - 实现 `parseJavaSource(code: string, fileName: string, instruction?: string): CodeSourceMeta`，提取 `package`、`imports`、`class`/`interface`/`enum`/`record`/`constructor`/`method`/`field`、注解、`startLine..endLine` 及方法体内的语法 `method_invocation` 名称清单；
+   - 容错处理：含局部语法错误的 Java 片段不崩溃，置 `hasSyntaxError: true` 并尽量返回已解析符号。
+2. **源码素材创建接口与前端入口**：
+   - 扩展 `CreateArticleDto` / `ArticlesService.create()` 支持可选 `sourceKind`、`fileName`、`language`、`instruction`；当 `sourceKind === 'code'` 时调用 `parseJavaSource` 生成 `sourceMeta` 与兼容 `blocks`；
+   - 前端 [CreateDialog.tsx](apps/web/src/components/CreateDialog.tsx) 与 [create.ts](apps/web/src/store/create.ts) 增加「**源码讲解（Java）**」页签（支持拖放/选择 `.java` 文件或直接粘贴 Java 代码 + 填写可选创作要求），保持原有 Markdown 导入与粘贴流程零变动。
+3. **复用 `outline_source` / `read_source` 实现渐进式读码（不膨胀工具数）**：
+   - 扩展 [source-observation.ts](apps/server/src/llm/source-observation.ts) 与 [tools.ts](apps/server/src/llm/tools.ts)（**严禁在 JSON Schema 中使用 `if/then/oneOf`，保持扁平兼容 GPT 与 DeepSeek**）：
+     - `outline_source`（`code` 模式）：返回文件名、总行数、创作要求、imports 摘要与带行号/注解/语法调用清单的 AST 符号大纲；
+     - `read_source`（`code` 模式）：支持三种互斥/组合查询，统一返回带真实 1-based 行号前缀（如 `42 | synchronized (lock) {`）的文本及 `sourceVersion`：
+       1. `symbolId`（如 `sym_2`，可选 `contextLines: 0..5`）读取指定符号完整实现；
+       2. `startLine` + `endLine`（单次上限 120 行，防上下文爆炸）按行区间精读；
+       3. `query`（纯字面量子串搜索，最多返回 20 条命中行及上下文）快速定位关键字/注解/异常类。
+4. **`sourceRef` 水合、`split_code` 同步与卡片行号高亮渲染**：
+   - [patches.ts](packages/shared/src/patches.ts) + [exploration.ts](apps/web/src/agent/exploration.ts)：支持 `revise_blocks` 的 `sourceRef` 自动水合与校验，`split_code` 自动切分 `sourceRef` 并按新区间分流 `highlightLines`；`verifyCodeGrounding` 接入 `hardErrors` 与 `preview_variants`；补齐未读源码/原文禁发早收保护。
+   - [BlockView.tsx](apps/web/src/render/BlockView.tsx) + [card.css](apps/web/src/render/card.css)：当 `code` 块携带 `sourceRef` 时，在代码块头部显示源码定位标签（如 `OrderService.java · L42–L55`），渲染对应绝对行号列，并对 `highlightLines` 施加醒目但克制的高亮底色（保证离屏测高与导出 PNG 一致）。
 
 ---
 
-## 3. 兼容策略与允许修改的路径白名单
+### M3.1 Batch 2（P1 · 源码讲解提示词、隔离式独立审查 Sub-Agent 与离线评测夹具）
 
-### 兼容红线
-1. **旧模式与 M1 基线零破坏**：`mode = 'legacy'`、M1 封板的默认探索行为（可通过关闭 `enableDynamicBudget` / `enablePreviewVariants` 100% 复现 M1 基线）、既有 **308 项单测**、独立 MCP 包、数据库 Schema 均保持完全不变。
-2. **不改动数据库结构**：M2-P0 全程在内存与前后端工具契约层完成，无需改动 `schema.prisma`。
-3. **独立开关可消融**：`RunOptions` 与 `explore-live.mjs` 支持分别开关 `enableDynamicBudget` 与 `enablePreviewVariants`，确保实验可单独拆解两项贡献。
+1. **`code` 模式初稿与探索修版提示词**（[agent.service.ts](apps/server/src/llm/agent.service.ts)、[article-context.ts](apps/server/src/llm/article-context.ts)、[draft-blocks.ts](apps/server/src/llm/draft-blocks.ts)）：
+   - `draft()` 检测到 `article.sourceKind === 'code'` 时，注入 `instruction`、AST 大纲和带行号源码（超 400 行时注入大纲 + 头部片段并提示修版期用 `read_source` 补读），要求模型：
+     - 每个 `code` 块填写 `sourceRef` 和可选 `highlightLines`，并由 `DraftBlocks` 在服务端完成确定性切片水合与校验；
+     - 严格区分**源码实证**与**外部未提供的依赖/调用方/配置**，缺失实现必须诚实说明，禁止编造源码中不存在的逻辑；
+   - `step()` 在 `code` 探索模式下只给文件名、行数、创作要求和简要规则，引导模型用 `outline_source` / `read_source` 按需核验。
+2. **隔离式独立技术审查 Sub-Agent（`delegate_review`）**：
+   - 新增服务端 `apps/server/src/llm/code-review.service.ts` 与路由 `POST /agent/decks/:deckId/review`；
+   - **严格上下文隔离**：新建独立单轮对话，只输入「审慎 Java 技术评审提示词 + 带行号真实源码 + AST 大纲 + 用户创作要求 + 当前可见画布 JSON + `verifyCodeGrounding` 结果」，**绝不传入主 Agent 的历史消息、工具轨迹或自述摘要**，且不给审查模型任何写入工具；
+   - 返回结构化 `ReviewReport`（`verdict`、`summary`、`issues[]` 含 `severity/category/pageIndex/blockId/sourceLines/claim/evidence/suggestion`、`checkedAtCanvasVersion`、`sourceVersion`、`usage`）；
+   - **预算与安全约束**：
+     - 独立能力开关 `enableDelegateReview?: boolean`（`code` 模式默认 `true`，`markdown` 模式默认 `false`，`commit_only` 自动移除工具声明）；
+     - 单次修版运行最多调用 **2 次** `delegate_review`，超出直接拒返；
+     - `ReviewReport.usage` **强制并入主运行的修版 Token 总预算**（无隐藏成本）；
+     - 审查结果存入 `ExplorationContext` 并在任意画布写入或 `sourceVersion` 变化后自动标 `stale`；
+     - 审查意见作为结构化建议交由主 Agent 核验修复，**不作为无限阻断 Finish Gate 的硬错误**（避免同模型误报造成死循环）。
+3. **M3.1 Java 源码讲解离线测试夹具与独立评分脚本**：
+   - 新增 `scripts/benchmarks/java-cases.mjs`（4 份自编单文件 Java 教学源码，覆盖：事务自调用失效、并发锁释放边界与缺失外部 Lua/Redis 实现、状态机重试边界、超长调度方法拆分）及独立业务评分器（同时考核**关键知识点覆盖率**、**源码引用准确率**、**缺失实现诚实标注**与**物理排版健康**，防止模型靠少讲知识点钻空子）；
+   - 新增离线端到端回归测试，验证 Batch 1 + Batch 2 全链路（零付费模型调用）。
 
-### 允许修改的文件路径白名单
+---
 
-**Batch 1（动态预算与截断降级）**：
+## 4. 允许修改的文件路径白名单
+
+**Batch 1**：
+- `apps/server/package.json`（及根目录 `pnpm-lock.yaml`，仅新增 `web-tree-sitter` 与 Java WASM 语法包）
+- `apps/server/prisma/schema.prisma`
+- `packages/shared/src/types/source.ts`
+- `packages/shared/src/types/deck.ts`
 - `packages/shared/src/types/agent.ts`
+- `packages/shared/src/article-index.ts`
+- `packages/shared/src/code-grounding.ts`（新增）
+- `packages/shared/src/patches.ts`
+- `packages/shared/src/index.ts`
+- `packages/shared/src/__tests__/code-grounding.spec.ts`（新增）
+- `packages/shared/src/__tests__/patches.spec.ts`
+- `apps/server/src/articles/java-ast.ts`（新增）
+- `apps/server/src/articles/__tests__/java-ast.spec.ts`（新增）
+- `apps/server/src/articles/dto/create-article.dto.ts`
+- `apps/server/src/articles/articles.service.ts`
+- `apps/server/src/articles/articles.controller.ts`
+- `apps/server/src/llm/source-observation.ts`
+- `apps/server/src/llm/tools.ts`
+- `apps/server/src/llm/__tests__/explore.spec.ts`
+- `apps/web/src/api/endpoints.ts`
+- `apps/web/src/store/create.ts`
+- `apps/web/src/components/CreateDialog.tsx`
 - `apps/web/src/agent/exploration.ts`
 - `apps/web/src/agent/runner.ts`
 - `apps/web/src/agent/__tests__/explore-runner.spec.ts`
-- `scripts/benchmarks/explore-live.mjs`
+- `apps/web/src/render/BlockView.tsx`
+- `apps/web/src/render/card.css`
+- `scripts/benchmarks/__tests__/explore-dom.mjs`
 
-**Batch 2（沙箱试排、差异对比表、句柄应用与 `variant` 记忆）**：
+**Batch 2**：
 - `packages/shared/src/types/agent.ts`
 - `packages/shared/src/exploration-context.ts`
-- `packages/shared/src/index.ts`
 - `packages/shared/src/__tests__/exploration-context.spec.ts`
-- `apps/web/src/layout/split-merge.ts`（新增，抽离自 `card-recovery-split-merge.mjs`）
-- `apps/web/src/layout/__tests__/split-merge.spec.ts`（新增）
+- `apps/server/src/llm/article-context.ts`
+- `apps/server/src/llm/draft-blocks.ts`
+- `apps/server/src/llm/draft-spec.ts`
+- `apps/server/src/llm/code-review.service.ts`（新增）
+- `apps/server/src/llm/__tests__/code-review.spec.ts`（新增）
+- `apps/server/src/llm/llm.module.ts`
 - `apps/server/src/llm/tools.ts`
 - `apps/server/src/llm/agent.service.ts`
+- `apps/server/src/llm/agent.controller.ts`
 - `apps/server/src/llm/__tests__/explore.spec.ts`
+- `apps/web/src/api/endpoints.ts`
 - `apps/web/src/agent/exploration.ts`
 - `apps/web/src/agent/runner.ts`
 - `apps/web/src/agent/useAgent.ts`
 - `apps/web/src/agent/__tests__/explore-runner.spec.ts`
+- `scripts/benchmarks/java-cases.mjs`（新增）
 - `scripts/benchmarks/explore-browser.mjs`
 - `scripts/benchmarks/explore-live.mjs`
-- `scripts/benchmarks/__tests__/explore-dom.mjs`
 
 ---
 
-## 4. 验收标准与命令
+## 5. 验收标准与命令
 
 ### 第一步：离线工程验收（每批完成后必跑，零付费调用）
-必须新增并跑通以下离线反例与回归测试：
-1. **动态提交轮提前触发**：模拟第 7 轮剩余修版额度低于 `1.25 × 上轮用量` 时，第 8 轮自动切入 `commit_only`（服务端移除写入工具、前端拒写），模型在第 8 轮成功 `finish` 而不再像 M1 站点稿那样在第 8 轮前被预算截杀。
-2. **达标早收提示 & 截断单块降级**：版面与硬校验全过时 `todo` 给出早收提示；非思考 `length` 截断后重试提示收窄到单块修改。
-3. **沙箱试排零副作用**：`preview_variants` 同时试排 `SplitMerge` + 2 组自定义 `patches`，验证正式稿、自动保存、撤销栈与 `canvasVersion` 均零变动，且返回体为紧凑对比表（不含完整 `LayoutSnapshot`）。
-4. **句柄安全落盘与并发过期拦截**：
-   - `checkpoint(apply_variant, variantId)` 正常原子生效并更新 `CodeProtection`，旧 `preview_variants` 在上下文中立即标 `stale`；
-   - 试排后用户手改画布或加锁，再调 `apply_variant` 被 `STALE_OBSERVATION` / `LOCKED_PAGE_VIOLATION` 准确拒收，正式稿零写入；
-   - 候选方案若改坏受保护代码或破坏页面锁，`preview_variants` 对比表标 `codeOk: false / lockOk: false`，强行调用 `apply_variant` 被硬拒绝；
-   - 离屏队列超时或取消严格 fail-closed 零写入。
-5. **真实 Edge DOM 回归（`explore-dom.mjs`）**：在真实浏览器测高下跑通 `preview_variants(includeSplitMerge: true)` 一次性解决偏空/续页并经 `apply_variant` 原子提交，同时验证锁页候选被精准标红拒收。
+
+必须覆盖以下核心反例与回归：
+1. **Java AST 解析准确性**：含 `package`、`imports`、注解（`@Transactional`）、泛型方法、内部类、构造器、枚举/record、字段常量与局部语法错误的 `.java` 样例，准确提取 1-based 起止行号与语法调用名；
+2. **渐进式按需读码**：验证 `outline_source` 及 `read_source` 的 `symbolId`、`startLine..endLine`（含 >120 行上限拦截）、`query` 三种读取方式均返回准确 1-based 行号与 `sourceVersion`，且不影响存量 Markdown 章节读取；
+3. **确定性水合与溯源硬门禁**：
+   - `revise_blocks` 仅传 `sourceRef` 时自动水合真实源码切片；传篡改后的 `code` 时被硬拒绝；
+   - `split_code` 拆分带 `sourceRef` 与 `highlightLines` 的代码块后，子块行号区间连续衔接、高亮行精准分流，且 `verifyCodeGrounding` 全过；
+   - 越界行号、错误文件名、高亮行越界、缺失 `sourceRef` 均在 Finish Gate 与 `preview_variants` 中硬拦截；
+4. **M2-P0 早收缺陷回归**：按需模式第 1 轮尚未调用任何源码/原文读工具时，即使版面健康也不发出 `suggestFinish` 早收提示；
+5. **隔离式 `delegate_review` 契约**：验证审查请求消息体**零包含主 Agent 历史对话**、无写工具声明、超 2 次调用拒返、`commit_only` 禁用、审查消耗透明计入主运行修版 Token 预算、后续改稿后旧审查结果在 `ExplorationContext` 中自动标 `stale`；
+6. **存量兼容性与实库升级**：既有 **366 项单测**全绿、Markdown `computeSourceVersion` 哈希零变化；在独立本地 PostgreSQL 测试库跑通 `db push` 验证存量 `Article` 记录平滑获得 `sourceKind = 'markdown'`。
 
 标准离线命令（`ds_run_and_triage`，`offline: true`）：
 1. `shared`
 2. `typecheck`
-3. `test`（既有 308 项 + M2 新增测试全绿，0 失败）
+3. `test`（既有 366 项 + M3.1 新增单测全绿，0 失败）
 4. `build`
-5. `node scripts/benchmarks/__tests__/explore-dom.mjs`
+5. `node scripts/benchmarks/__tests__/explore-dom.mjs`（含真实 Edge 浏览器下的 Java 代码块行号 + 高亮渲染与分页回归）
 
-### 第二步：受控效率真测对照（离线全绿并经用户确认后执行）
-只读复用 `M1封板` 同批 8 份初稿（4 份固定稿 + 4 份冻结生成稿），分别在 **GPT-6.3 Astra** 与 **DeepSeek V4 Pro（关思考）** 上对照 `M1封板基线` vs `M2-P0（动态预算 + 批量试排）`，如实核对：
-- 正常提交率与综合通过率（验证 GPT 站点稿预算截杀清零、DeepSeek 生成稿完成率提升）；
-- 平均修版 Token 与平均模型调用次数降幅（核对 30% 目标，并视结果按止损线决定开 M2-P1 视觉截图或直接进 M3 源码讲解模式）。
+### 第二步：真实模型对照与 `delegate_review` 消融（离线全绿并经用户确认后执行）
+
+使用 4 份未见过的自编 Java 单文件案例，分别测试：
+- **基础能力验证**：输入 `.java` + 创作要求，检验知识点覆盖率、源码引用准确率、缺失实现诚实标注率与版面健康率；
+- **`delegate_review` 单开关消融**（关闭 vs 开启 `enableDelegateReview`）：实测独立审查究竟能否抓住技术错解、还是引入误报与额外 Token 成本，用真实数据决定是否默认开启。
 
 ---
 
 ## 附录　已完成里程碑索引
 
-- **M1 封板（已完成并归档）**：实现提交 `5ab2b9d`（308 项单测全绿、三层 CAS、双层锁定与 UI、`checkpoint`、`sourceVersion`、PostgreSQL 并发实库验证）、封板验收提交 `3622a47`（见 [M1封板/验收报告.md](evals/benchmarks/exploration/M1封板/验收报告.md)）。
+- **M2-P0 封板（已完成并止损归档）**：实现提交 `510bb6b`（366 项单测、动态预算、SplitMerge 离屏试排、紧凑对比表与 `apply_variant`）、32 条双模型效率对照归档提交 `a38eda6`（见 [M2-P0效率对照/验收报告.md](evals/benchmarks/exploration/M2-P0效率对照/验收报告.md)）。
+- **M1 封板（已完成并归档）**：实现提交 `5ab2b9d`（308 项单测、三层 CAS、双层锁定与 UI、`checkpoint`、`sourceVersion`、PostgreSQL 并发实库验证）、封板验收提交 `3622a47`（见 [M1封板/验收报告.md](evals/benchmarks/exploration/M1封板/验收报告.md)）。
 - **P0 32 条消融闭环**：提交 `f248847`（见 [逐稿对照.html](evals/benchmarks/exploration/2026-12-19T11-20-35-513Z/逐稿对照.html)）。

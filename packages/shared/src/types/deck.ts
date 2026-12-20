@@ -34,6 +34,17 @@ export type CalloutTone = 'accent' | 'dark' | 'warn';
 /** 序号行的行首记号。number 是 01 / 02，arrow 是 ↳，用于「顺着往下推」的要点 */
 export type StepMarker = 'number' | 'arrow';
 
+export interface SourceRef {
+  /** 必须等于 sourceMeta.fileName */
+  file: string;
+  /** 1-based 源码绝对起始行（含） */
+  startLine: number;
+  /** 1-based 源码绝对结束行（含），>= startLine */
+  endLine: number;
+  /** 可选：关联符号名或 symbolId */
+  symbol?: string;
+}
+
 /** 卡片上的块。内容由 AI 改写而来，不是原文的直接搬运 */
 export interface CardBlock {
   id: string;
@@ -44,6 +55,10 @@ export interface CardBlock {
   imageId?: string;
   lang?: string;
   code?: string;
+  /** 源码模式下声明代码或结论对应的真实源码行范围（1-based 绝对行号） */
+  sourceRef?: SourceRef;
+  /** 1-based 源码绝对行号，须全部落在 sourceRef 的范围内 */
+  highlightLines?: number[];
   /** callout 的小标签；chart 的图题 */
   label?: string;
   /** steps / stats / cards / flow / chart 的条目 */

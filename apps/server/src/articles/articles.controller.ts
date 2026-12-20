@@ -13,7 +13,12 @@ export class ArticlesController {
 
   @Post()
   create(@CurrentUser() user: AuthUser, @Body() dto: CreateArticleDto) {
-    return this.articles.create(user.id, dto.markdown, dto.title);
+    return this.articles.create(user.id, dto.markdown, dto.title, {
+      sourceKind: dto.sourceKind,
+      fileName: dto.fileName,
+      language: dto.language,
+      instruction: dto.instruction,
+    });
   }
 
   @Get()

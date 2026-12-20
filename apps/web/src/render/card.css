@@ -349,6 +349,89 @@
   box-shadow: none;
 }
 
+/* ---------- 源码讲解：定位角标、绝对行号列与高亮行 ---------- */
+
+.b-code.has-source {
+  padding-top: 0;
+}
+
+.b-src-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--code-text) 22%, transparent);
+}
+
+.b-src-head .b-lang {
+  margin-bottom: 0;
+  font-family: var(--code-font);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.b-src-ref {
+  font-family: var(--code-font);
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--code-text);
+  opacity: 0.86;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.b-src-code {
+  margin: 0;
+  min-width: 0;
+}
+
+.b-code-line {
+  display: grid;
+  grid-template-columns: minmax(2.2em, auto) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  min-height: 1.45em;
+  padding: 0 6px 0 0;
+  border-radius: 3px;
+}
+
+.b-code-line.is-hl {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.b-code-ln {
+  font-family: var(--code-font);
+  font-size: calc(var(--fs) * 0.5);
+  line-height: calc(var(--fs) * 0.58 * 1.45);
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.b-code-line.is-hl .b-code-ln {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.b-code .b-code-txt {
+  display: block;
+  min-width: 0;
+  font-family: var(--code-font);
+  font-size: calc(var(--fs) * 0.58);
+  line-height: 1.45;
+  color: var(--code-text);
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+  tab-size: 2;
+}
+
 /* 缩过的图和本身就窄的图居中，靠左会在右边留一块像没排完的空白 */
 .b-img {
   margin: 0 0 26px;

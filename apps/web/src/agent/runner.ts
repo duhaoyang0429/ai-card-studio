@@ -433,7 +433,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
           lockedBlockIds: beforeRequest.lockedBlockIds, lockedPages: beforeRequest.lockedPages,
           constraints: writer?.description(),
           injectProblemBlocks: opts.injectProblemBlocks,
-          todo: explore.todo(snapshot, beforeRequest, budget, code, fidelity),
+          todo: explore.todo(snapshot, beforeRequest, budget, code, fidelity, opts.source),
         });
       } catch (error) {
         if (!(error instanceof RangeError)) throw error;
@@ -835,7 +835,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         const content = checkLockedBlocks(baseline, final.blocks, final.lockedBlockIds);
         const pages = checkPageLocks(baseline, final.blocks, ctx.currentPages?.() ?? [], final.settings, final.lockedPages);
         const failure = !content.ok ? content.code : !pages.ok ? pages.reason : undefined;
-        const exit = explore.finish(snapshot, turn, code, final, commitOnly || round === maxRounds, failure);
+        const exit = explore.finish(snapshot, turn, code, final, commitOnly || round === maxRounds, failure, opts.source);
         if (exit) return exitExploration(round, exit);
         finishSummary = undefined;
       }

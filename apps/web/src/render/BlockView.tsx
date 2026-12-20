@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { COMPONENT_KINDS, CONTENT_W, IMAGE_MAX_H, IMAGE_MAX_UPSCALE, type CardBlock, type ComponentKind, type SourceImage } from '@rcs/shared';
 import { ComponentBlock } from './ComponentBlock';
 import { InlineField, InlineList } from './edit-fields';
@@ -24,6 +24,7 @@ export interface BlockViewProps {
 }
 
 export function BlockView({ block: b, images, scale = 1, live }: BlockViewProps) {
+  const [sourceEditing, setSourceEditing] = useState(false);
   if (COMPONENT_KINDS.includes(b.kind as ComponentKind)) return <ComponentBlock block={b} live={live} />;
 
   switch (b.kind) {
@@ -65,10 +66,31 @@ export function BlockView({ block: b, images, scale = 1, live }: BlockViewProps)
       );
 
     case 'code':
+      if (live?.onCode && b.sourceRef && !sourceEditing) {
+        return (
+          <div
+            className={`b-code has-source${live.selected ? ' is-on' : ''}`}
+            data-source-ref={`${b.sourceRef.file}:${b.sourceRef.startLine}-${b.sourceRef.endLine}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (live.disabled) return;
+              live.onSelect?.();
+              setSourceEditing(true);
+            }}
+          >
+            <SourceRefHead block={b} />
+            <SourceCodeLines block={b} />
+          </div>
+        );
+      }
       if (live?.onCode) {
         return (
-          <div className={`b-code${live.selected ? ' is-on' : ''}`} onClick={(e) => e.stopPropagation()}>
-            {b.lang ? <div className="b-lang">{b.lang}</div> : null}
+          <div className={`b-code${b.sourceRef ? ' has-source' : ''}${live.selected ? ' is-on' : ''}`} onClick={(e) => e.stopPropagation()}>
+            {b.sourceRef ? (
+              <SourceRefHead block={b} />
+            ) : b.lang ? (
+              <div className="b-lang">{b.lang}</div>
+            ) : null}
             <pre>
               <InlineField
                 className="b-code-edit"
@@ -78,9 +100,20 @@ export function BlockView({ block: b, images, scale = 1, live }: BlockViewProps)
                 selected={live.selected}
                 disabled={live.disabled}
                 onSelect={live.onSelect}
-                onCommit={live.onCode}
+                onCommit={(code) => {
+                  setSourceEditing(false);
+                  live.onCode?.(code);
+                }}
               />
             </pre>
+          </div>
+        );
+      }
+      if (b.sourceRef) {
+        return (
+          <div className="b-code has-source" data-source-ref={`${b.sourceRef.file}:${b.sourceRef.startLine}-${b.sourceRef.endLine}`}>
+            <SourceRefHead block={b} />
+            <SourceCodeLines block={b} />
           </div>
         );
       }
@@ -118,6 +151,39 @@ export function BlockView({ block: b, images, scale = 1, live }: BlockViewProps)
     default:
       return null;
   }
+}
+
+function SourceRefHead({ block: b }: { block: CardBlock }) {
+  const ref = b.sourceRef!;
+  return (
+    <div className="b-src-head">
+      {b.lang ? <span className="b-lang">{b.lang}</span> : null}
+      <span className="b-src-ref">
+        {ref.file} · L{ref.startLine}–L{ref.endLine}
+        {ref.symbol ? ` · ${ref.symbol}` : ''}
+      </span>
+    </div>
+  );
+}
+
+function SourceCodeLines({ block: b }: { block: CardBlock }) {
+  const ref = b.sourceRef!;
+  const lines = (b.code ?? '').replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n');
+  const highlighted = new Set(b.highlightLines ?? []);
+  return (
+    <pre className="b-src-code">
+      {lines.map((line, i) => {
+        const lineNo = ref.startLine + i;
+        const hl = highlighted.has(lineNo);
+        return (
+          <div key={i} className={`b-code-line${hl ? ' is-hl' : ''}`} data-line={lineNo}>
+            <span className="b-code-ln" aria-hidden="true">{lineNo}</span>
+            <code className="b-code-txt">{line}</code>
+          </div>
+        );
+      })}
+    </pre>
+  );
 }
 
 function textBlock(className: string, value: string, enterMode: 'newline' | 'commit', live?: BlockLive) {

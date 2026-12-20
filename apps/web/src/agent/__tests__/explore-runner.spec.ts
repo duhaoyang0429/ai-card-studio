@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildArticleIndex, metricsKeyOfSettings, type LayoutPage, defaultDeckSettings, observationPage, type AgentMessage, type AgentRunState, type AgentToolCall,
-  takeAiSnapshot, type AgentTokenUsage, type DraftProposal, type LayoutSnapshot, type PreviewVariantsArgs } from '@rcs/shared';
+import { buildArticleIndex, metricsKeyOfSettings, defaultDeckSettings, observationPage, type AgentMessage, type AgentRunState, type AgentToolCall,
+  type AgentTokenUsage, type CardBlock, type DraftProposal, type LayoutPage, type LayoutSnapshot, type PreviewVariantsArgs, type SourceArticle,
+  takeAiSnapshot } from '@rcs/shared';
 import { runAgent, type AgentContext, type DeckCheckpoint, type RunOptions, type RunnerApi } from '../runner';
 import { blockChanges, ExplorationTurn } from '../exploration';
 import { TrialQueue, type TrialMeasureRequest } from '../useAgent';
@@ -67,8 +68,11 @@ function setup(script: AgentToolCall[][], usageByRound: AgentTokenUsage[] = []) 
       return { message: { role: 'assistant', toolCalls: calls }, finishReason: 'tool_calls',
         usage: usageByRound[prompts.length - 1] ?? { promptTokens: 105, completionTokens: 20 } };
     },
-    observe: async (_id, name) => ({
-      ok: true, data: { text: name === 'read_source' ? '证据-TIMEOUT-042' : 's0 重试', offset: 0, hasMore: false },
+    observe: async (_id, name, args) => ({
+      ok: true, data: {
+        ...(name === 'read_source' ? { unitId: (args as { unitId?: string })?.unitId ?? 's0' } : {}),
+        text: name === 'read_source' ? '证据-TIMEOUT-042' : 's0 重试', offset: 0, hasMore: false,
+      },
     }),
   };
   return { prompts, phases, states, conditions, api, deck, ctx,
@@ -176,15 +180,16 @@ describe('M2-P0 动态预算与收敛信号', () => {
   });
 
   it('达标时在待办首行建议核实事实后早收，仍可改稿，出现偏空页后撤下提示', async () => {
-    const h = setup([[edit], [finish]]);
+    const h = setup([[tool('read_source', { unitId: 's0' })], [edit], [finish]]);
     h.deck.blocks[0]!.text = '任何错误都重试，完美。';
     h.conditions.thin = true;
     await h.run();
     expect(h.prompts[0]!.at(-1)?.content).toContain('禁用词');
-    const firstLine = h.prompts[0]!.at(-1)?.content?.split('待办：').at(-1)?.split('\n')[0];
+    expect(h.prompts[0]!.at(-1)?.content).not.toContain(convergence);
+    const firstLine = h.prompts[1]!.at(-1)?.content?.split('待办：').at(-1)?.split('\n')[0];
     expect(firstLine).toContain(convergence + '；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算');
     expect(h.conditions.edits).toBe(1);
-    expect(h.prompts[1]!.at(-1)?.content).not.toContain(convergence);
+    expect(h.prompts[2]!.at(-1)?.content).not.toContain(convergence);
     expect(h.states.at(-1)?.exitStatus).toBe('completed');
   });
 
@@ -1020,5 +1025,167 @@ describe('M1.3 检查点与素材失效', () => {
     expect(JSON.parse(h.reply(1).data.text).blocks[0]).toMatchObject({truncatedFromSourceUnit:'s0',code:prefix+marker});
     expect(h.states.at(-1)?.exitStatus).toBe('completed');
     expect(h.deck.blocks[0]!).not.toHaveProperty('truncatedFromSourceUnit');
+  });
+});
+
+describe('M3.1 源码讲解确定性溯源', () => {
+  const javaLines = [
+    'package demo;', // 1
+    'public class Demo {', // 2
+    '  private int x;', // 3
+    '  void run() {', // 4
+    '    helper();', // 5
+    '  }', // 6
+    '}', // 7
+  ];
+  const javaRaw = javaLines.join('\n');
+  const meta = {
+    language: 'java' as const, fileName: 'Demo.java', instruction: '讲清楚调用链',
+    lineCount: javaLines.length, hasSyntaxError: false, imports: [],
+    symbols: [{ id: 'sym_0', kind: 'class' as const, name: 'Demo', signature: 'public class Demo', startLine: 2, endLine: 7 }],
+  };
+  const codeArticle: SourceArticle = {
+    id: 'article-code', title: 'Demo', markdown: javaRaw, images: [], createdAt: '', updatedAt: '',
+    sourceKind: 'code', sourceMeta: meta,
+    blocks: [
+      { id: 'sb0', kind: 'h2', text: 'Demo.java' },
+      { id: 'sb1', kind: 'code', lang: 'java', code: javaRaw },
+    ],
+  };
+  const codeIndex = buildArticleIndex(codeArticle);
+
+  function codeFixture(script: AgentToolCall[][], blocks?: CardBlock[]) {
+    const h = setup(script);
+    const draftBlocks: CardBlock[] = blocks ?? [
+      { id: 'h', kind: 'h2', text: 'Demo.java', sources: ['s0'] },
+      { id: 'p', kind: 'p', text: '这里节选核心实现，省略其余代码。' },
+      {
+        id: 'c', kind: 'code', lang: 'java', code: javaRaw,
+        sourceRef: { file: 'Demo.java', startLine: 1, endLine: 7 }, highlightLines: [2, 7],
+      },
+    ];
+    h.deck.blocks = structuredClone(draftBlocks);
+    const draft = h.api.draft;
+    h.api.draft = async (...args) => ({ ...(await draft(...args)), blocks: structuredClone(draftBlocks) });
+    const reply = (round: number) => JSON.parse(h.prompts[round]!.at(-2)!.content!);
+    return { ...h, reply };
+  }
+
+  it('revise_blocks 仅传 sourceRef 时自动水合真实源码切片，手传篡改代码被硬拒写', async () => {
+    const call = tool('revise_blocks', {
+      reason: '改为引用核心实现',
+      patches: [{
+        op: 'replace', blockId: 'c',
+        block: { kind: 'code', sourceRef: { file: 'Demo.java', startLine: 2, endLine: 5 }, highlightLines: [3, 5] },
+      }],
+    });
+    const h = codeFixture([[call], [finish]]);
+    await h.run({ source: codeIndex });
+    const hydrated = h.deck.blocks.find(b => b.id === 'c')!;
+    expect(hydrated).toMatchObject({
+      code: javaLines.slice(1, 5).join('\n'), lang: 'java',
+      sourceRef: { file: 'Demo.java', startLine: 2, endLine: 5 }, highlightLines: [3, 5],
+    });
+    expect(h.reply(1).applied).toBe(1);
+    expect(h.conditions.edits).toBe(1);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+
+    const tampered = tool('revise_blocks', {
+      reason: '篡改代码',
+      patches: [{
+        op: 'replace', blockId: 'c',
+        block: {
+          kind: 'code', code: 'public class Demo {\n  TAMPERED\n}',
+          sourceRef: { file: 'Demo.java', startLine: 2, endLine: 5 },
+        },
+      }],
+    });
+    const bad = codeFixture([[tampered], [finish]]);
+    await bad.run({ source: codeIndex });
+    expect(bad.reply(1)).toMatchObject({ applied: 0, skipped: [expect.stringContaining('不一致')] });
+    expect(bad.deck.blocks.find(b => b.id === 'c')!.code).toBe(javaRaw);
+    expect(bad.conditions.edits).toBe(0);
+    expect(bad.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('split_code 同步切分 sourceRef 区间并按区间分流 highlightLines', async () => {
+    const split = tool('split_code', { blockId: 'c', afterLines: [2, 4] });
+    const h = codeFixture([[split], [finish]]);
+    await h.run({ source: codeIndex });
+    const parts = h.deck.blocks.filter(b => b.kind === 'code');
+    expect(parts).toHaveLength(3);
+    expect(parts.map(b => b.code).join('')).toBe(javaRaw);
+    expect(parts.map(b => b.sourceRef)).toEqual([
+      { file: 'Demo.java', startLine: 1, endLine: 2 },
+      { file: 'Demo.java', startLine: 3, endLine: 4 },
+      { file: 'Demo.java', startLine: 5, endLine: 7 },
+    ]);
+    expect(parts[0]!.highlightLines).toEqual([2]);
+    expect(parts[1]!.highlightLines).toBeUndefined();
+    expect(parts[2]!.highlightLines).toEqual([7]);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('Finish Gate 拦截缺失 sourceRef、越界高亮与错误文件名', async () => {
+    const cases: Array<[CardBlock[], string]> = [
+      [[
+        { id: 'h', kind: 'h2', text: 'Demo.java', sources: ['s0'] },
+        { id: 'c', kind: 'code', lang: 'java', code: javaRaw },
+      ], 'MISSING_SOURCE_REF'],
+      [[
+        { id: 'h', kind: 'h2', text: 'Demo.java', sources: ['s0'] },
+        {
+          id: 'c', kind: 'code', lang: 'java', code: javaRaw,
+          sourceRef: { file: 'Demo.java', startLine: 1, endLine: 7 }, highlightLines: [99],
+        },
+      ], 'INVALID_HIGHLIGHT_LINES'],
+      [[
+        { id: 'h', kind: 'h2', text: 'Demo.java', sources: ['s0'] },
+        {
+          id: 'c', kind: 'code', lang: 'java', code: javaRaw,
+          sourceRef: { file: 'Other.java', startLine: 1, endLine: 7 },
+        },
+      ], 'INVALID_SOURCE_REF_FILE'],
+    ];
+    for (const [blocks, code] of cases) {
+      const h = codeFixture([[finish], [finish]], blocks);
+      await h.run({ source: codeIndex });
+      expect(h.prompts[1]!.some(m => m.role === 'tool' && m.content?.includes(code))).toBe(true);
+      expect(h.states.at(-1)?.exitStatus).toBe('needs_input');
+    }
+  });
+
+  it('preview_variants 预检源码溯源并拒绝应用违规候选', async () => {
+    const candidate = {
+      label: '坏引用', patches: [{
+        op: 'replace', blockId: 'p',
+        block: { kind: 'p', text: '这里节选核心实现，省略其余代码。', sourceRef: { file: 'Other.java', startLine: 1, endLine: 1 } },
+      }],
+    };
+    const h = codeFixture([
+      [tool('preview_variants', { reason: '检查引用', candidates: [candidate] })],
+      [tool('checkpoint', { action: 'apply_variant', variantId: 'v1_1' })],
+      [finish],
+    ]);
+    await h.run({ source: codeIndex });
+    const table = h.reply(1);
+    expect(table.variants[0]).toMatchObject({
+      codeOk: false,
+      blockedReason: expect.stringContaining('INVALID_SOURCE_REF_FILE'),
+    });
+    expect(h.reply(2)).toMatchObject({ ok: false, code: 'CODE_GROUNDING' });
+    expect(h.conditions.edits).toBe(0);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('按需探索首轮未调用任何读工具时不发送 suggestFinish 早收提示', async () => {
+    const convergence = '当前硬校验与版面指标已全部达标';
+    const h = setup([[tool('inspect_deck', { pageIndex: 0 })], [tool('read_source', { unitId: 's0' })], [finish]]);
+    await h.run();
+    expect(h.prompts[0]!.at(-1)?.content).not.toContain(convergence);
+    expect(h.prompts[0]!.at(-1)?.content).not.toContain('suggestFinish');
+    expect(h.prompts[1]!.at(-1)?.content).not.toContain(convergence);
+    expect(h.prompts[2]!.at(-1)?.content).toContain(convergence);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
   });
 });
