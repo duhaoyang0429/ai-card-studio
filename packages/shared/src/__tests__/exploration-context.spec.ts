@@ -547,3 +547,99 @@ describe('delegate_review 独立审查工作集', () => {
     expect(messages.find(m => m.toolCallId === 'r1')!.content).toContain('stale');
   });
 });
+
+describe('M3.1.1 自动审查记忆与 64K 保底', () => {
+  const triggerAReport = {
+    verdict: 'needs_fix',
+    summary: '触发A退回结论-保留到后续轮',
+    issues: [{
+      severity: 'critical', category: 'technical_fact', blockId: 'p', sourceLines: [3, 4],
+      claim: '触发A问题', evidence: '源码第 3-4 行', suggestion: '补充调用链',
+    }],
+    checkedAtCanvasVersion: 2, sourceVersion: 'v1',
+  };
+  const fold = (ctx: ExplorationContext) => {
+    for (const id of ['read1', 'read2']) {
+      ctx.record(assistant(call(id, 'measure_layout')), [tool(id, { ok: true })]);
+    }
+  };
+  const text = (ctx: ExplorationContext) => ctx.build(input).map(m => m.content).join('\n');
+
+  it('触发 A 外层 ok:false 的 finish 回执仍登记审查，经 2 轮只读保留，改稿后折叠为 stale', () => {
+    const ctx = new ExplorationContext();
+    const finishGroup = assistant(call('f1', 'finish'));
+    const finishResult = tool('f1', { ok: false, reviewTriggered: true, report: triggerAReport, hint: '请核验' });
+    ctx.record(finishGroup, [finishResult]);
+    fold(ctx);
+    const kept = ctx.build(input);
+    expect(JSON.stringify(kept)).toContain('触发A退回结论-保留到后续轮');
+    expect(JSON.stringify(kept)).toContain('触发A问题');
+    const keptCallIds = new Set(kept.flatMap(m => m.toolCalls?.map(t => t.id) ?? []));
+    expect(kept.filter(m => m.role === 'tool').every(m => keptCallIds.has(m.toolCallId!))).toBe(true);
+    expect(text(ctx).match(/触发A退回结论-保留到后续轮/g)).toHaveLength(1);
+
+    ctx.record(assistant(call('w1', 'revise_blocks')), [tool('w1', { applied: 1 })]);
+    const stale = ctx.build(input);
+    expect(JSON.stringify(stale)).not.toContain('触发A退回结论-保留到后续轮');
+    expect(JSON.stringify(stale)).toContain('旧审查结论已过期');
+    expect(stale.some(m => m.role === 'assistant' && m.toolCalls?.[0]?.id === 'w1')).toBe(true);
+    expect(stale.some(m => m.role === 'tool' && m.toolCallId === 'w1')).toBe(true);
+  });
+
+  it('recordCheckpointReview 独立写入检查点审查：跨只读轮保留、不破坏工具配对，改稿与素材变化均 stale', () => {
+    const ctx = new ExplorationContext();
+    ctx.build({ ...input, sourceVersion: 'v1' });
+    ctx.recordCheckpointReview({
+      verdict: 'needs_fix', summary: '触发B检查点结论', issues: [{
+        severity: 'major', category: 'fact', blockId: 'b', sourceLines: [1], claim: '检查点问题', evidence: '证据', suggestion: '建议',
+      }],
+    });
+    fold(ctx);
+    const kept = ctx.build({ ...input, sourceVersion: 'v1' });
+    expect(JSON.stringify(kept)).toContain('触发B检查点结论');
+    expect(JSON.stringify(kept)).toContain('检查点问题');
+    expect(kept.filter(m => m.role !== 'user')).toHaveLength(4);
+
+    ctx.record(assistant(call('w2', 'revise_blocks')), [tool('w2', { applied: 1 })]);
+    expect(JSON.stringify(ctx.build({ ...input, sourceVersion: 'v1' }))).not.toContain('触发B检查点结论');
+    expect(JSON.stringify(ctx.build({ ...input, sourceVersion: 'v1' }))).toContain('旧审查结论已过期');
+
+    const ctx2 = new ExplorationContext();
+    ctx2.build({ ...input, sourceVersion: 'v1' });
+    ctx2.recordCheckpointReview({ verdict: 'needs_fix', summary: '待失效检查点', issues: [] });
+    fold(ctx2);
+    const changed = ctx2.build({ ...input, sourceVersion: 'v2' });
+    expect(JSON.stringify(changed)).not.toContain('待失效检查点');
+    expect(JSON.stringify(changed)).toContain('旧审查结论已过期');
+  });
+
+  it('64K 极限预算下优先保留审查结论，完整 JSON 超限时降级为精简 issues 摘要', () => {
+    const ctx = new ExplorationContext();
+    ctx.recordCheckpointReview({
+      verdict: 'needs_fix',
+      summary: '极限预算审查摘要-SURVIVE',
+      issues: [{
+        severity: 'critical', category: 'technical_fact', blockId: 'block-7', sourceLines: [11, 12],
+        claim: '关键错误-CLAIM-START' + '问题'.repeat(12_000),
+        evidence: '冗余证据'.repeat(12_000),
+        suggestion: '修正建议-SUGGESTION-END' + '建议'.repeat(5_000),
+        pageIndex: 2,
+      }],
+      checkedAtCanvasVersion: 4, sourceVersion: 'v1',
+    });
+    for (let i = 0; i < 12; i++) {
+      const id = 's' + i;
+      ctx.record(assistant(call(id, 'read_source', { unitId: id })), [
+        tool(id, { ok: true, data: { text: '旧源码证据-' + id + '-' + '证'.repeat(5_000) } }),
+      ]);
+    }
+    const out = ctx.build(input);
+    expect(JSON.stringify(out).length).toBeLessThanOrEqual(MAX_EXPLORATION_CHARS);
+    const serialized = JSON.stringify(out);
+    expect(serialized).toContain('极限预算审查摘要-SURVIVE');
+    expect(serialized).toContain('关键错误-CLAIM-START');
+    expect(serialized).toContain('修正建议-SUGGESTION-END');
+    expect(serialized).toContain('block-7');
+    expect(serialized).not.toContain('冗余证据冗余证据冗余证据');
+  });
+});

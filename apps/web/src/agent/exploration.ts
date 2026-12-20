@@ -205,9 +205,11 @@ export class ExplorationRun {
   private repeats = 0;
   private rejects = 0;
   private reviewCalls = 0;
+  private triedPreview = false;
   private truncated?: { round: number; reasoningExhausted: boolean };
 
-  constructor(private readonly reserve = true, private readonly dynamic = true) {}
+  constructor(private readonly reserve = true, private readonly dynamic = true,
+              private readonly enablePreviewVariants = true) {}
 
   /** 每次成功占用一个 delegate_review 名额；返回 false 表示已达到 2 次上限。 */
   reserveDelegateReview(): boolean {
@@ -251,8 +253,11 @@ export class ExplorationRun {
        code: CodeProtection, mode: CodeFidelity, source?: ArticleIndex): string {
     const { round, remaining, commitOnly, lastEdit } = budget;
     const violations = hardErrors(snapshot, code, deck, source);
+    const thinPages = snapshot.report.thinPages;
+    const previewShotHint = this.enablePreviewVariants && !commitOnly && !lastEdit &&
+      !violations.length && thinPages.length > 0 && !this.triedPreview;
     const soft = layoutTodo({ ...snapshot, report: { ...snapshot.report,
-      overflowPages: [], exceedsPlatformLimit: false } }, deck.blocks);
+      overflowPages: [], exceedsPlatformLimit: false, ...(previewShotHint ? { thinPages: [] } : {}) } }, deck.blocks);
     // 按需探索模式尚未调用过任何原文/源码读工具时，禁止早收提示，消除首轮跳步 finish。
     const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report) && this.reads.size > 0;
     let timing = suggestFinish ? '' : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
@@ -275,7 +280,11 @@ export class ExplorationRun {
         retryHint = '上轮输出达到长度上限并被截断，本轮仅允许修改单个块（最多 1~2 条精简补丁），避免整页重写或一次提交多块大文本。';
       }
     }
+    const previewHint = previewShotHint
+      ? `当前无硬错误，但 index 为 ${thinPages.join('、')} 的页偏空。建议调用 preview_variants({includeSplitMerge:true, reason:"优化偏空页"})。优先考虑 layoutHealthy、lockOk、codeOk 均为 true 的候选，确认内容合理后再应用。没有合适候选可以保留原稿。`
+      : undefined;
     return [
+      previewHint,
       suggestFinish && '当前硬校验与版面指标已全部达标；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算。',
       `第 ${round}/${MAX_EXPLORE_ROUNDS} 轮，按已报告用量还剩 ${remaining} Token。${timing}`,
       'codeFidelity=' + mode + ' ' + code.describe(deck.blocks),
@@ -308,11 +317,18 @@ export class ExplorationRun {
       this.pages.clear();
     }
     let progress = changed;
+    let previewSucceeded = false;
     for (const [index, result] of turn.replies.entries()) {
       const text = result.content!;
       if (!this.seen.has(text)) progress = true;
       this.seen.add(text);
       const call = message.toolCalls![index]!;
+      if (call.name === 'preview_variants') {
+        try {
+          const parsed = JSON.parse(text) as { ok?: boolean; variants?: unknown };
+          if (parsed?.ok === true && Array.isArray(parsed.variants) && parsed.variants.length) previewSucceeded = true;
+        } catch { /* 非 JSON 回执不算成功试排 */ }
+      }
       if (call.name !== 'read_source' && call.name !== 'inspect_deck') continue;
       const read = JSON.parse(text) as ReadObservation;
       if (!read.ok) continue;
@@ -325,6 +341,8 @@ export class ExplorationRun {
         for (const i of pageIndexes ?? []) this.pages.add(i);
       }
     }
+    if (changed) this.triedPreview = false;
+    else if (previewSucceeded) this.triedPreview = true;
     this.repeats = progress ? 0 : this.repeats + 1;
     if (this.repeats >= 2) return { status: 'needs_input', note: '连续重复操作没有新结果，已暂停，请检查当前稿件' };
     return undefined;

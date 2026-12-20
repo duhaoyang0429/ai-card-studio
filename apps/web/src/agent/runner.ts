@@ -26,6 +26,8 @@ import {
   type DeckSettings,
   type DraftProposal,
   type LayoutSnapshot,
+  type ReviewIssue,
+  type ReviewReport,
   type ReviseBlocksArgs,
   type ReviseCoverArgs,
   type SemanticConfirmDecision,
@@ -49,6 +51,44 @@ import {
 
 const STALE_ROUNDS = 2;
 const FINISH_SUMMARY_LIMIT = 200;
+export const ESTIMATED_REVIEW_TOKENS = 8_000;
+
+interface AutoReviewTrigger {
+  round: number;
+  trigger: 'A' | 'B';
+  outcome: string;
+  verdict?: string;
+  issueCount?: number;
+}
+
+interface AutoReviewTelemetry {
+  triggers: AutoReviewTrigger[];
+  skippedReasons: string[];
+  unhandledIssues: string[];
+}
+
+interface ExtendedRunTelemetry extends AgentRunTelemetry {
+  revisionPromptTokens: number;
+  revisionCompletionTokens: number;
+  autoReview: AutoReviewTelemetry;
+  unhandledReviewIssues: string[];
+}
+
+function usageTokens(usage?: AgentTokenUsage): number {
+  return usage ? usage.promptTokens + usage.completionTokens : 0;
+}
+
+function reviewIssueLine(issue: ReviewIssue): string {
+  const location = issue.blockId ? `@${issue.blockId}` : '';
+  const suggestion = issue.suggestion ? `（建议：${issue.suggestion}）` : '';
+  return `${issue.severity}${location}: ${issue.claim}${suggestion}`;
+}
+
+function reviewSummary(report?: ReviewReport): string {
+  if (!report) return '审查未返回报告';
+  const issues = Array.isArray(report.issues) ? report.issues : [];
+  return [report.summary, ...issues.map(reviewIssueLine)].filter(Boolean).join('；') || String(report.verdict);
+}
 
 function appliesVariant(call: AgentToolCall) {
   return call?.name === 'checkpoint' && (call.args as { action?: string })?.action === 'apply_variant';
@@ -134,6 +174,8 @@ export interface RunOptions {
   enablePreviewVariants?: boolean;
   /** 独立技术审查 delegate_review；源码讲解模式默认开启，Markdown 默认关闭。 */
   enableDelegateReview?: boolean;
+  /** 自动审查门禁：源码模式在早交稿或预留检查点自动触发一次隔离审查；默认关闭，与 enableDelegateReview 解耦。 */
+  enableAutoReviewGate?: boolean;
   codeFidelity?: CodeFidelity;
   model?: string;
   signal?: AbortSignal;
@@ -184,9 +226,12 @@ export interface RunOptions {
  */
 export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<void> {
   const { deckId, model, signal, api = agentApi } = opts;
-  const explore = opts.mode === 'explore' ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget) : undefined;
   const enablePreviewVariants = opts.enablePreviewVariants ?? true;
   const enableDelegateReview = opts.enableDelegateReview ?? isCodeSource(opts.source);
+  const enableAutoReviewGate = opts.enableAutoReviewGate ?? false;
+  const explore = opts.mode === 'explore'
+    ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget, enablePreviewVariants)
+    : undefined;
   const maxRounds = explore ? MAX_EXPLORE_ROUNDS : MAX_AGENT_ROUNDS;
   const fidelity = opts.codeFidelity ?? 'excerpt_allowed';
   const revisionLimit = opts.maxRevisionTokens ?? (opts.maxTotalTokens === undefined ? 80_000 : Infinity);
@@ -194,7 +239,8 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   if (aborted()) return;
   const runStartedAt = Date.now();
 
-  const telemetry: AgentRunTelemetry & { revisionPromptTokens: number; revisionCompletionTokens: number } = {
+  const autoReviewTelemetry: AutoReviewTelemetry = { triggers: [], skippedReasons: [], unhandledIssues: [] };
+  const telemetry: ExtendedRunTelemetry = {
     mode: explore ? 'explore' : 'legacy',
     startedAt: runStartedAt,
     totalLatencyMs: 0,
@@ -212,9 +258,11 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     compactionRatio: 0,
     rolledBackToBest: false,
     model,
+    autoReview: autoReviewTelemetry,
+    unhandledReviewIssues: [],
   };
 
-  const snapshotTelemetry = (): AgentRunTelemetry => {
+  const snapshotTelemetry = (): ExtendedRunTelemetry => {
     const totalLatencyMs = Date.now() - runStartedAt;
     const compactionRatio =
       telemetry.totalRawContextChars > 0
@@ -226,8 +274,57 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       compactionRatio,
       scoreTrajectory: [...telemetry.scoreTrajectory],
       rounds: [...telemetry.rounds],
+      autoReview: {
+        triggers: telemetry.autoReview.triggers.map(item => ({ ...item })),
+        skippedReasons: [...telemetry.autoReview.skippedReasons],
+        unhandledIssues: [...telemetry.autoReview.unhandledIssues],
+      },
+      unhandledReviewIssues: [...telemetry.unhandledReviewIssues],
     };
   };
+
+  const remainingTokens = () => Math.min(
+    revisionLimit - telemetry.revisionPromptTokens - telemetry.revisionCompletionTokens,
+    (opts.maxTotalTokens ?? Infinity) - telemetry.totalPromptTokens - telemetry.totalCompletionTokens,
+  );
+
+  const addReviewUsage = (usage: AgentTokenUsage | undefined, target?: { usage?: AgentTokenUsage }) => {
+    if (!usage) {
+      telemetry.revisionUsageIncomplete = true;
+      return;
+    }
+    telemetry.totalPromptTokens += usage.promptTokens;
+    telemetry.totalCompletionTokens += usage.completionTokens;
+    telemetry.revisionPromptTokens += usage.promptTokens;
+    telemetry.revisionCompletionTokens += usage.completionTokens;
+    if (target) target.usage = mergeTokenUsage(target.usage, usage);
+  };
+
+  const autoDecision = (round: number, reason: string) => opts.onDecision?.({
+    round, tool: 'delegate_review', status: 'executed', changed: false, reason,
+  });
+
+  const recordAutoTrigger = (round: number, trigger: 'A' | 'B', outcome: string, report?: ReviewReport) => {
+    autoReviewTelemetry.triggers.push({
+      round, trigger, outcome,
+      ...(report ? { verdict: report.verdict, issueCount: report.issues?.length ?? 0 } : {}),
+    });
+  };
+
+  const markUnhandledReview = (report?: ReviewReport) => {
+    const lines = (report?.issues ?? []).map(reviewIssueLine);
+    const items = lines.length ? lines : (report?.summary ? [report.summary] : []);
+    for (const item of items) {
+      if (!telemetry.unhandledReviewIssues.includes(item)) telemetry.unhandledReviewIssues.push(item);
+    }
+    const summary = reviewSummary(report);
+    if (summary && !autoReviewTelemetry.unhandledIssues.includes(summary)) {
+      autoReviewTelemetry.unhandledIssues.push(summary);
+    }
+  };
+
+  const reviewApi = api.review;
+  const autoReviewEligible = !!(explore && enableAutoReviewGate && reviewApi && isCodeSource(opts.source));
 
   // 外部编辑发生后，旧快照和旧摘要都不再代表当前稿。
   const locked = (d = ctx.checkpoint()) => !!(d.lockedBlockIds?.length || d.lockedPages?.length);
@@ -313,6 +410,17 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     writer?.clear();
     return stopForEdit(round, '素材版本已变化，已清除旧证据与检查点，请重新读取原文');
   };
+  const buildReviewPayload = (focus?: string): CodeReviewCanvasInput => {
+    const cp = ctx.checkpoint();
+    return {
+      cover: cp.cover,
+      blocks: cp.blocks,
+      disabledBlockIds: cp.disabledBlockIds ?? [],
+      canvasVersion: writer?.canvasVersion ?? 0,
+      ...(model ? { model } : {}),
+      ...(focus ? { focus } : {}),
+    };
+  };
   if (sourceChanged()) return stopForSource(0);
   let snapshot = explore ? initialMeasured : await fillWithShots(ctx, initialMeasured, aborted, signal, opts.previewPatches);
   if (aborted()) return;
@@ -355,6 +463,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   let stale = 0;
   let proposalSeq = 0;
   let finishSummary: string | undefined;
+  let autoReviewBudgetSkipLogged = false;
 
   const exitExploration = (round: number, { status, note }: ExplorationExit) => {
     if (aborted()) return;
@@ -412,15 +521,12 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
   for (let round = 1; round <= maxRounds; round++) {
     if (aborted()) return;
-    const remaining = Math.min(
-      revisionLimit - telemetry.revisionPromptTokens - telemetry.revisionCompletionTokens,
-      (opts.maxTotalTokens ?? Infinity) - telemetry.totalPromptTokens - telemetry.totalCompletionTokens,
-    );
+    let remaining = remainingTokens();
     if (explore && remaining <= 0) {
       return exitExploration(round - 1, { status: 'budget_exhausted', note: '已达到探索用量上限，未完成核查' });
     }
-    const budget = explore?.planRound(round, remaining, telemetry.rounds.at(-1)?.usage);
-    const commitOnly = budget?.commitOnly ?? false;
+    let budget = explore?.planRound(round, remaining, telemetry.rounds.at(-1)?.usage);
+    let commitOnly = budget?.commitOnly ?? false;
 
     const scoreBefore = Number(layoutScore(snapshot.report).toFixed(2));
     const beforeRequest = ctx.checkpoint();
@@ -429,6 +535,92 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     if (explore) trackLocks(beforeRequest);
     const requestKey = explore && explorationKey(beforeRequest);
     const requestEdits = edits();
+    const roundReviewUsage: { usage?: AgentTokenUsage } = {};
+    let autoReviewFallbackNote = '';
+
+    // 触发 B：在发起本轮 api.step 前为“多轮工作直到 commit_only”预留一次检查点审查。
+    if (autoReviewEligible && reviewApi && explore && explore.delegateReviewCalls === 0 &&
+        !commitOnly && round <= MAX_EXPLORE_ROUNDS - 2) {
+      const lastUsage = telemetry.rounds.at(-1)?.usage;
+      const est = Math.max(usageTokens(lastUsage), 10_000);
+      const budgetFloor = ESTIMATED_REVIEW_TOKENS + Math.ceil(est * 1.25);
+      const windowTouched = round === MAX_EXPLORE_ROUNDS - 2 ||
+        remaining <= Math.ceil(est * 2.25) + ESTIMATED_REVIEW_TOKENS;
+      if (windowTouched) {
+        if (remaining <= budgetFloor) {
+          if (!autoReviewBudgetSkipLogged) {
+            autoReviewBudgetSkipLogged = true;
+            autoReviewTelemetry.skippedReasons.push('AUTO_REVIEW_SKIPPED_BUDGET');
+            autoDecision(round, 'AUTO_REVIEW_SKIPPED_BUDGET');
+          }
+        } else if (explore.reserveDelegateReview()) {
+          const reviewKey = explorationKey(ctx.checkpoint());
+          const reviewEdits = edits();
+          const reviewStartedAt = Date.now();
+          let report: ReviewReport | undefined;
+          let failed = false;
+          try {
+            report = await reviewApi(deckId, buildReviewPayload(), signal);
+          } catch (error) {
+            if (aborted()) return;
+            if (sourceChanged()) return stopForSource(round);
+            if (explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits) return stopForEdit(round);
+            failed = true;
+          }
+          if (aborted()) return;
+          if (failed) {
+            autoDecision(round, 'AUTO_REVIEW_FAILED');
+            recordAutoTrigger(round, 'B', 'AUTO_REVIEW_FAILED');
+          } else {
+            if (sourceChanged(report?.sourceVersion)) return stopForSource(round);
+            if (explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits) return stopForEdit(round);
+            addReviewUsage(report?.usage, roundReviewUsage);
+            if (report) explore.context.recordCheckpointReview(report);
+            const issues = Array.isArray(report?.issues) ? report!.issues : [];
+            const passed = report?.verdict === 'pass' && issues.length === 0;
+            remaining = remainingTokens();
+            if (remaining <= 0) {
+              if (!passed) markUnhandledReview(report);
+              autoDecision(round, 'AUTO_REVIEW_NO_EDIT_BUDGET');
+              recordAutoTrigger(round, 'B', 'AUTO_REVIEW_NO_EDIT_BUDGET', report);
+              telemetry.rounds.push({
+                round,
+                toolNames: [],
+                latencyMs: Date.now() - reviewStartedAt,
+                usage: roundReviewUsage.usage,
+                scoreBefore,
+                scoreAfter: scoreBefore,
+                appliedPatches: 0,
+                skippedPatches: 0,
+                rawContextChars: 0,
+                compactedContextChars: 0,
+                savedContextChars: 0,
+              });
+              return exitExploration(round, {
+                status: 'budget_exhausted',
+                note: `自动审查${passed ? '已通过' : '发现待处理建议'}，但审查后余额已耗尽，未继续发送本轮请求` +
+                  (passed ? '' : `；未处理审查意见：${reviewSummary(report)}`),
+              });
+            }
+            budget = explore.planRound(round, remaining, telemetry.rounds.at(-1)?.usage);
+            commitOnly = budget.commitOnly;
+            if (commitOnly) {
+              if (!passed) {
+                markUnhandledReview(report);
+                autoReviewFallbackNote = `自动审查未处理意见（已无修稿空间）：${reviewSummary(report)}`;
+              }
+              autoDecision(round, 'AUTO_REVIEW_NO_EDIT_BUDGET');
+              recordAutoTrigger(round, 'B', 'AUTO_REVIEW_NO_EDIT_BUDGET', report);
+            } else {
+              const reason = passed ? 'AUTO_REVIEW_PASS' : 'AUTO_REVIEW_ISSUES';
+              autoDecision(round, reason);
+              recordAutoTrigger(round, 'B', reason, report);
+            }
+          }
+        }
+      }
+    }
+
     let compactedMessages: AgentMessage[];
     if (explore && code && budget) {
       try {
@@ -441,7 +633,8 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
           lockedBlockIds: beforeRequest.lockedBlockIds, lockedPages: beforeRequest.lockedPages,
           constraints: writer?.description(),
           injectProblemBlocks: opts.injectProblemBlocks,
-          todo: explore.todo(snapshot, beforeRequest, budget, code, fidelity, opts.source),
+          todo: explore.todo(snapshot, beforeRequest, budget, code, fidelity, opts.source) +
+            (autoReviewFallbackNote ? '\n' + autoReviewFallbackNote : ''),
         });
       } catch (error) {
         if (!(error instanceof RangeError)) throw error;
@@ -521,7 +714,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       const roundMetric: AgentRoundMetric = {
         round,
         latencyMs: stepLatencyMs,
-        usage: res.usage,
+        usage: roundReviewUsage.usage ? mergeTokenUsage(res.usage, roundReviewUsage.usage) : res.usage,
         scoreBefore,
         scoreAfter: scoreBefore,
         appliedPatches: 0,
@@ -549,7 +742,6 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     let appliedPatches = 0;
     const skippedReasons: string[] = [];
     const toolNames: string[] = [];
-    const roundReviewUsage: { usage?: AgentTokenUsage } = {};
     const turn = explore ? ExplorationTurn.create(calls) : undefined;
     if (turn && 'status' in turn) return exitExploration(round, turn);
 
@@ -561,6 +753,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       if (sourceChanged()) return stopForSource(round);
       if (!explore && locked(prev)) return stopForEdit(round);
       const priorKey = turn && explorationKey(prev);
+      const priorEdits = edits();
       const applyVariant = appliesVariant(call);
       const reviewCall = call.name === 'delegate_review';
       const beforeBlocks = turn && (call.name === 'revise_blocks' || applyVariant) ? structuredClone(prev.blocks) : undefined;
@@ -617,31 +810,22 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
           const focus = typeof rawArgs.focus === 'string' && rawArgs.focus.trim()
             ? rawArgs.focus.trim()
             : undefined;
-          const cp = ctx.checkpoint();
-          const payload: CodeReviewCanvasInput = {
-            cover: cp.cover,
-            blocks: cp.blocks,
-            disabledBlockIds: cp.disabledBlockIds ?? [],
-            canvasVersion: writer?.canvasVersion ?? 0,
-            ...(model ? { model } : {}),
-            ...(focus ? { focus } : {}),
-          };
+          const payload = buildReviewPayload(focus);
           try {
             const report = await api.review(deckId, payload, signal);
             if (aborted()) return;
             if (sourceChanged(report?.sourceVersion)) return stopForSource(round);
-            if (report?.usage) {
-              telemetry.totalPromptTokens += report.usage.promptTokens;
-              telemetry.totalCompletionTokens += report.usage.completionTokens;
-              telemetry.revisionPromptTokens += report.usage.promptTokens;
-              telemetry.revisionCompletionTokens += report.usage.completionTokens;
-              roundReviewUsage.usage = mergeTokenUsage(roundReviewUsage.usage, report.usage);
-            } else {
-              telemetry.revisionUsageIncomplete = true;
+            if (turn && (explorationKey(ctx.checkpoint()) !== priorKey || edits() !== priorEdits)) {
+              return stopForEdit(round);
             }
+            addReviewUsage(report?.usage, roundReviewUsage);
             result = report;
           } catch (error) {
             if (aborted()) return;
+            if (sourceChanged()) return stopForSource(round);
+            if (turn && (explorationKey(ctx.checkpoint()) !== priorKey || edits() !== priorEdits)) {
+              return stopForEdit(round);
+            }
             result = {
               ok: false, code: 'REVIEW_FAILED',
               error: `独立审查失败：${(error as Error).message}`,
@@ -884,7 +1068,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     const improved = rawScoreAfter < best.score;
 
     telemetry.scoreTrajectory.push(scoreAfter);
-    telemetry.rounds.push({
+    const roundMetric: AgentRoundMetric = {
       round,
       ...(explore && { toolNames }),
       latencyMs: stepLatencyMs,
@@ -896,7 +1080,8 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       rawContextChars,
       compactedContextChars: compactedChars,
       savedContextChars,
-    });
+    };
+    telemetry.rounds.push(roundMetric);
 
     if (explore && turn && code) {
       if (preserveUntouchedOnStop) {
@@ -914,7 +1099,83 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         const pages = checkPageLocks(baseline, final.blocks, ctx.currentPages?.() ?? [], final.settings, final.lockedPages);
         const failure = !content.ok ? content.code : !pages.ok ? pages.reason : undefined;
         const exit = explore.finish(snapshot, turn, code, final, commitOnly || round === maxRounds, failure, opts.source);
-        if (exit) return exitExploration(round, exit);
+        if (exit) {
+          let effectiveExit: ExplorationExit | undefined = exit;
+          // 触发 A：工作轮提前 finish 且已通过全部确定性硬校验/锁校验时自动审查一次。
+          if (exit.status === 'completed' && autoReviewEligible && reviewApi && explore.delegateReviewCalls === 0) {
+            if (commitOnly || round === maxRounds) {
+              autoReviewTelemetry.skippedReasons.push('AUTO_REVIEW_SKIPPED_FINAL_ROUND');
+              autoDecision(round, 'AUTO_REVIEW_SKIPPED_FINAL_ROUND');
+            } else {
+              const est = Math.max(usageTokens(roundMetric.usage), 10_000);
+              const budgetFloor = ESTIMATED_REVIEW_TOKENS + Math.ceil(est * 1.25);
+              const available = remainingTokens();
+              if (available <= budgetFloor) {
+                if (!autoReviewBudgetSkipLogged) {
+                  autoReviewBudgetSkipLogged = true;
+                  autoReviewTelemetry.skippedReasons.push('AUTO_REVIEW_SKIPPED_BUDGET');
+                  autoDecision(round, 'AUTO_REVIEW_SKIPPED_BUDGET');
+                }
+              } else if (explore.reserveDelegateReview()) {
+                const reviewKey = explorationKey(ctx.checkpoint());
+                const reviewEdits = edits();
+                let report: ReviewReport | undefined;
+                let failed = false;
+                try {
+                  report = await reviewApi(deckId, buildReviewPayload(), signal);
+                } catch {
+                  if (aborted()) return;
+                  if (sourceChanged()) return stopForSource(round);
+                  if (explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits) return stopForEdit(round);
+                  failed = true;
+                }
+                if (aborted()) return;
+                if (failed) {
+                  autoDecision(round, 'AUTO_REVIEW_FAILED');
+                  recordAutoTrigger(round, 'A', 'AUTO_REVIEW_FAILED');
+                  effectiveExit = {
+                    status: 'completed',
+                    note: `${exit.note}；自动审查失败（AUTO_REVIEW_FAILED），已放行通过硬校验的稿件`,
+                  };
+                } else {
+                  if (sourceChanged(report?.sourceVersion)) return stopForSource(round);
+                  if (explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits) return stopForEdit(round);
+                  addReviewUsage(report?.usage, roundMetric);
+                  const issues = Array.isArray(report?.issues) ? report!.issues : [];
+                  const passed = report?.verdict === 'pass' && issues.length === 0;
+                  if (passed) {
+                    autoDecision(round, 'AUTO_REVIEW_PASS');
+                    recordAutoTrigger(round, 'A', 'AUTO_REVIEW_PASS', report);
+                  } else {
+                    const nextRemaining = remainingTokens();
+                    const nextBudget = explore.planRound(round + 1, nextRemaining, roundMetric.usage);
+                    if (nextRemaining <= 0 || nextBudget.commitOnly) {
+                      markUnhandledReview(report);
+                      autoDecision(round, 'AUTO_REVIEW_NO_EDIT_BUDGET');
+                      recordAutoTrigger(round, 'A', 'AUTO_REVIEW_NO_EDIT_BUDGET', report);
+                      effectiveExit = {
+                        status: 'completed',
+                        note: `${exit.note}；自动审查发现待处理建议但已无修稿空间，未处理：${reviewSummary(report)}`,
+                      };
+                    } else {
+                      autoDecision(round, 'AUTO_REVIEW_ISSUES');
+                      recordAutoTrigger(round, 'A', 'AUTO_REVIEW_ISSUES', report);
+                      turn.replies[0]!.content = JSON.stringify({
+                        ok: false,
+                        reviewTriggered: true,
+                        report,
+                        hint: '自动审查发现以下建议，请自行核验后决定修订，或说明理由并再次单独调用 finish。',
+                      });
+                      finishSummary = undefined;
+                      effectiveExit = undefined;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          if (effectiveExit) return exitExploration(round, effectiveExit);
+        }
         finishSummary = undefined;
       }
       // 提前提交轮与第十轮一样只有一次机会，不能因本轮用量较低而重新开放写入。

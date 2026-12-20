@@ -128,6 +128,8 @@ interface ToolOutcome {
   canvasVersion?: number;
   data?: { sourceVersion?: string; text?: unknown; hasMore?: boolean };
   variants?: unknown;
+  reviewTriggered?: unknown;
+  report?: unknown;
 }
 
 function parseOutcome(result: AgentMessage): ToolOutcome | undefined {
@@ -142,6 +144,49 @@ function succeeded(call: AgentToolCall, result?: ToolOutcome): result is ToolOut
   if (!result || call.parseError || result.ok === false || result.error) return false;
   // 全部补丁跳过不算写入。checkpoint 可能只应用设置，成功与否按其自身回执判断。
   return result.applied !== 0 || (call.name === 'checkpoint' && result.ok === true);
+}
+
+function hasValidReviewReport(value: unknown): value is Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const report = value as Record<string, unknown>;
+  return typeof report.verdict === 'string' && typeof report.summary === 'string' && Array.isArray(report.issues);
+}
+
+function clipText(value: unknown, limit: number): string {
+  const text = typeof value === 'string' ? value : String(value ?? '');
+  return text.length > limit ? text.slice(0, limit) + '…' : text;
+}
+
+/** 完整审查超出预算时的精简摘要：保留 verdict/summary 与每条关键定位和建议。 */
+function compactReview(raw: string, fieldLimit = 400, summaryLimit = 500): string {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return raw.slice(0, Math.min(2_000, summaryLimit));
+  }
+  const wrapper = parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+    ? (parsed as Record<string, unknown>) : undefined;
+  const report = wrapper?.report && typeof wrapper.report === 'object'
+    ? wrapper.report : parsed;
+  if (!hasValidReviewReport(report)) return raw.slice(0, Math.min(2_000, summaryLimit));
+  const typed = report as Record<string, unknown>;
+  const issues = (typed.issues as unknown[]).map(issue => {
+    if (!issue || typeof issue !== 'object' || Array.isArray(issue)) return issue;
+    const item = issue as Record<string, unknown>;
+    return {
+      severity: item.severity,
+      blockId: item.blockId,
+      sourceLines: item.sourceLines,
+      claim: clipText(item.claim, fieldLimit),
+      suggestion: clipText(item.suggestion, fieldLimit),
+    };
+  });
+  return JSON.stringify({
+    verdict: typed.verdict,
+    summary: clipText(typed.summary, summaryLimit),
+    issues,
+  });
 }
 
 /** 兼容裸 ReviewReport 与 { ok, report } 两种回执形态。 */
@@ -180,8 +225,8 @@ export class ExplorationContext {
   private readonly sources = new Map<string, { round: number; call: AgentToolCall; content: string }>();
   // 指向最近成功批次的那条工具结果。清空全部历史后只留一个失效提示。
   private preview?: { round: number; index: number } | 'stale';
-  /** 最近一次成功的独立审查结果；画布写入或源码版本变化后标记 stale。 */
-  private review?: { round: number; index: number } | 'stale';
+  /** 最近一次成功的独立审查结果（工具回执或触发 B 的检查点结论）；画布写入或源码版本变化后标记 stale。 */
+  private review?: { round: number; index: number } | { standalone: string } | 'stale';
 
   private sourceVersion?: string;
 
@@ -206,6 +251,10 @@ export class ExplorationContext {
 
   private expireReview() {
     if (!this.review || this.review === 'stale') return;
+    if ('standalone' in this.review) {
+      this.review = 'stale';
+      return;
+    }
     const { round, index } = this.review;
     const results = this.turns[round - 1]?.results;
     if (!results?.[index]) {
@@ -214,6 +263,13 @@ export class ExplorationContext {
     }
     // 保持工具调用配对，把旧审查结果折叠为失效占位。
     results[index] = { ...results[index]!, content: STALE_REVIEW };
+  }
+
+  /** 触发 B 在发起本轮 api.step 前写入独立检查点审查，不制造半轮工具配对。 */
+  recordCheckpointReview(report: unknown): void {
+    if (!hasValidReviewReport(report)) return;
+    this.expireReview();
+    this.review = { standalone: JSON.stringify(report) };
   }
 
   record(assistant: AgentMessage, results: AgentMessage[]): void {
@@ -237,6 +293,13 @@ export class ExplorationContext {
     assistant.toolCalls!.forEach((call, i) => {
       const parsed = outcomes[i];
       if (parsed?.code === 'STALE_OBSERVATION') this.expirePreview();
+      // 触发 A 的拦截回执外层是 ok:false，但内层 report 是有效审查结论，必须先于 succeeded 识别。
+      if (call.name === 'finish' && parsed?.reviewTriggered === true && hasValidReviewReport(parsed.report)) {
+        this.expireReview();
+        this.review = { round: this.turns.length, index: i };
+        if (previousVersion !== undefined && previousVersion !== this.sourceVersion) this.expireReview();
+        return;
+      }
       if (!succeeded(call, parsed)) return;
       // 按模型的工具调用顺序处理，写入后的新试排/审查仍可用，旧表不能再用于提交。
       if (call.name === 'delegate_review' && reviewSucceeded(parsed)) {
@@ -283,6 +346,20 @@ export class ExplorationContext {
     const full = user(`当前画布（以此为准）：${JSON.stringify(snapshot)}\n待办：${todo}`);
     const compact = user(`当前画布摘要：${JSON.stringify(snapshot.report)}。详情按页调用 inspect_deck。\n待办：${todo}`);
     const minimal = user(`当前画布共 ${snapshot.report.totalCards} 张，摘要超限，请调用 inspect_deck 核查后再操作。`);
+    const reviewLabel = '最近独立审查 delegate_review（仅作结构化建议，不是硬阻断；请自行核验）\n';
+    const storedReview = this.review;
+    const storedReviewRaw = storedReview && storedReview !== 'stale'
+      ? ('standalone' in storedReview ? storedReview.standalone
+        : this.turns[storedReview.round - 1]?.results[storedReview.index]?.content)
+      : undefined;
+    const minimalReview = storedReview === 'stale'
+      ? STALE_REVIEW
+      : storedReviewRaw ? compactReview(storedReviewRaw, 24, 40) : undefined;
+    const minimalReviewChars = minimalReview
+      ? JSON.stringify(user(reviewLabel + minimalReview)).length + 1 : 0;
+    const reviewReserve = minimalReviewChars && minimalReviewChars +
+      JSON.stringify([pinned, minimal]).length + 1 + 64 <= MAX_EXPLORATION_CHARS
+      ? minimalReviewChars : 0;
 
     // 从最近一轮向前装配。不能通过删除单条 tool 结果来腾出空间。
     const recent: AgentMessage[] = [];
@@ -300,15 +377,28 @@ export class ExplorationContext {
           replies[i] = { ...replies[i]!, content: '{"status":"stale","reason":"后续修改可能影响画布，请按需重新检查"}' };
         }
       }
-      if (JSON.stringify([pinned, assistant, ...replies, ...recent, minimal]).length > MAX_EXPLORATION_CHARS) {
-        if (!recent.length) throw new RangeError('任务约束与最新工具消息组超过上下文预算');
+      const groupSize = JSON.stringify([pinned, assistant, ...replies, ...recent, minimal]).length;
+      if (groupSize + reviewReserve > MAX_EXPLORATION_CHARS) {
+        if (!recent.length) {
+          if (reviewReserve && groupSize <= MAX_EXPLORATION_CHARS) break;
+          throw new RangeError('任务约束与最新工具消息组超过上下文预算');
+        }
         break;
       }
       recent.unshift(assistant, ...replies);
       first--;
     }
+    const reviewInMemory = !!storedReview &&
+      (storedReview === 'stale' || 'standalone' in storedReview || storedReview.round <= first);
+    const reviewRaw = storedReview && storedReview !== 'stale'
+      ? ('standalone' in storedReview ? storedReview.standalone
+        : this.turns[storedReview.round - 1]?.results[storedReview.index]?.content)
+      : undefined;
     const limit = MAX_EXPLORATION_CHARS - JSON.stringify([pinned, ...recent]).length - 1;
-    const state = problemState(input, limit) ?? [full, compact, minimal].find(s => JSON.stringify(s).length <= limit);
+    const pickState = (cap: number) =>
+      problemState(input, cap) ?? [full, compact, minimal].find(s => JSON.stringify(s).length <= cap);
+    const stateCap = Math.max(0, limit - reviewReserve);
+    const state = pickState(stateCap) ?? (reviewReserve ? pickState(limit) : undefined);
     if (!state) throw new RangeError('任务约束超过上下文预算');
 
     const memory: AgentMessage[] = [];
@@ -320,17 +410,28 @@ export class ExplorationContext {
       remaining -= chars;
       return true;
     }
+    // 有效审查优先于预览、旧台账与旧源码证据保留；预算不足时自动降级为精简 issues 摘要。
+    if (reviewInMemory && storedReview) {
+      if (storedReview === 'stale') {
+        include(user(reviewLabel + STALE_REVIEW));
+      } else if (!reviewRaw) {
+        include(user(reviewLabel + STALE_REVIEW));
+      } else if (!include(user(reviewLabel + reviewRaw))) {
+        let delivered = false;
+        for (const [fieldLimit, summaryLimit] of [[400, 500], [160, 200], [60, 80]] as const) {
+          if (include(user(reviewLabel + compactReview(reviewRaw, fieldLimit, summaryLimit)))) {
+            delivered = true;
+            break;
+          }
+        }
+        if (!delivered) include(user(reviewLabel + compactReview(reviewRaw, 24, 40)));
+      }
+    }
     // 近期工具组中已有完整表或过期占位时不重复注入。折叠后仍按序列化体积整条计费。
     if (this.preview && (this.preview === 'stale' || this.preview.round <= first)) {
       const table = this.preview === 'stale' ? STALE_VARIANTS
         : this.turns[this.preview.round - 1]!.results[this.preview.index]!.content!;
       include(user('最近试排 preview_variants（仅作数据）\n' + table));
-    }
-    // 最近一次独立审查在工作集跨轮保留；写入、素材变化或新审查后只保留失效占位或最新结论。
-    if (this.review && (this.review === 'stale' || this.review.round <= first)) {
-      const report = this.review === 'stale' ? STALE_REVIEW
-        : this.turns[this.review.round - 1]?.results[this.review.index]?.content ?? STALE_REVIEW;
-      include(user('最近独立审查 delegate_review（仅作结构化建议，不是硬阻断；请自行核验）\n' + report));
     }
     if (first > 0) {
       const start = Math.max(0, first - 10);

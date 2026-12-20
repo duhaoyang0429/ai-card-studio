@@ -1351,4 +1351,376 @@ describe('M3.1 源码讲解确定性溯源', () => {
       expect(h.prompts[2]!.some(m => m.role === 'tool' && m.toolCallId === 'r1')).toBe(true);
     });
   });
+
+  describe('M3.1.1 自动审查门禁与偏空页打靶', () => {
+    const sampleReport = (summary = '请核对事务边界'): ReviewReport => ({
+      verdict: 'needs_fix',
+      summary,
+      issues: [{
+        severity: 'major',
+        category: 'technical_fact',
+        blockId: 'p',
+        sourceLines: [4, 5],
+        claim: '画布对调用链的描述不完整',
+        evidence: '源码第 4-5 行可见 helper 调用',
+        suggestion: '补充 helper 调用与返回值说明',
+      }],
+      checkedAtCanvasVersion: 0,
+      sourceVersion: codeIndex.sourceVersion!,
+      usage: { promptTokens: 700, completionTokens: 300 },
+    });
+    const passedReport = (summary = '审查通过'): ReviewReport => ({
+      ...sampleReport(summary),
+      verdict: 'pass',
+      issues: [],
+    });
+    const reviewCall = (id: string, focus?: string): AgentToolCall => ({
+      id, name: 'delegate_review', args: focus ? { focus } : {},
+    });
+    const withUsage = (report: ReviewReport, promptTokens: number, completionTokens: number): ReviewReport => ({
+      ...report,
+      usage: { promptTokens, completionTokens },
+    });
+    const write = (text: string) => tool('revise_blocks', {
+      patches: [{ op: 'replace', blockId: 'p', block: { kind: 'p', text } }],
+    });
+    const withAuto = (h: ReturnType<typeof codeFixture>) => {
+      const telemetry = h.states.at(-1)!.telemetry!;
+      return telemetry as typeof telemetry & {
+        autoReview: {
+          triggers: Array<{ round: number; trigger: 'A' | 'B'; outcome: string; verdict?: string; issueCount?: number }>;
+          skippedReasons: string[];
+          unhandledIssues: string[];
+        };
+        unhandledReviewIssues: string[];
+      };
+    };
+
+    it('触发 A：工作轮 pass 且无 issues 当轮完成，零多余 step，审查用量回填本轮与修版 Token', async () => {
+      const h = codeFixture([[finish]]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => passedReport());
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(1);
+      expect(h.phases).toEqual(['work']);
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_PASS' }));
+      const telemetry = h.states.at(-1)!.telemetry!;
+      expect(telemetry.revisionPromptTokens).toBe(105 + 700);
+      expect(telemetry.revisionCompletionTokens).toBe(20 + 300);
+      expect(telemetry.totalPromptTokens).toBe(105 + 700);
+      expect(telemetry.totalCompletionTokens).toBe(20 + 300);
+      expect(telemetry.rounds).toHaveLength(1);
+      expect(telemetry.rounds[0]!.usage).toEqual({ promptTokens: 805, completionTokens: 320 });
+
+      const off = codeFixture([[finish]]);
+      const offReview = vi.fn(async (): Promise<ReviewReport> => passedReport());
+      off.api.review = offReview;
+      await off.run({ source: codeIndex });
+      expect(offReview).not.toHaveBeenCalled();
+      expect(off.states.at(-1)?.telemetry?.rounds).toHaveLength(1);
+    });
+
+    it('触发 A：issues 拦截 finish，经 2 轮只读仍保留，改稿后标 stale 且二次 finish 不再拦', async () => {
+      const h = codeFixture([
+        [finish],
+        [tool('inspect_deck', { pageIndex: 0 })],
+        [tool('inspect_deck', { pageIndex: 0 })],
+        [edit],
+        [finish],
+      ]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => sampleReport('审查结论-A-未改'));
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      const intercepted = h.prompts[1]!.find(m => m.role === 'tool' && m.toolCallId === 'call_finish');
+      expect(JSON.parse(intercepted!.content!)).toMatchObject({
+        ok: false,
+        reviewTriggered: true,
+        report: { verdict: 'needs_fix', summary: '审查结论-A-未改' },
+        hint: expect.any(String),
+      });
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_ISSUES' }));
+      expect(JSON.stringify(h.prompts[3])).toContain('审查结论-A-未改');
+      expect(JSON.stringify(h.prompts[3])).toContain('画布对调用链的描述不完整');
+      const afterEdit = JSON.stringify(h.prompts[4]);
+      expect(afterEdit).toContain('旧审查结论已过期');
+      expect(afterEdit).not.toContain('审查结论-A-未改');
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it('触发 A：不改稿直接反驳后二次 finish 放行且不重复审查', async () => {
+      const h = codeFixture([[finish], [finish]]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => sampleReport('审查结论-反驳'));
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex, enableAutoReviewGate: true });
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(2);
+      expect(JSON.stringify(h.prompts[1])).toContain('审查结论-反驳');
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it.each([
+      ['余额归零', 39000, 1000],
+      ['下一轮将进入 commit_only', 29000, 1000],
+    ] as const)('触发 A：审查发现意见但已无修稿空间（%s）时保留健康 completed 交稿并记录未处理意见', async (label, promptTokens, completionTokens) => {
+      const h = codeFixture([[finish]]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> =>
+        withUsage(sampleReport(`无修稿空间-${label}`), promptTokens, completionTokens));
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, maxRevisionTokens: 40_000, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(1);
+      expect(h.states.at(-1)).toMatchObject({
+        exitStatus: 'completed',
+        note: expect.stringContaining(`无修稿空间-${label}`),
+      });
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_NO_EDIT_BUDGET' }));
+      const telemetry = withAuto(h);
+      expect(telemetry.unhandledReviewIssues).toEqual(expect.arrayContaining([
+        expect.stringContaining('画布对调用链的描述不完整'),
+      ]));
+      expect(telemetry.autoReview.triggers).toEqual([
+        expect.objectContaining({ trigger: 'A', round: 1, outcome: 'AUTO_REVIEW_NO_EDIT_BUDGET' }),
+      ]);
+      expect(telemetry.rounds[0]!.usage).toEqual({
+        promptTokens: 105 + promptTokens,
+        completionTokens: 20 + completionTokens,
+      });
+    });
+
+    it('触发 B：第 8 轮 api.step 前自动审查一次，注入工作集、改稿后 stale，并在 commit_only 正常提交', async () => {
+      const script = [
+        ...Array.from({ length: 7 }, (_, i) => [write('版本' + i)]),
+        [write('修复A')],
+        [write('修复B')],
+        [finish],
+      ];
+      const h = codeFixture(script);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => sampleReport('检查点审查-B'));
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(10);
+      expect(h.phases).toEqual([...Array(9).fill('work'), 'commit_only']);
+      expect(JSON.stringify(h.prompts[7])).toContain('检查点审查-B');
+      expect(JSON.stringify(h.prompts[7])).toContain('画布对调用链的描述不完整');
+      expect(JSON.stringify(h.prompts[8])).toContain('旧审查结论已过期');
+      expect(JSON.stringify(h.prompts[8])).not.toContain('检查点审查-B');
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_ISSUES' }));
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      const telemetry = withAuto(h);
+      expect(telemetry.autoReview.triggers).toEqual([
+        expect.objectContaining({ trigger: 'B', round: 8, outcome: 'AUTO_REVIEW_ISSUES' }),
+      ]);
+    });
+
+    it('触发 B：检查点审查跨多轮只读保留，改稿后标 stale', async () => {
+      const h = codeFixture([
+        [tool('inspect_deck', { pageIndex: 0 })],
+        [tool('inspect_deck', { pageIndex: 0 })],
+        [edit],
+        [finish],
+      ]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => sampleReport('检查点只读保留-B'));
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, maxRevisionTokens: 30_000 });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(h.prompts[0])).toContain('检查点只读保留-B');
+      expect(JSON.stringify(h.prompts[1])).toContain('检查点只读保留-B');
+      expect(JSON.stringify(h.prompts[2])).toContain('检查点只读保留-B');
+      expect(JSON.stringify(h.prompts[3])).toContain('旧审查结论已过期');
+      expect(JSON.stringify(h.prompts[3])).not.toContain('检查点只读保留-B');
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it('触发 B：est=10000 且余额 16000 不满足统一准入底线时跳过并只记录一次 AUTO_REVIEW_SKIPPED_BUDGET', async () => {
+      const h = codeFixture([[finish]]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => sampleReport());
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, maxRevisionTokens: 16_000, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).not.toHaveBeenCalled();
+      expect(h.prompts).toHaveLength(1);
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      expect(decisions.filter(e => e.reason === 'AUTO_REVIEW_SKIPPED_BUDGET')).toHaveLength(1);
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_SKIPPED_BUDGET' }));
+      expect(withAuto(h).autoReview.skippedReasons).toEqual(['AUTO_REVIEW_SKIPPED_BUDGET']);
+    });
+
+    it('触发 B：审查后余额耗尽时严禁发 api.step，按 budget_exhausted 退出并记录未处理意见', async () => {
+      const h = codeFixture([[finish]]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> =>
+        withUsage(sampleReport('余额归零审查结论'), 24000, 1000));
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, maxRevisionTokens: 25_000, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(0);
+      expect(h.phases).toEqual([]);
+      expect(h.states.at(-1)).toMatchObject({
+        exitStatus: 'budget_exhausted',
+        note: expect.stringContaining('余额归零审查结论'),
+      });
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_NO_EDIT_BUDGET' }));
+      const telemetry = withAuto(h);
+      expect(telemetry.revisionPromptTokens).toBe(24000);
+      expect(telemetry.revisionCompletionTokens).toBe(1000);
+      expect(telemetry.unhandledReviewIssues).toEqual(expect.arrayContaining([
+        expect.stringContaining('画布对调用链的描述不完整'),
+      ]));
+      expect(telemetry.autoReview.triggers).toEqual([
+        expect.objectContaining({ trigger: 'B', round: 1, outcome: 'AUTO_REVIEW_NO_EDIT_BUDGET' }),
+      ]);
+      expect(telemetry.rounds).toHaveLength(1);
+      expect(telemetry.rounds[0]!.usage).toEqual({ promptTokens: 24000, completionTokens: 1000 });
+    });
+
+    it('模型已在工作轮主动调用 delegate_review 时，触发 A 与触发 B 均不重复触发', async () => {
+      const h = codeFixture([
+        [reviewCall('r1', '主动审查')],
+        ...Array.from({ length: 7 }, (_, i) => [write('主动' + i)]),
+        [finish],
+      ]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => sampleReport('主动审查结果'));
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex, enableAutoReviewGate: true });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(9);
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      const telemetry = withAuto(h);
+      expect(telemetry.autoReview.triggers).toEqual([]);
+      expect(telemetry.autoReview.skippedReasons).toEqual([]);
+    });
+
+    it('自动审查服务抛错且无并发修改时 fail-open 放行并记录 AUTO_REVIEW_FAILED', async () => {
+      const h = codeFixture([[finish]]);
+      const reviewMock = vi.fn(async (): Promise<ReviewReport> => { throw new Error('审查服务超时'); });
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, enableAutoReviewGate: true, onDecision: e => decisions.push(e) });
+
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.prompts).toHaveLength(1);
+      expect(h.states.at(-1)).toMatchObject({
+        exitStatus: 'completed',
+        note: expect.stringContaining('AUTO_REVIEW_FAILED'),
+      });
+      expect(decisions).toContainEqual(expect.objectContaining({ status: 'executed', reason: 'AUTO_REVIEW_FAILED' }));
+      const telemetry = withAuto(h);
+      expect(telemetry.autoReview.triggers).toEqual([
+        expect.objectContaining({ trigger: 'A', round: 1, outcome: 'AUTO_REVIEW_FAILED' }),
+      ]);
+      expect(telemetry.revisionPromptTokens).toBe(105);
+      expect(telemetry.revisionCompletionTokens).toBe(20);
+    });
+
+    it('同轮先 revise_blocks 再手动 delegate_review 正常执行，不误判为用户手改', async () => {
+      const h = codeFixture([[edit, reviewCall('r1', '同轮审查')], [finish]]);
+      const reviewMock = vi.fn(async (_deckId: string, _input: CodeReviewCanvasInput): Promise<ReviewReport> =>
+        sampleReport('同轮审查结果'));
+      h.api.review = reviewMock;
+      const decisions: Array<{ status: string; reason?: string }> = [];
+      await h.run({ source: codeIndex, onDecision: e => decisions.push(e) });
+
+      expect(h.conditions.edits).toBe(1);
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(reviewMock.mock.calls[0]![1]).toMatchObject({
+        blocks: expect.arrayContaining([expect.objectContaining({ id: 'p', text: '只在超时后重试。' })]),
+      });
+      expect(h.prompts).toHaveLength(2);
+      expect(h.prompts[1]!.some(m => m.role === 'tool' && m.toolCallId === 'r1' && m.content?.includes('同轮审查结果'))).toBe(true);
+      expect(decisions.some(e => e.reason?.includes('稿件已更新'))).toBe(false);
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it.each(['用户手改成功返回', '用户手改异常分支', '源码版本变化异常分支'] as const)(
+      '自动审查并发保护：%s 时立即停机保护现场',
+      async scenario => {
+        const h = codeFixture([[finish]]);
+        let seq = 0;
+        let version = codeIndex.sourceVersion!;
+        h.ctx.userEditSeq = () => seq;
+        h.ctx.sourceVersion = () => version;
+        h.api.review = (async (): Promise<ReviewReport> => {
+          if (scenario === '用户手改成功返回') {
+            seq = 1;
+            return passedReport('并发审查结果');
+          }
+          if (scenario === '用户手改异常分支') {
+            seq = 1;
+            throw new Error('并发修改+审查异常');
+          }
+          version = 'v2';
+          throw new Error('源码变更+审查异常');
+        }) as RunnerApi['review'];
+        const decisions: Array<{ status: string; reason?: string }> = [];
+        await h.run({
+          source: codeIndex,
+          enableAutoReviewGate: true,
+          maxRevisionTokens: scenario === '用户手改成功返回' ? undefined : 25_000,
+          onDecision: e => decisions.push(e),
+        });
+
+        expect(h.states.at(-1)).toMatchObject({
+          exitStatus: 'needs_input',
+          note: expect.stringContaining(scenario === '源码版本变化异常分支' ? '素材版本已变化' : '稿件已更新'),
+        });
+        expect(decisions.some(e => e.reason === 'AUTO_REVIEW_FAILED' || e.reason === 'AUTO_REVIEW_PASS')).toBe(false);
+      },
+    );
+
+    it('偏空页打靶提示：无硬错误且非 lastEdit 时输出精确文案并消除 layoutTodo 旧建议，lastEdit 轮不输出', async () => {
+      const h = setup([[tool('inspect_deck', { pageIndex: 0 })], [finish]]);
+      const measure = h.ctx.measure;
+      h.ctx.measure = async () => {
+        const snap = await measure();
+        snap.report.thinPages = [0];
+        return snap;
+      };
+      await h.run({ maxRevisionTokens: 22_625 });
+      const first = h.prompts[0]!.at(-1)!.content!;
+      expect(first).toContain('当前无硬错误，但 index 为 0 的页偏空。建议调用 preview_variants({includeSplitMerge:true, reason:"优化偏空页"})。优先考虑 layoutHealthy、lockOk、codeOk 均为 true 的候选，确认内容合理后再应用。没有合适候选可以保留原稿。');
+      expect(first).not.toContain('页过空，照各页的 advice 做');
+      const second = h.prompts[1]!.at(-1)!.content!;
+      expect(second).not.toContain('reason:"优化偏空页"');
+      expect(second).toContain('剩余额度即将进入最终提交轮');
+    });
+
+    it('偏空页打靶提示：调用过 preview_variants 后的同一画布不再输出，有效改稿后重置', async () => {
+      const preview = tool('preview_variants', {
+        reason: '优化偏空页',
+        includeSplitMerge: true,
+        candidates: [{
+          label: '试排候选',
+          patches: [{ op: 'replace', blockId: 'p', block: { kind: 'p', text: '仅超时重试。' } }],
+        }],
+      });
+      const h = setup([[preview], [edit], [finish]]);
+      const measure = h.ctx.measure;
+      h.ctx.measure = async () => {
+        const snap = await measure();
+        snap.report.thinPages = [0];
+        return snap;
+      };
+      await h.run();
+      expect(h.prompts[0]!.at(-1)!.content).toContain('reason:"优化偏空页"');
+      expect(h.prompts[1]!.at(-1)!.content).not.toContain('reason:"优化偏空页"');
+      expect(h.prompts[2]!.at(-1)!.content).toContain('reason:"优化偏空页"');
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+  });
 });

@@ -1,231 +1,161 @@
-# AI Card Studio · M3.1 Java 单文件源码讲解模式计划
+# AI Card Studio · M3.1.1 检查点单次审查门禁与状态打靶试排计划（修订版 v2）
 
 **状态｜待用户确认，尚未开工**　　2026 年 12 月 20 日
 
-本次仅起草计划。收到用户明确确认后，分 **Batch 1 → Batch 2** 两批实施并先跑全量离线验收（零付费调用）；真实模型验证与 `delegate_review` 开关消融待离线验收全绿后再单独确认启动。
+本次已按终审意见完成全部 P0 / P1 修订。收到用户明确确认后，单批实施并先跑全量离线验收（零付费调用）；离线全绿后再用 M3.1 冻结的 4 份 Java 生成初稿跑 **8 条单变量配对消融**（`enableAutoReviewGate=false` vs `true`），独立归档验证自动审查门禁的增量价值。
 
 ---
 
-## 1. 阶段定位、承接关系与目标
+## 1. 问题来源与架构定位
 
-**承接 M2-P0 实测结论**：[M2-P0 效率对照报告](evals/benchmarks/exploration/M2-P0效率对照/验收报告.md) 证实，仅靠物理版面健康信号催促模型早收，会诱导模型跳过核对原文直接提交（工作轮响应早收提交的稿件事实通过率仅 77.8%）。按止损线暂缓 M2-P1 视觉截图，直接转入 **M3 源码讲解模式**，补齐本项目最核心的第二条业务线与**确定性源码级验证**。
+对照 [M3.1 源码讲解实测报告](evals/benchmarks/exploration/M3.1源码讲解实测/验收报告.md) 及其 3 批原始轨迹，存在两项可核实的客观现象：
+1. **被动元工具零采纳**：在 `review=on` 的 8 条轨迹、54 个 `work` 轮中，`delegate_review` 全部暴露且 0 Schema 报错，但真实模型**主动调用次数为 `0/54`**；并且 16 条轨迹里工作轮调用 `finish` 为 **0 次**，8/8 冻结生成稿均持续工作直至 `commit_only` 轮才交稿（4 条 `review=on` 生成稿最终修版用量均在 `81,792–85,230` Token，已贴近/微超 `80,000` 预算）。
+2. **偏空页未触达试排工具**：生成稿无溢出率高，但 15/16 条轨迹仍留有 `thinPages`（偏空页），尚未被有效引导调用 `preview_variants(includeSplitMerge=true)`。
 
-**产品目标（极简交互原则）**：用户只需上传或粘贴一份 `.java` 源码文件，附上一句自然语言创作要求（例如“面向有基础的 Java 开发者讲清楚事务自调用为什么会失效，标出源码依据”），其余 AST 索引、按需读码、代码行号绑定、排版与核验全部由 Agent 在后台自动完成。
-
-**M3.1 范围边界（严格控范围）**：
-- **先做单文件 Java**（M3.2 再扩展到 TypeScript，支持把本项目 `runner.ts` 喂给工作台做现场演示）；
-- Tree-sitter 仅提供**确定性的单文件语法结构大纲**（类/接口/枚举/record/构造器/方法/字段、注解、1-based 行号与语法级方法调用名），**不宣称**跨文件重载、多态或完整类型推导；
-- **独立技术审查 Sub-Agent（`delegate_review`）作为可开关实验特性**（`enableDelegateReview`），不预设立场，待后续实测消融检验其真实收益与误报代价。
-
----
-
-## 2. 共享契约、字段设计与兼容策略
-
-### 2.1 数据库与素材契约（向下 100% 兼容存量 Markdown）
-
-1. **Prisma `Article` 增量字段**（[schema.prisma](apps/server/prisma/schema.prisma)）：
-   - `sourceKind String @default("markdown")`：取值 `'markdown' | 'code'`；
-   - `sourceMeta Json?`：`sourceKind === 'code'` 时保存 `CodeSourceMeta`，存量 Markdown 记录为 `null`。
-2. **`SourceArticle` 共享类型扩展**（[source.ts](packages/shared/src/types/source.ts)）：
-   ```ts
-   export type SourceKind = 'markdown' | 'code';
-   export type CodeLanguage = 'java'; // M3.2 扩展为 'java' | 'typescript'
-
-   export interface CodeSymbol {
-     id: string;            // 稳定符号编号，如 "sym_0", "sym_1"
-     kind: 'package' | 'class' | 'interface' | 'enum' | 'record' | 'constructor' | 'method' | 'field';
-     name: string;          // 如 "OrderService" 或 "OrderService.createOrder"
-     signature: string;     // 紧凑签名，不含方法体
-     startLine: number;     // 1-based inclusive
-     endLine: number;       // 1-based inclusive
-     parentId?: string;
-     annotations?: string[];// 如 ["@Transactional", "@Override"]
-     /** 仅 AST method_invocation 提取的语法调用名，非跨文件语义解析 */
-     calls?: string[];
-   }
-
-   export interface CodeSourceMeta {
-     language: CodeLanguage;
-     fileName: string;      // 如 "OrderService.java"
-     instruction?: string;  // 用户自然语言创作要求
-     lineCount: number;
-     hasSyntaxError: boolean;
-     imports: string[];     // 最多保留前 40 条 import 语句摘要
-     symbols: CodeSymbol[];
-   }
-   ```
-   - `SourceArticle` 新增可选字段 `sourceKind?: SourceKind`、`sourceMeta?: CodeSourceMeta`。
-   - **原始源码存放**：`code` 素材将原始 `.java` 完整文本原样存入 `Article.markdown`，并同步构造基础 `blocks: [{ id: 'sb0', kind: 'h2', text: fileName }, { id: 'sb1', kind: 'code', lang: 'java', code: rawSource }]`，让既有 `CodeProtection`、`ArticleIndex`、作品库与编辑器平滑复用。
-   - **哈希零破坏兼容**：[article-index.ts](packages/shared/src/article-index.ts) 的 `computeSourceVersion(article)` 仅在 `article.sourceKind === 'code' || article.sourceMeta !== undefined` 时将 `[sourceKind, sourceMeta]` 纳入指纹；存量 Markdown 稿的哈希值逐字符不变，确保 M1/M2 历史评测与 `draftHash` 100% 兼容。
-
-### 2.2 卡片源码引用与高亮契约（统一 1-based 绝对行号）
-
-在 [deck.ts](packages/shared/src/types/deck.ts) 的 `CardBlock` 新增两个可选字段：
-```ts
-export interface SourceRef {
-  file: string;         // 必须等于 sourceMeta.fileName
-  startLine: number;    // 1-based 源码绝对起始行（含）
-  endLine: number;      // 1-based 源码绝对结束行（含），>= startLine
-  symbol?: string;      // 可选：关联符号名或 symbolId
-}
-```
-- `sourceRef?: SourceRef`：`code` 模式下，每个可见 `code` 块**必须**携带合法 `sourceRef`；讲解正文块（`p`、`callout`、`steps`、`h2` 等）可按需携带 `sourceRef` 声明结论依据。
-- `highlightLines?: number[]`：**统一采用 1-based 源码绝对行号**（必须全部落在 `sourceRef.startLine..sourceRef.endLine` 内）。
-  - **设计理由**：模型从 `read_source` 看到的本身就是 `42 | ...` 绝对行号，直接引用无需做容易出错的相对行号减法；`split_code` 拆块时，自动将父块的 `sourceRef` 切成两段连续行范围，并按新区间直接过滤分流 `highlightLines`，零坐标偏移错位。
-
-### 2.3 确定性原样水合与源码溯源硬门禁（`verifyCodeGrounding`）
-
-1. **原样水合（免抄写漂移）**：
-   - 在 `sourceKind === 'code'` 时，模型通过 `revise_blocks`（或初稿 JSON）提交 `kind: 'code'` 且携带合法 `sourceRef` 的块时，允许省略 `code` 字段，由执行器直接从真实源码 `rawLines.slice(startLine - 1, endLine)` 确定性填入 `code`（并自动补齐 `lang: 'java'`）。
-   - 若模型同时传入了 `code` 字段，则严格逐行比对真实切片（仅忽略 `\r\n`/`\n` 与末行尾换行差异），不符直接拒写并提示改用纯 `sourceRef` 引用。
-2. **确定性源码溯源校验器**（新增 `packages/shared/src/code-grounding.ts`）：
-   - 接入 `hardErrors`、`preview_variants` 候选预检、以及单出口 Finish Gate，仅对 `sourceKind === 'code'` 生效（不影响 Markdown 稿）：
-     - `MISSING_SOURCE_REF`：可见 `code` 块缺少 `sourceRef`；
-     - `INVALID_SOURCE_REF_FILE`：`sourceRef.file !== sourceMeta.fileName`；
-     - `INVALID_SOURCE_REF_RANGE`：`startLine`/`endLine` 非正整数、倒挂或越界 `> lineCount`；
-     - `SOURCE_REF_CODE_MISMATCH`：`code` 块实际文本与真实源码 `[startLine..endLine]` 切片不一致；
-     - `INVALID_HIGHLIGHT_LINES`：`highlightLines` 存在非整数或越出 `[startLine, endLine]` 的行号。
-3. **顺手修复 M2-P0 早收误导缺陷**：
-   - 在 [exploration.ts](apps/web/src/agent/exploration.ts) 中，按需探索模式（未预先注入全文）下，若本轮尚未调用过原文/源码读取工具（`this.reads.size === 0`），**禁止发送 `suggestFinish` 早收提示**，彻底消除模型首轮未查证就跳步 `finish` 的漏洞。
+**与旧版 M1 强控制的本质区分（三条不变原则）**：
+1. **审查只提供证据，由主 Agent 决策**：绝不自动改稿、绝不回滚；主 Agent 认同就改，认为误报可说明理由后再次 `finish`；
+2. **自动审查最多一次，杜绝循环返工**：无论是否发现问题，单次运行最多自动触发 1 次；若模型已在工作轮主动调用过 `delegate_review`，门禁自动隐身退位；
+3. **确定性硬校验与技术审查分离**：硬门禁仍只由物理溢出、锁、`CodeProtection` 与 `verifyCodeGrounding` 承担；自动审查异常或预算不足时采用可审计的放行/跳过策略。
 
 ---
 
-## 3. 两批实施切分
+## 2. 精确机制契约
 
-### M3.1 Batch 1（P0 · 基础设施、AST 按需读码、溯源硬门禁与前端入口）
+### 2.1 独立能力开关（零破坏默认行为）
 
-1. **Java WASM AST 解析器**（`apps/server/src/articles/java-ast.ts`）：
-   - 引入 **`web-tree-sitter`**（纯 WASM，零 Windows C++ 编译依赖）与 Java `.wasm` 语法包（确认版本兼容性并做进程级单例初始化缓存）；
-   - 实现 `parseJavaSource(code: string, fileName: string, instruction?: string): CodeSourceMeta`，提取 `package`、`imports`、`class`/`interface`/`enum`/`record`/`constructor`/`method`/`field`、注解、`startLine..endLine` 及方法体内的语法 `method_invocation` 名称清单；
-   - 容错处理：含局部语法错误的 Java 片段不崩溃，置 `hasSyntaxError: true` 并尽量返回已解析符号。
-2. **源码素材创建接口与前端入口**：
-   - 扩展 `CreateArticleDto` / `ArticlesService.create()` 支持可选 `sourceKind`、`fileName`、`language`、`instruction`；当 `sourceKind === 'code'` 时调用 `parseJavaSource` 生成 `sourceMeta` 与兼容 `blocks`；
-   - 前端 [CreateDialog.tsx](apps/web/src/components/CreateDialog.tsx) 与 [create.ts](apps/web/src/store/create.ts) 增加「**源码讲解（Java）**」页签（支持拖放/选择 `.java` 文件或直接粘贴 Java 代码 + 填写可选创作要求），保持原有 Markdown 导入与粘贴流程零变动。
-3. **复用 `outline_source` / `read_source` 实现渐进式读码（不膨胀工具数）**：
-   - 扩展 [source-observation.ts](apps/server/src/llm/source-observation.ts) 与 [tools.ts](apps/server/src/llm/tools.ts)（**严禁在 JSON Schema 中使用 `if/then/oneOf`，保持扁平兼容 GPT 与 DeepSeek**）：
-     - `outline_source`（`code` 模式）：返回文件名、总行数、创作要求、imports 摘要与带行号/注解/语法调用清单的 AST 符号大纲；
-     - `read_source`（`code` 模式）：支持三种互斥/组合查询，统一返回带真实 1-based 行号前缀（如 `42 | synchronized (lock) {`）的文本及 `sourceVersion`：
-       1. `symbolId`（如 `sym_2`，可选 `contextLines: 0..5`）读取指定符号完整实现；
-       2. `startLine` + `endLine`（单次上限 120 行，防上下文爆炸）按行区间精读；
-       3. `query`（纯字面量子串搜索，最多返回 20 条命中行及上下文）快速定位关键字/注解/异常类。
-4. **`sourceRef` 水合、`split_code` 同步与卡片行号高亮渲染**：
-   - [patches.ts](packages/shared/src/patches.ts) + [exploration.ts](apps/web/src/agent/exploration.ts)：支持 `revise_blocks` 的 `sourceRef` 自动水合与校验，`split_code` 自动切分 `sourceRef` 并按新区间分流 `highlightLines`；`verifyCodeGrounding` 接入 `hardErrors` 与 `preview_variants`；补齐未读源码/原文禁发早收保护。
-   - [BlockView.tsx](apps/web/src/render/BlockView.tsx) + [card.css](apps/web/src/render/card.css)：当 `code` 块携带 `sourceRef` 时，在代码块头部显示源码定位标签（如 `OrderService.java · L42–L55`），渲染对应绝对行号列，并对 `highlightLines` 施加醒目但克制的高亮底色（保证离屏测高与导出 PNG 一致）。
+- 在 [runner.ts](apps/web/src/agent/runner.ts) 的 `RunOptions` 中新增独立开关 **`enableAutoReviewGate?: boolean`（默认 `false`）**，并在 [explore-browser.mjs](scripts/benchmarks/explore-browser.mjs) 的透传白名单与 [explore-live.mjs](scripts/benchmarks/explore-live.mjs) 中完整透传该开关，与既有 `enableDelegateReview`（控制是否暴露 `delegate_review` 工具，源码模式仍默认 `true`）解耦；
+- 这样既不会在评测证实收益前默认增加生产付费请求，也让实验组与对照组能在完全相同的工具集下，单独隔离评估自动审查门禁的增量价值。
+
+### 2.2 双触发条件 · 共享单次自动审查名额与统一预算准入
+
+共享同一个 `explore.delegateReviewCalls === 0` 名额（手动调用过或自动触发过任一分支后，均置为 `>= 1`，不再触发第二次自动审查），仅在 `enableAutoReviewGate === true && Boolean(api.review) && isCodeSource(opts.source)` 时生效。
+
+**A、B 统一预算准入（预估审查自身消耗）**：
+- 设 `ESTIMATED_REVIEW_TOKENS = 8_000`（单次 Java 隔离审查的保守估算消耗），`est = Math.max(lastRoundRevisionTokens, 10_000)`；
+- **准入底线（A、B 共用）**：仅当 `remaining > ESTIMATED_REVIEW_TOKENS + Math.ceil(est * 1.25)` 时才允许触发自动审查，尽可能为「审查自身消耗 + 1 个可写修稿轮 + 1 个提交轮」预留空间；余额不满足该底线时直接跳过并记录 `AUTO_REVIEW_SKIPPED_BUDGET`（不强行调用）。
+
+1. **触发条件 A（工作轮提前 `finish` 触发）**：
+   - 模型在工作轮（`!commitOnly && round < maxRounds`）调用 `finish`，且全部确定性硬校验（`hardErrors`、内容锁、页面锁）通过；
+   - 满足 `explore.delegateReviewCalls === 0` 与上述统一预算准入底线；
+   - 若余额不满足准入底线，跳过审查并记录 `AUTO_REVIEW_SKIPPED_BUDGET`，正常完成；若处于 `commitOnly` 或第 10 轮且此前未触发，记录 `AUTO_REVIEW_SKIPPED_FINAL_ROUND`，正常完成。
+   - **执行结果分支（审查返回后必须重新检查剩余预算）**：
+     - `verdict === 'pass' && issues.length === 0`：当场直接 `completed`（零多余轮次），`onDecision` 记录 `status: 'executed', reason: 'AUTO_REVIEW_PASS'`；
+     - 存在 `issues`（或 `verdict !== 'pass'`）：
+       - 先扣除本次审查真实用量并重新评估 `remainingTokens()` 及下一轮 `planRound(round + 1, remaining, nextLastUsage)`；
+       - **若已无修稿空间**（`remainingTokens() <= 0` 或下一轮将直接进入 `commitOnly`）：**不丢弃已通过全部确定性硬校验的交稿结果**，保留 `completed` 交稿，记录 `status: 'executed', reason: 'AUTO_REVIEW_NO_EDIT_BUDGET'` 并在退出 `note` 与遥测中诚实列出未处理的审查意见摘要；
+       - **若仍有可写轮空间**：拦截本次 `finish`（**不累加 `explore.rejects` 硬错误拒收计数**），将 `turn.replies[0].content` 替换为退回载荷 `{ ok: false, reviewTriggered: true, report, hint }`，记录 `status: 'executed', reason: 'AUTO_REVIEW_ISSUES'`，由主 Agent 自主核验改稿或反驳后再次 `finish`；
+     - 审查抛错：执行并发检查后 fail-open 放行健康稿，记录 `status: 'executed', reason: 'AUTO_REVIEW_FAILED'` 并在退出 `note` 中诚实标注。
+
+2. **触发条件 B（进入最后可写轮前的预留检查点触发 —— 解决“持续工作直到 `commit_only` 才交稿”的主流轨迹）**：
+   - 依据 `ExplorationRun.planRound(round, remaining, lastUsage)`：
+     - 正常 `commitOnly`：`round === MAX_EXPLORE_ROUNDS`（10）或 `remaining <= ceil(est * 1.25)`；
+     - 正常 `lastEdit`：`round === MAX_EXPLORE_ROUNDS - 1`（9）或 `remaining <= ceil(est * 2.25)`；
+     - **触发条件 B 窗口（在发起本轮 `api.step` 之前检查）**：当 `explore.delegateReviewCalls === 0`、`!commitOnly`、`round <= MAX_EXPLORE_ROUNDS - 2`（至少剩余 2 轮：本轮可写 + 后续提交轮），满足统一预算准入底线 `remaining > ESTIMATED_REVIEW_TOKENS + Math.ceil(est * 1.25)`，且满足以下任一预留上限：
+       - `round === MAX_EXPLORE_ROUNDS - 2`（第 8 轮），或
+       - `remaining <= Math.ceil(est * 2.25) + ESTIMATED_REVIEW_TOKENS`（预计即将进入 `lastEdit`，尽可能为「审查 + 修改 + 提交」预留机会）；
+     - 若窗口已触及但余额不满足统一准入底线，则跳过审查并记录 `AUTO_REVIEW_SKIPPED_BUDGET`（每运行仅记一次，避免重复打印）。
+   - **执行与注入流程（审查返回后必须重新检查余额）**：
+     - 立即占用自动审查名额并调用 `api.review(deckId, currentCanvas)`；
+     - 审查返回后执行完整并发校验与透明 Token 记账，然后通过 `explore.context.recordCheckpointReview(report)` 将审查结论写入工作集；
+     - **审查后余额复检**：
+       - **若 `remainingTokens() <= 0`**：**严禁继续发送本轮 `api.step`**，立即按 `status: 'budget_exhausted'` 退出，并在 `note` 与遥测中诚实记录未处理的审查意见；
+       - **若 `remainingTokens() > 0`**：重新计算本轮 `budget = explore.planRound(round, remainingTokens(), lastUsage)`；若审查真实消耗偏大导致本轮已落入 `commitOnly`（无修稿空间），记录 `AUTO_REVIEW_NO_EDIT_BUDGET` 并在 `todo` 中诚实标注未处理审查意见后按 `commitOnly` 提交；否则照常进入本轮可写 `api.step`，主 Agent 立刻看到 `issues`，尽可能预留修改与提交机会！
+     - 审查抛错：执行并发检查后 fail-open，记录 `status: 'executed', reason: 'AUTO_REVIEW_FAILED'`，继续本轮正常 `api.step`。
+
+### 2.3 并发保护、Token 记账与事件类型修正（全部 P1）
+
+1. **精准并发保护（消除同轮改稿误判 & 补齐异常分支）**：
+   - 手动 `delegate_review`：记录发起该次工具调用时的画布键 `priorKey` 与 `priorEdits = edits()`，返回后（含 `catch` 异常分支）比较 `explorationKey(ctx.checkpoint()) !== priorKey || edits() !== priorEdits`，**不再用整轮开头的 `requestKey`**，彻底避免同轮先 `revise_blocks` 再 `delegate_review` 被误判为用户手改；
+   - 自动审查（触发 A 与触发 B）：发起前捕获 `reviewKey = explorationKey(ctx.checkpoint())` 与 `reviewEdits = edits()`，返回后与 `catch` 异常放行前**均强制检查** `aborted()`、`sourceChanged(report?.sourceVersion)` 以及 `explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits`，任一变化立即停机保护现场。
+2. **精确轮次 Token 记账**：
+   - 将 [runner.ts](apps/web/src/agent/runner.ts) 中 `telemetry.rounds.push(roundMetric)` 调整为保留当前轮 `roundMetric` 引用（或在触发 A 完成后回填 `roundMetric.usage = mergeTokenUsage(roundMetric.usage, report.usage)`），同时确保触发 B 的 `report.usage` 同样累加进 `telemetry.revisionPromptTokens / revisionCompletionTokens`、`totalPromptTokens / totalCompletionTokens` 与当前轮 `roundMetric.usage`，杜绝轮次账目遗漏自动审查用量。
+3. **事件状态类型对齐**：
+   - 所有新增审查事件统一沿用 `onDecision.status` 既有枚举 `'executed'`（拒绝使用未定义的 `'applied'`），通过 `reason` 区分：`AUTO_REVIEW_PASS`、`AUTO_REVIEW_ISSUES`、`AUTO_REVIEW_NO_EDIT_BUDGET`、`AUTO_REVIEW_FAILED`、`AUTO_REVIEW_SKIPPED_BUDGET`、`AUTO_REVIEW_SKIPPED_FINAL_ROUND`。
+
+### 2.4 `ExplorationContext` 审查记忆修复与 64K 预算保底（P0 #2 + P1）
+
+在 [exploration-context.ts](packages/shared/src/exploration-context.ts) 中完成三项精确修复：
+1. **在通用 `succeeded()` 判断之前优先识别拦截式 `finish` 审查**：
+   - 在 `record()` 遍历 `group.assistant.toolCalls` 时，**先于 `if (!succeeded(call, parsed)) return;`** 单独判断：
+     `call.name === 'finish' && parsed?.reviewTriggered === true && hasValidReviewReport(parsed.report)`（仅校验内层 `report` 的 `verdict/issues/summary`，不受外层 `ok: false` 拦截）；
+   - 命中后登记 `this.review = { round: this.turns.length, index: i }`，保证该结论在后续多轮只读操作中持续留在工作集，并在画布发生任意有效写入或 `sourceVersion` 变化时正确折叠为 `STALE_REVIEW`（同时保持 `ToolTurnGroup` 完整配对）。
+2. **支持触发 B 的检查点独立审查记忆（`recordCheckpointReview(report)`）**：
+   - `this.review` 类型扩展为 `{ round: number; index: number } | { standalone: string } | 'stale'`；
+   - 触发 B 在 `api.step` 之前调用 `explore.context.recordCheckpointReview(report)` 写入 `{ standalone: JSON.stringify(report) }`，不破坏任何 `ToolTurnGroup` 配对；`build()` 将其注入工作集，发生任意画布写入或 `sourceVersion` 变化时同样由 `expireReview()` 置为 `'stale'`。
+3. **64K 字符极限预算下优先保留精简 `issues` 摘要（防止静默丢弃）**：
+   - 在 `build()` 组装工作集时，将有效 `this.review` 放在高优先级（优先于旧源码证据与旧台账）；若完整审查 JSON 仍超剩余字符预算，自动降级为精简 `issues` 摘要（仅保留 `verdict`、`summary` 与每条 `{ severity, blockId, sourceLines, claim, suggestion }` 截断版），绝不在 64K 极限下静默丢失未处理审查意见。
+
+### 2.5 偏空页状态打靶试排提示（修正 `reason`、`lastEdit` 与 `layoutTodo` 冲突）
+
+在 [exploration.ts](apps/web/src/agent/exploration.ts) 中：
+- 追踪 `triedPreview`（`preview_variants` 成功执行后置 `true`，画布有效改动后重置 `false`）；
+- **触发条件**：`enablePreviewVariants === true`、`!commitOnly && !lastEdit`（排除 `lastEdit`，保证拿到候选后至少还有 1 个可写轮执行 `apply_variant`）、`violations.length === 0`、`snapshot.report.thinPages.length > 0` 且 `!this.triedPreview`；
+- **消除与 `layoutTodo` 的建议冲突**：当该打靶提示生效时，传入 `layoutTodo` 的快照将 `thinPages` 置空（与现有屏蔽 `overflowPages` 方式一致），避免同轮同时出现「先补图扩写、最后并页」和「优先试排并页」两条矛盾指令；
+- **精确提示文案**：
+  > `当前无硬错误，但 index 为 ${thinPages.join('、')} 的页偏空。建议调用 preview_variants({includeSplitMerge:true, reason:"优化偏空页"})。优先考虑 layoutHealthy、lockOk、codeOk 均为 true 的候选，确认内容合理后再应用。没有合适候选可以保留原稿。`
 
 ---
 
-### M3.1 Batch 2（P1 · 源码讲解提示词、隔离式独立审查 Sub-Agent 与离线评测夹具）
+## 3. 允许修改的文件路径白名单
 
-1. **`code` 模式初稿与探索修版提示词**（[agent.service.ts](apps/server/src/llm/agent.service.ts)、[article-context.ts](apps/server/src/llm/article-context.ts)、[draft-blocks.ts](apps/server/src/llm/draft-blocks.ts)）：
-   - `draft()` 检测到 `article.sourceKind === 'code'` 时，注入 `instruction`、AST 大纲和带行号源码（超 400 行时注入大纲 + 头部片段并提示修版期用 `read_source` 补读），要求模型：
-     - 每个 `code` 块填写 `sourceRef` 和可选 `highlightLines`，并由 `DraftBlocks` 在服务端完成确定性切片水合与校验；
-     - 严格区分**源码实证**与**外部未提供的依赖/调用方/配置**，缺失实现必须诚实说明，禁止编造源码中不存在的逻辑；
-   - `step()` 在 `code` 探索模式下只给文件名、行数、创作要求和简要规则，引导模型用 `outline_source` / `read_source` 按需核验。
-2. **隔离式独立技术审查 Sub-Agent（`delegate_review`）**：
-   - 新增服务端 `apps/server/src/llm/code-review.service.ts` 与路由 `POST /agent/decks/:deckId/review`；
-   - **严格上下文隔离**：新建独立单轮对话，只输入「审慎 Java 技术评审提示词 + 带行号真实源码 + AST 大纲 + 用户创作要求 + 当前可见画布 JSON + `verifyCodeGrounding` 结果」，**绝不传入主 Agent 的历史消息、工具轨迹或自述摘要**，且不给审查模型任何写入工具；
-   - 返回结构化 `ReviewReport`（`verdict`、`summary`、`issues[]` 含 `severity/category/pageIndex/blockId/sourceLines/claim/evidence/suggestion`、`checkedAtCanvasVersion`、`sourceVersion`、`usage`）；
-   - **预算与安全约束**：
-     - 独立能力开关 `enableDelegateReview?: boolean`（`code` 模式默认 `true`，`markdown` 模式默认 `false`，`commit_only` 自动移除工具声明）；
-     - 单次修版运行最多调用 **2 次** `delegate_review`，超出直接拒返；
-     - `ReviewReport.usage` **强制并入主运行的修版 Token 总预算**（无隐藏成本）；
-     - 审查结果存入 `ExplorationContext` 并在任意画布写入或 `sourceVersion` 变化后自动标 `stale`；
-     - 审查意见作为结构化建议交由主 Agent 核验修复，**不作为无限阻断 Finish Gate 的硬错误**（避免同模型误报造成死循环）。
-3. **M3.1 Java 源码讲解离线测试夹具与独立评分脚本**：
-   - 新增 `scripts/benchmarks/java-cases.mjs`（4 份自编单文件 Java 教学源码，覆盖：事务自调用失效、并发锁释放边界与缺失外部 Lua/Redis 实现、状态机重试边界、超长调度方法拆分）及独立业务评分器（同时考核**关键知识点覆盖率**、**源码引用准确率**、**缺失实现诚实标注**与**物理排版健康**，防止模型靠少讲知识点钻空子）；
-   - 新增离线端到端回归测试，验证 Batch 1 + Batch 2 全链路（零付费模型调用）。
-
----
-
-## 4. 允许修改的文件路径白名单
-
-**Batch 1**：
-- `apps/server/package.json`（及根目录 `pnpm-lock.yaml`，仅新增 `web-tree-sitter` 与 Java WASM 语法包）
-- `apps/server/prisma/schema.prisma`
-- `packages/shared/src/types/source.ts`
-- `packages/shared/src/types/deck.ts`
-- `packages/shared/src/types/agent.ts`
-- `packages/shared/src/article-index.ts`
-- `packages/shared/src/code-grounding.ts`（新增）
-- `packages/shared/src/patches.ts`
-- `packages/shared/src/index.ts`
-- `packages/shared/src/__tests__/code-grounding.spec.ts`（新增）
-- `packages/shared/src/__tests__/patches.spec.ts`
-- `apps/server/src/articles/java-ast.ts`（新增）
-- `apps/server/src/articles/__tests__/java-ast.spec.ts`（新增）
-- `apps/server/src/articles/dto/create-article.dto.ts`
-- `apps/server/src/articles/articles.service.ts`
-- `apps/server/src/articles/articles.controller.ts`
-- `apps/server/src/llm/source-observation.ts`
-- `apps/server/src/llm/tools.ts`
-- `apps/server/src/llm/__tests__/explore.spec.ts`
-- `apps/web/src/api/endpoints.ts`
-- `apps/web/src/store/create.ts`
-- `apps/web/src/components/CreateDialog.tsx`
-- `apps/web/src/agent/exploration.ts`
-- `apps/web/src/agent/runner.ts`
-- `apps/web/src/agent/__tests__/explore-runner.spec.ts`
-- `apps/web/src/render/BlockView.tsx`
-- `apps/web/src/render/card.css`
-- `scripts/benchmarks/__tests__/explore-dom.mjs`
-
-**Batch 2**：
-- `packages/shared/src/types/agent.ts`
 - `packages/shared/src/exploration-context.ts`
 - `packages/shared/src/__tests__/exploration-context.spec.ts`
-- `apps/server/src/llm/article-context.ts`
-- `apps/server/src/llm/draft-blocks.ts`
-- `apps/server/src/llm/draft-spec.ts`
-- `apps/server/src/llm/code-review.service.ts`（新增）
-- `apps/server/src/llm/__tests__/code-review.spec.ts`（新增）
-- `apps/server/src/llm/llm.module.ts`
-- `apps/server/src/llm/tools.ts`
-- `apps/server/src/llm/agent.service.ts`
-- `apps/server/src/llm/agent.controller.ts`
-- `apps/server/src/llm/__tests__/explore.spec.ts`
-- `apps/web/src/api/endpoints.ts`
 - `apps/web/src/agent/exploration.ts`
 - `apps/web/src/agent/runner.ts`
-- `apps/web/src/agent/useAgent.ts`
 - `apps/web/src/agent/__tests__/explore-runner.spec.ts`
-- `scripts/benchmarks/java-cases.mjs`（新增）
 - `scripts/benchmarks/explore-browser.mjs`
 - `scripts/benchmarks/explore-live.mjs`
+- `scripts/benchmarks/m3-java-report.mjs`
 
 ---
 
-## 5. 验收标准与命令
+## 4. 验收标准与命令
 
-### 第一步：离线工程验收（每批完成后必跑，零付费调用）
+### 第一步：离线工程验收（零付费调用，必须全绿）
 
-必须覆盖以下核心反例与回归：
-1. **Java AST 解析准确性**：含 `package`、`imports`、注解（`@Transactional`）、泛型方法、内部类、构造器、枚举/record、字段常量与局部语法错误的 `.java` 样例，准确提取 1-based 起止行号与语法调用名；
-2. **渐进式按需读码**：验证 `outline_source` 及 `read_source` 的 `symbolId`、`startLine..endLine`（含 >120 行上限拦截）、`query` 三种读取方式均返回准确 1-based 行号与 `sourceVersion`，且不影响存量 Markdown 章节读取；
-3. **确定性水合与溯源硬门禁**：
-   - `revise_blocks` 仅传 `sourceRef` 时自动水合真实源码切片；传篡改后的 `code` 时被硬拒绝；
-   - `split_code` 拆分带 `sourceRef` 与 `highlightLines` 的代码块后，子块行号区间连续衔接、高亮行精准分流，且 `verifyCodeGrounding` 全过；
-   - 越界行号、错误文件名、高亮行越界、缺失 `sourceRef` 均在 Finish Gate 与 `preview_variants` 中硬拦截；
-4. **M2-P0 早收缺陷回归**：按需模式第 1 轮尚未调用任何源码/原文读工具时，即使版面健康也不发出 `suggestFinish` 早收提示；
-5. **隔离式 `delegate_review` 契约**：验证审查请求消息体**零包含主 Agent 历史对话**、无写工具声明、超 2 次调用拒返、`commit_only` 禁用、审查消耗透明计入主运行修版 Token 预算、后续改稿后旧审查结果在 `ExplorationContext` 中自动标 `stale`；
-6. **存量兼容性与实库升级**：既有 **366 项单测**全绿、Markdown `computeSourceVersion` 哈希零变化；在独立本地 PostgreSQL 测试库跑通 `db push` 验证存量 `Article` 记录平滑获得 `sourceKind = 'markdown'`。
+必须新增并跑通以下离线反例与回归单测：
+1. **触发 A（早交稿自动审查）**：
+   - `enableAutoReviewGate=true`、工作轮首次 `finish` 通过硬校验 → 自动调 `api.review`；`pass` + `issues=[]` 当轮直接完成，零多余 `api.step`，且 `telemetry.rounds` 与 `revisionTokens` 均准确记入审查用量；
+   - 返回 `issues` 时拦截 `finish`（`ok: false, reviewTriggered: true`），**再经过 2 轮只读操作（`read_source`/`inspect_deck`）审查结论依然保留在工作集中**，改稿后立即标 `stale`，二次 `finish` 绝不再拦（含“不改稿直接反驳后二次 `finish` 放行”反例）。
+2. **触发 B（迟迟不交稿、pre-`lastEdit` 预留检查点触发）**：
+   - 模拟模型从未主动调用 `delegate_review`、持续修改直至逼近 `lastEdit`（第 8 轮或余额落入 `(8000 + 1.25 * est, 8000 + 2.25 * est]`）：在发起该轮 `api.step` 前自动触发 1 次审查，`recordCheckpointReview` 注入工作集并在多轮只读中保持、改稿后标 `stale`，模型在该可写轮修复并在后续 `commit_only` 正常提交；
+   - 验证反例（`est = 10,000`、余额 `16,000 <= 8,000 + 12,500`）：直接跳过触发 B 并记录 `AUTO_REVIEW_SKIPPED_BUDGET`；
+   - 验证审查后余额耗尽（`remaining <= 0`）：触发 B 禁止继续发 `api.step` 并按 `budget_exhausted` 退出且记录未处理意见；触发 A 在审查后已无修稿空间时保留已通过硬校验的 `completed` 交稿并记录 `AUTO_REVIEW_NO_EDIT_BUDGET`；
+   - 验证模型已在工作轮主动调用过 `delegate_review` 时，触发 A 与触发 B 均不重复触发。
+3. **64K 上下文极限压测与并发保护**：
+   - 在 `exploration-context.spec.ts` 中构造超过 64K 字符预算的源码证据与历史，验证有效审查结论不会静默丢失，至少完整保留精简 `issues` 摘要；
+   - 同轮先 `revise_blocks` 再手动 `delegate_review` 正常执行，**不误判为用户手改**；
+   - 审查进行中发生真实用户手改（`edits()` 变化）或 `sourceVersion` 变化时（含审查抛错的 `catch` 分支），立即停机保护现场；
+   - 审查服务抛错且无并发修改时 fail-open 正常放行并记录 `AUTO_REVIEW_FAILED`。
+4. **偏空页打靶提示**：
+   - 无硬错误、非 `commitOnly` 且非 `lastEdit`、存在 `thinPages` 时，输出带 `reason:"优化偏空页"` 的新提示，且 `todo` 中**不再出现** `layoutTodo` 的旧偏空页建议；`lastEdit` 轮与调用过 `preview_variants` 后的同一画布均不输出该提示。
+5. **离线演练补齐迟交稿通路**：
+   - 在 `explore-live.mjs --java --delegate-review on --auto-review-gate both --concurrency 2` 离线演练中：两组均暴露主动 `delegate_review` 工具、脚本模型均**不主动调用** `delegate_review`，断言实验组（`auto-review-gate=on`）通过触发 B 准确触发 1 次自动审查、对照组（`auto-review-gate=off`）零次触发（0 付费请求）。
 
 标准离线命令（`ds_run_and_triage`，`offline: true`）：
 1. `shared`
 2. `typecheck`
-3. `test`（既有 366 项 + M3.1 新增单测全绿，0 失败）
+3. `test`（既有 422 项 + M3.1.1 新增单测全绿，0 失败）
 4. `build`
-5. `node scripts/benchmarks/__tests__/explore-dom.mjs`（含真实 Edge 浏览器下的 Java 代码块行号 + 高亮渲染与分页回归）
+5. `node scripts/benchmarks/explore-live.mjs --java --delegate-review on --auto-review-gate both --concurrency 2`（离线演练 0 请求）
 
-### 第二步：真实模型对照与 `delegate_review` 消融（离线全绿并经用户确认后执行）
+### 第二步：受控同初稿配对消融（离线全绿并经用户确认后执行）
 
-使用 4 份未见过的自编 Java 单文件案例，分别测试：
-- **基础能力验证**：输入 `.java` + 创作要求，检验知识点覆盖率、源码引用准确率、缺失实现诚实标注率与版面健康率；
-- **`delegate_review` 单开关消融**（关闭 vs 开启 `enableDelegateReview`）：实测独立审查究竟能否抓住技术错解、还是引入误报与额外 Token 成本，用真实数据决定是否默认开启。
+严格复用 `2026-12-20T10-54-10-048Z` 已冻结的 4 份 Java 生成初稿（零次 `draft` 请求，`draftHash` 逐条校验一致），在 `deepseek-flash`（`--thinking disabled`）上跑 **8 条配对轨迹**：
+
+| 实验条件 | 对照组（`auto-review-gate=off`） | 实验组（`auto-review-gate=on`） |
+|---|---|---|
+| 冻结初稿（4 份） | 相同 | 相同 |
+| 主动审查工具（`enableDelegateReview`） | 开启 | 开启 |
+| 自动审查门禁（`enableAutoReviewGate`） | **关闭** | **开启** |
+| 偏空页提示 | 开启 | 开启 |
+
+独立归档至 `evals/benchmarks/exploration/M3.1.1审查门禁对照/`（绝不覆盖 `M3.1源码讲解实测/`），并在报告中分项统计：**主动调用率、自动审查覆盖率（拆列触发 A / 触发 B）、符合条件的触发率、各跳过原因计数、真实抓错/误报/返工情况、4 维独立业务指标、偏空页与总 Token 成本**，绝不将历史 `0/54` 主动调用率直接与自动触发覆盖率混比。
 
 ---
 
 ## 附录　已完成里程碑索引
 
-- **M2-P0 封板（已完成并止损归档）**：实现提交 `510bb6b`（366 项单测、动态预算、SplitMerge 离屏试排、紧凑对比表与 `apply_variant`）、32 条双模型效率对照归档提交 `a38eda6`（见 [M2-P0效率对照/验收报告.md](evals/benchmarks/exploration/M2-P0效率对照/验收报告.md)）。
-- **M1 封板（已完成并归档）**：实现提交 `5ab2b9d`（308 项单测、三层 CAS、双层锁定与 UI、`checkpoint`、`sourceVersion`、PostgreSQL 并发实库验证）、封板验收提交 `3622a47`（见 [M1封板/验收报告.md](evals/benchmarks/exploration/M1封板/验收报告.md)）。
-- **P0 32 条消融闭环**：提交 `f248847`（见 [逐稿对照.html](evals/benchmarks/exploration/2026-12-19T11-20-35-513Z/逐稿对照.html)）。
+- **M3.1 封板（Java 单文件源码讲解，已完成并归档）**：Batch 1 `1243dba`、Batch 2 `30af92c`（422 项单测、真实 PostgreSQL 实库升级同步）、16 条双开关实测归档 `2b2504a`（见 [M3.1源码讲解实测/验收报告.md](evals/benchmarks/exploration/M3.1源码讲解实测/验收报告.md)）。
+- **M2-P0 封板（低成本多方案试排，已完成并止损归档）**：实现提交 `510bb6b`、32 条双模型效率对照归档 `a38eda6`（见 [M2-P0效率对照/验收报告.md](evals/benchmarks/exploration/M2-P0效率对照/验收报告.md)）。
+- **M1 封板（Agent Harness 地基与安全锁，已完成并归档）**：实现提交 `5ab2b9d`、封板验收归档 `3622a47`（见 [M1封板/验收报告.md](evals/benchmarks/exploration/M1封板/验收报告.md)）。

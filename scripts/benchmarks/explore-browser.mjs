@@ -164,7 +164,7 @@ async function buildClient(dir) {
 }
 
 /** runOne accepts { id, article, mode, api, maxTotalTokens?, maxRevisionTokens?,
- * reserveFinalCommitRound?, enableDynamicBudget?, enablePreviewVariants?, enableDelegateReview?,
+ * reserveFinalCommitRound?, enableDynamicBudget?, enablePreviewVariants?, enableDelegateReview?, enableAutoReviewGate?,
  * injectProblemBlocks?, codeFidelity?, timeoutMs? }.
  * Simultaneous runOne calls share one local browser process, never a deck or a model session. */
 export async function withExploreBrowser(run) {
@@ -272,7 +272,7 @@ export async function withExploreBrowser(run) {
     clearTimeout(bootTimer);
 
     function runOne({ id, article, mode, api, maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound,
-      enableDynamicBudget, enablePreviewVariants, enableDelegateReview, injectProblemBlocks, codeFidelity,
+      enableDynamicBudget, enablePreviewVariants, enableDelegateReview, enableAutoReviewGate, injectProblemBlocks, codeFidelity,
       initialDeck, trackCommits, timeoutMs = 240000 }) {
       if (stream.destroyed) throw Error('Browser disconnected');
       if (article.images?.length) throw Error('Only synthetic articles without images are supported');
@@ -289,7 +289,7 @@ export async function withExploreBrowser(run) {
         jobs.set(token, { id, api, signal: controller.signal, finish });
         try {
           const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, enableDynamicBudget,
-            enablePreviewVariants, enableDelegateReview, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
+            enablePreviewVariants, enableDelegateReview, enableAutoReviewGate, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
           stream.write('data: ' + JSON.stringify({ token, id, article, mode, options }) + '\n\n');
         } catch (error) { finish(error); }
       });
