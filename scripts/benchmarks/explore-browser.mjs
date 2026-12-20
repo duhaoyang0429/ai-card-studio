@@ -23,6 +23,9 @@ function browserMain() {
     const host = document.createElement('div');
     document.body.appendChild(host);
     const root = createRoot(host);
+    const trialHost = document.createElement('div');
+    document.body.appendChild(trialHost);
+    const trialRoot = createRoot(trialHost);
     const send = async (method, payload) => {
       const response = await fetch(token + '/' + method, {
         method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' },
@@ -37,21 +40,47 @@ function browserMain() {
       let state, initialSnapshot;
       let deck = { id, articleId: article.id, settings: defaultDeckSettings() };
       const decisions = [];
-      const checkpoint = () => ({ blocks: deck.blocks, cover: deck.cover, settings: deck.settings });
-      const measure = async () => {
-        const { blocks, settings, contentType } = deck;
+      const { initialDeck, trackCommits, ...runOptions } = options;
+      const committedStates = [];
+      if (initialDeck) deck = { ...deck, ...initialDeck };
+      let currentPages = [], commits = 0;
+      const trialPages = [];
+      const checkpoint = () => ({ blocks: deck.blocks, cover: deck.cover, settings: deck.settings,
+        lockedBlockIds: deck.lockedBlockIds, lockedPages: deck.lockedPages, aiSnapshot: deck.aiSnapshot,
+        disabledBlockIds:deck.disabledBlockIds, overlays:deck.overlays, contentType:deck.contentType });
+      const render = async (target, candidate) => {
+        const { settings, contentType } = candidate;
+        const blocks = candidate.blocks.filter(b => !candidate.disabledBlockIds?.includes(b.id));
         const metrics = await new Promise((done, fail) => {
           const timer = setTimeout(() => fail(Error('DOM measurement timed out')), 15000);
           const onMeasure = (value) => { clearTimeout(timer); done(value); };
-          root.render(createElement(Measurer, { blocks, settings, images: source.images, onMeasure }));
+          target.render(createElement(Measurer, { blocks, settings, images: source.images, onMeasure }));
         });
         const pages = paginate(blocks, metrics);
         const snapshot = buildSnapshot(pages, blocks, contentType, settings, imageUsage(blocks, source));
+        return { snapshot, pages };
+      };
+      const measure = async () => {
+        const { snapshot, pages } = await render(root, deck);
+        currentPages = pages;
         initialSnapshot ??= snapshot;
         return snapshot;
       };
       const ctx = {
         checkpoint, measure,
+        currentPages: () => currentPages,
+        previewCandidate: async candidate => {
+          const trial = await render(trialRoot, candidate);
+          trialPages.push(trial.pages.map(p => p.blockIds));
+          return trial;
+        },
+        commitCandidate(base, candidate) {
+          if (deck.blocks !== base.blocks || deck.settings !== base.settings) return false;
+          deck = { ...deck, ...candidate };
+          if (trackCommits) committedStates.push(structuredClone(checkpoint()));
+          commits++;
+          return true;
+        },
         applyDraft(proposal) { deck = applyDraft(deck, proposal); },
         restore(cp) { deck = { ...deck, ...cp }; },
         applyCover(patch) { deck.cover = { ...deck.cover, ...patch }; },
@@ -64,7 +93,7 @@ function browserMain() {
         onState(next) { state = next; },
       };
       await runAgent(ctx, {
-        deckId: id, mode, source, ...options,
+        deckId: id, mode, source, ...runOptions,
         onDecision: (decision) => decisions.push(decision),
         semanticConfirm: async () => 'reject',
         api: {
@@ -78,10 +107,12 @@ function browserMain() {
       // last recorded state. Return the evaluated fields, not a stale aiSnapshot.
       const snapshot = await measure();
       const finalDeck = { ...checkpoint(), id, articleId: article.id, contentType: deck.contentType };
-      await send('result', { state, deck: finalDeck, snapshot, initialSnapshot, decisions });
+      await send('result', { state, deck: finalDeck, snapshot, initialSnapshot, decisions, trialPages, commits, committedStates });
     } catch (err) {
       await send('failure', { message: err.message }).catch(() => {});
     } finally {
+      trialRoot.unmount();
+      trialHost.remove();
       root.unmount();
       host.remove();
     }
@@ -225,7 +256,7 @@ export async function withExploreBrowser(run) {
     clearTimeout(bootTimer);
 
     function runOne({ id, article, mode, api, maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound,
-      injectProblemBlocks, codeFidelity, timeoutMs = 240000 }) {
+      injectProblemBlocks, codeFidelity, initialDeck, trackCommits, timeoutMs = 240000 }) {
       if (stream.destroyed) throw Error('Browser disconnected');
       if (article.images?.length) throw Error('Only synthetic articles without images are supported');
       const token = randomUUID();
@@ -240,7 +271,7 @@ export async function withExploreBrowser(run) {
         }
         jobs.set(token, { id, api, signal: controller.signal, finish });
         try {
-          const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, injectProblemBlocks, codeFidelity };
+          const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
           stream.write('data: ' + JSON.stringify({ token, id, article, mode, options }) + '\n\n');
         } catch (error) { finish(error); }
       });

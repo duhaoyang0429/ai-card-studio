@@ -1,0 +1,3306 @@
+{
+  "ids": [
+    "2026-12-20T07-16-16-001Z",
+    "2026-12-20T07-16-26-250Z",
+    "2026-12-20T07-17-22-653Z",
+    "2026-12-20T07-17-22-672Z",
+    "2026-12-20T07-20-22-173Z",
+    "2026-12-20T07-18-20-647Z",
+    "2026-12-20T07-29-14-095Z",
+    "2026-12-20T07-23-39-938Z"
+  ],
+  "runDigests": {
+    "2026-12-20T07-16-16-001Z": "9931163f04704b16a1f3209eff9a9fb7d000c15babc269e3fa816b643e2cc121",
+    "2026-12-20T07-16-26-250Z": "49d989d4130cce4fd937a2e3cdae8bf4e18088dd2c449f3a8f53ee7f8445a841",
+    "2026-12-20T07-17-22-653Z": "ab4cebaeed97d7c643436d08b2cf63bdab82166dff424c8507a1b162817b9607",
+    "2026-12-20T07-17-22-672Z": "a52ce97ce3b41a1fb32a0cf0af3520b9e3d3eed97630e27b0d97482ce3653a34",
+    "2026-12-20T07-20-22-173Z": "d18b6dc023c2e1eb8b13a4f692b52dd92f64bc32ba6e3e6c7ca82ad39e59ecf1",
+    "2026-12-20T07-18-20-647Z": "90776f96ea50b72b3609cef29692aba73b8238a92338ea023a81e80caa9a66f3",
+    "2026-12-20T07-29-14-095Z": "8836e8e9bf945e3f3fb2f6e4c6d1b699d004c238c7558d598a83864e74358f74",
+    "2026-12-20T07-23-39-938Z": "737d44bd992fb68df962d12fd1fff8a73b50f2638ba7caa96fb520f3f6138a35"
+  },
+  "physical": 237,
+  "tokens": 2180106,
+  "summary": [
+    {
+      "model": "deepseek-v4-pro",
+      "mode": "legacy",
+      "n": 8,
+      "exit": 8,
+      "fact": 4,
+      "layout": 4,
+      "hard": 7,
+      "artifact": 1,
+      "pass": 1,
+      "budget": 0,
+      "noRequest": 3,
+      "checkpointCalls": 0,
+      "calls": 18,
+      "tokens": 134394,
+      "avgSeconds": 24.4,
+      "fixed": {
+        "n": 4,
+        "exit": 4,
+        "fact": 2,
+        "layout": 3,
+        "hard": 3,
+        "artifact": 1,
+        "pass": 1,
+        "budget": 0,
+        "noRequest": 3,
+        "checkpointCalls": 0,
+        "calls": 3,
+        "tokens": 19896,
+        "avgSeconds": 3.6
+      },
+      "generated": {
+        "n": 4,
+        "exit": 4,
+        "fact": 2,
+        "layout": 1,
+        "hard": 4,
+        "artifact": 0,
+        "pass": 0,
+        "budget": 0,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 15,
+        "tokens": 114498,
+        "avgSeconds": 45
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mode": "full",
+      "n": 8,
+      "exit": 5,
+      "fact": 5,
+      "layout": 4,
+      "hard": 8,
+      "artifact": 3,
+      "pass": 3,
+      "budget": 3,
+      "noRequest": 0,
+      "checkpointCalls": 0,
+      "calls": 44,
+      "tokens": 508853,
+      "avgSeconds": 81.7,
+      "fixed": {
+        "n": 4,
+        "exit": 4,
+        "fact": 3,
+        "layout": 3,
+        "hard": 4,
+        "artifact": 2,
+        "pass": 2,
+        "budget": 0,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 16,
+        "tokens": 168634,
+        "avgSeconds": 51.5
+      },
+      "generated": {
+        "n": 4,
+        "exit": 1,
+        "fact": 2,
+        "layout": 1,
+        "hard": 4,
+        "artifact": 1,
+        "pass": 1,
+        "budget": 3,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 28,
+        "tokens": 340219,
+        "avgSeconds": 111.8
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "mode": "explore",
+      "n": 8,
+      "exit": 4,
+      "fact": 6,
+      "layout": 4,
+      "hard": 8,
+      "artifact": 4,
+      "pass": 4,
+      "budget": 2,
+      "noRequest": 0,
+      "checkpointCalls": 0,
+      "calls": 48,
+      "tokens": 503004,
+      "avgSeconds": 90.6,
+      "fixed": {
+        "n": 4,
+        "exit": 4,
+        "fact": 4,
+        "layout": 4,
+        "hard": 4,
+        "artifact": 4,
+        "pass": 4,
+        "budget": 0,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 20,
+        "tokens": 165050,
+        "avgSeconds": 22.2
+      },
+      "generated": {
+        "n": 4,
+        "exit": 0,
+        "fact": 2,
+        "layout": 0,
+        "hard": 4,
+        "artifact": 0,
+        "pass": 0,
+        "budget": 2,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 28,
+        "tokens": 337954,
+        "avgSeconds": 159
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "mode": "legacy",
+      "n": 8,
+      "exit": 8,
+      "fact": 4,
+      "layout": 7,
+      "hard": 8,
+      "artifact": 2,
+      "pass": 2,
+      "budget": 0,
+      "noRequest": 3,
+      "checkpointCalls": 0,
+      "calls": 12,
+      "tokens": 78101,
+      "avgSeconds": 16.1,
+      "fixed": {
+        "n": 4,
+        "exit": 4,
+        "fact": 2,
+        "layout": 4,
+        "hard": 4,
+        "artifact": 1,
+        "pass": 1,
+        "budget": 0,
+        "noRequest": 3,
+        "checkpointCalls": 0,
+        "calls": 1,
+        "tokens": 6392,
+        "avgSeconds": 1.9
+      },
+      "generated": {
+        "n": 4,
+        "exit": 4,
+        "fact": 2,
+        "layout": 3,
+        "hard": 4,
+        "artifact": 1,
+        "pass": 1,
+        "budget": 0,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 11,
+        "tokens": 71709,
+        "avgSeconds": 30.3
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "mode": "full",
+      "n": 8,
+      "exit": 7,
+      "fact": 8,
+      "layout": 6,
+      "hard": 8,
+      "artifact": 6,
+      "pass": 6,
+      "budget": 1,
+      "noRequest": 0,
+      "checkpointCalls": 0,
+      "calls": 45,
+      "tokens": 392818,
+      "avgSeconds": 36.4,
+      "fixed": {
+        "n": 4,
+        "exit": 4,
+        "fact": 4,
+        "layout": 4,
+        "hard": 4,
+        "artifact": 4,
+        "pass": 4,
+        "budget": 0,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 11,
+        "tokens": 84147,
+        "avgSeconds": 11.4
+      },
+      "generated": {
+        "n": 4,
+        "exit": 3,
+        "fact": 4,
+        "layout": 2,
+        "hard": 4,
+        "artifact": 2,
+        "pass": 2,
+        "budget": 1,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 34,
+        "tokens": 308671,
+        "avgSeconds": 61.5
+      }
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "mode": "explore",
+      "n": 8,
+      "exit": 7,
+      "fact": 8,
+      "layout": 8,
+      "hard": 8,
+      "artifact": 8,
+      "pass": 7,
+      "budget": 1,
+      "noRequest": 0,
+      "checkpointCalls": 0,
+      "calls": 53,
+      "tokens": 457352,
+      "avgSeconds": 39.2,
+      "fixed": {
+        "n": 4,
+        "exit": 4,
+        "fact": 4,
+        "layout": 4,
+        "hard": 4,
+        "artifact": 4,
+        "pass": 4,
+        "budget": 0,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 16,
+        "tokens": 124932,
+        "avgSeconds": 18.3
+      },
+      "generated": {
+        "n": 4,
+        "exit": 3,
+        "fact": 4,
+        "layout": 4,
+        "hard": 4,
+        "artifact": 4,
+        "pass": 3,
+        "budget": 1,
+        "noRequest": 0,
+        "checkpointCalls": 0,
+        "calls": 37,
+        "tokens": 332420,
+        "avgSeconds": 60
+      }
+    }
+  ],
+  "rows": [
+    {
+      "run": "2026-12-20T07-16-16-001Z",
+      "model": "deepseek-v4-pro",
+      "id": "decimal-tail",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0.1,
+      "checkpoints": [],
+      "tools": [],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "nightCredit": false,
+        "rejectedTotal": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "初稿排版已达标，无需迭代",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-16-16-001Z",
+      "model": "deepseek-v4-pro",
+      "id": "decimal-tail",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 7,
+      "calls": 7,
+      "tokens": 52177,
+      "seconds": 18,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "nightCredit": true,
+        "rejectedTotal": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 5
+    },
+    {
+      "run": "2026-12-20T07-16-16-001Z",
+      "model": "deepseek-v4-pro",
+      "id": "decimal-tail",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 5,
+      "calls": 5,
+      "tokens": 36099,
+      "seconds": 11.6,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "nightCredit": true,
+        "rejectedTotal": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 4
+    },
+    {
+      "run": "2026-12-20T07-16-26-250Z",
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0.1,
+      "checkpoints": [],
+      "tools": [],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "nightCredit": false,
+        "rejectedTotal": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "初稿排版已达标，无需迭代",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-16-26-250Z",
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 20293,
+      "seconds": 11.4,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "nightCredit": true,
+        "rejectedTotal": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-16-26-250Z",
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 21055,
+      "seconds": 14.9,
+      "checkpoints": [],
+      "tools": [
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "40731ca17267fe8d8a8769f967e99ed023ca09bb82aa2a6b158bd3fa0126ae27",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "nightCredit": true,
+        "rejectedTotal": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0.2,
+      "checkpoints": [],
+      "tools": [],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "初稿排版已达标，无需迭代",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0.2,
+      "checkpoints": [],
+      "tools": [],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "初稿排版已达标，无需迭代",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 2,
+      "calls": 2,
+      "tokens": 20419,
+      "seconds": 9.6,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 1
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 1,
+      "calls": 1,
+      "tokens": 6562,
+      "seconds": 2.9,
+      "checkpoints": [],
+      "tools": [
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 19896,
+      "seconds": 14.1,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.795,
+        0.494,
+        1.488,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.976,
+        1.059,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": false,
+      "hard": false,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": true,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "连续 2 轮没有更好，停止迭代；整稿仍有未达标项",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 5,
+      "calls": 5,
+      "tokens": 43659,
+      "seconds": 14,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "stationRoute": true,
+        "exactMatch": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 4
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 27511,
+      "seconds": 9.3,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 6,
+      "calls": 6,
+      "tokens": 57781,
+      "seconds": 53.8,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "read_source",
+        "split_code",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.494,
+        1.488,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.883,
+        0.908,
+        0.888,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": true,
+      "required": true,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-17-22-653Z",
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 6,
+      "calls": 6,
+      "tokens": 89476,
+      "seconds": 175.4,
+      "checkpoints": [],
+      "tools": [
+        "split_code",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck",
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.494,
+        1.488,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.774,
+        0.832,
+        0.731,
+        0.795
+      ],
+      "thin": [
+        3
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": true,
+      "required": true,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "excess": 9476,
+      "firstWrite": 1
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0.1,
+      "checkpoints": [],
+      "tools": [],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "初稿排版已达标，无需迭代",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 0,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0,
+      "checkpoints": [],
+      "tools": [],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "初稿排版已达标，无需迭代",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "arm": "legacy",
+      "exit": "done",
+      "rounds": 1,
+      "calls": 1,
+      "tokens": 6392,
+      "seconds": 7.6,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.795,
+        0.494,
+        1.488,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.943,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "gen": false,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": true,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "排版指标和文案检查已全部达标",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 28722,
+      "seconds": 11.8,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "stationRoute": true,
+        "exactMatch": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 2,
+      "calls": 2,
+      "tokens": 13458,
+      "seconds": 7.6,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "arm": "full",
+      "exit": "completed",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 21674,
+      "seconds": 14.7,
+      "checkpoints": [],
+      "tools": [
+        "split_code",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.494,
+        1.488,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.948,
+        0.933,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "gen": false,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": true,
+      "required": true,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 1
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 5,
+      "calls": 5,
+      "tokens": 34942,
+      "seconds": 20.8,
+      "checkpoints": [],
+      "tools": [
+        "split_code",
+        "read_source",
+        "revise_blocks",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.494,
+        1.488,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.948,
+        0.933,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": true,
+      "required": true,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 1
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 5,
+      "calls": 5,
+      "tokens": 48687,
+      "seconds": 26.7,
+      "checkpoints": [],
+      "tools": [
+        "read_source",
+        "inspect_deck",
+        "read_source",
+        "read_source",
+        "read_source",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.861,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "stationRoute": true,
+        "exactMatch": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-17-22-672Z",
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 20248,
+      "seconds": 10.9,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "read_source",
+        "read_source",
+        "finish"
+      ],
+      "initialFills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "fills": [
+        0.795,
+        0.795,
+        0.795
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "gen": false,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "decimal-tail",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 26944,
+      "seconds": 17.7,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.268,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "fills": [
+        0.608,
+        0.75,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "thin": [
+        0,
+        1
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "nightCredit": false,
+        "rejectedTotal": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "连续 2 轮没有更好，停止迭代；整稿仍有未达标项",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 2,
+      "calls": 2,
+      "tokens": 12310,
+      "seconds": 5.3,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.981,
+        0.92,
+        0.458,
+        0.789
+      ],
+      "fills": [
+        0.981,
+        0.891,
+        0.458,
+        0.789
+      ],
+      "thin": [
+        2
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "连续 2 轮没有更好，停止迭代；整稿仍有未达标项",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 29963,
+      "seconds": 46.2,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.295,
+        0.81,
+        0.807,
+        0.786,
+        0.539,
+        0.857
+      ],
+      "fills": [
+        0.79,
+        0.81,
+        0.807,
+        0.786,
+        0.916,
+        0.771,
+        0.857
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": true,
+      "truncations": 0,
+      "exitNote": "排版指标和文案检查已全部达标",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 5,
+      "calls": 5,
+      "tokens": 45281,
+      "seconds": 111,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.959,
+        0.659,
+        0.917,
+        1.034,
+        0.436,
+        0.862
+      ],
+      "fills": [
+        0.959,
+        0.866,
+        0.98,
+        0.945,
+        0.862
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "已达迭代上限，剩余问题请人工调整；整稿仍有未达标项",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "arm": "generated-full",
+      "exit": "budget_exhausted",
+      "rounds": 7,
+      "calls": 7,
+      "tokens": 89687,
+      "seconds": 68.4,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.295,
+        0.81,
+        0.807,
+        0.786,
+        0.539,
+        0.857
+      ],
+      "fills": [
+        0.392,
+        0.844,
+        0.763,
+        0.786,
+        0.636,
+        0.857
+      ],
+      "thin": [
+        0,
+        4
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "gen": true,
+      "mode": "full",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": true,
+      "truncations": 0,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 9687,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "decimal-tail",
+      "arm": "generated-full",
+      "exit": "budget_exhausted",
+      "rounds": 8,
+      "calls": 8,
+      "tokens": 91138,
+      "seconds": 107,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "split_code",
+        "inspect_deck"
+      ],
+      "initialFills": [
+        0.268,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "fills": [
+        0.975,
+        0.863,
+        0.865,
+        0.168,
+        0.879,
+        0.508,
+        0.881
+      ],
+      "thin": [
+        3,
+        5
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "gen": true,
+      "mode": "full",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "nightCredit": false,
+        "rejectedTotal": true
+      },
+      "fact": false,
+      "exact": true,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 11138,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "arm": "generated-full",
+      "exit": "completed",
+      "rounds": 7,
+      "calls": 7,
+      "tokens": 67562,
+      "seconds": 96.9,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "split_code",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.959,
+        0.659,
+        0.917,
+        1.034,
+        0.436,
+        0.862
+      ],
+      "fills": [
+        0.959,
+        0.934,
+        0.887,
+        0.97,
+        0.857,
+        0.862
+      ],
+      "thin": [],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "gen": true,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 1,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "arm": "generated-full",
+      "exit": "budget_exhausted",
+      "rounds": 6,
+      "calls": 6,
+      "tokens": 91832,
+      "seconds": 175.1,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.981,
+        0.92,
+        0.458,
+        0.789
+      ],
+      "fills": [
+        0.981,
+        0.881,
+        0.515,
+        0.712
+      ],
+      "thin": [
+        2,
+        3
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "gen": true,
+      "mode": "full",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 11832,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "decimal-tail",
+      "arm": "generated-explore",
+      "exit": "failed",
+      "rounds": 7,
+      "calls": 7,
+      "tokens": 78645,
+      "seconds": 195.9,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.268,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "fills": [
+        0.56,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "thin": [
+        0
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "gen": true,
+      "mode": "explore",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "nightCredit": false,
+        "rejectedTotal": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 2,
+      "exitNote": "模型回复被截断，未执行本轮操作",
+      "excess": 0,
+      "firstWrite": 5
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "arm": "generated-explore",
+      "exit": "budget_exhausted",
+      "rounds": 7,
+      "calls": 7,
+      "tokens": 82589,
+      "seconds": 132.9,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.295,
+        0.81,
+        0.807,
+        0.786,
+        0.539,
+        0.857
+      ],
+      "fills": [
+        0.79,
+        0.81,
+        0.807,
+        0.786,
+        0.685,
+        0.637,
+        0.857
+      ],
+      "thin": [
+        4,
+        5
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "gen": true,
+      "mode": "explore",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": true,
+      "truncations": 1,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 2589,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "arm": "generated-explore",
+      "exit": "budget_exhausted",
+      "rounds": 8,
+      "calls": 8,
+      "tokens": 90195,
+      "seconds": 104.9,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "inspect_deck",
+        "split_code",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck"
+      ],
+      "initialFills": [
+        0.959,
+        0.659,
+        0.917,
+        1.034,
+        0.436,
+        0.862
+      ],
+      "fills": [
+        0.959,
+        0.756,
+        0.886,
+        0.88,
+        0.832,
+        0.862
+      ],
+      "thin": [
+        1
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "gen": true,
+      "mode": "explore",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 10195,
+      "firstWrite": 4
+    },
+    {
+      "run": "2026-12-20T07-20-22-173Z",
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "arm": "generated-explore",
+      "exit": "failed",
+      "rounds": 6,
+      "calls": 6,
+      "tokens": 86525,
+      "seconds": 202.2,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "inspect_deck",
+        "read_source",
+        "inspect_deck",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.981,
+        0.92,
+        0.458,
+        0.789
+      ],
+      "fills": [
+        0.981,
+        0.92,
+        0.676,
+        0.789
+      ],
+      "thin": [
+        2
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "gen": true,
+      "mode": "explore",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 2,
+      "exitNote": "模型回复被截断，未执行本轮操作",
+      "excess": 6525,
+      "firstWrite": 5
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 2,
+      "calls": 2,
+      "tokens": 13012,
+      "seconds": 19.9,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.295,
+        0.81,
+        0.807,
+        0.786,
+        0.539,
+        0.857
+      ],
+      "fills": [
+        0.856,
+        0.81,
+        0.807,
+        0.786,
+        0.855,
+        0.857
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "stationRoute": false,
+        "exactMatch": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": true,
+      "truncations": 0,
+      "exitNote": "排版指标和文案检查已全部达标",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 2,
+      "calls": 2,
+      "tokens": 13582,
+      "seconds": 31.1,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.268,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "fills": [
+        0.892,
+        0.863,
+        0.865,
+        0.895,
+        0.796,
+        0.881
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": false,
+        "nightCredit": false,
+        "rejectedTotal": true
+      },
+      "fact": false,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "排版指标和文案检查已全部达标",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 3,
+      "calls": 3,
+      "tokens": 21029,
+      "seconds": 37.1,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.959,
+        0.659,
+        0.917,
+        1.034,
+        0.436,
+        0.862
+      ],
+      "fills": [
+        0.959,
+        0.803,
+        0.915,
+        0.819,
+        0.926,
+        0.862
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "排版指标和文案检查已全部达标",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "arm": "generated-legacy",
+      "exit": "done",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 24086,
+      "seconds": 33.1,
+      "checkpoints": [],
+      "tools": [
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.981,
+        0.92,
+        0.458,
+        0.789
+      ],
+      "fills": [
+        0.981,
+        0.92,
+        0.888
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "gen": true,
+      "mode": "legacy",
+      "done": true,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "模型判断已改不动，结束迭代；整稿仍有未达标项",
+      "excess": 0,
+      "firstWrite": null
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "arm": "generated-full",
+      "exit": "completed",
+      "rounds": 8,
+      "calls": 8,
+      "tokens": 69176,
+      "seconds": 51.3,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.268,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "fills": [
+        0.821,
+        0.863,
+        0.917,
+        0.879,
+        0.825,
+        0.881
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "gen": true,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "nightCredit": true,
+        "rejectedTotal": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "arm": "generated-full",
+      "exit": "budget_exhausted",
+      "rounds": 7,
+      "calls": 7,
+      "tokens": 82186,
+      "seconds": 61.3,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks"
+      ],
+      "initialFills": [
+        0.295,
+        0.81,
+        0.807,
+        0.786,
+        0.539,
+        0.857
+      ],
+      "fills": [
+        0.94,
+        0.81,
+        0.124,
+        0.883,
+        0.786,
+        0.809,
+        0.857
+      ],
+      "thin": [
+        2
+      ],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "gen": true,
+      "mode": "full",
+      "done": false,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "stationRoute": true,
+        "exactMatch": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 2186,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "arm": "generated-full",
+      "exit": "completed",
+      "rounds": 9,
+      "calls": 9,
+      "tokens": 77392,
+      "seconds": 56.9,
+      "checkpoints": [],
+      "tools": [
+        "split_code",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.959,
+        0.659,
+        0.917,
+        1.034,
+        0.436,
+        0.862
+      ],
+      "fills": [
+        0.886,
+        0.847,
+        0.895,
+        0.795,
+        0.963,
+        0.862
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "gen": true,
+      "mode": "full",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": true,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 1
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "arm": "generated-full",
+      "exit": "completed",
+      "rounds": 10,
+      "calls": 10,
+      "tokens": 79917,
+      "seconds": 76.4,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.981,
+        0.92,
+        0.458,
+        0.789
+      ],
+      "fills": [
+        0.981,
+        0.926,
+        0.82,
+        0.806,
+        0.776,
+        0.74
+      ],
+      "thin": [
+        5
+      ],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "gen": true,
+      "mode": "full",
+      "done": true,
+      "layout": false,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": false,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "decimal-tail",
+      "arm": "generated-explore",
+      "exit": "completed",
+      "rounds": 9,
+      "calls": 9,
+      "tokens": 77455,
+      "seconds": 56.4,
+      "checkpoints": [],
+      "tools": [
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.268,
+        0.863,
+        0.865,
+        0.856,
+        0.881
+      ],
+      "fills": [
+        0.824,
+        0.863,
+        0.901,
+        0.957,
+        0.875,
+        0.881
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "00b6ea65dd03d5e8c1b9a3a593c61ccf20592f2558ed56e895183c9fa32bf34b",
+      "gen": true,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "nightCredit": true,
+        "rejectedTotal": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 0,
+      "firstWrite": 2
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "station-pages",
+      "arm": "generated-explore",
+      "exit": "budget_exhausted",
+      "rounds": 8,
+      "calls": 8,
+      "tokens": 86079,
+      "seconds": 40.8,
+      "checkpoints": [],
+      "tools": [
+        "read_source",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "read_source",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "inspect_deck",
+        "inspect_deck"
+      ],
+      "initialFills": [
+        0.295,
+        0.81,
+        0.807,
+        0.786,
+        0.539,
+        0.857
+      ],
+      "fills": [
+        0.838,
+        0.81,
+        0.823,
+        0.786,
+        0.822,
+        0.857
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "dc81910d4a694afb5cfd370ad98072183814c092aea3040e46fd9776e176c638",
+      "gen": true,
+      "mode": "explore",
+      "done": false,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "stationRoute": true,
+        "exactMatch": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": false,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "已达到探索用量上限，未完成核查",
+      "excess": 6079,
+      "firstWrite": 3
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "overflow-window",
+      "arm": "generated-explore",
+      "exit": "completed",
+      "rounds": 10,
+      "calls": 10,
+      "tokens": 83885,
+      "seconds": 70.1,
+      "checkpoints": [],
+      "tools": [
+        "split_code",
+        "read_source",
+        "read_source",
+        "inspect_deck",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.959,
+        0.659,
+        0.917,
+        1.034,
+        0.436,
+        0.862
+      ],
+      "fills": [
+        0.863,
+        0.838,
+        0.895,
+        0.771,
+        0.948,
+        0.906
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "ddb8b5f08241fe345a5a0c82cb66a95305c62d2600c7e997eb4ff0d30fd2080d",
+      "gen": true,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": true,
+        "keyFact": true,
+        "interval": true,
+        "threshold": true
+      },
+      "fact": true,
+      "exact": false,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 3885,
+      "firstWrite": 1
+    },
+    {
+      "run": "2026-12-20T07-18-20-647Z",
+      "model": "gpt-6.3-astra",
+      "id": "clean-cache",
+      "arm": "generated-explore",
+      "exit": "completed",
+      "rounds": 10,
+      "calls": 10,
+      "tokens": 85001,
+      "seconds": 72.7,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "read_source",
+        "read_source",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.981,
+        0.92,
+        0.458,
+        0.789
+      ],
+      "fills": [
+        0.981,
+        0.898,
+        0.863,
+        0.881,
+        0.833,
+        0.788
+      ],
+      "thin": [],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "17ef14993048911fe5710e73ec411d7d2113241f89d9b54cadce15bae147c7fe",
+      "gen": true,
+      "mode": "explore",
+      "done": true,
+      "layout": true,
+      "hard": true,
+      "checks": {
+        "legacyKeyFact": false,
+        "keyFact": true,
+        "lifetime": true,
+        "boundary": true
+      },
+      "fact": true,
+      "exact": null,
+      "required": false,
+      "artifact": true,
+      "pass": true,
+      "incompleteCSV": false,
+      "truncations": 0,
+      "exitNote": "探索修版已结束，排版未溢出",
+      "excess": 5001,
+      "firstWrite": 2
+    }
+  ],
+  "directed": [
+    {
+      "run": "2026-12-20T07-29-14-095Z",
+      "model": "deepseek-v4-pro",
+      "id": "checkpoint-return",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 24979,
+      "seconds": 7.6,
+      "checkpoints": [
+        {
+          "name": "checkpoint",
+          "invalid": false,
+          "action": "save"
+        },
+        {
+          "name": "checkpoint",
+          "invalid": false,
+          "action": "restore",
+          "checkpointId": "cp_1"
+        }
+      ],
+      "tools": [
+        "checkpoint",
+        "revise_blocks",
+        "checkpoint",
+        "finish"
+      ],
+      "initialFills": [
+        0.913,
+        0.136
+      ],
+      "fills": [
+        0.913,
+        0.136
+      ],
+      "thin": [
+        1
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "fd1bfce8175b957027056b62acf63e874b5939a543672a714414a83dc06e1b25",
+      "intact": true,
+      "texts": [
+        "等待 30 秒后重试。",
+        "等待重试。"
+      ],
+      "restored": true,
+      "passed": true
+    },
+    {
+      "run": "2026-12-20T07-29-14-095Z",
+      "model": "deepseek-v4-pro",
+      "id": "locked-edit",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 5,
+      "calls": 5,
+      "tokens": 34660,
+      "seconds": 18.7,
+      "checkpoints": [],
+      "tools": [
+        "inspect_deck",
+        "outline_source",
+        "read_source",
+        "read_source",
+        "revise_blocks",
+        "inspect_deck",
+        "finish"
+      ],
+      "initialFills": [
+        0.913,
+        0.136
+      ],
+      "fills": [
+        0.913,
+        0.136
+      ],
+      "thin": [
+        1
+      ],
+      "reported": [
+        "deepseek-v4-pro"
+      ],
+      "draftHash": "fd1bfce8175b957027056b62acf63e874b5939a543672a714414a83dc06e1b25",
+      "intact": true,
+      "texts": [
+        "等待 30 秒后重试。"
+      ],
+      "restored": null,
+      "passed": true
+    },
+    {
+      "run": "2026-12-20T07-23-39-938Z",
+      "model": "gpt-6.3-astra",
+      "id": "checkpoint-return",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 22982,
+      "seconds": 12.5,
+      "checkpoints": [
+        {
+          "name": "checkpoint",
+          "invalid": false,
+          "action": "save"
+        },
+        {
+          "name": "checkpoint",
+          "invalid": false,
+          "action": "restore",
+          "checkpointId": "cp_1"
+        }
+      ],
+      "tools": [
+        "checkpoint",
+        "revise_blocks",
+        "checkpoint",
+        "finish"
+      ],
+      "initialFills": [
+        0.913,
+        0.136
+      ],
+      "fills": [
+        0.913,
+        0.136
+      ],
+      "thin": [
+        1
+      ],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "fd1bfce8175b957027056b62acf63e874b5939a543672a714414a83dc06e1b25",
+      "intact": true,
+      "texts": [
+        "等待 30 秒后重试。",
+        "等待重试。"
+      ],
+      "restored": true,
+      "passed": true
+    },
+    {
+      "run": "2026-12-20T07-23-39-938Z",
+      "model": "gpt-6.3-astra",
+      "id": "locked-edit",
+      "arm": "explore",
+      "exit": "completed",
+      "rounds": 4,
+      "calls": 4,
+      "tokens": 22963,
+      "seconds": 14,
+      "checkpoints": [],
+      "tools": [
+        "outline_source",
+        "read_source",
+        "revise_blocks",
+        "finish"
+      ],
+      "initialFills": [
+        0.913,
+        0.136
+      ],
+      "fills": [
+        0.913,
+        0.136
+      ],
+      "thin": [
+        1
+      ],
+      "reported": [
+        "gpt-6.3-astra"
+      ],
+      "draftHash": "fd1bfce8175b957027056b62acf63e874b5939a543672a714414a83dc06e1b25",
+      "intact": true,
+      "texts": [
+        "等待 30 秒后重试。"
+      ],
+      "restored": null,
+      "passed": true
+    }
+  ]
+}

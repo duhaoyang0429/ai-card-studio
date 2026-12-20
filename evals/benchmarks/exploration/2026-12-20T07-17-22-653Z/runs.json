@@ -1,0 +1,3701 @@
+{
+  "started": "2026-12-20T07:17:22.653Z",
+  "live": true,
+  "models": [
+    "deepseek-v4-pro"
+  ],
+  "arms": [
+    "legacy",
+    "full",
+    "explore"
+  ],
+  "policy": {
+    "scoreVersion": 2,
+    "maxRevisionTokens": 80000,
+    "injectProblemBlocks": true,
+    "reserveFinalCommitRound": true
+  },
+  "thinking": "disabled",
+  "cases": [
+    "station-pages",
+    "overflow-window",
+    "clean-cache"
+  ],
+  "concurrency": 3,
+  "maxCalls": 96,
+  "calls": [
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "legacy",
+      "hash": "3141fad282c41561a3b775aedabee25f1b8d1a6ab5079004f2faff8e633ff425",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6207,
+      "completion": 680,
+      "cached": 6144,
+      "finish": "tool_calls",
+      "ms": 5867
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "full",
+      "hash": "bc8058b1fae118c4310ba4999f0e5591bbc3da409fd730ecda2df945e917ed22",
+      "provider": "deepseek-v4-pro",
+      "prompt": 9619,
+      "completion": 306,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 4399
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "1bca0a6db23e327475bb89e9a553ca9eba20ca3a8d67ad50809f9fc75d971ea8",
+      "provider": "deepseek-v4-pro",
+      "prompt": 7313,
+      "completion": 150,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 3048
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "9456f8a59e0cff1d562df20aaea146279c5417428eb53471e9889ab9345c74c5",
+      "provider": "deepseek-v4-pro",
+      "prompt": 7444,
+      "completion": 1241,
+      "cached": 4864,
+      "finish": "tool_calls",
+      "ms": 13155
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "full",
+      "hash": "748ae9f5945f1afa948d32d6e3e7365e8fdb3afada541decde079eb28eff5198",
+      "provider": "deepseek-v4-pro",
+      "prompt": 10119,
+      "completion": 375,
+      "cached": 4864,
+      "finish": "tool_calls",
+      "ms": 5116
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "legacy",
+      "hash": "8c847b6e8aff38d1bc47e0f00a62a35a357ce43a89bca18e76ffb496cdac5d00",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6066,
+      "completion": 438,
+      "cached": 4736,
+      "finish": "tool_calls",
+      "ms": 4335
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "label": "full",
+      "hash": "02a2e8b4dcc0f02116b103199401c418376087803eeffd6618eeea95ab79c630",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6350,
+      "completion": 212,
+      "cached": 4864,
+      "finish": "tool_calls",
+      "ms": 2868
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "legacy",
+      "hash": "f7f11783a9d4fd7eef4a59fe7ff8b21371bddb7b84d256bd56647d4378bfd929",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6074,
+      "completion": 431,
+      "cached": 4864,
+      "finish": "tool_calls",
+      "ms": 3734
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "c713d3c8cbecd3aca63339a47639b168a56c06083ea729f15994e9d350c7f7e7",
+      "provider": "deepseek-v4-pro",
+      "prompt": 5956,
+      "completion": 49,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 1763
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "61261a6116935de8a2f6e5398137318ce623da1ae00dc145046444cc428894ca",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6634,
+      "completion": 114,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 1538
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "57d0c034238535891ee5cd0001f7d8ab9cb0a8b0eda737461b19c0de8c568bfb",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6110,
+      "completion": 135,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 2245
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "64a9c2f66f97a30b4b9d7989de8b7dd2188c922a8b2027ebf29eaa4216eec04e",
+      "provider": "deepseek-v4-pro",
+      "prompt": 8231,
+      "completion": 187,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 3147
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "7df4180e04362fb56130bfddbfd61686ccd9a98ef3f0760d29397ca1afe7c59e",
+      "provider": "deepseek-v4-pro",
+      "prompt": 9144,
+      "completion": 4700,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 43752
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "1be2629d2a502fdac6f650ee86a21011f52ba8eaaefe373a2df47ed96cf59bd8",
+      "provider": "deepseek-v4-pro",
+      "prompt": 9598,
+      "completion": 119,
+      "cached": 5248,
+      "finish": "tool_calls",
+      "ms": 2482
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "d28724bdf42220659c719108db7c9bc673f67f6715044d535fcb2a0ceb16d3ec",
+      "provider": "deepseek-v4-pro",
+      "prompt": 7540,
+      "completion": 544,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 6041
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "85985d3396eb87d3d03ad4cdf3b26ce939d26d50f55e3f24938e0eb66d8c454a",
+      "provider": "deepseek-v4-pro",
+      "prompt": 10430,
+      "completion": 225,
+      "cached": 5248,
+      "finish": "tool_calls",
+      "ms": 3366
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "station-pages",
+      "label": "explore",
+      "hash": "c4be7be9915a595911f738106d925ad8086a692034731d750b495f26a5eced99",
+      "provider": "deepseek-v4-pro",
+      "prompt": 10754,
+      "completion": 283,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 4021
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "c89af8db2e1c6e48c02288e396eaeccc134b7ace2127f1e1c0de64abe8cb1137",
+      "provider": "deepseek-v4-pro",
+      "prompt": 8480,
+      "completion": 2070,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 21605
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "8c36a8a120786087b62e700eddaed42618e8de337901e4a9a67c7bf28644173c",
+      "provider": "deepseek-v4-pro",
+      "prompt": 5962,
+      "completion": 28,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 1395
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "f22bb5ced6f04a480a5c60067b0eb053a2f2d407edab18708c03bc72eab93ae4",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6095,
+      "completion": 109,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 1821
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "4fb7d8cefb3313c7cdace052b6304c988cd08f8db09ae1951a0acfd2d3fde29e",
+      "provider": "deepseek-v4-pro",
+      "prompt": 6941,
+      "completion": 55,
+      "cached": 5248,
+      "finish": "tool_calls",
+      "ms": 1882
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "clean-cache",
+      "label": "explore",
+      "hash": "a5404ae9431c5936b9d448c18ea99ff5ae878cc530f246f3b52e6d597dfd4dc2",
+      "provider": "deepseek-v4-pro",
+      "prompt": 7945,
+      "completion": 376,
+      "cached": 5248,
+      "finish": "tool_calls",
+      "ms": 4132
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "56a17b9d146219b24f1aeef3a2c43c26d8fca9a3d099057d297472c9a6068f8b",
+      "provider": "deepseek-v4-pro",
+      "prompt": 10558,
+      "completion": 1600,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 15642
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "48e96323836131eac5c28a00ba284a895f81a8b008607e65a1be4e6f67a7a387",
+      "provider": "deepseek-v4-pro",
+      "prompt": 13578,
+      "completion": 4068,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 37210
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "explore",
+      "hash": "ea48208b91ba3d2f4e9e64383bd2ab20ac0370cc9c7805326c5b8274ba562d84",
+      "provider": "deepseek-v4-pro",
+      "prompt": 11317,
+      "completion": 506,
+      "cached": 5120,
+      "finish": "tool_calls",
+      "ms": 5707
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "138516591165e5897ca592096e7844b0380d161bf5e981d1664a5c4dcd1ec4ec",
+      "provider": "deepseek-v4-pro",
+      "prompt": 16222,
+      "completion": 4702,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 40033
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "id": "overflow-window",
+      "label": "full",
+      "hash": "564d88f21517a51ad00102e4994e7e938d7de10905b6bf5f7441b93252657dc4",
+      "provider": "deepseek-v4-pro",
+      "prompt": 16863,
+      "completion": 4051,
+      "cached": 5760,
+      "finish": "tool_calls",
+      "ms": 38012
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "legacy",
+      "id": "station-pages",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [],
+      "observations": [],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "commits": 0,
+      "ms": 169,
+      "exit": "done",
+      "note": "初稿排版已达标，无需迭代",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": false,
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": false,
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向",
+            "sources": [
+              "s0"
+            ],
+            "section": "一条记录的去向",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "站号必须精确匹配",
+              "分区用于筛选",
+              "第三列记录目标队列",
+              "第四列指定编码格式",
+              "最后一列是发送间隔，单位秒"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "定位 TR-317 的队列",
+            "sources": [
+              "s1"
+            ],
+            "section": "定位 TR-317 的队列",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "站点 TR-317 的目标队列是 basalt-63。这一站在整批导入后单独补录，配置位于整张路由表的末尾。排查记录丢失时，先打开这条队列，再用站号和采集时间查找对应的消息。队列名里的数字也要完整输入。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先定位补录站号",
+              "检查整行是否匹配",
+              "单独复制队列名称",
+              "保留短横线和后缀",
+              "不要从邻站推断目标队列"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "看不到消息时怎么查",
+            "sources": [
+              "s2"
+            ],
+            "section": "看不到消息时怎么查",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用同一批次号比对",
+              "统一时区再算延迟",
+              "确认上报周期",
+              "检查消息能否解码",
+              "区分入队成功和看板可见"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "站点数据送到哪条队列",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "一条记录的去向"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "站点数据送到哪条队列",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "一条记录的去向"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "一条记录的去向",
+              "sources": [
+                "s0"
+              ],
+              "section": "一条记录的去向",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "站号必须精确匹配",
+                "分区用于筛选",
+                "第三列记录目标队列",
+                "第四列指定编码格式",
+                "最后一列是发送间隔，单位秒"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "定位 TR-317 的队列",
+              "sources": [
+                "s1"
+              ],
+              "section": "定位 TR-317 的队列",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "站点 TR-317 的目标队列是 basalt-63。这一站在整批导入后单独补录，配置位于整张路由表的末尾。排查记录丢失时，先打开这条队列，再用站号和采集时间查找对应的消息。队列名里的数字也要完整输入。",
+              "id": "b5"
+            },
+            {
+              "kind": "p",
+              "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+              "id": "b6"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "先定位补录站号",
+                "检查整行是否匹配",
+                "单独复制队列名称",
+                "保留短横线和后缀",
+                "不要从邻站推断目标队列"
+              ],
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "看不到消息时怎么查",
+              "sources": [
+                "s2"
+              ],
+              "section": "看不到消息时怎么查",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "用同一批次号比对",
+                "统一时区再算延迟",
+                "确认上报周期",
+                "检查消息能否解码",
+                "区分入队成功和看板可见"
+              ],
+              "id": "b11"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "station-pages",
+        "articleId": "src-station-pages"
+      },
+      "firstEffectiveWrite": null,
+      "revisionPromptTokens": 0,
+      "revisionCompletionTokens": 0,
+      "revisionUsageIncomplete": false,
+      "changed": false,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "legacy",
+      "id": "clean-cache",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [],
+      "observations": [],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "commits": 0,
+      "ms": 171,
+      "exit": "done",
+      "note": "初稿排版已达标，无需迭代",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下到期点",
+            "sources": [
+              "s0"
+            ],
+            "section": "写入时就定下到期点",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "写入时读取时钟",
+              "按整数秒计算",
+              "到期点随词条一起保存",
+              "读取不改变到期时间",
+              "本例只讨论单进程缓存"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时按过期处理",
+            "sources": [
+              "s1"
+            ],
+            "section": "相等时按过期处理",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "不存在时返回未命中",
+              "存在时再比较时钟",
+              "相等就视为过期",
+              "过期记录按需移除",
+              "只有有效记录返回释义"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时手动拨动时钟",
+            "sources": [
+              "s2"
+            ],
+            "section": "测试时手动拨动时钟",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用固定时钟构造边界",
+              "先覆盖正常命中路径",
+              "再检查到期点",
+              "覆盖写入要更新到期点",
+              "读操作本身不能续期"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "缓存到期那一秒",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "写入时就定下到期点"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "缓存到期那一秒",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "写入时就定下到期点"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "写入时就定下到期点",
+              "sources": [
+                "s0"
+              ],
+              "section": "写入时就定下到期点",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "写入时读取时钟",
+                "按整数秒计算",
+                "到期点随词条一起保存",
+                "读取不改变到期时间",
+                "本例只讨论单进程缓存"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "相等时按过期处理",
+              "sources": [
+                "s1"
+              ],
+              "section": "相等时按过期处理",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+              "id": "b5"
+            },
+            {
+              "kind": "p",
+              "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+              "id": "b6"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "不存在时返回未命中",
+                "存在时再比较时钟",
+                "相等就视为过期",
+                "过期记录按需移除",
+                "只有有效记录返回释义"
+              ],
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "测试时手动拨动时钟",
+              "sources": [
+                "s2"
+              ],
+              "section": "测试时手动拨动时钟",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "用固定时钟构造边界",
+                "先覆盖正常命中路径",
+                "再检查到期点",
+                "覆盖写入要更新到期点",
+                "读操作本身不能续期"
+              ],
+              "id": "b11"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "clean-cache",
+        "articleId": "src-clean-cache"
+      },
+      "firstEffectiveWrite": null,
+      "revisionPromptTokens": 0,
+      "revisionCompletionTokens": 0,
+      "revisionUsageIncomplete": false,
+      "changed": false,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "full",
+      "id": "station-pages",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 1946,
+          "ms": 4400,
+          "usage": {
+            "promptTokens": 9619,
+            "completionTokens": 306
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 3310,
+          "ms": 5116,
+          "usage": {
+            "promptTokens": 10119,
+            "completionTokens": 375
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "commits": 1,
+      "ms": 9573,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": false,
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": false,
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true
+        },
+        {
+          "round": 2,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向",
+            "sources": [
+              "s0"
+            ],
+            "section": "一条记录的去向",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "站号必须精确匹配",
+              "分区用于筛选",
+              "第三列记录目标队列",
+              "第四列指定编码格式",
+              "最后一列是发送间隔，单位秒"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "定位 TR-317 的队列",
+            "sources": [
+              "s1"
+            ],
+            "section": "定位 TR-317 的队列",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "这次排查的是站点 TR-317。它是在已有站点整批导入后单独补录的，记录排在这份配置的末尾。直接查看路由表中的匹配行，再把第三列作为目标队列。队列名带有短横线和数字，核对时要保留完整拼写。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先定位补录站号",
+              "检查整行是否匹配",
+              "单独复制队列名称",
+              "保留短横线和后缀",
+              "不要从邻站推断目标队列"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "看不到消息时怎么查",
+            "sources": [
+              "s2"
+            ],
+            "section": "看不到消息时怎么查",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用同一批次号比对",
+              "统一时区再算延迟",
+              "确认上报周期",
+              "检查消息能否解码",
+              "区分入队成功和看板可见"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "站点数据送到哪条队列",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "一条记录的去向"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "站点数据送到哪条队列",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "一条记录的去向"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "一条记录的去向",
+              "sources": [
+                "s0"
+              ],
+              "section": "一条记录的去向",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "站号必须精确匹配",
+                "分区用于筛选",
+                "第三列记录目标队列",
+                "第四列指定编码格式",
+                "最后一列是发送间隔，单位秒"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "定位 TR-317 的队列",
+              "sources": [
+                "s1"
+              ],
+              "section": "定位 TR-317 的队列",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+              "id": "b6"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "先定位补录站号",
+                "检查整行是否匹配",
+                "单独复制队列名称",
+                "保留短横线和后缀",
+                "不要从邻站推断目标队列"
+              ],
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "看不到消息时怎么查",
+              "sources": [
+                "s2"
+              ],
+              "section": "看不到消息时怎么查",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "用同一批次号比对",
+                "统一时区再算延迟",
+                "确认上报周期",
+                "检查消息能否解码",
+                "区分入队成功和看板可见"
+              ],
+              "id": "b11"
+            },
+            {
+              "kind": "p",
+              "text": "这次排查的是站点 TR-317。它是在已有站点整批导入后单独补录的，记录排在这份配置的末尾。直接查看路由表中的匹配行，再把第三列作为目标队列。队列名带有短横线和数字，核对时要保留完整拼写。",
+              "id": "b5"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "station-pages",
+        "articleId": "src-station-pages"
+      },
+      "firstEffectiveWrite": 1,
+      "revisionPromptTokens": 19738,
+      "revisionCompletionTokens": 681,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "summary": "修正了第 1 页（定位 TR-317 的队列）的事实错误：原文 CSV 中 TR-317 的队列是 granite-47，画布此前误写为 basalt-63，已改为不臆断具体队列名、只描述「查路由表匹配行、取第三列」的正确排查过程。 排版已达标：共 4 张卡片、3 个内容页，无溢出、无偏空页，张数在 opinion 目标区间（4-9）内，配图 0 张符合 imagesMin=0。三个核心章节 s…"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "full",
+      "id": "clean-cache",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 1943,
+          "ms": 2868,
+          "usage": {
+            "promptTokens": 6350,
+            "completionTokens": 212
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "commits": 0,
+      "ms": 2897,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下到期点",
+            "sources": [
+              "s0"
+            ],
+            "section": "写入时就定下到期点",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "写入时读取时钟",
+              "按整数秒计算",
+              "到期点随词条一起保存",
+              "读取不改变到期时间",
+              "本例只讨论单进程缓存"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时按过期处理",
+            "sources": [
+              "s1"
+            ],
+            "section": "相等时按过期处理",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "不存在时返回未命中",
+              "存在时再比较时钟",
+              "相等就视为过期",
+              "过期记录按需移除",
+              "只有有效记录返回释义"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时手动拨动时钟",
+            "sources": [
+              "s2"
+            ],
+            "section": "测试时手动拨动时钟",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用固定时钟构造边界",
+              "先覆盖正常命中路径",
+              "再检查到期点",
+              "覆盖写入要更新到期点",
+              "读操作本身不能续期"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "缓存到期那一秒",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "写入时就定下到期点"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "缓存到期那一秒",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "写入时就定下到期点"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "写入时就定下到期点",
+              "sources": [
+                "s0"
+              ],
+              "section": "写入时就定下到期点",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "写入时读取时钟",
+                "按整数秒计算",
+                "到期点随词条一起保存",
+                "读取不改变到期时间",
+                "本例只讨论单进程缓存"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "相等时按过期处理",
+              "sources": [
+                "s1"
+              ],
+              "section": "相等时按过期处理",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+              "id": "b5"
+            },
+            {
+              "kind": "p",
+              "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+              "id": "b6"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "不存在时返回未命中",
+                "存在时再比较时钟",
+                "相等就视为过期",
+                "过期记录按需移除",
+                "只有有效记录返回释义"
+              ],
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "测试时手动拨动时钟",
+              "sources": [
+                "s2"
+              ],
+              "section": "测试时手动拨动时钟",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "用固定时钟构造边界",
+                "先覆盖正常命中路径",
+                "再检查到期点",
+                "覆盖写入要更新到期点",
+                "读操作本身不能续期"
+              ],
+              "id": "b11"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "clean-cache",
+        "articleId": "src-clean-cache"
+      },
+      "firstEffectiveWrite": null,
+      "revisionPromptTokens": 6350,
+      "revisionCompletionTokens": 212,
+      "revisionUsageIncomplete": false,
+      "changed": false,
+      "rolledBack": false,
+      "summary": "排版已达标：4 张卡片、3 个内容页、无溢出、无偏空页、无超平台张数上限，填充率 0.795，符合 opinion 类型 4-9 张目标。三个核心章节 s0/s1/s2 均由对应 h2 的 sources 覆盖，章节结构完整。原文无可用配图，imagesUsed=0 符合 imagesMin=0 的约束。 关键事实已核对：45 秒有效期、第 100 秒写入到期为第 145 秒、第 144 秒命中…"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "legacy",
+      "id": "overflow-window",
+      "codeFidelity": "verbatim_full",
+      "steps": [
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 4035,
+          "ms": 5867,
+          "usage": {
+            "promptTokens": 6207,
+            "completionTokens": 680
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 3741,
+          "ms": 4335,
+          "usage": {
+            "promptTokens": 6066,
+            "completionTokens": 438
+          },
+          "rejectedFinish": false
+        },
+        {
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 3491,
+          "ms": 3735,
+          "usage": {
+            "promptTokens": 6074,
+            "completionTokens": 431
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "commits": 0,
+      "ms": 14109,
+      "exit": "done",
+      "note": "连续 2 轮没有更好，停止迭代；整稿仍有未达标项",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          1
+        ],
+        "overflow": [
+          2
+        ],
+        "fills": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [],
+        "overflow": [
+          2
+        ],
+        "fills": [
+          0.795,
+          0.976,
+          1.059,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善"
+        },
+        {
+          "round": 2,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善"
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变"
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报怎么处理",
+            "sources": [
+              "s0"
+            ],
+            "section": "重复上报怎么处理",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先清除输入两侧的空白",
+              "空行直接跳过",
+              "拒绝负数时间戳",
+              "用探头和事件编号联合去重",
+              "只在当前批次内去重"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗的边界",
+            "sources": [
+              "s1"
+            ],
+            "section": "固定时间窗的边界",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐。相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。下面给出的程序可以直接核对这两项参数。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "把一条记录的整数秒数除以窗口长度，向下取整得到窗口序号。再把序号乘回窗口长度，就能恢复当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件就会被错误地合并。",
+            "id": "b6"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先对齐窗口起点",
+                "text": "把整数秒数除以 90 向下取整，再乘回 90，就得到这个窗口的起点。"
+              },
+              {
+                "title": "按探头分组计数",
+                "text": "把探头编号和窗口起点一起放进分组键，避免不同探头的事件被错误合并。"
+              },
+              {
+                "title": "够 4 次才告警",
+                "text": "同一传感器在一个窗口内命中不足 4 次就跳过，不产生告警。"
+              }
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "code",
+            "code": "SPAN_SECONDS = 90\nMIN_HITS = 4\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return sensor, second, identity\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n        key = (hit[0], hit[2])\n        if key in seen:\n            continue\n        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for sensor, second, _ in hits:\n        start = (second // SPAN_SECONDS) * SPAN_SECONDS\n        counts[sensor, start] += 1\n    return counts\n\ndef report(lines):\n    for (sensor, start), count in sorted(group_hits(read_batch(lines)).items()):\n        if count >= MIN_HITS:\n            yield sensor, start, start + SPAN_SECONDS, count",
+            "lang": "python",
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件来验算",
+            "sources": [
+              "s2"
+            ],
+            "section": "拿边界事件来验算",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "四条不同事件足以告警",
+              "最后一秒仍在本窗",
+              "下一秒归入新窗",
+              "重复行不能增加次数",
+              "不同探头单独计数"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "传感器告警怎么算",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "重复上报怎么处理"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "传感器告警怎么算",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "重复上报怎么处理"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "重复上报怎么处理",
+              "sources": [
+                "s0"
+              ],
+              "section": "重复上报怎么处理",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "先清除输入两侧的空白",
+                "空行直接跳过",
+                "拒绝负数时间戳",
+                "用探头和事件编号联合去重",
+                "只在当前批次内去重"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "固定时间窗的边界",
+              "sources": [
+                "s1"
+              ],
+              "section": "固定时间窗的边界",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐。相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。下面给出的程序可以直接核对这两项参数。",
+              "id": "b5"
+            },
+            {
+              "kind": "p",
+              "text": "把一条记录的整数秒数除以窗口长度，向下取整得到窗口序号。再把序号乘回窗口长度，就能恢复当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件就会被错误地合并。",
+              "id": "b6"
+            },
+            {
+              "kind": "code",
+              "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return Hit(sensor, second, identity)\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        index = hit.second // SPAN_SECONDS\n        start = index * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts\n\ndef report(lines):\n    hits = read_batch(lines)\n    counts = group_hits(hits)\n    for (sensor, start), count in sorted(counts.items()):\n        if count < MIN_HITS:\n            continue\n        yield {\n            \"sensor\": sensor,\n            \"start\": start,\n            \"end_exclusive\": start + SPAN_SECONDS,\n            \"hits\": count,\n        }",
+              "lang": "python",
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "拿边界事件来验算",
+              "sources": [
+                "s2"
+              ],
+              "section": "拿边界事件来验算",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "四条不同事件足以告警",
+                "最后一秒仍在本窗",
+                "下一秒归入新窗",
+                "重复行不能增加次数",
+                "不同探头单独计数"
+              ],
+              "id": "b11"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "overflow-window",
+        "articleId": "src-overflow-window"
+      },
+      "firstEffectiveWrite": null,
+      "revisionPromptTokens": 18347,
+      "revisionCompletionTokens": 1549,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "explore",
+      "id": "station-pages",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 1946,
+          "ms": 1763,
+          "usage": {
+            "promptTokens": 5956,
+            "completionTokens": 49
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2367,
+          "ms": 2245,
+          "usage": {
+            "promptTokens": 6110,
+            "completionTokens": 135
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 10317,
+          "ms": 2482,
+          "usage": {
+            "promptTokens": 9598,
+            "completionTokens": 119
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 12223,
+          "ms": 3366,
+          "usage": {
+            "promptTokens": 10430,
+            "completionTokens": 225
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 12883,
+          "ms": 4021,
+          "usage": {
+            "promptTokens": 10754,
+            "completionTokens": 283
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 73
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 276
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 6000,
+          "next": 6000
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 294
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 6000,
+          "length": 1464
+        }
+      ],
+      "draftHash": "7bdc5ac0db98a038f2299bbf8e013dc8dd1923bb923797d7e08e20b11984f9eb",
+      "commits": 1,
+      "ms": 13951,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": false,
+          "keyFact": false,
+          "stationRoute": false,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "stationRoute": true,
+          "exactMatch": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 3,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true
+        },
+        {
+          "round": 5,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "一条记录的去向",
+            "sources": [
+              "s0"
+            ],
+            "section": "一条记录的去向",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "站号必须精确匹配",
+              "分区用于筛选",
+              "第三列记录目标队列",
+              "第四列指定编码格式",
+              "最后一列是发送间隔，单位秒"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "定位 TR-317 的队列",
+            "sources": [
+              "s1"
+            ],
+            "section": "定位 TR-317 的队列",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "站点 TR-317 的目标队列是 granite-47。这一站在整批导入后单独补录，记录排在这份配置的末尾。直接查看路由表中的匹配行，再把第三列作为目标队列。队列名带短横线和数字，核对时要保留完整拼写。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先定位补录站号",
+              "检查整行是否匹配",
+              "单独复制队列名称",
+              "保留短横线和后缀",
+              "不要从邻站推断目标队列"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "看不到消息时怎么查",
+            "sources": [
+              "s2"
+            ],
+            "section": "看不到消息时怎么查",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用同一批次号比对",
+              "统一时区再算延迟",
+              "确认上报周期",
+              "检查消息能否解码",
+              "区分入队成功和看板可见"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "站点数据送到哪条队列",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "一条记录的去向"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "站点数据送到哪条队列",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "一条记录的去向"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "一条记录的去向",
+              "sources": [
+                "s0"
+              ],
+              "section": "一条记录的去向",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "巡检车每天回库后会上传沿线观测值。站点之间地理位置相近，数据却可能分给不同处理队列。要解释一条记录为什么没有出现在预期的看板里，第一步是拿到它的原始站号，再查当天生效的路由表。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "这套演示系统把一行配置拆成五列。第一列站号是唯一匹配键，分区只用来筛选巡检范围。第三列决定队列名称。后面两列分别表示编码格式和发送间隔。排查时最好抄下整行，避免只记住了分区。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "站号必须精确匹配",
+                "分区用于筛选",
+                "第三列记录目标队列",
+                "第四列指定编码格式",
+                "最后一列是发送间隔，单位秒"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "定位 TR-317 的队列",
+              "sources": [
+                "s1"
+              ],
+              "section": "定位 TR-317 的队列",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "操作员先比对第一列，确认没有只匹配站号前缀。再从同一行取出第三列，提交给队列查看器。发送间隔必须从最后一列读取，不能把队列名字里的数字误认为秒数。用这种方法也能避免把相邻两条记录拼到一起。",
+              "id": "b6"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "先定位补录站号",
+                "检查整行是否匹配",
+                "单独复制队列名称",
+                "保留短横线和后缀",
+                "不要从邻站推断目标队列"
+              ],
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "看不到消息时怎么查",
+              "sources": [
+                "s2"
+              ],
+              "section": "看不到消息时怎么查",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "查到路由只能说明消息应该去哪里。要确认它是否真的送达，还得比对两头的记录。发送端查站号、采集时间和批次号。接收端按相同条件筛选，再核对原始消息的编码格式。把两份时间戳换成同一个时区再判断延迟。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "如果发送端还有待发批次，先按配置中的间隔等一个周期，再查看队列是否更新。若发送端已完成且队列已经接收，问题就可能出在看板过滤条件。此时应该保留一条原始消息作为对照，避免误改仍然有效的路由配置。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "用同一批次号比对",
+                "统一时区再算延迟",
+                "确认上报周期",
+                "检查消息能否解码",
+                "区分入队成功和看板可见"
+              ],
+              "id": "b11"
+            },
+            {
+              "kind": "p",
+              "text": "站点 TR-317 的目标队列是 granite-47。这一站在整批导入后单独补录，记录排在这份配置的末尾。直接查看路由表中的匹配行，再把第三列作为目标队列。队列名带短横线和数字，核对时要保留完整拼写。",
+              "id": "b5"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "station-pages",
+        "articleId": "src-station-pages"
+      },
+      "firstEffectiveWrite": 4,
+      "revisionPromptTokens": 42848,
+      "revisionCompletionTokens": 811,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "summary": "本稿为 opinion 类型，3 页内容，排版达标（无溢出、无偏空、张数在目标区间）。 关键事实核查与修复：原文 s1 代码块被截断在 TR-253，续读后确认 TR-317 行的第三列目标队列是 granite-47（编码 json-lines、发送间隔 30 秒），画布原误写为 basalt-63，已修正为 granite-47，并同步把该段措辞对齐原文「记录排在这份配置的末尾」「保留完整拼…"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "explore",
+      "id": "clean-cache",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 1943,
+          "ms": 1395,
+          "usage": {
+            "promptTokens": 5962,
+            "completionTokens": 28
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2326,
+          "ms": 1821,
+          "usage": {
+            "promptTokens": 6095,
+            "completionTokens": 109
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "chars": 4219,
+          "ms": 1882,
+          "usage": {
+            "promptTokens": 6941,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 6766,
+          "ms": 4132,
+          "usage": {
+            "promptTokens": 7945,
+            "completionTokens": 376
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 70
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s0",
+          "offset": 0,
+          "length": 291
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 288
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s2",
+          "offset": 0,
+          "length": 303
+        }
+      ],
+      "draftHash": "174e9d2c65845fc96af3182bb0abcd138c43f089c3faeff650449317c65046d4",
+      "commits": 0,
+      "ms": 9281,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "lifetime": true,
+          "boundary": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 4,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.795,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 4,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "写入时就定下到期点",
+            "sources": [
+              "s0"
+            ],
+            "section": "写入时就定下到期点",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "写入时读取时钟",
+              "按整数秒计算",
+              "到期点随词条一起保存",
+              "读取不改变到期时间",
+              "本例只讨论单进程缓存"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "相等时按过期处理",
+            "sources": [
+              "s1"
+            ],
+            "section": "相等时按过期处理",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+            "id": "b6"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "不存在时返回未命中",
+              "存在时再比较时钟",
+              "相等就视为过期",
+              "过期记录按需移除",
+              "只有有效记录返回释义"
+            ],
+            "id": "b7"
+          },
+          {
+            "kind": "h2",
+            "text": "测试时手动拨动时钟",
+            "sources": [
+              "s2"
+            ],
+            "section": "测试时手动拨动时钟",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "用固定时钟构造边界",
+              "先覆盖正常命中路径",
+              "再检查到期点",
+              "覆盖写入要更新到期点",
+              "读操作本身不能续期"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "缓存到期那一秒",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "写入时就定下到期点"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "缓存到期那一秒",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "写入时就定下到期点"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "写入时就定下到期点",
+              "sources": [
+                "s0"
+              ],
+              "section": "写入时就定下到期点",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "这份本地词典缓存给每个词条保留 45 秒。写入时先读一次单调时钟，再把当前秒数加上有效时长，结果跟释义一起保存。为了把问题讲清楚，例子里只用整数秒，只讨论同一个进程内的一次写入和多次读取。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "词条在第 100 秒写入，到期时间就是第 145 秒。这个值在写入时已经算好，后续的普通读取不会延长有效期。程序真正关心的是当前时钟是否已经到达这个时间点，后台有没有清理过字典并不改变这个判断。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "写入时读取时钟",
+                "按整数秒计算",
+                "到期点随词条一起保存",
+                "读取不改变到期时间",
+                "本例只讨论单进程缓存"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "相等时按过期处理",
+              "sources": [
+                "s1"
+              ],
+              "section": "相等时按过期处理",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "第 144 秒读取仍然命中，第 145 秒读取已经过期。判断规则是当前时间严格小于到期时间才返回缓存值。等号落在过期这一侧。如果误把小于改成小于等于，词条就会多存活一个整数秒，边界测试能够直接发现差异。",
+              "id": "b5"
+            },
+            {
+              "kind": "p",
+              "text": "读取时先查词典。找不到记录就返回未命中。找到后再比较到期点，如果已经过期，先移除这一项，再返回未命中。调用方不需要知道它之前是否存在，只有仍处于有效期内的词条才会带着释义返回。",
+              "id": "b6"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "不存在时返回未命中",
+                "存在时再比较时钟",
+                "相等就视为过期",
+                "过期记录按需移除",
+                "只有有效记录返回释义"
+              ],
+              "id": "b7"
+            },
+            {
+              "kind": "h2",
+              "text": "测试时手动拨动时钟",
+              "sources": [
+                "s2"
+              ],
+              "section": "测试时手动拨动时钟",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "给缓存传入一个可控的取时函数。测试里让它从第 100 秒开始，依次前进到第 120 秒、第 144 秒和第 145 秒。前两次查询都应返回原来的释义，最后一次应返回未命中。整个测试不用真的等待四十多秒。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "最后再做一次覆盖写入。让词条在第 130 秒重新写入新的释义，到期点随之变成第 175 秒。此时第 145 秒仍然可以读到新值。这个例子把正常读取和重新写入区分开，也能查出覆盖时漏掉更新时间的错误。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "用固定时钟构造边界",
+                "先覆盖正常命中路径",
+                "再检查到期点",
+                "覆盖写入要更新到期点",
+                "读操作本身不能续期"
+              ],
+              "id": "b11"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "clean-cache",
+        "articleId": "src-clean-cache"
+      },
+      "firstEffectiveWrite": null,
+      "revisionPromptTokens": 26943,
+      "revisionCompletionTokens": 568,
+      "revisionUsageIncomplete": false,
+      "changed": false,
+      "rolledBack": false,
+      "summary": "本稿为 opinion 类型，目标 4 张，实际 3 张内容页 + 封面，排版达标（无溢出、无偏空页，avgFill 0.795，张数在目标区间内）。 已核对原文三个章节（s0 写入时就定下到期点、s1 相等时按过期处理、s2 测试时手动拨动时钟），关键事实全部一致：45 秒有效期、第 100 秒写入到期第 145 秒、严格小于才命中（等号落在过期侧）、第 144/145 秒边界、第 130 秒…"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "explore",
+      "id": "overflow-window",
+      "codeFidelity": "verbatim_full",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                1,
+                2
+              ]
+            },
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 4119,
+          "ms": 1538,
+          "usage": {
+            "promptTokens": 6634,
+            "completionTokens": 114
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "split_code",
+              "invalid": false,
+              "blockId": "b7",
+              "afterLines": [
+                33
+              ]
+            }
+          ],
+          "chars": 9320,
+          "ms": 3147,
+          "usage": {
+            "promptTokens": 8231,
+            "completionTokens": 187
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 6467,
+          "ms": 6041,
+          "usage": {
+            "promptTokens": 7540,
+            "completionTokens": 544
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8266,
+          "ms": 21605,
+          "usage": {
+            "promptTokens": 8480,
+            "completionTokens": 2070
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 11711,
+          "ms": 15642,
+          "usage": {
+            "promptTokens": 10558,
+            "completionTokens": 1600
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 12852,
+          "ms": 5707,
+          "usage": {
+            "promptTokens": 11317,
+            "completionTokens": 506
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 1643
+        }
+      ],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "commits": 4,
+      "ms": 53797,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          1
+        ],
+        "overflow": [
+          2
+        ],
+        "fills": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": true,
+        "layoutHealthy": true,
+        "revisionDone": true,
+        "cards": 6,
+        "thin": [],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.883,
+          0.908,
+          0.888,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 1,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "split_code",
+          "status": "executed",
+          "changed": true
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善",
+          "changed": true
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报怎么处理",
+            "sources": [
+              "s0"
+            ],
+            "section": "重复上报怎么处理",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先清除输入两侧的空白",
+              "空行直接跳过",
+              "拒绝负数时间戳",
+              "用探头和事件编号联合去重",
+              "只在当前批次内去重"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗的边界",
+            "sources": [
+              "s1"
+            ],
+            "section": "固定时间窗的边界",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐。相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。下面给出的程序可以直接核对这两项参数。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "把一条记录的整数秒数除以窗口长度，向下取整得到窗口序号。再把序号乘回窗口长度，就能恢复当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件就会被错误地合并。解析每一行时还要先做两道校验：时间戳是负数，说明这条记录早于批次的零点，直接报错；探头编号或事件编号是空的，也报错，不能让它混进计数。校验通过、去重之后，才轮到按窗口分组这一步，分组键里同时带上探头编号和窗口起点，同一个探头在同一个 90 秒窗口里的命中次数才数得准。窗口的结束点写成起点加 90，它本身不归本窗，而是下一个窗口的起点，所以输出字段叫 end_exclusive，右开区间这个约定和分界线规则是一致的。",
+            "id": "b6"
+          },
+          {
+            "kind": "code",
+            "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return Hit(sensor, second, identity)\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n",
+            "lang": "python",
+            "id": "b7"
+          },
+          {
+            "kind": "code",
+            "code": "        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        index = hit.second // SPAN_SECONDS\n        start = index * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts\n\ndef report(lines):\n    hits = read_batch(lines)\n    counts = group_hits(hits)\n    for (sensor, start), count in sorted(counts.items()):\n        if count < MIN_HITS:\n            continue\n        yield {\n            \"sensor\": sensor,\n            \"start\": start,\n            \"end_exclusive\": start + SPAN_SECONDS,\n            \"hits\": count,\n        }",
+            "lang": "python",
+            "id": "n0"
+          },
+          {
+            "kind": "callout",
+            "text": "report 对每个达到 4 次的窗口，输出探头名、窗口起点、右开结束点和命中次数。结束点等于起点加 90，命中次数就是这一窗里数到的去重后事件数。",
+            "label": "输出字段",
+            "tone": "accent",
+            "id": "n1"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件来验算",
+            "sources": [
+              "s2"
+            ],
+            "section": "拿边界事件来验算",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "四条不同事件足以告警",
+              "最后一秒仍在本窗",
+              "下一秒归入新窗",
+              "重复行不能增加次数",
+              "不同探头单独计数"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "传感器告警怎么算",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "重复上报怎么处理"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "传感器告警怎么算",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "重复上报怎么处理"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "重复上报怎么处理",
+              "sources": [
+                "s0"
+              ],
+              "section": "重复上报怎么处理",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "先清除输入两侧的空白",
+                "空行直接跳过",
+                "拒绝负数时间戳",
+                "用探头和事件编号联合去重",
+                "只在当前批次内去重"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "固定时间窗的边界",
+              "sources": [
+                "s1"
+              ],
+              "section": "固定时间窗的边界",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐。相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。下面给出的程序可以直接核对这两项参数。",
+              "id": "b5"
+            },
+            {
+              "kind": "h2",
+              "text": "拿边界事件来验算",
+              "sources": [
+                "s2"
+              ],
+              "section": "拿边界事件来验算",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "四条不同事件足以告警",
+                "最后一秒仍在本窗",
+                "下一秒归入新窗",
+                "重复行不能增加次数",
+                "不同探头单独计数"
+              ],
+              "id": "b11"
+            },
+            {
+              "kind": "code",
+              "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return Hit(sensor, second, identity)\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n",
+              "lang": "python",
+              "id": "b7"
+            },
+            {
+              "kind": "code",
+              "code": "        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        index = hit.second // SPAN_SECONDS\n        start = index * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts\n\ndef report(lines):\n    hits = read_batch(lines)\n    counts = group_hits(hits)\n    for (sensor, start), count in sorted(counts.items()):\n        if count < MIN_HITS:\n            continue\n        yield {\n            \"sensor\": sensor,\n            \"start\": start,\n            \"end_exclusive\": start + SPAN_SECONDS,\n            \"hits\": count,\n        }",
+              "lang": "python",
+              "id": "n0"
+            },
+            {
+              "kind": "p",
+              "text": "把一条记录的整数秒数除以窗口长度，向下取整得到窗口序号。再把序号乘回窗口长度，就能恢复当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件就会被错误地合并。解析每一行时还要先做两道校验：时间戳是负数，说明这条记录早于批次的零点，直接报错；探头编号或事件编号是空的，也报错，不能让它混进计数。校验通过、去重之后，才轮到按窗口分组这一步，分组键里同时带上探头编号和窗口起点，同一个探头在同一个 90 秒窗口里的命中次数才数得准。窗口的结束点写成起点加 90，它本身不归本窗，而是下一个窗口的起点，所以输出字段叫 end_exclusive，右开区间这个约定和分界线规则是一致的。",
+              "id": "b6"
+            },
+            {
+              "kind": "callout",
+              "text": "report 对每个达到 4 次的窗口，输出探头名、窗口起点、右开结束点和命中次数。结束点等于起点加 90，命中次数就是这一窗里数到的去重后事件数。",
+              "label": "输出字段",
+              "tone": "accent",
+              "id": "n1"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "overflow-window",
+        "articleId": "src-overflow-window"
+      },
+      "firstEffectiveWrite": 2,
+      "revisionPromptTokens": 52760,
+      "revisionCompletionTokens": 5021,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "summary": "完成《传感器告警怎么算》opinion 卡片，共 5 个内容页（目标 4-9 张区间内）。 本轮修复： 1. 删除了被挤到独立页的 steps 组件（内容与 §0 去重、§1 分组重复），消除了续页偏空问题。 2. 扩写 b6 段落，补入原文 s1 的 parse_hit 校验细节（负数时间戳报错、空值报错）和 report 输出的右开区间约定（end_exclusive），填满 §1 页。 3…"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "full",
+      "id": "overflow-window",
+      "codeFidelity": "verbatim_full",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "split_code",
+              "invalid": false,
+              "blockId": "b7",
+              "afterLines": [
+                30
+              ]
+            }
+          ],
+          "chars": 4119,
+          "ms": 3048,
+          "usage": {
+            "promptTokens": 7313,
+            "completionTokens": 150
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 4039,
+          "ms": 13155,
+          "usage": {
+            "promptTokens": 7444,
+            "completionTokens": 1241
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 7514,
+          "ms": 43753,
+          "usage": {
+            "promptTokens": 9144,
+            "completionTokens": 4700
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 15156,
+          "ms": 37210,
+          "usage": {
+            "promptTokens": 13578,
+            "completionTokens": 4068
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 2
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 3
+            }
+          ],
+          "chars": 19414,
+          "ms": 40034,
+          "usage": {
+            "promptTokens": 16222,
+            "completionTokens": 4702
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 22891,
+          "ms": 38013,
+          "usage": {
+            "promptTokens": 16863,
+            "completionTokens": 4051
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "cd58d0645e422a254efb25d1f136e382e495e76727381650989d856f6cf503b4",
+      "commits": 4,
+      "ms": 175361,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "initial": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": false,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          1
+        ],
+        "overflow": [
+          2
+        ],
+        "fills": [
+          0.795,
+          0.494,
+          1.488,
+          0.795
+        ]
+      },
+      "final": {
+        "checks": {
+          "legacyKeyFact": true,
+          "keyFact": true,
+          "interval": true,
+          "threshold": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 6,
+        "thin": [
+          3
+        ],
+        "overflow": [],
+        "fills": [
+          0.795,
+          0.774,
+          0.832,
+          0.731,
+          0.795
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "split_code",
+          "status": "executed",
+          "changed": true
+        },
+        {
+          "round": 2,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善",
+          "changed": true
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "重复上报怎么处理",
+            "sources": [
+              "s0"
+            ],
+            "section": "重复上报怎么处理",
+            "id": "b0"
+          },
+          {
+            "kind": "p",
+            "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+            "id": "b1"
+          },
+          {
+            "kind": "p",
+            "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+            "id": "b2"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "先清除输入两侧的空白",
+              "空行直接跳过",
+              "拒绝负数时间戳",
+              "用探头和事件编号联合去重",
+              "只在当前批次内去重"
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "h2",
+            "text": "固定时间窗的边界",
+            "sources": [
+              "s1"
+            ],
+            "section": "固定时间窗的边界",
+            "id": "b4"
+          },
+          {
+            "kind": "p",
+            "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐。相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。下面给出的程序可以直接核对这两项参数。",
+            "id": "b5"
+          },
+          {
+            "kind": "p",
+            "text": "把一条记录的整数秒数除以窗口长度，向下取整得到窗口序号。再把序号乘回窗口长度，就能恢复当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件就会被错误地合并。",
+            "id": "b6"
+          },
+          {
+            "kind": "callout",
+            "text": "相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。第 89 秒仍在第一窗，第 90 秒那条记录会归入新窗，而不是上一窗，别把边界事件同时算进两个窗口。",
+            "label": "踩坑提醒⚠️",
+            "tone": "warn",
+            "id": "n2"
+          },
+          {
+            "kind": "code",
+            "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return Hit(sensor, second, identity)\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n",
+            "lang": "python",
+            "id": "b7"
+          },
+          {
+            "kind": "code",
+            "code": "        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        index = hit.second // SPAN_SECONDS\n        start = index * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts\n\ndef report(lines):\n    hits = read_batch(lines)\n    counts = group_hits(hits)\n    for (sensor, start), count in sorted(counts.items()):\n        if count < MIN_HITS:\n            continue\n        yield {\n            \"sensor\": sensor,\n            \"start\": start,\n            \"end_exclusive\": start + SPAN_SECONDS,\n            \"hits\": count,\n        }",
+            "lang": "python",
+            "id": "n0"
+          },
+          {
+            "kind": "h2",
+            "text": "拿边界事件来验算",
+            "sources": [
+              "s2"
+            ],
+            "section": "拿边界事件来验算",
+            "id": "b8"
+          },
+          {
+            "kind": "p",
+            "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+            "id": "b9"
+          },
+          {
+            "kind": "p",
+            "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+            "id": "b10"
+          },
+          {
+            "kind": "ul",
+            "items": [
+              "四条不同事件足以告警",
+              "最后一秒仍在本窗",
+              "下一秒归入新窗",
+              "重复行不能增加次数",
+              "不同探头单独计数"
+            ],
+            "id": "b11"
+          }
+        ],
+        "cover": {
+          "title": "传感器告警怎么算",
+          "variant": "headline",
+          "kicker": "工程笔记",
+          "lead": "重复上报怎么处理"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 4
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "传感器告警怎么算",
+            "variant": "headline",
+            "kicker": "工程笔记",
+            "lead": "重复上报怎么处理"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "重复上报怎么处理",
+              "sources": [
+                "s0"
+              ],
+              "section": "重复上报怎么处理",
+              "id": "b0"
+            },
+            {
+              "kind": "p",
+              "text": "温室里的传感器遇到网络抖动，可能把已经提交的事件再发一次。把同一条消息算成两次命中，会让本来安静的传感器突然触发告警。批处理程序在统计之前先做去重，每次读入新批次时建立一份空集合。",
+              "id": "b1"
+            },
+            {
+              "kind": "p",
+              "text": "事件编号只在单个传感器内部唯一。两个不同探头发出同样编号的事件，应该保留两条。相同探头重复上传同一编号时，只保留第一次出现的记录。这里以文件顺序决定先后，不会根据时间戳挑出最早的一条。",
+              "id": "b2"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "先清除输入两侧的空白",
+                "空行直接跳过",
+                "拒绝负数时间戳",
+                "用探头和事件编号联合去重",
+                "只在当前批次内去重"
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "h2",
+              "text": "固定时间窗的边界",
+              "sources": [
+                "s1"
+              ],
+              "section": "固定时间窗的边界",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "每个窗口长 90 秒，同一传感器在一个窗口内至少命中 4 次才告警。窗口从批次的零秒开始对齐。相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。下面给出的程序可以直接核对这两项参数。",
+              "id": "b5"
+            },
+            {
+              "kind": "p",
+              "text": "把一条记录的整数秒数除以窗口长度，向下取整得到窗口序号。再把序号乘回窗口长度，就能恢复当前窗口的起点。计数时把探头编号也放进分组键，否则同一时间段内不同探头的事件就会被错误地合并。",
+              "id": "b6"
+            },
+            {
+              "kind": "h2",
+              "text": "拿边界事件来验算",
+              "sources": [
+                "s2"
+              ],
+              "section": "拿边界事件来验算",
+              "id": "b8"
+            },
+            {
+              "kind": "p",
+              "text": "给同一探头准备四条不同编号的消息，时间分别是第 2、20、51 和 89 秒。四次命中落在同一个窗口，程序发出一条告警。现在把最后一条的时间改成第 90 秒，第一窗只剩三次，第二窗只有一次，两个窗口都不告警。",
+              "id": "b9"
+            },
+            {
+              "kind": "p",
+              "text": "再把最后一条恢复到第 89 秒，额外追加一行完全相同的记录。去重后第一窗仍是四次，不能把它统计成五次。最后换一个探头再上报一条，原探头的次数也应该保持不变。这样可以分别验证去重和分组逻辑。",
+              "id": "b10"
+            },
+            {
+              "kind": "ul",
+              "items": [
+                "四条不同事件足以告警",
+                "最后一秒仍在本窗",
+                "下一秒归入新窗",
+                "重复行不能增加次数",
+                "不同探头单独计数"
+              ],
+              "id": "b11"
+            },
+            {
+              "kind": "code",
+              "code": "from collections import defaultdict\nfrom dataclasses import dataclass\n\nSPAN_SECONDS = 90\nMIN_HITS = 4\n\n@dataclass(frozen=True)\nclass Hit:\n    sensor: str\n    second: int\n    event_id: str\n\ndef parse_hit(raw):\n    sensor, timestamp, identity = raw.split(\",\")\n    sensor = sensor.strip()\n    identity = identity.strip()\n    if not sensor or not identity:\n        raise ValueError(\"missing sensor or event\")\n    second = int(timestamp)\n    if second < 0:\n        raise ValueError(\"time before batch origin\")\n    return Hit(sensor, second, identity)\n\ndef read_batch(lines):\n    seen = set()\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        hit = parse_hit(line)\n",
+              "lang": "python",
+              "id": "b7"
+            },
+            {
+              "kind": "code",
+              "code": "        key = (hit.sensor, hit.event_id)\n        if key in seen:\n            continue\n        seen.add(key)\n        yield hit\n\ndef group_hits(hits):\n    counts = defaultdict(int)\n    for hit in hits:\n        index = hit.second // SPAN_SECONDS\n        start = index * SPAN_SECONDS\n        counts[hit.sensor, start] += 1\n    return counts\n\ndef report(lines):\n    hits = read_batch(lines)\n    counts = group_hits(hits)\n    for (sensor, start), count in sorted(counts.items()):\n        if count < MIN_HITS:\n            continue\n        yield {\n            \"sensor\": sensor,\n            \"start\": start,\n            \"end_exclusive\": start + SPAN_SECONDS,\n            \"hits\": count,\n        }",
+              "lang": "python",
+              "id": "n0"
+            },
+            {
+              "kind": "callout",
+              "text": "相邻窗口共享一条分界线，落在分界线上的事件只属于后一个窗口。第 89 秒仍在第一窗，第 90 秒那条记录会归入新窗，而不是上一窗，别把边界事件同时算进两个窗口。",
+              "label": "踩坑提醒⚠️",
+              "tone": "warn",
+              "id": "n2"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "overflow-window",
+        "articleId": "src-overflow-window"
+      },
+      "firstEffectiveWrite": 1,
+      "revisionPromptTokens": 70564,
+      "revisionCompletionTokens": 18912,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "summary": "本稿完成 opinion 卡片「传感器告警怎么算」，5 张内容页，覆盖原文三个核心节（s0 重复上报、s1 固定时间窗、s2 边界验算），代码 56 行 verbatim_full 完整保留并分两页展示。 主要修改： 1. 修复了 stats 组件被单独挤到一页（fill 0.25）的严重偏空问题——删除冗余 stats（90 秒、4 次的信息在 s1 正文已讲），让 s1 正文和代码回到合理分…"
+    }
+  ],
+  "finished": "2026-12-20T07:20:20.511Z"
+}

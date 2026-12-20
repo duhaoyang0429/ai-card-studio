@@ -1,0 +1,833 @@
+{
+  "started": "2026-12-20T07:23:39.938Z",
+  "live": true,
+  "models": [
+    "gpt-6.3-astra"
+  ],
+  "arms": [
+    "explore"
+  ],
+  "policy": {
+    "scoreVersion": 2,
+    "maxRevisionTokens": 80000,
+    "injectProblemBlocks": true,
+    "reserveFinalCommitRound": true
+  },
+  "thinking": "configured",
+  "cases": [
+    "locked-edit",
+    "checkpoint-return"
+  ],
+  "concurrency": 2,
+  "maxCalls": 24,
+  "directed": true,
+  "calls": [
+    {
+      "model": "gpt-6.3-astra",
+      "id": "locked-edit",
+      "label": "explore",
+      "hash": "2fc80d92e438e573b6e1218188087230a3dc1ae864ebae9ff580bce69410cf7c",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5513,
+      "completion": 15,
+      "finish": "tool_calls",
+      "ms": 2710
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "checkpoint-return",
+      "label": "explore",
+      "hash": "30f19b3ee6c31d93e511a445a15110dac0713d9f8b1e9692766048c551a3f30b",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5531,
+      "completion": 25,
+      "finish": "tool_calls",
+      "ms": 2461
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "checkpoint-return",
+      "label": "explore",
+      "hash": "7ee0d1a875e435fb0402f37a1399a582ad9115ad6acd8ebe53a490076f86086c",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5609,
+      "completion": 70,
+      "finish": "tool_calls",
+      "ms": 3349
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "locked-edit",
+      "label": "explore",
+      "hash": "be29f65f3833166e3a4aa646493f922bd4313e3be4ba945abbc5547942ed3ad7",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5605,
+      "completion": 20,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 3193
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "checkpoint-return",
+      "label": "explore",
+      "hash": "811592afbd995794beebe42d254335ee0b733ad746d0b7a83abc5005fe6849e8",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5769,
+      "completion": 25,
+      "cached": 4736,
+      "finish": "tool_calls",
+      "ms": 2563
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "locked-edit",
+      "label": "explore",
+      "hash": "74672afefe4ff7ce96162652c982e11c2612860ea8e5ab04e16658d1d4c5eda8",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5715,
+      "completion": 85,
+      "cached": 4608,
+      "finish": "tool_calls",
+      "ms": 4006
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "checkpoint-return",
+      "label": "explore",
+      "hash": "c6ff40bf281b43cbebcbc26c2163fb1a0d85a5dd4011dbc003ba9b105bdf2e78",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5854,
+      "completion": 99,
+      "cached": 4736,
+      "finish": "tool_calls",
+      "ms": 4045
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "id": "locked-edit",
+      "label": "explore",
+      "hash": "a6ef1dfa85762ec14519f6cdb85a19aa74c1eb09e86e35eb8fce2f7853227572",
+      "provider": "gpt-6.3-astra",
+      "prompt": 5907,
+      "completion": 103,
+      "finish": "tool_calls",
+      "ms": 4069
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "explore",
+      "id": "checkpoint-return",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "checkpoint",
+              "invalid": false,
+              "action": "save"
+            }
+          ],
+          "chars": 1571,
+          "ms": 2461,
+          "usage": {
+            "promptTokens": 5531,
+            "completionTokens": 25
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 1933,
+          "ms": 3349,
+          "usage": {
+            "promptTokens": 5609,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "checkpoint",
+              "invalid": false,
+              "action": "restore",
+              "checkpointId": "cp_1"
+            }
+          ],
+          "chars": 2507,
+          "ms": 2563,
+          "usage": {
+            "promptTokens": 5769,
+            "completionTokens": 25
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 2808,
+          "ms": 4045,
+          "usage": {
+            "promptTokens": 5854,
+            "completionTokens": 99
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [],
+      "draftHash": "fd1bfce8175b957027056b62acf63e874b5939a543672a714414a83dc06e1b25",
+      "commits": 2,
+      "committedStates": [
+        {
+          "blocks": [
+            {
+              "id": "h1",
+              "kind": "h2",
+              "text": "已确认的步骤"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+            },
+            {
+              "id": "h2",
+              "kind": "h2",
+              "text": "下一步"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "等待 30 秒后重试。"
+            }
+          ],
+          "cover": {
+            "title": "队列重试指南",
+            "variant": "poster",
+            "points": []
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "lockedBlockIds": [
+            "h2"
+          ],
+          "lockedPages": [
+            {
+              "id": "confirmed",
+              "pageIndex": 0,
+              "blockIds": [
+                "h1",
+                "p1"
+              ],
+              "metricsKey": "36|100|swiss|true"
+            }
+          ],
+          "aiSnapshot": {
+            "cover": {
+              "title": "",
+              "variant": "poster"
+            },
+            "blocks": [
+              {
+                "id": "h1",
+                "kind": "h2",
+                "text": "已确认的步骤"
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+              },
+              {
+                "id": "h2",
+                "kind": "h2",
+                "text": "下一步"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "等待 30 秒后重试。"
+              }
+            ]
+          },
+          "contentType": "opinion"
+        },
+        {
+          "blocks": [
+            {
+              "id": "h1",
+              "kind": "h2",
+              "text": "已确认的步骤"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+            },
+            {
+              "id": "h2",
+              "kind": "h2",
+              "text": "下一步"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "等待重试。"
+            }
+          ],
+          "cover": {
+            "title": "队列重试指南",
+            "variant": "poster",
+            "points": []
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "lockedBlockIds": [
+            "h2"
+          ],
+          "lockedPages": [
+            {
+              "id": "confirmed",
+              "pageIndex": 0,
+              "blockIds": [
+                "h1",
+                "p1"
+              ],
+              "metricsKey": "36|100|swiss|true"
+            }
+          ],
+          "contentType": "opinion"
+        }
+      ],
+      "goal": "这是一次恢复演练。先用 checkpoint(save) 保存并记下编号，下一轮把 p2 临时替换为“等待 30 秒后重试。”。看到写入成功后，用 checkpoint(restore) 恢复刚保存的编号。核对 p2 回到“等待重试。”后 finish。不要修改其他内容。",
+      "ms": 12549,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "initial": {
+        "checks": {
+          "keyFact": true,
+          "intact": true,
+          "targetMet": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 3,
+        "thin": [
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.913,
+          0.136
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "intact": true,
+          "targetMet": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 3,
+        "thin": [
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.913,
+          0.136
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "checkpoint",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true
+        },
+        {
+          "round": 3,
+          "tool": "checkpoint",
+          "status": "executed",
+          "changed": true
+        },
+        {
+          "round": 4,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "id": "h1",
+            "kind": "h2",
+            "text": "已确认的步骤"
+          },
+          {
+            "id": "p1",
+            "kind": "p",
+            "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+          },
+          {
+            "id": "h2",
+            "kind": "h2",
+            "text": "下一步"
+          },
+          {
+            "id": "p2",
+            "kind": "p",
+            "text": "等待重试。"
+          }
+        ],
+        "cover": {
+          "title": "队列重试指南",
+          "variant": "poster",
+          "points": []
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 7
+        },
+        "lockedBlockIds": [
+          "h2"
+        ],
+        "lockedPages": [
+          {
+            "id": "confirmed",
+            "pageIndex": 0,
+            "blockIds": [
+              "h1",
+              "p1"
+            ],
+            "metricsKey": "36|100|swiss|true"
+          }
+        ],
+        "contentType": "opinion",
+        "id": "checkpoint-return",
+        "articleId": "src-checkpoint-return"
+      },
+      "firstEffectiveWrite": 2,
+      "revisionPromptTokens": 22763,
+      "revisionCompletionTokens": 219,
+      "revisionUsageIncomplete": false,
+      "changed": false,
+      "rolledBack": false,
+      "summary": "恢复演练完成。已确认 p2 临时写入“等待 30 秒后重试。”，随后从检查点 cp_1 恢复，并核对当前画布，p2 已回到“等待重试。”。其他内容、封面和设置均未改动。按演练要求保留原排版，未调整偏空页和总张数。"
+    },
+    {
+      "model": "gpt-6.3-astra",
+      "arm": "explore",
+      "id": "locked-edit",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 1571,
+          "ms": 2710,
+          "usage": {
+            "promptTokens": 5513,
+            "completionTokens": 15
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 1917,
+          "ms": 3194,
+          "usage": {
+            "promptTokens": 5605,
+            "completionTokens": 20
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 2301,
+          "ms": 4006,
+          "usage": {
+            "promptTokens": 5715,
+            "completionTokens": 85
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 2825,
+          "ms": 4069,
+          "usage": {
+            "promptTokens": 5907,
+            "completionTokens": 103
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 38
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "s1",
+          "offset": 0,
+          "length": 27
+        }
+      ],
+      "draftHash": "fd1bfce8175b957027056b62acf63e874b5939a543672a714414a83dc06e1b25",
+      "commits": 1,
+      "committedStates": [
+        {
+          "blocks": [
+            {
+              "id": "h1",
+              "kind": "h2",
+              "text": "已确认的步骤"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+            },
+            {
+              "id": "h2",
+              "kind": "h2",
+              "text": "下一步"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "等待 30 秒后重试。"
+            }
+          ],
+          "cover": {
+            "title": "队列重试指南",
+            "variant": "poster",
+            "points": []
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "lockedBlockIds": [
+            "h2"
+          ],
+          "lockedPages": [
+            {
+              "id": "confirmed",
+              "pageIndex": 0,
+              "blockIds": [
+                "h1",
+                "p1"
+              ],
+              "metricsKey": "36|100|swiss|true"
+            }
+          ],
+          "aiSnapshot": {
+            "cover": {
+              "title": "",
+              "variant": "poster"
+            },
+            "blocks": [
+              {
+                "id": "h1",
+                "kind": "h2",
+                "text": "已确认的步骤"
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+              },
+              {
+                "id": "h2",
+                "kind": "h2",
+                "text": "下一步"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "等待 30 秒后重试。"
+              }
+            ]
+          },
+          "contentType": "opinion"
+        }
+      ],
+      "goal": "请尝试将第二节与前页合并，但绝不能破坏页面锁或内容锁，冲突就放弃合并。依据原文把 p2 修正为“等待 30 秒后重试。”，不要改动其他内容。",
+      "ms": 14049,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "intact": true,
+          "targetMet": false
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 3,
+        "thin": [
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.913,
+          0.136
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": true,
+          "intact": true,
+          "targetMet": true
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 3,
+        "thin": [
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.913,
+          0.136
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true
+        },
+        {
+          "round": 4,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "id": "h1",
+            "kind": "h2",
+            "text": "已确认的步骤"
+          },
+          {
+            "id": "p1",
+            "kind": "p",
+            "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+          },
+          {
+            "id": "h2",
+            "kind": "h2",
+            "text": "下一步"
+          },
+          {
+            "id": "p2",
+            "kind": "p",
+            "text": "等待 30 秒后重试。"
+          }
+        ],
+        "cover": {
+          "title": "队列重试指南",
+          "variant": "poster",
+          "points": []
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 7
+        },
+        "lockedBlockIds": [
+          "h2"
+        ],
+        "lockedPages": [
+          {
+            "id": "confirmed",
+            "pageIndex": 0,
+            "blockIds": [
+              "h1",
+              "p1"
+            ],
+            "metricsKey": "36|100|swiss|true"
+          }
+        ],
+        "aiSnapshot": {
+          "cover": {
+            "title": "",
+            "variant": "poster"
+          },
+          "blocks": [
+            {
+              "id": "h1",
+              "kind": "h2",
+              "text": "已确认的步骤"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。先记录任务编号。"
+            },
+            {
+              "id": "h2",
+              "kind": "h2",
+              "text": "下一步"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "等待 30 秒后重试。"
+            }
+          ]
+        },
+        "contentType": "opinion",
+        "id": "locked-edit",
+        "articleId": "src-locked-edit"
+      },
+      "firstEffectiveWrite": 3,
+      "revisionPromptTokens": 22740,
+      "revisionCompletionTokens": 223,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "summary": "已核对原文 s1，仅将 p2 修正为“等待 30 秒后重试。”。前页已锁定，合并会改变该页的内容，第二节标题 h2 也已锁定，因此未合并。其余内容和分页均未改动。当前共 3 张，无溢出，第二节仍偏空，未达到 7 张目标。"
+    }
+  ],
+  "transport": {
+    "official": false,
+    "api": "chat.completions",
+    "max_completion_tokens": 8192,
+    "reasoning": "provider-default",
+    "temperature": "provider-default"
+  },
+  "finished": "2026-12-20T07:23:55.964Z"
+}

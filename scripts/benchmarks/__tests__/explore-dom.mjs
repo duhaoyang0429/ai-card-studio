@@ -1,6 +1,7 @@
 // node scripts/benchmarks/__tests__/explore-dom.mjs
 // Real browser, Runner and DOM measurements. Only the model turns are scripted.
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { withExploreBrowser } from '../explore-browser.mjs';
 import { exploreCases } from '../explore-cases.mjs';
 
@@ -105,4 +106,56 @@ await withExploreBrowser(async run => {
   ]);
   assert.equal(recovered.deck.blocks.find(b => b.id === credit.id).text, correctText);
   console.log('PASS committed diff exposed missing 17 points, restored in final text');
+
+  const { defaultDeckSettings, defaultCover, metricsKeyOfSettings } =
+    createRequire(new URL('../../../apps/server/package.json', import.meta.url))('@rcs/shared');
+  const settings = defaultDeckSettings();
+  const blocks = [
+    { id:'h1', kind:'h2', text:'第一节' }, { id:'p1', kind:'p', text:'一段说明文字。'.repeat(53) },
+    { id:'h2', kind:'h2', text:'第二节' }, { id:'p2', kind:'p', text:'下一步。' },
+  ];
+  const originalPages = [['h1','p1'], ['h2','p2']];
+  const initialDeck = { settings, cover:defaultCover('锁页'), contentType:'opinion', blocks,
+    lockedPages:[{ id:'first', pageIndex:0, blockIds:originalPages[0], metricsKey:metricsKeyOfSettings(settings) }] };
+  const locked = await scenario({
+    id:'locked-join', article:{ ...creditCase.article, blocks }, draft:creditCase.draft,
+    checks: r => ({ keyFact:JSON.stringify(r.deck.blocks) === JSON.stringify(blocks) }),
+  }, [
+    { name:'revise_blocks', args:{ patches:[{ op:'setBreak', blockId:'h2', hint:'join' }] } },
+    messages => {
+      const conflict = lastResult(messages);
+      assert.equal(conflict.code, 'LOCKED_PAGE_VIOLATION');
+      assert.deepEqual(conflict.actualBlockIds, originalPages.flat());
+      return finish;
+    },
+  ], { initialDeck });
+  assert.deepEqual(locked.initialSnapshot.pages.map(p => p.blocks.map(b => b.id)), originalPages);
+  assert.deepEqual(locked.trialPages, [[originalPages.flat()]]);
+  assert.deepEqual(locked.snapshot, locked.initialSnapshot);
+  assert.equal(locked.commits, 0);
+  console.log('PASS locked [h1,p1] rejects h2 join, offscreen 2 -> 1, zero writes', locked.snapshot.report.fills);
+
+  let cp;
+  const restoredSplit = await scenario(windowCase, [
+    { name:'checkpoint', args:{ action:'save', label:'原始代码' } },
+    messages => {
+      cp = lastResult(messages).checkpointId;
+      assert.ok(cp);
+      return { name:'split_code', args:{blockId:code.id, afterLines:[12,35]} };
+    },
+    messages => {
+      assert.equal(lastResult(messages).blockIds.length, 3);
+      return { name:'checkpoint', args:{action:'restore',checkpointId:cp} };
+    },
+    messages => {
+      assert.equal(lastResult(messages).checkpointId, cp);
+      assert.equal(lastResult(messages).canvasVersion, 2);
+      return split;
+    },
+    finish,
+  ], { codeFidelity:'verbatim_full' });
+  assert.equal(restoredSplit.commits, 3);
+  assert.equal(restoredSplit.deck.blocks.filter(b => b.kind === 'code').map(b => b.code).join(''), code.code);
+  assert.deepEqual(restoredSplit.snapshot.report.fills, repaired.snapshot.report.fills);
+  console.log('PASS checkpoint save -> split -> restore -> split -> finish, exact source and layout');
 });
