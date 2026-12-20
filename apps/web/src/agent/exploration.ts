@@ -8,7 +8,7 @@ import {
   type CardBlock, type CodeFidelity, type CodeProtection,
   type AgentMessage, type AgentToolCall, type AgentExitStatus, type AgentTokenUsage,
   type LayoutSnapshot, type LayoutPage, type LayoutReport, type ReadObservation,
-  type BlockPatch, type PreviewVariantsArgs, type VariantSummary,
+  type BlockPatch, type PreviewVariantsArgs, type ReviewReport, type VariantSummary,
 } from '@rcs/shared';
 import { buildReport } from '../layout/report';
 import { searchSplitMerge } from '../layout/split-merge';
@@ -206,6 +206,7 @@ export class ExplorationRun {
   private rejects = 0;
   private reviewCalls = 0;
   private triedPreview = false;
+  private pendingReview?: ReviewReport;
   private truncated?: { round: number; reasoningExhausted: boolean };
 
   constructor(private readonly reserve = true, private readonly dynamic = true,
@@ -222,6 +223,25 @@ export class ExplorationRun {
     return this.reviewCalls;
   }
 
+  /** 登记最近一次未过期审查意见；通过或空意见会清空旧待办。 */
+  setPendingReview(report?: ReviewReport): void {
+    this.pendingReview = report && report.verdict !== 'pass' && Array.isArray(report.issues) && report.issues.length > 0
+      ? report
+      : undefined;
+  }
+
+  private pendingReviewHint(): string | undefined {
+    const issues = this.pendingReview?.issues ?? [];
+    if (!issues.length) return undefined;
+    const majorCount = issues.filter(issue => issue.severity === 'critical' || issue.severity === 'major').length;
+    const items = issues.slice(0, 4).map(issue => {
+      const location = issue.blockId ? `@${issue.blockId}` : '';
+      const suggestion = issue.suggestion ? ` -> ${issue.suggestion}` : '';
+      return `[${issue.severity}${location}] ${issue.claim}${suggestion}`;
+    }).join('；');
+    return `[优先核验·独立审查] 上次独立审查返回 needs_fix（共 ${issues.length} 条，其中 critical/major ${majorCount} 条）：${items}。请优先对照源码调用 revise_blocks 修正确认属实的事实越界或遗漏，先不要做偏空页试排；如确认某条属误报，可在 finish summary 中说明源码依据。`;
+  }
+
   /** 只看上一次修版请求，含截断轮，不计初稿。阶段和待办共用本次判断。 */
   planRound(round: number, remaining: number, lastUsage?: AgentTokenUsage): RoundBudget {
     const lastRoundRevisionTokens = lastUsage ? lastUsage.promptTokens + lastUsage.completionTokens : 0;
@@ -235,6 +255,7 @@ export class ExplorationRun {
 
   invalidateSource(version?: string) {
     this.context.setSourceVersion(version);
+    this.pendingReview = undefined;
     this.reads.clear();
     this.pages.clear();
     this.seen.clear();
@@ -254,10 +275,14 @@ export class ExplorationRun {
     const { round, remaining, commitOnly, lastEdit } = budget;
     const violations = hardErrors(snapshot, code, deck, source);
     const thinPages = snapshot.report.thinPages;
-    const previewShotHint = this.enablePreviewVariants && !commitOnly && !lastEdit &&
+    const pendingHint = commitOnly ? undefined : this.pendingReviewHint();
+    const commitHint = commitOnly
+      ? '[最终提交轮·仅调用 finish] 当前为最后一轮，严禁再调用 inspect_deck / read_source / measure_layout 或任何写入工具，否则任务将以未提交失败；请立即基于当前画布单独调用 finish。'
+      : undefined;
+    const previewShotHint = this.enablePreviewVariants && !commitOnly && !lastEdit && !this.pendingReview &&
       !violations.length && thinPages.length > 0 && !this.triedPreview;
     const soft = layoutTodo({ ...snapshot, report: { ...snapshot.report,
-      overflowPages: [], exceedsPlatformLimit: false, ...(previewShotHint ? { thinPages: [] } : {}) } }, deck.blocks);
+      overflowPages: [], exceedsPlatformLimit: false, ...((previewShotHint || pendingHint) ? { thinPages: [] } : {}) } }, deck.blocks);
     // 按需探索模式尚未调用过任何原文/源码读工具时，禁止早收提示，消除首轮跳步 finish。
     const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report) && this.reads.size > 0;
     let timing = suggestFinish ? '' : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
@@ -283,8 +308,9 @@ export class ExplorationRun {
     const previewHint = previewShotHint
       ? `当前无硬错误，但 index 为 ${thinPages.join('、')} 的页偏空。建议调用 preview_variants({includeSplitMerge:true, reason:"优化偏空页"})。优先考虑 layoutHealthy、lockOk、codeOk 均为 true 的候选，确认内容合理后再应用。没有合适候选可以保留原稿。`
       : undefined;
+    const firstLine = commitOnly ? commitHint : (pendingHint ?? previewHint);
     return [
-      previewHint,
+      firstLine,
       suggestFinish && '当前硬校验与版面指标已全部达标；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算。',
       `第 ${round}/${MAX_EXPLORE_ROUNDS} 轮，按已报告用量还剩 ${remaining} Token。${timing}`,
       'codeFidelity=' + mode + ' ' + code.describe(deck.blocks),
@@ -315,6 +341,7 @@ export class ExplorationRun {
     if (changed) {
       this.seen.clear();
       this.pages.clear();
+      this.pendingReview = undefined;
     }
     let progress = changed;
     let previewSucceeded = false;

@@ -1723,4 +1723,68 @@ describe('M3.1 源码讲解确定性溯源', () => {
       expect(h.states.at(-1)?.exitStatus).toBe('completed');
     });
   });
+
+  describe('M3.1.2 审查意见优先与最终提交轮明确指令', () => {
+    const report: ReviewReport = {
+      verdict: 'needs_fix',
+      summary: '请优先修复事实越界',
+      issues: [{
+        severity: 'major',
+        category: 'technical_fact',
+        blockId: 'p',
+        sourceLines: [4, 5],
+        claim: '画布对调用链的描述不完整',
+        evidence: '源码第 4-5 行可见 helper 调用',
+        suggestion: '补充 helper 调用与返回值说明',
+      }],
+      checkedAtCanvasVersion: 0,
+      sourceVersion: codeIndex.sourceVersion!,
+      usage: { promptTokens: 700, completionTokens: 300 },
+    };
+
+    it('needs_fix 审查后下一可写轮 todo 首行输出优先核验并屏蔽偏空页 previewHint，改稿后恢复', async () => {
+      const h = codeFixture([
+        [{ id: 'review_1', name: 'delegate_review', args: {} }],
+        [edit],
+        [finish],
+      ]);
+      const measure = h.ctx.measure;
+      h.ctx.measure = async () => {
+        const snap = await measure();
+        snap.report.thinPages = [0];
+        return snap;
+      };
+      h.api.review = vi.fn(async (): Promise<ReviewReport> => report);
+      await h.run({ source: codeIndex });
+
+      const secondFull = h.prompts[1]!.at(-1)!.content!;
+      const secondTodo = secondFull.split('待办：').at(-1)!;
+      const firstLine = secondTodo.split('\n')[0]!;
+      expect(firstLine).toContain('[优先核验·独立审查]');
+      expect(firstLine).toContain('共 1 条，其中 critical/major 1 条');
+      expect(firstLine).toContain('[major@p] 画布对调用链的描述不完整 -> 补充 helper 调用与返回值说明');
+      expect(firstLine).toContain('先不要做偏空页试排');
+      expect(secondFull).not.toContain('reason:"优化偏空页"');
+      expect(secondFull).not.toContain('页过空，照各页的 advice 做');
+
+      const thirdFull = h.prompts[2]!.at(-1)!.content!;
+      const thirdTodo = thirdFull.split('待办：').at(-1)!;
+      expect(thirdTodo.split('\n')[0]).not.toContain('[优先核验·独立审查]');
+      expect(thirdFull).toContain('reason:"优化偏空页"');
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it('commit_only 轮 todo 首行输出仅调用 finish 的明确指令', async () => {
+      const h = setup([[finish]]);
+      await h.run({ maxRevisionTokens: 12_500 });
+      expect(h.phases).toEqual(['commit_only']);
+      const todo = h.prompts[0]!.at(-1)!.content!.split('待办：').at(-1)!;
+      const firstLine = todo.split('\n')[0]!;
+      expect(firstLine).toContain('[最终提交轮·仅调用 finish]');
+      expect(firstLine).toContain('严禁再调用 inspect_deck / read_source / measure_layout 或任何写入工具');
+      expect(firstLine).toContain('请立即基于当前画布单独调用 finish');
+      expect(todo).toContain('剩余修版额度已接近上限，本轮为最终提交轮，请核对当前画布并单独调用 finish');
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+  });
 });

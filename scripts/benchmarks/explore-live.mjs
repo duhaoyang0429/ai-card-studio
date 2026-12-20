@@ -63,7 +63,9 @@ const arms = (flags.arms ?? (java ? (flags['draft-run'] ? 'generated-explore' : 
   : 'legacy,full,explore,generated-legacy,generated-explore')).split(',');
 for (const arm of arms) assert(['legacy','full','explore','generated-legacy','generated-full','generated-explore'].includes(arm));
 if (java) {
-  assert(!flags.ablation && !flags.safety && !gptHost, 'Java 模式不支持消融/安全参数');
+  const frozenLive = live && flags['draft-run'] !== undefined;
+  assert(!flags.ablation && !flags.safety && (!gptHost || frozenLive),
+    'Java 模式不支持消融/安全参数；--gpt63-host 仅支持 --java --live --draft-run 冻结初稿配对');
   if (flags['draft-run'] !== undefined) {
     assert(live, 'Java --draft-run 仅支持 --live 冻结初稿复用');
     assert(arms.every(arm => arm.startsWith('generated-')), 'Java --draft-run 仅支持 generated-* 臂');
@@ -835,6 +837,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
       ))?.round ?? null,
       revisionPromptTokens:state.telemetry?.revisionPromptTokens, revisionCompletionTokens:state.telemetry?.revisionCompletionTokens,
       revisionUsageIncomplete:!!state.telemetry?.revisionUsageIncomplete,
+      roundUsages:(state.telemetry?.rounds ?? []).map(r => ({ round: r.round, toolNames: r.toolNames, usage: r.usage })),
       changed:digest(draft.blocks) !== digest(deck.blocks), rolledBack:state.telemetry?.rolledBackToBest,
       summary:state.telemetry?.finishSummary });
     if (java) {

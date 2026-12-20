@@ -1681,6 +1681,439 @@ function buildAutoReport(batches) {
   };
 }
 
+function modelLabel(model) {
+  if (model === 'deepseek-flash') return 'DeepSeek Flash';
+  if (model === 'deepseek-v4-pro') return 'DeepSeek V4 Pro';
+  if (/gpt-6\.3/i.test(String(model))) return 'GPT-6.3 Astra';
+  return String(model);
+}
+
+function modelOrder(model) {
+  if (model === 'deepseek-flash') return 0;
+  if (model === 'deepseek-v4-pro') return 1;
+  if (/gpt-6\.3/i.test(String(model))) return 2;
+  return 9;
+}
+
+function roundUsageAudit(raw) {
+  const present = Array.isArray(raw.roundUsages);
+  const roundUsages = present ? raw.roundUsages : [];
+  const promptTokens = sum(roundUsages, (item) => item.usage?.promptTokens);
+  const completionTokens = sum(roundUsages, (item) => item.usage?.completionTokens);
+  const totalTokens = promptTokens + completionTokens;
+  const stepPrompt = sum(raw.steps ?? [], (step) => step.usage?.promptTokens);
+  const stepCompletion = sum(raw.steps ?? [], (step) => step.usage?.completionTokens);
+  const reviewPrompt = sum(raw.reviews ?? [], (review) => review.usage?.promptTokens);
+  const reviewCompletion = sum(raw.reviews ?? [], (review) => review.usage?.completionTokens);
+  const stepTotal = stepPrompt + stepCompletion;
+  const reviewTotal = reviewPrompt + reviewCompletion;
+  return {
+    present,
+    rounds: roundUsages.length,
+    promptTokens,
+    completionTokens,
+    totalTokens,
+    matchesRevision: present && totalTokens === num(raw.revisionTokens),
+    includesReviewUsage: present && totalTokens === stepTotal + reviewTotal,
+  };
+}
+
+function buildMultiModelAutoReport(batches) {
+  const rows = [];
+  const issues = [];
+  const freezeChecks = [];
+  const draftRuns = new Set();
+  let draftCalls = 0;
+  for (const batch of batches) {
+    const data = batch.data;
+    const calls = Array.isArray(data.calls) ? data.calls : [];
+    const expected = (data.arms?.length ?? 1) * (data.cases?.length ?? 0) * (data.models?.length ?? 1) *
+      (data.delegateReviewModes?.length ?? 1) * (data.autoReviewGateModes?.length ?? 1);
+    if (data.rows.length !== expected) {
+      issues.push(`批次 ${batch.id} 行数不符：${data.rows.length} != ${expected}`);
+    }
+    const batchDraftCalls = calls.filter((call) => call.kind === 'draft');
+    draftCalls += batchDraftCalls.length;
+    const generatedRows = data.rows.filter((row) => (row.arm ?? '').startsWith('generated-'));
+    const frozenBatch = data.draftRun !== undefined || generatedRows.some((row) => row.draftFrozen === true);
+    if (frozenBatch) {
+      if (data.draftRun === undefined) issues.push(`批次 ${batch.id} 缺少 draftRun`);
+      else draftRuns.add(data.draftRun);
+      if (batchDraftCalls.length) issues.push(`冻结初稿批次 ${batch.id} 仍有 ${batchDraftCalls.length} 次 draft 请求`);
+      let sourceHashes = null;
+      if (data.draftRun) {
+        const sourceFile = path.join(EXPLORATION_DIR, data.draftRun, 'runs.json');
+        if (fs.existsSync(sourceFile)) {
+          const prior = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
+          sourceHashes = new Map((prior.drafts ?? []).map((draft) => [draft.id, draft.hash]));
+        } else {
+          issues.push(`找不到冻结初稿源批次：${data.draftRun}`);
+        }
+      }
+      for (const row of generatedRows) {
+        if (!row.draftFrozen) issues.push(`${batch.id}/${row.id}: 生成稿未标记 draftFrozen`);
+        if (row.draftSource !== 'frozen') issues.push(`${batch.id}/${row.id}: draftSource 不是 frozen`);
+        if ((row.apiUsage?.draft?.requests ?? 0) !== 0) issues.push(`${batch.id}/${row.id}: apiUsage.draft.requests 不为 0`);
+        if (sourceHashes && row.draftHash !== sourceHashes.get(row.id)) {
+          issues.push(`${batch.id}/${row.id}: draftHash 与冻结源不一致`);
+        }
+        freezeChecks.push({
+          batchId: batch.id,
+          caseId: row.id,
+          model: row.model ?? data.models?.[0] ?? null,
+          draftRun: data.draftRun ?? null,
+          draftFrozen: !!row.draftFrozen,
+          draftHash: row.draftHash ?? null,
+          sourceHash: sourceHashes?.get(row.id) ?? null,
+          hashMatchesSource: sourceHashes ? row.draftHash === sourceHashes.get(row.id) : null,
+          draftCalls: batchDraftCalls.length,
+        });
+      }
+    }
+    for (const raw of data.rows) {
+      const model = raw.model ?? data.models?.[0] ?? 'unknown';
+      rows.push({
+        ...normalizeAutoRow(batch, raw, calls),
+        model,
+        modelLabel: modelLabel(model),
+        roundUsages: Array.isArray(raw.roundUsages) ? raw.roundUsages : [],
+        roundUsage: roundUsageAudit(raw),
+      });
+    }
+  }
+  const dedup = new Map();
+  for (const row of rows) dedup.set(`${row.model}|${row.category}|${row.caseId}|${row.autoReviewMode}`, row);
+  const uniqueRows = [...dedup.values()];
+  const orderCategory = { fixed: 0, generated: 1 };
+  const orderMode = { off: 0, on: 1 };
+  uniqueRows.sort((a, b) => (modelOrder(a.model) - modelOrder(b.model)) || a.model.localeCompare(b.model) ||
+    (orderCategory[a.category] - orderCategory[b.category]) ||
+    (CASE_ORDER.indexOf(a.caseId) - CASE_ORDER.indexOf(b.caseId)) ||
+    (orderMode[a.autoReviewMode] - orderMode[b.autoReviewMode]));
+  const modelIds = [...new Set(uniqueRows.map((row) => row.model))]
+    .sort((a, b) => (modelOrder(a) - modelOrder(b)) || a.localeCompare(b));
+  const models = {};
+  for (const model of modelIds) {
+    const subset = uniqueRows.filter((row) => row.model === model);
+    const off = aggregateAutoRows(subset.filter((row) => row.autoReviewMode === 'off'));
+    const on = aggregateAutoRows(subset.filter((row) => row.autoReviewMode === 'on'));
+    models[model] = {
+      model,
+      label: modelLabel(model),
+      rows: subset.length,
+      off,
+      on,
+      delta: deltaAutoAggregate(on, off),
+    };
+  }
+  const totalOff = aggregateAutoRows(uniqueRows.filter((row) => row.autoReviewMode === 'off'));
+  const totalOn = aggregateAutoRows(uniqueRows.filter((row) => row.autoReviewMode === 'on'));
+  const total = { off: totalOff, on: totalOn, delta: deltaAutoAggregate(totalOn, totalOff) };
+  const pairs = [];
+  const pairKeys = [...new Set(uniqueRows.map((row) => `${row.model}|${row.category}|${row.caseId}`))];
+  for (const key of pairKeys) {
+    const first = key.indexOf('|');
+    const second = key.indexOf('|', first + 1);
+    const model = key.slice(0, first);
+    const category = key.slice(first + 1, second);
+    const caseId = key.slice(second + 1);
+    const off = uniqueRows.find((row) => row.model === model && row.category === category && row.caseId === caseId && row.autoReviewMode === 'off');
+    const on = uniqueRows.find((row) => row.model === model && row.category === category && row.caseId === caseId && row.autoReviewMode === 'on');
+    if (!off || !on) {
+      issues.push(`${model}/${category}/${caseId}: 缺少 auto-review-gate off 或 on 行`);
+      continue;
+    }
+    const sameDraft = off.draftHash === on.draftHash;
+    const sameInitial = JSON.stringify(off.initial) === JSON.stringify(on.initial);
+    if (!sameDraft) issues.push(`${model}/${category}/${caseId}: on/off draftHash 不一致`);
+    if (!sameInitial) issues.push(`${model}/${category}/${caseId}: on/off 初稿评分不一致`);
+    const sameManualTool = off.delegateReview === on.delegateReview;
+    if (!sameManualTool) issues.push(`${model}/${category}/${caseId}: on/off 主动审查工具开关不一致`);
+    pairs.push({
+      model,
+      modelLabel: modelLabel(model),
+      category,
+      caseId,
+      caseTitle: CASE_TITLE[caseId] ?? caseId,
+      draftSource: off.draftSource,
+      draftFrozen: off.draftFrozen,
+      draftHash: off.draftHash,
+      sameDraft,
+      sameInitial,
+      delegateReviewExposed: off.delegateReview,
+      offManualReviewCalls: off.review.manualReviewCalls,
+      onManualReviewCalls: on.review.manualReviewCalls,
+      offAutoReview: off.review.triggerCounts,
+      onAutoReview: on.review.triggerCounts,
+      offTriggerOutcomes: off.review.triggerOutcomes,
+      onTriggerOutcomes: on.review.triggerOutcomes,
+      offSkippedReasons: off.review.skippedReasons,
+      onSkippedReasons: on.review.skippedReasons,
+      offExit: off.exit,
+      onExit: on.exit,
+      offOverall: off.final.overall,
+      onOverall: on.final.overall,
+      offRevisionTokens: off.revision.totalTokens,
+      onRevisionTokens: on.revision.totalTokens,
+      offReviewCount: off.review.reviewCount,
+      onReviewCount: on.review.reviewCount,
+      offThinPages: off.final.thinPages,
+      onThinPages: on.final.thinPages,
+      offGroundingOk: off.final.groundingOk,
+      onGroundingOk: on.final.groundingOk,
+    });
+  }
+  const pairing = {
+    pairs,
+    modelCount: modelIds.length,
+    caseCount: new Set(uniqueRows.map((row) => `${row.model}|${row.category}|${row.caseId}`)).size,
+    pairCount: pairs.length,
+    allPaired: pairs.length === pairKeys.length &&
+      issues.filter((item) => item.includes('缺少 auto-review-gate') || item.includes('draftHash') || item.includes('初稿评分')).length === 0,
+    issues,
+  };
+  const batchLedgers = batches.map((batch) => summarizeBatch(batch, 'auto-review-gate'));
+  const ledgerByModel = {};
+  for (const model of modelIds) {
+    const modelBatchIds = new Set(batches
+      .filter((batch) => (batch.data.rows ?? []).some((row) => (row.model ?? batch.data.models?.[0] ?? 'unknown') === model))
+      .map((batch) => batch.id));
+    ledgerByModel[model] = combineLedgers(batchLedgers.filter((ledger) => modelBatchIds.has(ledger.id)));
+  }
+  const ledger = combineLedgers(batchLedgers);
+  const reviewDetails = uniqueRows.filter((row) => row.review.reviews.length > 0 || row.review.triggers.length > 0).map((row) => {
+    const triggerRound = row.review.triggers[0]?.round ?? null;
+    return {
+      model: row.model,
+      modelLabel: row.modelLabel,
+      category: row.category,
+      caseId: row.caseId,
+      caseTitle: row.caseTitle,
+      autoReviewMode: row.autoReviewMode,
+      exit: row.exit,
+      manualReviewCalls: row.review.manualReviewCalls,
+      triggers: row.review.triggers,
+      verdict: row.review.reviews[0]?.verdict ?? null,
+      issueCount: row.review.issueCount,
+      reviews: row.review.reviews,
+      postTriggerDecisions: triggerRound === null ? [] : row.decisions.filter((decision) => num(decision.round) >= triggerRound),
+      toolSequence: row.toolSequence,
+      roundUsage: row.roundUsage,
+    };
+  });
+  const roundUsageAuditSummary = {
+    rows: uniqueRows.length,
+    rowsWithRoundUsages: uniqueRows.filter((row) => row.roundUsage.present).length,
+    rowsMatchingRevision: uniqueRows.filter((row) => row.roundUsage.matchesRevision).length,
+    rowsIncludingReviewUsage: uniqueRows.filter((row) => row.roundUsage.includesReviewUsage).length,
+    rowsWithRoundUsageMismatch: uniqueRows.filter((row) => !row.roundUsage.matchesRevision || !row.roundUsage.includesReviewUsage).length,
+  };
+  const evidence = [
+    `配对覆盖：${pairing.pairCount}/${pairing.caseCount} 对（${modelIds.length} 个模型），draftHash 全部一致=${pairs.every((pair) => pair.sameDraft)}；物理 draft 请求 ${draftCalls} 次。`,
+  ];
+  for (const model of modelIds) {
+    const entry = models[model];
+    evidence.push(`${entry.label}：gate=off 正常提交 ${entry.off.normalSubmit.count}/${entry.off.rows}、overall ${fmtNum(entry.off.scores.overall)}、修订 Tokens ${fmtInt(entry.off.revision.totalTokens)}；gate=on 正常提交 ${entry.on.normalSubmit.count}/${entry.on.rows}、overall ${fmtNum(entry.on.scores.overall)}、自动触发 A=${entry.on.autoReview.triggerA}/B=${entry.on.autoReview.triggerB}、主动调用 ${entry.on.autoReview.manualReviewCalls}、修订 Tokens ${fmtInt(entry.on.revision.totalTokens)}（review ${fmtInt(entry.on.revision.reviewTokens)}，占比 ${fmtRate(entry.on.revision.reviewShare)}）。`);
+  }
+  evidence.push(`roundUsages 归档复核：${roundUsageAuditSummary.rowsWithRoundUsages}/${roundUsageAuditSummary.rows} 行存在，${roundUsageAuditSummary.rowsMatchingRevision}/${roundUsageAuditSummary.rows} 行与 revisionTokens 对账一致，${roundUsageAuditSummary.rowsIncludingReviewUsage}/${roundUsageAuditSummary.rows} 行确认本轮 usage 含 review。`);
+  return {
+    schemaVersion: 'm3.1.2',
+    generatedBy: 'scripts/benchmarks/m3-java-report.mjs',
+    batches: batches.map((batch) => ({
+      id: batch.id,
+      started: batch.started,
+      finished: batch.finished,
+      models: batch.data.models ?? null,
+      cases: batch.data.cases,
+      arms: batch.data.arms,
+      delegateReviewModes: batch.data.delegateReviewModes ?? null,
+      autoReviewGateModes: batch.data.autoReviewGateModes ?? null,
+      draftRun: batch.data.draftRun ?? null,
+      rows: batch.data.rows.length,
+      calls: (batch.data.calls ?? []).length,
+    })),
+    frozenDrafts: {
+      draftRun: draftRuns.size === 1 ? [...draftRuns][0] : [...draftRuns],
+      physicalDraftCalls: draftCalls,
+      checks: freezeChecks,
+      allHashMatchSource: freezeChecks.every((check) => check.hashMatchesSource !== false),
+    },
+    ledger: { batches: batchLedgers, models: ledgerByModel, total: ledger },
+    models,
+    groups: { total },
+    pairing,
+    roundUsageAudit: roundUsageAuditSummary,
+    reviewDetails,
+    rows: uniqueRows,
+    conclusion: {
+      decision: uniqueRows.length ? 'recorded-from-data' : 'empty',
+      headline: '三模型同初稿自动审查门禁配对数据已离线汇总；默认策略需结合修复转化率、误报/返工与成本人工裁决',
+      evidence,
+      recommendation: '不将自动触发次数等同于有效抓错；修复转化率需逐条对照审查 issues 与审查后实际改稿结果人工核验。',
+    },
+  };
+}
+
+function renderMultiModelMarkdown(summary) {
+  const { batches, frozenDrafts, ledger, models, groups, pairing, roundUsageAudit, reviewDetails, rows, conclusion } = summary;
+  const total = groups.total;
+  const lines = [];
+  lines.push('# M3.1.2 三模型同初稿自动审查门禁配对离线验收报告');
+  lines.push('');
+  lines.push('> 本报告由 `scripts/benchmarks/m3-java-report.mjs` 离线聚合已归档 `runs.json` 生成，零网络请求；`--check` 可逐字节复现。');
+  lines.push('');
+  lines.push('## 1. 数据范围与冻结初稿校验');
+  lines.push('');
+  lines.push(mdTable(['批次', '开始', '结束', '模型', '案例', 'gate 模式', '行数', '请求'], batches.map((batch) => [
+    batch.id, batch.started ?? '', batch.finished ?? '', (batch.models ?? []).join(', '),
+    (batch.cases ?? []).join(', '), JSON.stringify(batch.autoReviewGateModes ?? null), String(batch.rows), String(batch.calls),
+  ])));
+  lines.push('');
+  lines.push(`- 冻结初稿源批次：\`${Array.isArray(frozenDrafts.draftRun) ? frozenDrafts.draftRun.join(', ') : (frozenDrafts.draftRun ?? '未指定')}\`；物理 \`draft\` 请求 **${frozenDrafts.physicalDraftCalls}** 次；逐条 \`draftHash\` 与冻结源一致：${frozenDrafts.allHashMatchSource ? '通过' : '失败'}。`);
+  lines.push(`- on/off 配对：${pairing.pairCount}/${pairing.caseCount} 对；全部成对：${pairing.allPaired ? '通过' : '失败'}；问题：${pairing.issues.length ? pairing.issues.join('；') : '无'}。`);
+  lines.push(`- \`roundUsages\` 归档复核：${roundUsageAudit.rowsWithRoundUsages}/${roundUsageAudit.rows} 行存在；${roundUsageAudit.rowsMatchingRevision}/${roundUsageAudit.rows} 行与 ` + '`revisionTokens`' + ` 对账一致；${roundUsageAudit.rowsIncludingReviewUsage}/${roundUsageAudit.rows} 行本轮 usage 含 review；不一致 ${roundUsageAudit.rowsWithRoundUsageMismatch} 行。`);
+  lines.push('');
+  lines.push('## 2. 请求账本与对账');
+  lines.push('');
+  lines.push(mdTable(['模型', 'draft', 'step', 'review', 'Prompt', 'Completion', '总 Tokens', '缓存命中', '错误', '截断', '修订对账'], [
+    ...Object.entries(ledger.models).map(([model, modelLedger]) => [
+      modelLabel(model), String(modelLedger.byKind.draft.requests), String(modelLedger.byKind.step.requests), String(modelLedger.byKind.review.requests),
+      fmtInt(modelLedger.promptTokens), fmtInt(modelLedger.completionTokens), fmtInt(modelLedger.totalTokens),
+      fmtInt(modelLedger.cachedPromptTokens), String(modelLedger.errors), String(modelLedger.truncations),
+      modelLedger.reconciliation.allMatch ? '通过' : '失败',
+    ]),
+    ['合计', String(ledger.total.byKind.draft.requests), String(ledger.total.byKind.step.requests), String(ledger.total.byKind.review.requests),
+      fmtInt(ledger.total.promptTokens), fmtInt(ledger.total.completionTokens), fmtInt(ledger.total.totalTokens),
+      fmtInt(ledger.total.cachedPromptTokens), String(ledger.total.errors), String(ledger.total.truncations),
+      ledger.total.reconciliation.allMatch ? '通过' : '失败'],
+  ]));
+  lines.push('');
+  lines.push(`- 总账：draft ${fmtInt(ledger.total.byKind.draft.totalTokens)} + step ${fmtInt(ledger.total.byKind.step.totalTokens)} + review ${fmtInt(ledger.total.byKind.review.totalTokens)} = ${fmtInt(ledger.total.totalTokens)}；总账=修订+初稿：${ledger.total.reconciliation.totalEqualsDraftPlusRevision ? '通过' : '失败'}。`);
+  lines.push('');
+  lines.push('## 3. 三模型横向总表（off = 对照，on = 实验）');
+  lines.push('');
+  const modelRows = [];
+  for (const model of Object.keys(models)) {
+    const entry = models[model];
+    for (const mode of ['off', 'on']) {
+      const g = entry[mode];
+      modelRows.push([
+        entry.label, model, mode, String(g.rows),
+        `${g.normalSubmit.count}/${g.rows} (${fmtRate(g.normalSubmit.rate)})`,
+        fmtNum(g.scores.knowledgeCoverage), fmtNum(g.scores.sourceRefAccuracy),
+        fmtNum(g.scores.honestMissingAnnotation), fmtNum(g.scores.layoutHealth), fmtNum(g.scores.overall),
+        `${g.scores.groundingOk.count}/${g.rows} (${fmtRate(g.scores.groundingOk.rate)})`,
+        fmtNum(g.rounds.avgRounds), fmtNum(g.thinPages.avgThinPages),
+        String(g.autoReview.manualReviewCalls), String(g.autoReview.triggerA), String(g.autoReview.triggerB),
+        fmtInt(g.revision.totalTokens), fmtInt(g.revision.reviewTokens), fmtRate(g.revision.reviewShare),
+      ]);
+    }
+    const d = entry.delta;
+    modelRows.push([
+      entry.label, model, 'on - off', 'Δ', fmtSignedPct(d.normalSubmitRate),
+      fmtSigned(d.knowledgeCoverage), fmtSigned(d.sourceRefAccuracy), fmtSigned(d.honestMissingAnnotation),
+      fmtSigned(d.layoutHealth), fmtSigned(d.overall), fmtSignedPct(d.groundingOkRate),
+      fmtSigned(d.avgRounds), '', fmtSigned(d.manualReviewCalls), fmtSigned(d.triggerA), fmtSigned(d.triggerB),
+      fmtTokensSigned(d.revisionTotalTokens), fmtTokensSigned(d.reviewTokens), '',
+    ]);
+  }
+  for (const mode of ['off', 'on']) {
+    const g = total[mode];
+    modelRows.push([
+      '合计', 'all', mode, String(g.rows),
+      `${g.normalSubmit.count}/${g.rows} (${fmtRate(g.normalSubmit.rate)})`,
+      fmtNum(g.scores.knowledgeCoverage), fmtNum(g.scores.sourceRefAccuracy),
+      fmtNum(g.scores.honestMissingAnnotation), fmtNum(g.scores.layoutHealth), fmtNum(g.scores.overall),
+      `${g.scores.groundingOk.count}/${g.rows} (${fmtRate(g.scores.groundingOk.rate)})`,
+      fmtNum(g.rounds.avgRounds), fmtNum(g.thinPages.avgThinPages),
+      String(g.autoReview.manualReviewCalls), String(g.autoReview.triggerA), String(g.autoReview.triggerB),
+      fmtInt(g.revision.totalTokens), fmtInt(g.revision.reviewTokens), fmtRate(g.revision.reviewShare),
+    ]);
+  }
+  lines.push(mdTable(['模型', '模型ID', 'gate', '行数', '正常提交率', '知识点覆盖', '源码引用准确率', '缺失标注', '版面健康', 'overall', 'groundingOk', '平均轮数', '平均偏空页', '主动调用', '触发A', '触发B', '修版总Tokens', 'review Tokens', 'review占比'], modelRows));
+  lines.push('');
+  lines.push('## 4. 逐模型配对与逐稿明细');
+  lines.push('');
+  lines.push(mdTable(['模型', '案例', '初稿来源', 'sameDraft', 'off 主动', 'on 主动', 'off 自动', 'on 自动', 'on 触发结果', 'off 跳过', 'on 跳过', 'off 交稿', 'on 交稿', 'off overall', 'on overall', 'off 修订 Tokens', 'on 修订 Tokens', 'off 偏空页', 'on 偏空页'], pairing.pairs.map((pair) => [
+    pair.modelLabel, pair.caseTitle, pair.draftSource, String(pair.sameDraft),
+    String(pair.offManualReviewCalls), String(pair.onManualReviewCalls),
+    `A=${pair.offAutoReview.A}/B=${pair.offAutoReview.B}`, `A=${pair.onAutoReview.A}/B=${pair.onAutoReview.B}`,
+    JSON.stringify(pair.onTriggerOutcomes), JSON.stringify(pair.offSkippedReasons), JSON.stringify(pair.onSkippedReasons),
+    pair.offExit, pair.onExit, fmtNum(pair.offOverall), fmtNum(pair.onOverall),
+    fmtInt(pair.offRevisionTokens), fmtInt(pair.onRevisionTokens), JSON.stringify(pair.offThinPages), JSON.stringify(pair.onThinPages),
+  ])));
+  lines.push('');
+  lines.push(mdTable(['模型', '案例', 'gate', '轮数', '工作轮', '触发A', '触发B', '跳过原因', '审查回执', 'issues', '退出', 'overall', 'groundingOk', '偏空页', '修订 Tokens', 'review Tokens', 'roundUsages对账'], rows.map((row) => [
+    row.modelLabel, row.caseTitle, row.autoReviewMode, String(row.rounds), String(row.workSteps),
+    String(row.review.triggerCounts.A), String(row.review.triggerCounts.B), JSON.stringify(row.review.skippedReasons),
+    String(row.review.reviewCount), String(row.review.issueCount), row.exit, fmtNum(row.final.overall),
+    String(row.final.groundingOk), JSON.stringify(row.final.thinPages), fmtInt(row.revision.totalTokens),
+    fmtInt(row.apiUsage?.review?.totalTokens ?? 0), row.roundUsage.matchesRevision && row.roundUsage.includesReviewUsage ? '通过' : '失败',
+  ])));
+  lines.push('');
+  lines.push('## 5. 审查意见与修复转化原始证据');
+  lines.push('');
+  if (!reviewDetails.length) {
+    lines.push('- 无审查回执。');
+  } else {
+    for (const detail of reviewDetails) {
+      const trigger = detail.triggers[0];
+      lines.push(`### ${detail.modelLabel} · ${detail.caseTitle}（${detail.autoReviewMode}）`);
+      lines.push('');
+      lines.push(`- 退出：\`${detail.exit}\`；主动调用 ${detail.manualReviewCalls} 次；自动触发：${trigger ? `${trigger.trigger}@round ${trigger.round} → ${trigger.outcome}` : '无'}；verdict：\`${detail.verdict ?? '无'}\`；issues：${detail.issueCount} 条。`);
+      const reviews = detail.reviews;
+      for (const review of reviews) {
+        lines.push(`- 审查摘要：${review.summary ?? ''}`);
+        for (const issue of review.issues ?? []) {
+          lines.push(`  - \`[${issue.severity}${issue.blockId ? '@' + issue.blockId : ''}]\` ${issue.claim} → ${issue.suggestion ?? ''}`);
+          if (issue.evidence) lines.push(`    - 证据：${issue.evidence}`);
+        }
+      }
+      lines.push(`- 触发后决策：${detail.postTriggerDecisions.map((decision) => `r${decision.round}:${decision.tool}:${decision.status}${decision.reason ? '(' + decision.reason + ')' : ''}${decision.changed ? '[changed]' : ''}`).join('；') || '无'}`);
+      lines.push(`- roundUsages：${detail.roundUsage.rounds} 轮，Prompt ${fmtInt(detail.roundUsage.promptTokens)} / Completion ${fmtInt(detail.roundUsage.completionTokens)}，与 revisionTokens 对账=${detail.roundUsage.matchesRevision ? '通过' : '失败'}；含 review=${detail.roundUsage.includesReviewUsage ? '通过' : '失败'}。`);
+      lines.push('');
+    }
+  }
+  lines.push('## 6. 客观结论与口径');
+  lines.push('');
+  lines.push(`- ${conclusion.headline}`);
+  for (const item of conclusion.evidence) lines.push(`- ${item}`);
+  lines.push(`- 口径说明：${conclusion.recommendation}`);
+  lines.push('');
+  return `${lines.join('\n')}\n`;
+}
+
+function renderMultiModelHtml(summary) {
+  const esc = (value) => String(value ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const modelRows = Object.values(summary.models).map((entry) => ['off', 'on'].map((mode) => {
+    const g = entry[mode];
+    return `<tr><td>${esc(entry.label)}</td><td>${esc(mode)}</td><td>${g.rows}</td><td>${g.normalSubmit.count}/${g.rows} (${fmtRate(g.normalSubmit.rate)})</td><td>${fmtNum(g.scores.knowledgeCoverage)}</td><td>${fmtNum(g.scores.sourceRefAccuracy)}</td><td>${fmtNum(g.scores.honestMissingAnnotation)}</td><td>${fmtNum(g.scores.layoutHealth)}</td><td>${fmtNum(g.scores.overall)}</td><td>${g.scores.groundingOk.count}/${g.rows}</td><td>${fmtNum(g.rounds.avgRounds)}</td><td>${fmtNum(g.thinPages.avgThinPages)}</td><td>${g.autoReview.manualReviewCalls}</td><td>${g.autoReview.triggerA}/${g.autoReview.triggerB}</td><td>${fmtInt(g.revision.totalTokens)}</td><td>${fmtInt(g.revision.reviewTokens)} (${fmtRate(g.revision.reviewShare)})</td></tr>`;
+  }).join('\n')).join('\n');
+  const pairRows = summary.pairing.pairs.map((pair) => `<tr><td>${esc(pair.modelLabel)}</td><td>${esc(pair.caseTitle)}</td><td>${pair.sameDraft ? '✓' : '✗'}</td><td>${pair.offManualReviewCalls}</td><td>${pair.onManualReviewCalls}</td><td>A=${pair.offAutoReview.A}/B=${pair.offAutoReview.B}</td><td>A=${pair.onAutoReview.A}/B=${pair.onAutoReview.B}</td><td>${esc(JSON.stringify(pair.onTriggerOutcomes))}</td><td>${esc(pair.offExit)}</td><td>${esc(pair.onExit)}</td><td>${fmtNum(pair.offOverall)}</td><td>${fmtNum(pair.onOverall)}</td><td>${fmtInt(pair.offRevisionTokens)}</td><td>${fmtInt(pair.onRevisionTokens)}</td></tr>`).join('\n');
+  const reviewRows = summary.reviewDetails.map((detail) => `<tr><td>${esc(detail.modelLabel)}</td><td>${esc(detail.caseTitle)}</td><td>${esc(detail.autoReviewMode)}</td><td>${esc(detail.verdict ?? '')}</td><td>${detail.issueCount}</td><td>${esc((detail.reviews[0]?.issues ?? []).map((issue) => `[${issue.severity}${issue.blockId ? '@' + issue.blockId : ''}] ${issue.claim}`).join('；'))}</td><td>${esc(detail.postTriggerDecisions.map((decision) => `r${decision.round}:${decision.tool}:${decision.status}${decision.changed ? '[changed]' : ''}`).join('；'))}</td></tr>`).join('\n');
+  return `<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>M3.1.2 三模型审查门禁对照</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;line-height:1.55;color:#1f2328;background:#f6f8fa}table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0 24px}th,td{border:1px solid #d0d7de;padding:6px 8px;font-size:13px;text-align:left;vertical-align:top}th{background:#eef2f5}h1,h2{line-height:1.25}.muted{color:#57606a}.card{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px;margin:12px 0}</style></head>
+<body>
+<h1>M3.1.2 三模型同初稿自动审查门禁配对对照</h1>
+<p class="muted">离线聚合报告 · 零网络请求 · schema ${esc(summary.schemaVersion)}</p>
+<div class="card">
+<p><b>冻结初稿</b>：物理 draft 请求 <b>${summary.frozenDrafts.physicalDraftCalls}</b> 次，逐条 hash 一致：${summary.frozenDrafts.allHashMatchSource ? '通过' : '失败'}</p>
+<p><b>配对校验</b>：${summary.pairing.pairCount}/${summary.pairing.caseCount} 对，全部成对：${summary.pairing.allPaired ? '通过' : '失败'}</p>
+<p><b>roundUsages 复核</b>：存在 ${summary.roundUsageAudit.rowsWithRoundUsages}/${summary.roundUsageAudit.rows} 行，revision 对账通过 ${summary.roundUsageAudit.rowsMatchingRevision}/${summary.roundUsageAudit.rows} 行，含 review 对账通过 ${summary.roundUsageAudit.rowsIncludingReviewUsage}/${summary.roundUsageAudit.rows} 行</p>
+<p><b>结论</b>：${esc(summary.conclusion.headline)}</p>
+</div>
+<h2>三模型横向总表</h2>
+<table><thead><tr><th>模型</th><th>gate</th><th>行数</th><th>正常提交率</th><th>知识点</th><th>源码引用</th><th>诚实标注</th><th>版面健康</th><th>overall</th><th>groundingOk</th><th>平均轮数</th><th>平均偏空页</th><th>主动调用</th><th>触发A/B</th><th>修版 Tokens</th><th>review Tokens</th></tr></thead><tbody>${modelRows}</tbody></table>
+<h2>配对逐稿明细</h2>
+<table><thead><tr><th>模型</th><th>案例</th><th>sameDraft</th><th>off 主动</th><th>on 主动</th><th>off 自动</th><th>on 自动</th><th>on 触发结果</th><th>off 交稿</th><th>on 交稿</th><th>off overall</th><th>on overall</th><th>off 修订 Tokens</th><th>on 修订 Tokens</th></tr></thead><tbody>${pairRows}</tbody></table>
+<h2>审查意见与触发后决策</h2>
+<table><thead><tr><th>模型</th><th>案例</th><th>gate</th><th>verdict</th><th>issues</th><th>审查意见</th><th>触发后决策</th></tr></thead><tbody>${reviewRows}</tbody></table>
+</body></html>
+`;
+}
+
 function renderAutoMarkdown(summary) {
   const { batches, frozenDrafts, ledger, groups, pairing, rows, conclusion } = summary;
   const lines = [];
@@ -1850,15 +2283,23 @@ function main() {
   const check = opts.check;
   if (opts.runs.length) {
     const batches = loadSelectedBatches(opts.runs);
-    const summary = buildAutoReport(batches);
-    const outDir = resolveOutDir(opts.outDir, path.join(EXPLORATION_DIR, 'M3.1.1审查门禁对照'));
-    const outputs = [
+    const models = new Set(batches.flatMap((batch) =>
+      (batch.data.rows ?? []).map((row) => row.model ?? batch.data.models?.[0] ?? 'unknown')));
+    const multiModel = models.size > 1;
+    const summary = multiModel ? buildMultiModelAutoReport(batches) : buildAutoReport(batches);
+    const outDir = resolveOutDir(opts.outDir, path.join(EXPLORATION_DIR,
+      multiModel ? 'M3.1.2三模型审查门禁对照' : 'M3.1.1审查门禁对照'));
+    const outputs = multiModel ? [
+      ['验收报告.md', renderMultiModelMarkdown(summary)],
+      ['汇总.json', `${JSON.stringify(summary, null, 2)}\n`],
+      ['逐稿对照.html', renderMultiModelHtml(summary)],
+    ] : [
       ['验收报告.md', renderAutoMarkdown(summary)],
       ['汇总.json', `${JSON.stringify(summary, null, 2)}\n`],
       ['逐稿对照.html', renderAutoHtml(summary)],
     ];
-    writeOrCheckReport({ outDir, outputs, check, label: 'm3-java-report --runs' });
-    console.log(`auto-review batches: ${batches.map((batch) => batch.id).join(', ')}; rows=${summary.rows.length}; draftCalls=${summary.frozenDrafts.physicalDraftCalls}; pairs=${summary.pairing.pairCount}`);
+    writeOrCheckReport({ outDir, outputs, check, label: multiModel ? 'm3-java-report --runs (multi-model)' : 'm3-java-report --runs' });
+    console.log(`auto-review batches: ${batches.map((batch) => batch.id).join(', ')}; rows=${summary.rows.length}; draftCalls=${summary.frozenDrafts.physicalDraftCalls}; pairs=${summary.pairing.pairCount}${multiModel ? `; models=${[...models].join(',')}` : ''}`);
     return;
   }
   const { primary, extraBatches } = loadBatches();

@@ -576,6 +576,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
             if (explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits) return stopForEdit(round);
             addReviewUsage(report?.usage, roundReviewUsage);
             if (report) explore.context.recordCheckpointReview(report);
+            explore.setPendingReview(report);
             const issues = Array.isArray(report?.issues) ? report!.issues : [];
             const passed = report?.verdict === 'pass' && issues.length === 0;
             remaining = remainingTokens();
@@ -819,6 +820,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
               return stopForEdit(round);
             }
             addReviewUsage(report?.usage, roundReviewUsage);
+            explore?.setPendingReview(report);
             result = report;
           } catch (error) {
             if (aborted()) return;
@@ -1141,6 +1143,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
                   if (sourceChanged(report?.sourceVersion)) return stopForSource(round);
                   if (explorationKey(ctx.checkpoint()) !== reviewKey || edits() !== reviewEdits) return stopForEdit(round);
                   addReviewUsage(report?.usage, roundMetric);
+                  explore.setPendingReview(report);
                   const issues = Array.isArray(report?.issues) ? report!.issues : [];
                   const passed = report?.verdict === 'pass' && issues.length === 0;
                   if (passed) {

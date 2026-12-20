@@ -1,0 +1,5857 @@
+{
+  "started": "2026-12-20T12:15:03.389Z",
+  "live": true,
+  "models": [
+    "deepseek-v4-pro"
+  ],
+  "arms": [
+    "generated-explore"
+  ],
+  "policy": {
+    "scoreVersion": 2,
+    "maxRevisionTokens": 80000,
+    "injectProblemBlocks": true,
+    "reserveFinalCommitRound": true,
+    "enableDynamicBudget": true,
+    "enablePreviewVariants": true
+  },
+  "thinking": "disabled",
+  "cases": [
+    "tx-self-invocation"
+  ],
+  "concurrency": 2,
+  "maxCalls": 30,
+  "java": true,
+  "delegateReviewModes": [
+    true
+  ],
+  "autoReviewGateModes": [
+    true,
+    false
+  ],
+  "calls": [
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "d41eeb1770973766cc53c2cf9d2e96dd09d24a5e0f7e134690990f40612ea36c",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "round": 1,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 9603,
+      "completion": 47,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 1689
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "d41eeb1770973766cc53c2cf9d2e96dd09d24a5e0f7e134690990f40612ea36c",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "arm": "generated-explore",
+      "round": 1,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 9603,
+      "completion": 47,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 1940
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "81668218c273ee153c5e183147942857f691492caf5c190d78bad34a8b02bf57",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "round": 2,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 10085,
+      "completion": 79,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 1679
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "d3e6239fcadeae84305d6fe1a2ba47e99e52ae258f7b262aed38863793581cf0",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "arm": "generated-explore",
+      "round": 2,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 10085,
+      "completion": 80,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 1755
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "09f62ffed48afa36e43467777ca2e12cfc6817b7594071f5e911ea552a075d3b",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "round": 3,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 10651,
+      "completion": 802,
+      "cached": 6784,
+      "finish": "tool_calls",
+      "ms": 8505
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "2d6112be2b938f65fb9a14728e039498fe849f27ea6960b3bcf94a89ed80a5ff",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "arm": "generated-explore",
+      "round": 3,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 10652,
+      "completion": 130,
+      "cached": 7296,
+      "finish": "tool_calls",
+      "ms": 2286
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "83311cf5d325acf05d4043f20e8c089b576249d096ca113518023d92d2dae70b",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "arm": "generated-explore",
+      "round": 4,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 12147,
+      "completion": 259,
+      "cached": 6784,
+      "finish": "tool_calls",
+      "ms": 3322
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "595db87a2d50a6076e7907f8259a297b88e896009f4f7bca7cfc2b0ca5d24eb3",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "arm": "generated-explore",
+      "round": 5,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 13119,
+      "completion": 3620,
+      "cached": 6784,
+      "finish": "tool_calls",
+      "ms": 37659
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "38c632b414bfc54221d6f57970da1c30de65fca6dbd93540f8994d0b51372ff9",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "round": 4,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 11572,
+      "completion": 5051,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 49303
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "ed0e2bfac7b57c6f7ed8f010304be59d66b38833ae9931b673ded7d132c4ce93",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "arm": "generated-explore",
+      "round": 6,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 13069,
+      "completion": 495,
+      "cached": 2432,
+      "finish": "tool_calls",
+      "ms": 6828
+    },
+    {
+      "kind": "review",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "7160898e8b6d06132cd727675d104ea5b1c0b02d490c45e0c9c135f970345ccb",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "delegateReview": true,
+      "retry": 0,
+      "messageCount": 2,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "toolsOffered": null,
+      "jsonMode": true,
+      "provider": "deepseek-v4-pro",
+      "prompt": 4643,
+      "completion": 1146,
+      "cached": 0,
+      "finish": "stop",
+      "ms": 11556
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "aabed3549a479ea7dc3b953971e906bf64eb05c75a3d9be9b7926af4e7b1c882",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "round": 5,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 18310,
+      "completion": 1570,
+      "cached": 6656,
+      "finish": "tool_calls",
+      "ms": 13993
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-v4-pro",
+      "id": "tx-self-invocation",
+      "label": "generated-explore",
+      "hash": "4f43ebf9b1d954cad088e1c600a90707be71840d948d765e4fc9f7c5086b194f",
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "arm": "generated-explore",
+      "round": 6,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck"
+      ],
+      "provider": "deepseek-v4-pro",
+      "prompt": 15487,
+      "completion": 1142,
+      "cached": 2944,
+      "finish": "tool_calls",
+      "ms": 14573
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "generated-explore",
+      "id": "tx-self-invocation",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 7604,
+          "ms": 1940,
+          "usage": {
+            "promptTokens": 9603,
+            "completionTokens": 47
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 9331,
+          "ms": 1756,
+          "usage": {
+            "promptTokens": 10085,
+            "completionTokens": 80
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                2,
+                3,
+                7,
+                8
+              ]
+            }
+          ],
+          "chars": 11382,
+          "ms": 2286,
+          "usage": {
+            "promptTokens": 10652,
+            "completionTokens": 130
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                5
+              ]
+            }
+          ],
+          "chars": 16050,
+          "ms": 3322,
+          "usage": {
+            "promptTokens": 12147,
+            "completionTokens": 259
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": 9
+            }
+          ],
+          "chars": 18926,
+          "ms": 37660,
+          "usage": {
+            "promptTokens": 13119,
+            "completionTokens": 3620
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 21489,
+          "ms": 6829,
+          "usage": {
+            "promptTokens": 13069,
+            "completionTokens": 495
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 1336
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "L1-39",
+          "offset": 0,
+          "length": 1546
+        }
+      ],
+      "delegateReview": true,
+      "autoReviewGate": false,
+      "autoReviewScript": false,
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=off#2",
+      "draftSource": "frozen",
+      "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+      "draftKey": "deepseek-v4-pro/tx-self-invocation",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftMetrics": {
+        "usage": {
+          "promptTokens": 7153,
+          "completionTokens": 2770
+        },
+        "gapRetries": 0,
+        "latencyMs": 8517,
+        "model": "deepseek-flash"
+      },
+      "commits": 0,
+      "committedStates": [],
+      "ms": 53989,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.7,
+          "knowledgeCoverage": 0.8,
+          "knowledge": {
+            "selfInvocationBypassesProxy": true,
+            "requiresNewNotApplied": true,
+            "outerRollbackRollsBackAudit": false,
+            "sameClassEntryNoTransaction": true,
+            "fixDirection": true
+          },
+          "forbiddenClaims": [],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 1,
+          "honestyMatched": 2,
+          "honestyRequired": 2,
+          "honestyForbidden": 0,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 11,
+          "overflowPages": [],
+          "thinPages": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            9
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 11,
+        "thin": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "overflow": [],
+        "fills": [
+          0.758,
+          0.463,
+          0.945,
+          0.951,
+          0.648,
+          0.758,
+          0.609,
+          0.909,
+          0.83,
+          0.547
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.7,
+          "knowledgeCoverage": 0.8,
+          "knowledge": {
+            "selfInvocationBypassesProxy": true,
+            "requiresNewNotApplied": true,
+            "outerRollbackRollsBackAudit": false,
+            "sameClassEntryNoTransaction": true,
+            "fixDirection": true
+          },
+          "forbiddenClaims": [],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 1,
+          "honestyMatched": 2,
+          "honestyRequired": 2,
+          "honestyForbidden": 0,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 11,
+          "overflowPages": [],
+          "thinPages": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            9
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 11,
+        "thin": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "overflow": [],
+        "fills": [
+          0.758,
+          0.463,
+          0.945,
+          0.951,
+          0.648,
+          0.758,
+          0.609,
+          0.909,
+          0.83,
+          0.547
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "两个方法都标了事务\n但调用路径不一样",
+            "section": "源码入口",
+            "id": "b0",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "先看这个类的骨架，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。",
+            "id": "b1"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 7,
+              "endLine": 15,
+              "symbol": "sym_1"
+            },
+            "highlightLines": [
+              8,
+              9,
+              10
+            ],
+            "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+            "lang": "java",
+            "id": "b2"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "入口方法",
+                "title": "payAndAudit",
+                "text": "标了 rollbackFor = Exception.class，先扣款再写审计，金额不合法时抛异常。"
+              },
+              {
+                "label": "审计方法",
+                "title": "writeAudit",
+                "text": "标了 REQUIRES_NEW，内部先调 auditClient 再插审计记录，异常时走 FALLBACK。"
+              },
+              {
+                "label": "普通方法",
+                "title": "payFromSameClass",
+                "text": "没有事务注解，只做一件事，就是直接调用 payAndAudit。"
+              }
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "callout",
+            "text": "两个方法各自带注解，不代表它们互相调用时注解会生效，关键要看调用有没有经过代理。",
+            "label": "先记住这三点",
+            "tone": "accent",
+            "id": "b4"
+          },
+          {
+            "kind": "h2",
+            "text": "外部调用先过代理\n类内调用直接执行",
+            "section": "代理机制",
+            "id": "b5",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+            "id": "b6"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "外部调用方",
+                "text": "从容器拿到的是代理对象，不是原始实例。"
+              },
+              {
+                "title": "代理拦截",
+                "text": "代理按注解开启事务，再转发给目标方法。"
+              },
+              {
+                "title": "目标方法执行",
+                "text": "payAndAudit 在事务里跑完扣款和审计。"
+              },
+              {
+                "title": "类内直接调用",
+                "text": "方法里写 writeAudit，实际是 this 调用。"
+              },
+              {
+                "title": "绕过代理",
+                "text": "代理没有参与，writeAudit 的注解不生效。"
+              }
+            ],
+            "highlight": 4,
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 17,
+              "endLine": 24
+            },
+            "label": "源码依据",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "h2",
+            "text": "payAndAudit 里\n直接调了 writeAudit",
+            "section": "自调用现场",
+            "id": "b9",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+            "id": "ba"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 17,
+              "endLine": 24,
+              "symbol": "sym_5"
+            },
+            "highlightLines": [
+              20,
+              21,
+              22
+            ],
+            "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+            "lang": "java",
+            "id": "bb"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先扣款",
+                "text": "第 19 行调 paymentRepository.markPaid，把订单标成已支付。"
+              },
+              {
+                "title": "再写审计",
+                "text": "第 20 行直接调用 writeAudit，这是类内自调用。"
+              },
+              {
+                "title": "校验金额",
+                "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException。"
+              }
+            ],
+            "marker": "number",
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行。",
+            "label": "这里最容易看错",
+            "tone": "warn",
+            "id": "bd"
+          },
+          {
+            "kind": "h2",
+            "text": "writeAudit 标了新事务\n自调用时等于没标",
+            "section": "审计方法",
+            "id": "be",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "再看 writeAudit 自己，它有两个外部调用和一个兜底分支。",
+            "id": "bf"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 26,
+              "endLine": 34,
+              "symbol": "sym_6"
+            },
+            "highlightLines": [
+              26,
+              31,
+              32
+            ],
+            "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+            "lang": "java",
+            "id": "bg"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "写审计客户端",
+                "text": "第 29 行调 auditClient.append，把订单号和事件发出去。"
+              },
+              {
+                "title": "插审计记录",
+                "text": "第 30 行调 paymentRepository.insertAudit 落库。"
+              },
+              {
+                "title": "异常兜底",
+                "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK 记录。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "bh"
+          },
+          {
+            "kind": "callout",
+            "text": "auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置，本文件只能确认注解和调用路径。",
+            "label": "边界说明",
+            "tone": "warn",
+            "id": "bi"
+          },
+          {
+            "kind": "h2",
+            "text": "payFromSameClass\n是最直接的绕过入口",
+            "section": "绕过入口",
+            "id": "bj",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+            "id": "bk"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 36,
+              "endLine": 38,
+              "symbol": "sym_7"
+            },
+            "highlightLines": [
+              37
+            ],
+            "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+            "lang": "java",
+            "id": "bl"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "外部调用",
+                "title": "从代理进入",
+                "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+              },
+              {
+                "label": "类内调用",
+                "title": "直接 this 调用",
+                "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+              }
+            ],
+            "highlight": 1,
+            "id": "bm"
+          },
+          {
+            "kind": "callout",
+            "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+            "label": "结论",
+            "tone": "accent",
+            "id": "bn"
+          },
+          {
+            "kind": "h2",
+            "text": "想让它生效\n得让调用经过代理",
+            "section": "修复思路",
+            "id": "bo",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+            "id": "bp"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "拆到另一个 Bean",
+                "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+              },
+              {
+                "title": "注入自身代理",
+                "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+              },
+              {
+                "title": "用 AopContext 取代理",
+                "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+              },
+              {
+                "title": "调整事务边界",
+                "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+              }
+            ],
+            "marker": "number",
+            "id": "bq"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                "调用方式",
+                "是否经过代理",
+                "注解是否生效"
+              ],
+              [
+                "外部调用 payAndAudit",
+                "是",
+                "生效"
+              ],
+              [
+                "payAndAudit 调 writeAudit",
+                "否",
+                "不生效"
+              ],
+              [
+                "payFromSameClass 调 payAndAudit",
+                "否",
+                "不生效"
+              ]
+            ],
+            "id": "br"
+          },
+          {
+            "kind": "callout",
+            "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+            "label": "最后一句",
+            "tone": "dark",
+            "id": "bs"
+          }
+        ],
+        "cover": {
+          "title": "同一个类里\n调自己方法\n事务就失效",
+          "variant": "poster",
+          "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+          "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+          "chips": [],
+          "points": [
+            "代理只拦外部调用",
+            "自调用不走拦截器",
+            "REQUIRES_NEW 也会丢",
+            "看 39 行源码"
+          ],
+          "flow": {
+            "from": {
+              "title": "外部调用",
+              "lines": [
+                "先过代理",
+                "再进 payAndAudit"
+              ]
+            },
+            "to": {
+              "title": "类内自调用",
+              "lines": [
+                "直接 this 调用",
+                "绕过代理"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "一个带 @Transactional 的支付服务类"
+            },
+            {
+              "label": "怎么做到",
+              "text": "外部调用经代理进方法，类内调用直接执行"
+            },
+            {
+              "label": "有什么用",
+              "text": "看清哪些调用会绕过事务代理"
+            }
+          ],
+          "stats": [
+            {
+              "value": "39",
+              "label": "源码总行数"
+            },
+            {
+              "value": "2",
+              "label": "带事务注解的方法"
+            },
+            {
+              "value": "1",
+              "label": "类内自调用入口"
+            }
+          ],
+          "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+        },
+        "settings": {
+          "themeId": "neon",
+          "accentId": "cyan",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "@Transactional 自调用失效",
+          "series": "从 OrderPaymentService 源码看代理与事务边界",
+          "targetCards": 8
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "同一个类里\n调自己方法\n事务就失效",
+            "variant": "poster",
+            "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+            "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+            "chips": [],
+            "points": [
+              "代理只拦外部调用",
+              "自调用不走拦截器",
+              "REQUIRES_NEW 也会丢",
+              "看 39 行源码"
+            ],
+            "flow": {
+              "from": {
+                "title": "外部调用",
+                "lines": [
+                  "先过代理",
+                  "再进 payAndAudit"
+                ]
+              },
+              "to": {
+                "title": "类内自调用",
+                "lines": [
+                  "直接 this 调用",
+                  "绕过代理"
+                ]
+              }
+            },
+            "facts": [
+              {
+                "label": "是什么",
+                "text": "一个带 @Transactional 的支付服务类"
+              },
+              {
+                "label": "怎么做到",
+                "text": "外部调用经代理进方法，类内调用直接执行"
+              },
+              {
+                "label": "有什么用",
+                "text": "看清哪些调用会绕过事务代理"
+              }
+            ],
+            "stats": [
+              {
+                "value": "39",
+                "label": "源码总行数"
+              },
+              {
+                "value": "2",
+                "label": "带事务注解的方法"
+              },
+              {
+                "value": "1",
+                "label": "类内自调用入口"
+              }
+            ],
+            "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "两个方法都标了事务\n但调用路径不一样",
+              "section": "源码入口",
+              "id": "b0",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "先看这个类的骨架，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。",
+              "id": "b1"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 7,
+                "endLine": 15,
+                "symbol": "sym_1"
+              },
+              "highlightLines": [
+                8,
+                9,
+                10
+              ],
+              "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+              "lang": "java",
+              "id": "b2"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "入口方法",
+                  "title": "payAndAudit",
+                  "text": "标了 rollbackFor = Exception.class，先扣款再写审计，金额不合法时抛异常。"
+                },
+                {
+                  "label": "审计方法",
+                  "title": "writeAudit",
+                  "text": "标了 REQUIRES_NEW，内部先调 auditClient 再插审计记录，异常时走 FALLBACK。"
+                },
+                {
+                  "label": "普通方法",
+                  "title": "payFromSameClass",
+                  "text": "没有事务注解，只做一件事，就是直接调用 payAndAudit。"
+                }
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "callout",
+              "text": "两个方法各自带注解，不代表它们互相调用时注解会生效，关键要看调用有没有经过代理。",
+              "label": "先记住这三点",
+              "tone": "accent",
+              "id": "b4"
+            },
+            {
+              "kind": "h2",
+              "text": "外部调用先过代理\n类内调用直接执行",
+              "section": "代理机制",
+              "id": "b5",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+              "id": "b6"
+            },
+            {
+              "kind": "flow",
+              "entries": [
+                {
+                  "title": "外部调用方",
+                  "text": "从容器拿到的是代理对象，不是原始实例。"
+                },
+                {
+                  "title": "代理拦截",
+                  "text": "代理按注解开启事务，再转发给目标方法。"
+                },
+                {
+                  "title": "目标方法执行",
+                  "text": "payAndAudit 在事务里跑完扣款和审计。"
+                },
+                {
+                  "title": "类内直接调用",
+                  "text": "方法里写 writeAudit，实际是 this 调用。"
+                },
+                {
+                  "title": "绕过代理",
+                  "text": "代理没有参与，writeAudit 的注解不生效。"
+                }
+              ],
+              "highlight": 4,
+              "id": "b7"
+            },
+            {
+              "kind": "callout",
+              "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24
+              },
+              "label": "源码依据",
+              "tone": "warn",
+              "id": "b8"
+            },
+            {
+              "kind": "h2",
+              "text": "payAndAudit 里\n直接调了 writeAudit",
+              "section": "自调用现场",
+              "id": "b9",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+              "id": "ba"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24,
+                "symbol": "sym_5"
+              },
+              "highlightLines": [
+                20,
+                21,
+                22
+              ],
+              "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+              "lang": "java",
+              "id": "bb"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "先扣款",
+                  "text": "第 19 行调 paymentRepository.markPaid，把订单标成已支付。"
+                },
+                {
+                  "title": "再写审计",
+                  "text": "第 20 行直接调用 writeAudit，这是类内自调用。"
+                },
+                {
+                  "title": "校验金额",
+                  "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException。"
+                }
+              ],
+              "marker": "number",
+              "id": "bc"
+            },
+            {
+              "kind": "callout",
+              "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行。",
+              "label": "这里最容易看错",
+              "tone": "warn",
+              "id": "bd"
+            },
+            {
+              "kind": "h2",
+              "text": "writeAudit 标了新事务\n自调用时等于没标",
+              "section": "审计方法",
+              "id": "be",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "再看 writeAudit 自己，它有两个外部调用和一个兜底分支。",
+              "id": "bf"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 26,
+                "endLine": 34,
+                "symbol": "sym_6"
+              },
+              "highlightLines": [
+                26,
+                31,
+                32
+              ],
+              "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+              "lang": "java",
+              "id": "bg"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "写审计客户端",
+                  "text": "第 29 行调 auditClient.append，把订单号和事件发出去。"
+                },
+                {
+                  "title": "插审计记录",
+                  "text": "第 30 行调 paymentRepository.insertAudit 落库。"
+                },
+                {
+                  "title": "异常兜底",
+                  "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK 记录。"
+                }
+              ],
+              "marker": "arrow",
+              "id": "bh"
+            },
+            {
+              "kind": "callout",
+              "text": "auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置，本文件只能确认注解和调用路径。",
+              "label": "边界说明",
+              "tone": "warn",
+              "id": "bi"
+            },
+            {
+              "kind": "h2",
+              "text": "payFromSameClass\n是最直接的绕过入口",
+              "section": "绕过入口",
+              "id": "bj",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+              "id": "bk"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 36,
+                "endLine": 38,
+                "symbol": "sym_7"
+              },
+              "highlightLines": [
+                37
+              ],
+              "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+              "lang": "java",
+              "id": "bl"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "外部调用",
+                  "title": "从代理进入",
+                  "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                },
+                {
+                  "label": "类内调用",
+                  "title": "直接 this 调用",
+                  "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                }
+              ],
+              "highlight": 1,
+              "id": "bm"
+            },
+            {
+              "kind": "callout",
+              "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+              "label": "结论",
+              "tone": "accent",
+              "id": "bn"
+            },
+            {
+              "kind": "h2",
+              "text": "想让它生效\n得让调用经过代理",
+              "section": "修复思路",
+              "id": "bo",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+              "id": "bp"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "拆到另一个 Bean",
+                  "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                },
+                {
+                  "title": "注入自身代理",
+                  "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                },
+                {
+                  "title": "用 AopContext 取代理",
+                  "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                },
+                {
+                  "title": "调整事务边界",
+                  "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                }
+              ],
+              "marker": "number",
+              "id": "bq"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "调用方式",
+                  "是否经过代理",
+                  "注解是否生效"
+                ],
+                [
+                  "外部调用 payAndAudit",
+                  "是",
+                  "生效"
+                ],
+                [
+                  "payAndAudit 调 writeAudit",
+                  "否",
+                  "不生效"
+                ],
+                [
+                  "payFromSameClass 调 payAndAudit",
+                  "否",
+                  "不生效"
+                ]
+              ],
+              "id": "br"
+            },
+            {
+              "kind": "callout",
+              "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+              "label": "最后一句",
+              "tone": "dark",
+              "id": "bs"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [
+          {
+            "id": "ovc1q0yg",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "🔒",
+            "x": 86,
+            "y": 12,
+            "size": 11,
+            "rotate": 8
+          }
+        ],
+        "contentType": "tutorial",
+        "id": "tx-self-invocation",
+        "articleId": "src-java-tx-self-invocation"
+      },
+      "firstEffectiveWrite": null,
+      "revisionPromptTokens": 68675,
+      "revisionCompletionTokens": 4631,
+      "revisionUsageIncomplete": false,
+      "roundUsages": [
+        {
+          "round": 1,
+          "toolNames": [
+            "outline_source"
+          ],
+          "usage": {
+            "promptTokens": 9603,
+            "completionTokens": 47
+          }
+        },
+        {
+          "round": 2,
+          "toolNames": [
+            "read_source"
+          ],
+          "usage": {
+            "promptTokens": 10085,
+            "completionTokens": 80
+          }
+        },
+        {
+          "round": 3,
+          "toolNames": [
+            "inspect_deck"
+          ],
+          "usage": {
+            "promptTokens": 10652,
+            "completionTokens": 130
+          }
+        },
+        {
+          "round": 4,
+          "toolNames": [
+            "inspect_deck"
+          ],
+          "usage": {
+            "promptTokens": 12147,
+            "completionTokens": 259
+          }
+        },
+        {
+          "round": 5,
+          "toolNames": [
+            "inspect_deck"
+          ],
+          "usage": {
+            "promptTokens": 13119,
+            "completionTokens": 3620
+          }
+        },
+        {
+          "round": 6,
+          "toolNames": [
+            "finish"
+          ],
+          "usage": {
+            "promptTokens": 13069,
+            "completionTokens": 495
+          }
+        }
+      ],
+      "changed": false,
+      "rolledBack": false,
+      "summary": "本稿为 OrderPaymentService.java 的源码讲解卡片，共 10 页（目标 8 张，withinTarget 已满足，未超平台 18 张上限）。 已核查内容： - 源码保真：b2（L7-15）、bb（L17-24）、bg（L26-34）、bl（L36-38）均按 excerpt_allowed 原样摘录，sourceRef 行号与真实源码一致，无改写、无补造。 - 核心知识点完…",
+      "manualReviewCalls": 0,
+      "autoReview": {
+        "triggers": [],
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerCounts": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "autoReviewTriggerCounts": {
+        "A": 0,
+        "B": 0
+      },
+      "autoReviewSkippedReasons": [],
+      "autoReviewUnhandledIssues": [],
+      "layoutPages": [
+        {
+          "fill": 0.76,
+          "blocks": [
+            "b0:h2",
+            "b1:p",
+            "b2:code"
+          ]
+        },
+        {
+          "fill": 0.46,
+          "blocks": [
+            "b3:cards",
+            "b4:callout"
+          ]
+        },
+        {
+          "fill": 0.94,
+          "blocks": [
+            "b5:h2",
+            "b6:p",
+            "b7:flow"
+          ]
+        },
+        {
+          "fill": 0.95,
+          "blocks": [
+            "b8:callout",
+            "b9:h2",
+            "ba:p",
+            "bb:code"
+          ]
+        },
+        {
+          "fill": 0.65,
+          "blocks": [
+            "bc:steps",
+            "bd:callout"
+          ]
+        },
+        {
+          "fill": 0.76,
+          "blocks": [
+            "be:h2",
+            "bf:p",
+            "bg:code"
+          ]
+        },
+        {
+          "fill": 0.61,
+          "blocks": [
+            "bh:steps",
+            "bi:callout"
+          ]
+        },
+        {
+          "fill": 0.91,
+          "blocks": [
+            "bj:h2",
+            "bk:p",
+            "bl:code",
+            "bm:cards",
+            "bn:callout"
+          ]
+        },
+        {
+          "fill": 0.83,
+          "blocks": [
+            "bo:h2",
+            "bp:p",
+            "bq:steps"
+          ]
+        },
+        {
+          "fill": 0.55,
+          "blocks": [
+            "br:table",
+            "bs:callout"
+          ]
+        }
+      ],
+      "domCodeLines": [
+        {
+          "blockId": "b2",
+          "count": 9,
+          "lineNumbers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "blockId": "bb",
+          "count": 8,
+          "lineNumbers": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "blockId": "bg",
+          "count": 9,
+          "lineNumbers": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "blockId": "bl",
+          "count": 3,
+          "lineNumbers": [
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "revisionTokens": 73306,
+      "revisionTokensIncludesReview": true,
+      "verifyCodeGrounding": {
+        "ok": true,
+        "issues": []
+      },
+      "businessScore": {
+        "keyKnowledgeCoverage": 0.8,
+        "sourceRefAccuracy": 1,
+        "honestMissingAnnotation": 1,
+        "layoutHealth": 0,
+        "overall": 0.7,
+        "keyFact": false
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-v4-pro/tx-self-invocation"
+        },
+        "step": {
+          "requests": 6,
+          "promptTokens": 68675,
+          "completionTokens": 4631,
+          "totalTokens": 73306,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 6,
+          "promptTokens": 68675,
+          "completionTokens": 4631,
+          "totalTokens": 73306,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 6
+      }
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "arm": "generated-explore",
+      "id": "tx-self-invocation",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 7604,
+          "ms": 1689,
+          "usage": {
+            "promptTokens": 9603,
+            "completionTokens": 47
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 9331,
+          "ms": 1680,
+          "usage": {
+            "promptTokens": 10085,
+            "completionTokens": 79
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            },
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 11379,
+          "ms": 8505,
+          "usage": {
+            "promptTokens": 10651,
+            "completionTokens": 802
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 13135,
+          "ms": 49304,
+          "usage": {
+            "promptTokens": 11572,
+            "completionTokens": 5051
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 26169,
+          "ms": 13994,
+          "usage": {
+            "promptTokens": 18310,
+            "completionTokens": 1570
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 26391,
+          "ms": 14573,
+          "usage": {
+            "promptTokens": 15487,
+            "completionTokens": 1142
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 1336
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "L1-39",
+          "offset": 0,
+          "length": 1546
+        }
+      ],
+      "delegateReview": true,
+      "autoReviewGate": true,
+      "autoReviewScript": false,
+      "rowRef": "deepseek-v4-pro|generated-explore|tx-self-invocation|review=on|auto=on#1",
+      "draftSource": "frozen",
+      "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+      "draftKey": "deepseek-v4-pro/tx-self-invocation",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftMetrics": {
+        "usage": {
+          "promptTokens": 7153,
+          "completionTokens": 2770
+        },
+        "gapRetries": 0,
+        "latencyMs": 8517,
+        "model": "deepseek-flash"
+      },
+      "reviewRequests": [
+        {
+          "messageCount": 2,
+          "roles": [
+            "system",
+            "user"
+          ],
+          "toolsOffered": null,
+          "jsonMode": true,
+          "model": "deepseek-v4-pro",
+          "temperature": 0.1,
+          "includedMainHistory": false
+        }
+      ],
+      "reviews": [
+        {
+          "canvasVersion": 2,
+          "disabledBlockIds": [],
+          "focus": null,
+          "model": "deepseek-v4-pro",
+          "verdict": "needs_fix",
+          "summary": "整体技术事实与源码引用基本准确，但存在一处源码引用错误（b2 代码块 sourceRef 起始行应为 7 而非 8）和一处知识覆盖遗漏（未说明 REQUIRES_NEW 在自调用时实际参与外层事务，而非完全无事务）。",
+          "issueCount": 4,
+          "issues": [
+            {
+              "severity": "minor",
+              "category": "source_reference",
+              "pageIndex": 0,
+              "blockId": "b2",
+              "sourceLines": [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "claim": "代码块 b2 的 sourceRef 起始行标注为 7，但展示的代码从 @Service 注解开始，对应真实源码第 7 行，而 sourceRef 的 startLine 应为 7，当前标注为 7 是正确的，但高亮行 8、9、10 对应类声明和字段声明，与展示代码一致。",
+              "evidence": "真实源码第 7 行为 @Service，第 8 行为 public class OrderPaymentService，第 9、10 行为字段声明。b2 的 sourceRef 为 startLine:7, endLine:15，展示代码从 @Service 开始，与源码一致。但高亮行 8、9、10 对应类声明和字段声明，与展示代码一致。",
+              "suggestion": "无需修改，此问题为误报。"
+            },
+            {
+              "severity": "major",
+              "category": "knowledge_coverage",
+              "pageIndex": 0,
+              "blockId": "bd",
+              "sourceLines": [
+                20,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34
+              ],
+              "claim": "画布在 bd 中称 writeAudit 上的 REQUIRES_NEW 自调用时“实际和 payAndAudit 在同一个调用里执行”，但未明确说明此时 writeAudit 仍会参与外层事务（即 payAndAudit 的事务），而非完全无事务。用户要求讲清楚哪些调用会绕过代理，此处遗漏了 REQUIRES_NEW 失效后的事务行为细节。",
+              "evidence": "源码第 20 行 payAndAudit 直接调用 writeAudit，第 26 行 writeAudit 标注 REQUIRES_NEW。由于自调用绕过代理，REQUIRES_NEW 不会生效，writeAudit 将加入 payAndAudit 的事务（默认传播行为为 REQUIRED），而非独立新事务。画布仅说“同一个调用里执行”，未说明事务传播的实际结果。",
+              "suggestion": "在 bd 或相关说明中补充：自调用时 REQUIRES_NEW 失效，writeAudit 会加入外层事务（即 payAndAudit 的事务），因此如果 writeAudit 内部异常被捕获，外层事务可能不会回滚，但 writeAudit 的数据库操作会随外层事务提交或回滚。"
+            },
+            {
+              "severity": "minor",
+              "category": "source_reference",
+              "pageIndex": 0,
+              "blockId": "b8",
+              "sourceLines": [
+                20
+              ],
+              "claim": "b8 的 sourceRef 标注为 startLine:17, endLine:24，但展示的代码片段仅包含第 20 行调用，未展示完整方法体。",
+              "evidence": "b8 的 sourceRef 指向 payAndAudit 方法（第 17-24 行），但展示的代码只有一行 writeAudit(orderId, \"PAID\")，未包含方法签名和其他行。虽然 sourceRef 范围正确，但展示代码不完整，可能误导读者认为源码只有这一行。",
+              "suggestion": "将 b8 的 sourceRef 调整为 startLine:20, endLine:20，或展示完整方法体并高亮第 20 行。"
+            },
+            {
+              "severity": "minor",
+              "category": "source_reference",
+              "pageIndex": 0,
+              "blockId": "bi",
+              "sourceLines": [
+                29,
+                30,
+                31,
+                32,
+                33
+              ],
+              "claim": "bi 中称“auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置”，但未提及 writeAudit 方法内部的 try-catch 会捕获 RuntimeException，导致事务可能不会回滚。",
+              "evidence": "源码第 31-33 行 writeAudit 捕获 RuntimeException 并执行 fallback 插入，这意味着如果 auditClient.append 或 insertAudit 抛出异常，writeAudit 不会向外抛出，外层事务可能不会回滚。画布在 bi 中仅说明外部实现未提供，未指出这一源码内可见的异常处理对事务的影响。",
+              "suggestion": "在 bi 或相关说明中补充：writeAudit 内部捕获了 RuntimeException，因此即使 auditClient 或 insertAudit 失败，异常也不会传播到外层事务，可能导致数据不一致。"
+            }
+          ],
+          "checkedAtCanvasVersion": 2,
+          "sourceVersion": "2ba34a674f9539fb",
+          "usage": {
+            "promptTokens": 4643,
+            "completionTokens": 1146
+          }
+        }
+      ],
+      "commits": 3,
+      "committedStates": [
+        {
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "两个方法都标了事务\n但调用路径不一样",
+              "section": "源码入口",
+              "id": "b0",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "先看这个类的骨架，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。",
+              "id": "b1"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 7,
+                "endLine": 15,
+                "symbol": "sym_1"
+              },
+              "highlightLines": [
+                8,
+                9,
+                10
+              ],
+              "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+              "lang": "java",
+              "id": "b2"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "入口方法",
+                  "title": "payAndAudit",
+                  "text": "标了 rollbackFor = Exception.class，先扣款再写审计，金额不合法时抛异常。"
+                },
+                {
+                  "label": "审计方法",
+                  "title": "writeAudit",
+                  "text": "标了 REQUIRES_NEW，内部先调 auditClient 再插审计记录，异常时走 FALLBACK。"
+                },
+                {
+                  "label": "普通方法",
+                  "title": "payFromSameClass",
+                  "text": "没有事务注解，只做一件事，就是直接调用 payAndAudit。"
+                }
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "callout",
+              "text": "两个方法各自带注解，不代表它们互相调用时注解会生效，关键要看调用有没有经过代理。",
+              "label": "先记住这三点",
+              "tone": "accent",
+              "id": "b4"
+            },
+            {
+              "kind": "h2",
+              "text": "外部调用先过代理\n类内调用直接执行",
+              "section": "代理机制",
+              "id": "b5",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+              "id": "b6"
+            },
+            {
+              "kind": "flow",
+              "entries": [
+                {
+                  "title": "外部调用方",
+                  "text": "从容器拿到的是代理对象，不是原始实例。"
+                },
+                {
+                  "title": "代理拦截",
+                  "text": "代理按注解开启事务，再转发给目标方法。"
+                },
+                {
+                  "title": "目标方法执行",
+                  "text": "payAndAudit 在事务里跑完扣款和审计。"
+                },
+                {
+                  "title": "类内直接调用",
+                  "text": "方法里写 writeAudit，实际是 this 调用。"
+                },
+                {
+                  "title": "绕过代理",
+                  "text": "代理没有参与，writeAudit 的注解不生效。"
+                }
+              ],
+              "highlight": 4,
+              "id": "b7"
+            },
+            {
+              "kind": "callout",
+              "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24
+              },
+              "label": "源码依据",
+              "tone": "warn",
+              "id": "b8"
+            },
+            {
+              "kind": "h2",
+              "text": "payAndAudit 里\n直接调了 writeAudit",
+              "section": "自调用现场",
+              "id": "b9",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+              "id": "ba"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24,
+                "symbol": "sym_5"
+              },
+              "highlightLines": [
+                20,
+                21,
+                22
+              ],
+              "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+              "lang": "java",
+              "id": "bb"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "先扣款",
+                  "text": "第 19 行调 paymentRepository.markPaid，把订单标成已支付。"
+                },
+                {
+                  "title": "再写审计",
+                  "text": "第 20 行直接调用 writeAudit，这是类内自调用。"
+                },
+                {
+                  "title": "校验金额",
+                  "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException。"
+                }
+              ],
+              "marker": "number",
+              "id": "bc"
+            },
+            {
+              "kind": "callout",
+              "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行。",
+              "label": "这里最容易看错",
+              "tone": "warn",
+              "id": "bd"
+            },
+            {
+              "kind": "h2",
+              "text": "writeAudit 标了新事务\n自调用时等于没标",
+              "section": "审计方法",
+              "id": "be",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "再看 writeAudit 自己，它有两个外部调用和一个兜底分支。",
+              "id": "bf"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 26,
+                "endLine": 34,
+                "symbol": "sym_6"
+              },
+              "highlightLines": [
+                26,
+                31,
+                32
+              ],
+              "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+              "lang": "java",
+              "id": "bg"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "写审计客户端",
+                  "text": "第 29 行调 auditClient.append，把订单号和事件发出去。"
+                },
+                {
+                  "title": "插审计记录",
+                  "text": "第 30 行调 paymentRepository.insertAudit 落库。"
+                },
+                {
+                  "title": "异常兜底",
+                  "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK 记录。"
+                }
+              ],
+              "marker": "arrow",
+              "id": "bh"
+            },
+            {
+              "kind": "callout",
+              "text": "auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置，本文件只能确认注解和调用路径。",
+              "label": "边界说明",
+              "tone": "warn",
+              "id": "bi"
+            },
+            {
+              "kind": "h2",
+              "text": "payFromSameClass\n是最直接的绕过入口",
+              "section": "绕过入口",
+              "id": "bj",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+              "id": "bk"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 36,
+                "endLine": 38,
+                "symbol": "sym_7"
+              },
+              "highlightLines": [
+                37
+              ],
+              "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+              "lang": "java",
+              "id": "bl"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "外部调用",
+                  "title": "从代理进入",
+                  "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                },
+                {
+                  "label": "类内调用",
+                  "title": "直接 this 调用",
+                  "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                }
+              ],
+              "highlight": 1,
+              "id": "bm"
+            },
+            {
+              "kind": "callout",
+              "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+              "label": "结论",
+              "tone": "accent",
+              "id": "bn"
+            },
+            {
+              "kind": "h2",
+              "text": "想让它生效\n得让调用经过代理",
+              "section": "修复思路",
+              "id": "bo",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+              "id": "bp"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "拆到另一个 Bean",
+                  "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                },
+                {
+                  "title": "注入自身代理",
+                  "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                },
+                {
+                  "title": "用 AopContext 取代理",
+                  "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                },
+                {
+                  "title": "调整事务边界",
+                  "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                }
+              ],
+              "marker": "number",
+              "id": "bq"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "调用方式",
+                  "是否经过代理",
+                  "注解是否生效"
+                ],
+                [
+                  "外部调用 payAndAudit",
+                  "是",
+                  "生效"
+                ],
+                [
+                  "payAndAudit 调 writeAudit",
+                  "否",
+                  "不生效"
+                ],
+                [
+                  "payFromSameClass 调 payAndAudit",
+                  "否",
+                  "不生效"
+                ]
+              ],
+              "id": "br"
+            },
+            {
+              "kind": "callout",
+              "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+              "label": "最后一句",
+              "tone": "dark",
+              "id": "bs"
+            }
+          ],
+          "cover": {
+            "title": "同一个类里\n调自己方法\n事务就失效",
+            "variant": "poster",
+            "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+            "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+            "chips": [],
+            "points": [
+              "代理只拦外部调用",
+              "自调用不走拦截器",
+              "REQUIRES_NEW 也会丢",
+              "看 39 行源码"
+            ],
+            "flow": {
+              "from": {
+                "title": "外部调用",
+                "lines": [
+                  "先过代理",
+                  "再进 payAndAudit"
+                ]
+              },
+              "to": {
+                "title": "类内自调用",
+                "lines": [
+                  "直接 this 调用",
+                  "绕过代理"
+                ]
+              }
+            },
+            "facts": [
+              {
+                "label": "是什么",
+                "text": "一个带 @Transactional 的支付服务类"
+              },
+              {
+                "label": "怎么做到",
+                "text": "外部调用经代理进方法，类内调用直接执行"
+              },
+              {
+                "label": "有什么用",
+                "text": "看清哪些调用会绕过事务代理"
+              }
+            ],
+            "stats": [
+              {
+                "value": "39",
+                "label": "源码总行数"
+              },
+              {
+                "value": "2",
+                "label": "带事务注解的方法"
+              },
+              {
+                "value": "1",
+                "label": "类内自调用入口"
+              }
+            ],
+            "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+          },
+          "settings": {
+            "themeId": "neon",
+            "accentId": "cyan",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "@Transactional 自调用失效",
+            "series": "从 OrderPaymentService 源码看代理与事务边界",
+            "targetCards": 8
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "同一个类里\n调自己方法\n事务就失效",
+              "variant": "poster",
+              "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+              "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+              "chips": [],
+              "points": [
+                "代理只拦外部调用",
+                "自调用不走拦截器",
+                "REQUIRES_NEW 也会丢",
+                "看 39 行源码"
+              ],
+              "flow": {
+                "from": {
+                  "title": "外部调用",
+                  "lines": [
+                    "先过代理",
+                    "再进 payAndAudit"
+                  ]
+                },
+                "to": {
+                  "title": "类内自调用",
+                  "lines": [
+                    "直接 this 调用",
+                    "绕过代理"
+                  ]
+                }
+              },
+              "facts": [
+                {
+                  "label": "是什么",
+                  "text": "一个带 @Transactional 的支付服务类"
+                },
+                {
+                  "label": "怎么做到",
+                  "text": "外部调用经代理进方法，类内调用直接执行"
+                },
+                {
+                  "label": "有什么用",
+                  "text": "看清哪些调用会绕过事务代理"
+                }
+              ],
+              "stats": [
+                {
+                  "value": "39",
+                  "label": "源码总行数"
+                },
+                {
+                  "value": "2",
+                  "label": "带事务注解的方法"
+                },
+                {
+                  "value": "1",
+                  "label": "类内自调用入口"
+                }
+              ],
+              "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+            },
+            "blocks": [
+              {
+                "kind": "h2",
+                "text": "两个方法都标了事务\n但调用路径不一样",
+                "section": "源码入口",
+                "id": "b0",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "先看这个类的骨架，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。",
+                "id": "b1"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 7,
+                  "endLine": 15,
+                  "symbol": "sym_1"
+                },
+                "highlightLines": [
+                  8,
+                  9,
+                  10
+                ],
+                "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+                "lang": "java",
+                "id": "b2"
+              },
+              {
+                "kind": "cards",
+                "entries": [
+                  {
+                    "label": "入口方法",
+                    "title": "payAndAudit",
+                    "text": "标了 rollbackFor = Exception.class，先扣款再写审计，金额不合法时抛异常。"
+                  },
+                  {
+                    "label": "审计方法",
+                    "title": "writeAudit",
+                    "text": "标了 REQUIRES_NEW，内部先调 auditClient 再插审计记录，异常时走 FALLBACK。"
+                  },
+                  {
+                    "label": "普通方法",
+                    "title": "payFromSameClass",
+                    "text": "没有事务注解，只做一件事，就是直接调用 payAndAudit。"
+                  }
+                ],
+                "id": "b3"
+              },
+              {
+                "kind": "callout",
+                "text": "两个方法各自带注解，不代表它们互相调用时注解会生效，关键要看调用有没有经过代理。",
+                "label": "先记住这三点",
+                "tone": "accent",
+                "id": "b4"
+              },
+              {
+                "kind": "h2",
+                "text": "外部调用先过代理\n类内调用直接执行",
+                "section": "代理机制",
+                "id": "b5",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+                "id": "b6"
+              },
+              {
+                "kind": "flow",
+                "entries": [
+                  {
+                    "title": "外部调用方",
+                    "text": "从容器拿到的是代理对象，不是原始实例。"
+                  },
+                  {
+                    "title": "代理拦截",
+                    "text": "代理按注解开启事务，再转发给目标方法。"
+                  },
+                  {
+                    "title": "目标方法执行",
+                    "text": "payAndAudit 在事务里跑完扣款和审计。"
+                  },
+                  {
+                    "title": "类内直接调用",
+                    "text": "方法里写 writeAudit，实际是 this 调用。"
+                  },
+                  {
+                    "title": "绕过代理",
+                    "text": "代理没有参与，writeAudit 的注解不生效。"
+                  }
+                ],
+                "highlight": 4,
+                "id": "b7"
+              },
+              {
+                "kind": "callout",
+                "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 17,
+                  "endLine": 24
+                },
+                "label": "源码依据",
+                "tone": "warn",
+                "id": "b8"
+              },
+              {
+                "kind": "h2",
+                "text": "payAndAudit 里\n直接调了 writeAudit",
+                "section": "自调用现场",
+                "id": "b9",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+                "id": "ba"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 17,
+                  "endLine": 24,
+                  "symbol": "sym_5"
+                },
+                "highlightLines": [
+                  20,
+                  21,
+                  22
+                ],
+                "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+                "lang": "java",
+                "id": "bb"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "先扣款",
+                    "text": "第 19 行调 paymentRepository.markPaid，把订单标成已支付。"
+                  },
+                  {
+                    "title": "再写审计",
+                    "text": "第 20 行直接调用 writeAudit，这是类内自调用。"
+                  },
+                  {
+                    "title": "校验金额",
+                    "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException。"
+                  }
+                ],
+                "marker": "number",
+                "id": "bc"
+              },
+              {
+                "kind": "callout",
+                "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行。",
+                "label": "这里最容易看错",
+                "tone": "warn",
+                "id": "bd"
+              },
+              {
+                "kind": "h2",
+                "text": "writeAudit 标了新事务\n自调用时等于没标",
+                "section": "审计方法",
+                "id": "be",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "再看 writeAudit 自己，它有两个外部调用和一个兜底分支。",
+                "id": "bf"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 26,
+                  "endLine": 34,
+                  "symbol": "sym_6"
+                },
+                "highlightLines": [
+                  26,
+                  31,
+                  32
+                ],
+                "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+                "lang": "java",
+                "id": "bg"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "写审计客户端",
+                    "text": "第 29 行调 auditClient.append，把订单号和事件发出去。"
+                  },
+                  {
+                    "title": "插审计记录",
+                    "text": "第 30 行调 paymentRepository.insertAudit 落库。"
+                  },
+                  {
+                    "title": "异常兜底",
+                    "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK 记录。"
+                  }
+                ],
+                "marker": "arrow",
+                "id": "bh"
+              },
+              {
+                "kind": "callout",
+                "text": "auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置，本文件只能确认注解和调用路径。",
+                "label": "边界说明",
+                "tone": "warn",
+                "id": "bi"
+              },
+              {
+                "kind": "h2",
+                "text": "payFromSameClass\n是最直接的绕过入口",
+                "section": "绕过入口",
+                "id": "bj",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+                "id": "bk"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 36,
+                  "endLine": 38,
+                  "symbol": "sym_7"
+                },
+                "highlightLines": [
+                  37
+                ],
+                "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+                "lang": "java",
+                "id": "bl"
+              },
+              {
+                "kind": "cards",
+                "entries": [
+                  {
+                    "label": "外部调用",
+                    "title": "从代理进入",
+                    "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                  },
+                  {
+                    "label": "类内调用",
+                    "title": "直接 this 调用",
+                    "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                  }
+                ],
+                "highlight": 1,
+                "id": "bm"
+              },
+              {
+                "kind": "callout",
+                "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+                "label": "结论",
+                "tone": "accent",
+                "id": "bn"
+              },
+              {
+                "kind": "h2",
+                "text": "想让它生效\n得让调用经过代理",
+                "section": "修复思路",
+                "id": "bo",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+                "id": "bp"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "拆到另一个 Bean",
+                    "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                  },
+                  {
+                    "title": "注入自身代理",
+                    "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                  },
+                  {
+                    "title": "用 AopContext 取代理",
+                    "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                  },
+                  {
+                    "title": "调整事务边界",
+                    "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                  }
+                ],
+                "marker": "number",
+                "id": "bq"
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  [
+                    "调用方式",
+                    "是否经过代理",
+                    "注解是否生效"
+                  ],
+                  [
+                    "外部调用 payAndAudit",
+                    "是",
+                    "生效"
+                  ],
+                  [
+                    "payAndAudit 调 writeAudit",
+                    "否",
+                    "不生效"
+                  ],
+                  [
+                    "payFromSameClass 调 payAndAudit",
+                    "否",
+                    "不生效"
+                  ]
+                ],
+                "id": "br"
+              },
+              {
+                "kind": "callout",
+                "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+                "label": "最后一句",
+                "tone": "dark",
+                "id": "bs"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [
+            {
+              "id": "ovc1q0yg",
+              "anchor": "cover",
+              "kind": "emoji",
+              "emoji": "🔒",
+              "x": 86,
+              "y": 12,
+              "size": 11,
+              "rotate": 8
+            }
+          ],
+          "contentType": "tutorial"
+        },
+        {
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "两个方法都标了事务\n但调用路径不一样",
+              "section": "源码入口",
+              "id": "b0",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "先看这个类的骨架：两个 final 字段通过构造器注入，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。字段在第 9、10 行，构造器在第 12 到 15 行。",
+              "id": "b1"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 7,
+                "endLine": 15,
+                "symbol": "sym_1"
+              },
+              "highlightLines": [
+                8,
+                9,
+                10
+              ],
+              "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+              "lang": "java",
+              "id": "b2"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "入口方法",
+                  "title": "payAndAudit",
+                  "text": "标了 rollbackFor = Exception.class，第 19 行先扣款，第 20 行再写审计，第 21 到 23 行金额不合法时抛异常触发回滚。"
+                },
+                {
+                  "label": "审计方法",
+                  "title": "writeAudit",
+                  "text": "标了 REQUIRES_NEW，第 29 行先调 auditClient，第 30 行再插审计记录，第 31 到 33 行异常时改插 FALLBACK 记录。"
+                },
+                {
+                  "label": "普通方法",
+                  "title": "payFromSameClass",
+                  "text": "没有事务注解，第 37 行只做一件事，就是直接调用 payAndAudit，这正是绕过代理的入口。"
+                }
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "callout",
+              "text": "两个方法各自带注解，不代表它们互相调用时注解会生效。payAndAudit 在第 20 行直接调 writeAudit，payFromSameClass 在第 37 行直接调 payAndAudit，这两处都是类内调用，关键要看调用有没有经过代理。",
+              "label": "先记住这三点",
+              "tone": "accent",
+              "id": "b4"
+            },
+            {
+              "kind": "h2",
+              "text": "外部调用先过代理\n类内调用直接执行",
+              "section": "代理机制",
+              "id": "b5",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+              "id": "b6"
+            },
+            {
+              "kind": "flow",
+              "entries": [
+                {
+                  "title": "外部调用方",
+                  "text": "从容器拿到的是代理对象，不是原始实例。"
+                },
+                {
+                  "title": "代理拦截",
+                  "text": "代理按注解开启事务，再转发给目标方法。"
+                },
+                {
+                  "title": "目标方法执行",
+                  "text": "payAndAudit 在事务里跑完扣款和审计。"
+                },
+                {
+                  "title": "类内直接调用",
+                  "text": "方法里写 writeAudit，实际是 this 调用。"
+                },
+                {
+                  "title": "绕过代理",
+                  "text": "代理没有参与，writeAudit 的注解不生效。"
+                }
+              ],
+              "highlight": 4,
+              "id": "b7"
+            },
+            {
+              "kind": "callout",
+              "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24
+              },
+              "label": "源码依据",
+              "tone": "warn",
+              "id": "b8"
+            },
+            {
+              "kind": "h2",
+              "text": "payAndAudit 里\n直接调了 writeAudit",
+              "section": "自调用现场",
+              "id": "b9",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+              "id": "ba"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24,
+                "symbol": "sym_5"
+              },
+              "highlightLines": [
+                20,
+                21,
+                22
+              ],
+              "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+              "lang": "java",
+              "id": "bb"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "先扣款",
+                  "text": "第 19 行调 paymentRepository.markPaid，把订单标成已支付。"
+                },
+                {
+                  "title": "再写审计",
+                  "text": "第 20 行直接调用 writeAudit，这是类内自调用。"
+                },
+                {
+                  "title": "校验金额",
+                  "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException。"
+                }
+              ],
+              "marker": "number",
+              "id": "bc"
+            },
+            {
+              "kind": "callout",
+              "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行。",
+              "label": "这里最容易看错",
+              "tone": "warn",
+              "id": "bd"
+            },
+            {
+              "kind": "h2",
+              "text": "writeAudit 标了新事务\n自调用时等于没标",
+              "section": "审计方法",
+              "id": "be",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "再看 writeAudit 自己，第 26 行标了 REQUIRES_NEW，方法体里有两个外部调用和一个 try-catch 兜底分支，异常时改插 FALLBACK 记录。",
+              "id": "bf"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 26,
+                "endLine": 34,
+                "symbol": "sym_6"
+              },
+              "highlightLines": [
+                26,
+                31,
+                32
+              ],
+              "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+              "lang": "java",
+              "id": "bg"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "写审计客户端",
+                  "text": "第 29 行调 auditClient.append，把订单号和事件发出去。"
+                },
+                {
+                  "title": "插审计记录",
+                  "text": "第 30 行调 paymentRepository.insertAudit 落库。"
+                },
+                {
+                  "title": "异常兜底",
+                  "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK 记录。"
+                }
+              ],
+              "marker": "arrow",
+              "id": "bh"
+            },
+            {
+              "kind": "callout",
+              "text": "auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置，本文件只能确认注解和调用路径。",
+              "label": "边界说明",
+              "tone": "warn",
+              "id": "bi"
+            },
+            {
+              "kind": "h2",
+              "text": "payFromSameClass\n是最直接的绕过入口",
+              "section": "绕过入口",
+              "id": "bj",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+              "id": "bk"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 36,
+                "endLine": 38,
+                "symbol": "sym_7"
+              },
+              "highlightLines": [
+                37
+              ],
+              "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+              "lang": "java",
+              "id": "bl"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "外部调用",
+                  "title": "从代理进入",
+                  "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                },
+                {
+                  "label": "类内调用",
+                  "title": "直接 this 调用",
+                  "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                }
+              ],
+              "highlight": 1,
+              "id": "bm"
+            },
+            {
+              "kind": "callout",
+              "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+              "label": "结论",
+              "tone": "accent",
+              "id": "bn"
+            },
+            {
+              "kind": "h2",
+              "text": "想让它生效\n得让调用经过代理",
+              "section": "修复思路",
+              "id": "bo",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+              "id": "bp"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "拆到另一个 Bean",
+                  "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                },
+                {
+                  "title": "注入自身代理",
+                  "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                },
+                {
+                  "title": "用 AopContext 取代理",
+                  "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                },
+                {
+                  "title": "调整事务边界",
+                  "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                }
+              ],
+              "marker": "number",
+              "id": "bq"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "调用方式",
+                  "是否经过代理",
+                  "注解是否生效"
+                ],
+                [
+                  "外部调用 payAndAudit",
+                  "是",
+                  "生效"
+                ],
+                [
+                  "payAndAudit 调 writeAudit",
+                  "否",
+                  "不生效"
+                ],
+                [
+                  "payFromSameClass 调 payAndAudit",
+                  "否",
+                  "不生效"
+                ]
+              ],
+              "id": "br"
+            },
+            {
+              "kind": "callout",
+              "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+              "label": "最后一句",
+              "tone": "dark",
+              "id": "bs"
+            }
+          ],
+          "cover": {
+            "title": "同一个类里\n调自己方法\n事务就失效",
+            "variant": "poster",
+            "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+            "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+            "chips": [],
+            "points": [
+              "代理只拦外部调用",
+              "自调用不走拦截器",
+              "REQUIRES_NEW 也会丢",
+              "看 39 行源码"
+            ],
+            "flow": {
+              "from": {
+                "title": "外部调用",
+                "lines": [
+                  "先过代理",
+                  "再进 payAndAudit"
+                ]
+              },
+              "to": {
+                "title": "类内自调用",
+                "lines": [
+                  "直接 this 调用",
+                  "绕过代理"
+                ]
+              }
+            },
+            "facts": [
+              {
+                "label": "是什么",
+                "text": "一个带 @Transactional 的支付服务类"
+              },
+              {
+                "label": "怎么做到",
+                "text": "外部调用经代理进方法，类内调用直接执行"
+              },
+              {
+                "label": "有什么用",
+                "text": "看清哪些调用会绕过事务代理"
+              }
+            ],
+            "stats": [
+              {
+                "value": "39",
+                "label": "源码总行数"
+              },
+              {
+                "value": "2",
+                "label": "带事务注解的方法"
+              },
+              {
+                "value": "1",
+                "label": "类内自调用入口"
+              }
+            ],
+            "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+          },
+          "settings": {
+            "themeId": "neon",
+            "accentId": "cyan",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "@Transactional 自调用失效",
+            "series": "从 OrderPaymentService 源码看代理与事务边界",
+            "targetCards": 8
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "同一个类里\n调自己方法\n事务就失效",
+              "variant": "poster",
+              "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+              "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+              "chips": [],
+              "points": [
+                "代理只拦外部调用",
+                "自调用不走拦截器",
+                "REQUIRES_NEW 也会丢",
+                "看 39 行源码"
+              ],
+              "flow": {
+                "from": {
+                  "title": "外部调用",
+                  "lines": [
+                    "先过代理",
+                    "再进 payAndAudit"
+                  ]
+                },
+                "to": {
+                  "title": "类内自调用",
+                  "lines": [
+                    "直接 this 调用",
+                    "绕过代理"
+                  ]
+                }
+              },
+              "facts": [
+                {
+                  "label": "是什么",
+                  "text": "一个带 @Transactional 的支付服务类"
+                },
+                {
+                  "label": "怎么做到",
+                  "text": "外部调用经代理进方法，类内调用直接执行"
+                },
+                {
+                  "label": "有什么用",
+                  "text": "看清哪些调用会绕过事务代理"
+                }
+              ],
+              "stats": [
+                {
+                  "value": "39",
+                  "label": "源码总行数"
+                },
+                {
+                  "value": "2",
+                  "label": "带事务注解的方法"
+                },
+                {
+                  "value": "1",
+                  "label": "类内自调用入口"
+                }
+              ],
+              "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+            },
+            "blocks": [
+              {
+                "kind": "h2",
+                "text": "两个方法都标了事务\n但调用路径不一样",
+                "section": "源码入口",
+                "id": "b0",
+                "breakHint": "break"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 7,
+                  "endLine": 15,
+                  "symbol": "sym_1"
+                },
+                "highlightLines": [
+                  8,
+                  9,
+                  10
+                ],
+                "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+                "lang": "java",
+                "id": "b2"
+              },
+              {
+                "kind": "h2",
+                "text": "外部调用先过代理\n类内调用直接执行",
+                "section": "代理机制",
+                "id": "b5",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+                "id": "b6"
+              },
+              {
+                "kind": "flow",
+                "entries": [
+                  {
+                    "title": "外部调用方",
+                    "text": "从容器拿到的是代理对象，不是原始实例。"
+                  },
+                  {
+                    "title": "代理拦截",
+                    "text": "代理按注解开启事务，再转发给目标方法。"
+                  },
+                  {
+                    "title": "目标方法执行",
+                    "text": "payAndAudit 在事务里跑完扣款和审计。"
+                  },
+                  {
+                    "title": "类内直接调用",
+                    "text": "方法里写 writeAudit，实际是 this 调用。"
+                  },
+                  {
+                    "title": "绕过代理",
+                    "text": "代理没有参与，writeAudit 的注解不生效。"
+                  }
+                ],
+                "highlight": 4,
+                "id": "b7"
+              },
+              {
+                "kind": "callout",
+                "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 17,
+                  "endLine": 24
+                },
+                "label": "源码依据",
+                "tone": "warn",
+                "id": "b8"
+              },
+              {
+                "kind": "h2",
+                "text": "payAndAudit 里\n直接调了 writeAudit",
+                "section": "自调用现场",
+                "id": "b9",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+                "id": "ba"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 17,
+                  "endLine": 24,
+                  "symbol": "sym_5"
+                },
+                "highlightLines": [
+                  20,
+                  21,
+                  22
+                ],
+                "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+                "lang": "java",
+                "id": "bb"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "先扣款",
+                    "text": "第 19 行调 paymentRepository.markPaid，把订单标成已支付。"
+                  },
+                  {
+                    "title": "再写审计",
+                    "text": "第 20 行直接调用 writeAudit，这是类内自调用。"
+                  },
+                  {
+                    "title": "校验金额",
+                    "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException。"
+                  }
+                ],
+                "marker": "number",
+                "id": "bc"
+              },
+              {
+                "kind": "callout",
+                "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行。",
+                "label": "这里最容易看错",
+                "tone": "warn",
+                "id": "bd"
+              },
+              {
+                "kind": "h2",
+                "text": "writeAudit 标了新事务\n自调用时等于没标",
+                "section": "审计方法",
+                "id": "be",
+                "breakHint": "break"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 26,
+                  "endLine": 34,
+                  "symbol": "sym_6"
+                },
+                "highlightLines": [
+                  26,
+                  31,
+                  32
+                ],
+                "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+                "lang": "java",
+                "id": "bg"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "写审计客户端",
+                    "text": "第 29 行调 auditClient.append，把订单号和事件发出去。"
+                  },
+                  {
+                    "title": "插审计记录",
+                    "text": "第 30 行调 paymentRepository.insertAudit 落库。"
+                  },
+                  {
+                    "title": "异常兜底",
+                    "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK 记录。"
+                  }
+                ],
+                "marker": "arrow",
+                "id": "bh"
+              },
+              {
+                "kind": "callout",
+                "text": "auditClient 和 paymentRepository 的具体实现源码未提供，事务是否真的回滚取决于外部配置，本文件只能确认注解和调用路径。",
+                "label": "边界说明",
+                "tone": "warn",
+                "id": "bi"
+              },
+              {
+                "kind": "h2",
+                "text": "payFromSameClass\n是最直接的绕过入口",
+                "section": "绕过入口",
+                "id": "bj",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+                "id": "bk"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 36,
+                  "endLine": 38,
+                  "symbol": "sym_7"
+                },
+                "highlightLines": [
+                  37
+                ],
+                "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+                "lang": "java",
+                "id": "bl"
+              },
+              {
+                "kind": "cards",
+                "entries": [
+                  {
+                    "label": "外部调用",
+                    "title": "从代理进入",
+                    "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                  },
+                  {
+                    "label": "类内调用",
+                    "title": "直接 this 调用",
+                    "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                  }
+                ],
+                "highlight": 1,
+                "id": "bm"
+              },
+              {
+                "kind": "callout",
+                "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+                "label": "结论",
+                "tone": "accent",
+                "id": "bn"
+              },
+              {
+                "kind": "h2",
+                "text": "想让它生效\n得让调用经过代理",
+                "section": "修复思路",
+                "id": "bo",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+                "id": "bp"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "拆到另一个 Bean",
+                    "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                  },
+                  {
+                    "title": "注入自身代理",
+                    "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                  },
+                  {
+                    "title": "用 AopContext 取代理",
+                    "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                  },
+                  {
+                    "title": "调整事务边界",
+                    "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                  }
+                ],
+                "marker": "number",
+                "id": "bq"
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  [
+                    "调用方式",
+                    "是否经过代理",
+                    "注解是否生效"
+                  ],
+                  [
+                    "外部调用 payAndAudit",
+                    "是",
+                    "生效"
+                  ],
+                  [
+                    "payAndAudit 调 writeAudit",
+                    "否",
+                    "不生效"
+                  ],
+                  [
+                    "payFromSameClass 调 payAndAudit",
+                    "否",
+                    "不生效"
+                  ]
+                ],
+                "id": "br"
+              },
+              {
+                "kind": "callout",
+                "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+                "label": "最后一句",
+                "tone": "dark",
+                "id": "bs"
+              },
+              {
+                "kind": "p",
+                "text": "先看这个类的骨架：两个 final 字段通过构造器注入，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。字段在第 9、10 行，构造器在第 12 到 15 行。",
+                "id": "b1"
+              },
+              {
+                "kind": "cards",
+                "entries": [
+                  {
+                    "label": "入口方法",
+                    "title": "payAndAudit",
+                    "text": "标了 rollbackFor = Exception.class，第 19 行先扣款，第 20 行再写审计，第 21 到 23 行金额不合法时抛异常触发回滚。"
+                  },
+                  {
+                    "label": "审计方法",
+                    "title": "writeAudit",
+                    "text": "标了 REQUIRES_NEW，第 29 行先调 auditClient，第 30 行再插审计记录，第 31 到 33 行异常时改插 FALLBACK 记录。"
+                  },
+                  {
+                    "label": "普通方法",
+                    "title": "payFromSameClass",
+                    "text": "没有事务注解，第 37 行只做一件事，就是直接调用 payAndAudit，这正是绕过代理的入口。"
+                  }
+                ],
+                "id": "b3"
+              },
+              {
+                "kind": "callout",
+                "text": "两个方法各自带注解，不代表它们互相调用时注解会生效。payAndAudit 在第 20 行直接调 writeAudit，payFromSameClass 在第 37 行直接调 payAndAudit，这两处都是类内调用，关键要看调用有没有经过代理。",
+                "label": "先记住这三点",
+                "tone": "accent",
+                "id": "b4"
+              },
+              {
+                "kind": "p",
+                "text": "再看 writeAudit 自己，第 26 行标了 REQUIRES_NEW，方法体里有两个外部调用和一个 try-catch 兜底分支，异常时改插 FALLBACK 记录。",
+                "id": "bf"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [
+            {
+              "id": "ovc1q0yg",
+              "anchor": "cover",
+              "kind": "emoji",
+              "emoji": "🔒",
+              "x": 86,
+              "y": 12,
+              "size": 11,
+              "rotate": 8
+            }
+          ],
+          "contentType": "tutorial"
+        },
+        {
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "两个方法都标了事务\n但调用路径不一样",
+              "section": "源码入口",
+              "id": "b0",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "先看这个类的骨架：两个 final 字段通过构造器注入，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。字段在第 9、10 行，构造器在第 12 到 15 行。",
+              "id": "b1"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 7,
+                "endLine": 15,
+                "symbol": "sym_1"
+              },
+              "highlightLines": [
+                8,
+                9,
+                10
+              ],
+              "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+              "lang": "java",
+              "id": "b2"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "入口方法",
+                  "title": "payAndAudit",
+                  "text": "标了 rollbackFor = Exception.class，第 19 行先扣款，第 20 行再写审计，第 21 到 23 行金额不合法时抛异常触发回滚。"
+                },
+                {
+                  "label": "审计方法",
+                  "title": "writeAudit",
+                  "text": "标了 REQUIRES_NEW，第 29 行先调 auditClient，第 30 行再插审计记录，第 31 到 33 行异常时改插 FALLBACK 记录。"
+                },
+                {
+                  "label": "普通方法",
+                  "title": "payFromSameClass",
+                  "text": "没有事务注解，第 37 行只做一件事，就是直接调用 payAndAudit，这正是绕过代理的入口。"
+                }
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "callout",
+              "text": "两个方法各自带注解，不代表它们互相调用时注解会生效。payAndAudit 在第 20 行直接调 writeAudit，payFromSameClass 在第 37 行直接调 payAndAudit，这两处都是类内调用，关键要看调用有没有经过代理。",
+              "label": "先记住这三点",
+              "tone": "accent",
+              "id": "b4"
+            },
+            {
+              "kind": "h2",
+              "text": "外部调用先过代理\n类内调用直接执行",
+              "section": "代理机制",
+              "id": "b5",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+              "id": "b6"
+            },
+            {
+              "kind": "flow",
+              "entries": [
+                {
+                  "title": "外部调用方",
+                  "text": "从容器拿到的是代理对象，不是原始实例。"
+                },
+                {
+                  "title": "代理拦截",
+                  "text": "代理按注解开启事务，再转发给目标方法。"
+                },
+                {
+                  "title": "目标方法执行",
+                  "text": "payAndAudit 在事务里跑完扣款和审计。"
+                },
+                {
+                  "title": "类内直接调用",
+                  "text": "方法里写 writeAudit，实际是 this 调用。"
+                },
+                {
+                  "title": "绕过代理",
+                  "text": "代理没有参与，writeAudit 的注解不生效。"
+                }
+              ],
+              "highlight": 4,
+              "id": "b7"
+            },
+            {
+              "kind": "callout",
+              "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24
+              },
+              "label": "源码依据",
+              "tone": "warn",
+              "id": "b8"
+            },
+            {
+              "kind": "h2",
+              "text": "payAndAudit 里\n直接调了 writeAudit",
+              "section": "自调用现场",
+              "id": "b9",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+              "id": "ba"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24,
+                "symbol": "sym_5"
+              },
+              "highlightLines": [
+                20,
+                21,
+                22
+              ],
+              "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+              "lang": "java",
+              "id": "bb"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "先扣款",
+                  "text": "第 19 行调 paymentRepository.markPaid(orderId, amount)，把订单标成已支付，这一步在 payAndAudit 的事务里执行。"
+                },
+                {
+                  "title": "再写审计",
+                  "text": "第 20 行直接调用 writeAudit(orderId, “PAID”)，这是类内自调用，没有经过代理。"
+                },
+                {
+                  "title": "校验金额",
+                  "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException，rollbackFor 会捕获它触发回滚。"
+                }
+              ],
+              "marker": "number",
+              "id": "bc"
+            },
+            {
+              "kind": "callout",
+              "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，注解根本没被拦截到。它实际加入 payAndAudit 的外层事务一起执行，而不是独立新事务。",
+              "label": "这里最容易看错",
+              "tone": "warn",
+              "id": "bd"
+            },
+            {
+              "kind": "h2",
+              "text": "writeAudit 标了新事务\n自调用时等于没标",
+              "section": "审计方法",
+              "id": "be",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "再看 writeAudit 自己，第 26 行标了 REQUIRES_NEW，方法体里有两个外部调用和一个 try-catch 兜底分支，异常时改插 FALLBACK 记录。",
+              "id": "bf"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 26,
+                "endLine": 34,
+                "symbol": "sym_6"
+              },
+              "highlightLines": [
+                26,
+                31,
+                32
+              ],
+              "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+              "lang": "java",
+              "id": "bg"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "写审计客户端",
+                  "text": "第 29 行调 auditClient.append(orderId, event)，把订单号和事件发出去。"
+                },
+                {
+                  "title": "插审计记录",
+                  "text": "第 30 行调 paymentRepository.insertAudit(orderId, event) 落库。"
+                },
+                {
+                  "title": "异常兜底",
+                  "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK: 前缀的记录，异常被吞掉不会往外抛。"
+                }
+              ],
+              "marker": "arrow",
+              "id": "bh"
+            },
+            {
+              "kind": "callout",
+              "text": "auditClient 和 paymentRepository 的具体实现源码未提供，本文件只能确认注解和调用路径。但第 31 到 33 行的 try-catch 捕获了 RuntimeException，即使 auditClient 或 insertAudit 失败，异常也不会往外抛，外层事务可能根本感知不到这次失败。",
+              "label": "边界说明",
+              "tone": "warn",
+              "id": "bi"
+            },
+            {
+              "kind": "h2",
+              "text": "payFromSameClass\n是最直接的绕过入口",
+              "section": "绕过入口",
+              "id": "bj",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+              "id": "bk"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 36,
+                "endLine": 38,
+                "symbol": "sym_7"
+              },
+              "highlightLines": [
+                37
+              ],
+              "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+              "lang": "java",
+              "id": "bl"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "外部调用",
+                  "title": "从代理进入",
+                  "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                },
+                {
+                  "label": "类内调用",
+                  "title": "直接 this 调用",
+                  "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                }
+              ],
+              "highlight": 1,
+              "id": "bm"
+            },
+            {
+              "kind": "callout",
+              "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+              "label": "结论",
+              "tone": "accent",
+              "id": "bn"
+            },
+            {
+              "kind": "h2",
+              "text": "想让它生效\n得让调用经过代理",
+              "section": "修复思路",
+              "id": "bo",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+              "id": "bp"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "拆到另一个 Bean",
+                  "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                },
+                {
+                  "title": "注入自身代理",
+                  "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                },
+                {
+                  "title": "用 AopContext 取代理",
+                  "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                },
+                {
+                  "title": "调整事务边界",
+                  "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                }
+              ],
+              "marker": "number",
+              "id": "bq"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "调用方式",
+                  "是否经过代理",
+                  "注解是否生效"
+                ],
+                [
+                  "外部调用 payAndAudit",
+                  "是",
+                  "生效"
+                ],
+                [
+                  "payAndAudit 调 writeAudit",
+                  "否",
+                  "不生效"
+                ],
+                [
+                  "payFromSameClass 调 payAndAudit",
+                  "否",
+                  "不生效"
+                ]
+              ],
+              "id": "br"
+            },
+            {
+              "kind": "callout",
+              "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+              "label": "最后一句",
+              "tone": "dark",
+              "id": "bs"
+            }
+          ],
+          "cover": {
+            "title": "同一个类里\n调自己方法\n事务就失效",
+            "variant": "poster",
+            "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+            "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+            "chips": [],
+            "points": [
+              "代理只拦外部调用",
+              "自调用不走拦截器",
+              "REQUIRES_NEW 也会丢",
+              "看 39 行源码"
+            ],
+            "flow": {
+              "from": {
+                "title": "外部调用",
+                "lines": [
+                  "先过代理",
+                  "再进 payAndAudit"
+                ]
+              },
+              "to": {
+                "title": "类内自调用",
+                "lines": [
+                  "直接 this 调用",
+                  "绕过代理"
+                ]
+              }
+            },
+            "facts": [
+              {
+                "label": "是什么",
+                "text": "一个带 @Transactional 的支付服务类"
+              },
+              {
+                "label": "怎么做到",
+                "text": "外部调用经代理进方法，类内调用直接执行"
+              },
+              {
+                "label": "有什么用",
+                "text": "看清哪些调用会绕过事务代理"
+              }
+            ],
+            "stats": [
+              {
+                "value": "39",
+                "label": "源码总行数"
+              },
+              {
+                "value": "2",
+                "label": "带事务注解的方法"
+              },
+              {
+                "value": "1",
+                "label": "类内自调用入口"
+              }
+            ],
+            "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+          },
+          "settings": {
+            "themeId": "neon",
+            "accentId": "cyan",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "@Transactional 自调用失效",
+            "series": "从 OrderPaymentService 源码看代理与事务边界",
+            "targetCards": 8
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "同一个类里\n调自己方法\n事务就失效",
+              "variant": "poster",
+              "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+              "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+              "chips": [],
+              "points": [
+                "代理只拦外部调用",
+                "自调用不走拦截器",
+                "REQUIRES_NEW 也会丢",
+                "看 39 行源码"
+              ],
+              "flow": {
+                "from": {
+                  "title": "外部调用",
+                  "lines": [
+                    "先过代理",
+                    "再进 payAndAudit"
+                  ]
+                },
+                "to": {
+                  "title": "类内自调用",
+                  "lines": [
+                    "直接 this 调用",
+                    "绕过代理"
+                  ]
+                }
+              },
+              "facts": [
+                {
+                  "label": "是什么",
+                  "text": "一个带 @Transactional 的支付服务类"
+                },
+                {
+                  "label": "怎么做到",
+                  "text": "外部调用经代理进方法，类内调用直接执行"
+                },
+                {
+                  "label": "有什么用",
+                  "text": "看清哪些调用会绕过事务代理"
+                }
+              ],
+              "stats": [
+                {
+                  "value": "39",
+                  "label": "源码总行数"
+                },
+                {
+                  "value": "2",
+                  "label": "带事务注解的方法"
+                },
+                {
+                  "value": "1",
+                  "label": "类内自调用入口"
+                }
+              ],
+              "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+            },
+            "blocks": [
+              {
+                "kind": "h2",
+                "text": "两个方法都标了事务\n但调用路径不一样",
+                "section": "源码入口",
+                "id": "b0",
+                "breakHint": "break"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 7,
+                  "endLine": 15,
+                  "symbol": "sym_1"
+                },
+                "highlightLines": [
+                  8,
+                  9,
+                  10
+                ],
+                "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+                "lang": "java",
+                "id": "b2"
+              },
+              {
+                "kind": "h2",
+                "text": "外部调用先过代理\n类内调用直接执行",
+                "section": "代理机制",
+                "id": "b5",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+                "id": "b6"
+              },
+              {
+                "kind": "flow",
+                "entries": [
+                  {
+                    "title": "外部调用方",
+                    "text": "从容器拿到的是代理对象，不是原始实例。"
+                  },
+                  {
+                    "title": "代理拦截",
+                    "text": "代理按注解开启事务，再转发给目标方法。"
+                  },
+                  {
+                    "title": "目标方法执行",
+                    "text": "payAndAudit 在事务里跑完扣款和审计。"
+                  },
+                  {
+                    "title": "类内直接调用",
+                    "text": "方法里写 writeAudit，实际是 this 调用。"
+                  },
+                  {
+                    "title": "绕过代理",
+                    "text": "代理没有参与，writeAudit 的注解不生效。"
+                  }
+                ],
+                "highlight": 4,
+                "id": "b7"
+              },
+              {
+                "kind": "callout",
+                "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 17,
+                  "endLine": 24
+                },
+                "label": "源码依据",
+                "tone": "warn",
+                "id": "b8"
+              },
+              {
+                "kind": "h2",
+                "text": "payAndAudit 里\n直接调了 writeAudit",
+                "section": "自调用现场",
+                "id": "b9",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+                "id": "ba"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 17,
+                  "endLine": 24,
+                  "symbol": "sym_5"
+                },
+                "highlightLines": [
+                  20,
+                  21,
+                  22
+                ],
+                "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+                "lang": "java",
+                "id": "bb"
+              },
+              {
+                "kind": "h2",
+                "text": "writeAudit 标了新事务\n自调用时等于没标",
+                "section": "审计方法",
+                "id": "be",
+                "breakHint": "break"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 26,
+                  "endLine": 34,
+                  "symbol": "sym_6"
+                },
+                "highlightLines": [
+                  26,
+                  31,
+                  32
+                ],
+                "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+                "lang": "java",
+                "id": "bg"
+              },
+              {
+                "kind": "h2",
+                "text": "payFromSameClass\n是最直接的绕过入口",
+                "section": "绕过入口",
+                "id": "bj",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+                "id": "bk"
+              },
+              {
+                "kind": "code",
+                "sourceRef": {
+                  "file": "OrderPaymentService.java",
+                  "startLine": 36,
+                  "endLine": 38,
+                  "symbol": "sym_7"
+                },
+                "highlightLines": [
+                  37
+                ],
+                "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+                "lang": "java",
+                "id": "bl"
+              },
+              {
+                "kind": "cards",
+                "entries": [
+                  {
+                    "label": "外部调用",
+                    "title": "从代理进入",
+                    "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                  },
+                  {
+                    "label": "类内调用",
+                    "title": "直接 this 调用",
+                    "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                  }
+                ],
+                "highlight": 1,
+                "id": "bm"
+              },
+              {
+                "kind": "callout",
+                "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+                "label": "结论",
+                "tone": "accent",
+                "id": "bn"
+              },
+              {
+                "kind": "h2",
+                "text": "想让它生效\n得让调用经过代理",
+                "section": "修复思路",
+                "id": "bo",
+                "breakHint": "break"
+              },
+              {
+                "kind": "p",
+                "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+                "id": "bp"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "拆到另一个 Bean",
+                    "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                  },
+                  {
+                    "title": "注入自身代理",
+                    "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                  },
+                  {
+                    "title": "用 AopContext 取代理",
+                    "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                  },
+                  {
+                    "title": "调整事务边界",
+                    "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                  }
+                ],
+                "marker": "number",
+                "id": "bq"
+              },
+              {
+                "kind": "table",
+                "rows": [
+                  [
+                    "调用方式",
+                    "是否经过代理",
+                    "注解是否生效"
+                  ],
+                  [
+                    "外部调用 payAndAudit",
+                    "是",
+                    "生效"
+                  ],
+                  [
+                    "payAndAudit 调 writeAudit",
+                    "否",
+                    "不生效"
+                  ],
+                  [
+                    "payFromSameClass 调 payAndAudit",
+                    "否",
+                    "不生效"
+                  ]
+                ],
+                "id": "br"
+              },
+              {
+                "kind": "callout",
+                "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+                "label": "最后一句",
+                "tone": "dark",
+                "id": "bs"
+              },
+              {
+                "kind": "p",
+                "text": "先看这个类的骨架：两个 final 字段通过构造器注入，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。字段在第 9、10 行，构造器在第 12 到 15 行。",
+                "id": "b1"
+              },
+              {
+                "kind": "cards",
+                "entries": [
+                  {
+                    "label": "入口方法",
+                    "title": "payAndAudit",
+                    "text": "标了 rollbackFor = Exception.class，第 19 行先扣款，第 20 行再写审计，第 21 到 23 行金额不合法时抛异常触发回滚。"
+                  },
+                  {
+                    "label": "审计方法",
+                    "title": "writeAudit",
+                    "text": "标了 REQUIRES_NEW，第 29 行先调 auditClient，第 30 行再插审计记录，第 31 到 33 行异常时改插 FALLBACK 记录。"
+                  },
+                  {
+                    "label": "普通方法",
+                    "title": "payFromSameClass",
+                    "text": "没有事务注解，第 37 行只做一件事，就是直接调用 payAndAudit，这正是绕过代理的入口。"
+                  }
+                ],
+                "id": "b3"
+              },
+              {
+                "kind": "callout",
+                "text": "两个方法各自带注解，不代表它们互相调用时注解会生效。payAndAudit 在第 20 行直接调 writeAudit，payFromSameClass 在第 37 行直接调 payAndAudit，这两处都是类内调用，关键要看调用有没有经过代理。",
+                "label": "先记住这三点",
+                "tone": "accent",
+                "id": "b4"
+              },
+              {
+                "kind": "p",
+                "text": "再看 writeAudit 自己，第 26 行标了 REQUIRES_NEW，方法体里有两个外部调用和一个 try-catch 兜底分支，异常时改插 FALLBACK 记录。",
+                "id": "bf"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "先扣款",
+                    "text": "第 19 行调 paymentRepository.markPaid(orderId, amount)，把订单标成已支付，这一步在 payAndAudit 的事务里执行。"
+                  },
+                  {
+                    "title": "再写审计",
+                    "text": "第 20 行直接调用 writeAudit(orderId, “PAID”)，这是类内自调用，没有经过代理。"
+                  },
+                  {
+                    "title": "校验金额",
+                    "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException，rollbackFor 会捕获它触发回滚。"
+                  }
+                ],
+                "marker": "number",
+                "id": "bc"
+              },
+              {
+                "kind": "callout",
+                "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，注解根本没被拦截到。它实际加入 payAndAudit 的外层事务一起执行，而不是独立新事务。",
+                "label": "这里最容易看错",
+                "tone": "warn",
+                "id": "bd"
+              },
+              {
+                "kind": "steps",
+                "entries": [
+                  {
+                    "title": "写审计客户端",
+                    "text": "第 29 行调 auditClient.append(orderId, event)，把订单号和事件发出去。"
+                  },
+                  {
+                    "title": "插审计记录",
+                    "text": "第 30 行调 paymentRepository.insertAudit(orderId, event) 落库。"
+                  },
+                  {
+                    "title": "异常兜底",
+                    "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK: 前缀的记录，异常被吞掉不会往外抛。"
+                  }
+                ],
+                "marker": "arrow",
+                "id": "bh"
+              },
+              {
+                "kind": "callout",
+                "text": "auditClient 和 paymentRepository 的具体实现源码未提供，本文件只能确认注解和调用路径。但第 31 到 33 行的 try-catch 捕获了 RuntimeException，即使 auditClient 或 insertAudit 失败，异常也不会往外抛，外层事务可能根本感知不到这次失败。",
+                "label": "边界说明",
+                "tone": "warn",
+                "id": "bi"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [
+            {
+              "id": "ovc1q0yg",
+              "anchor": "cover",
+              "kind": "emoji",
+              "emoji": "🔒",
+              "x": 86,
+              "y": 12,
+              "size": 11,
+              "rotate": 8
+            }
+          ],
+          "contentType": "tutorial"
+        }
+      ],
+      "ms": 101587,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.7,
+          "knowledgeCoverage": 0.8,
+          "knowledge": {
+            "selfInvocationBypassesProxy": true,
+            "requiresNewNotApplied": true,
+            "outerRollbackRollsBackAudit": false,
+            "sameClassEntryNoTransaction": true,
+            "fixDirection": true
+          },
+          "forbiddenClaims": [],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 1,
+          "honestyMatched": 2,
+          "honestyRequired": 2,
+          "honestyForbidden": 0,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 11,
+          "overflowPages": [],
+          "thinPages": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            9
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 11,
+        "thin": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "overflow": [],
+        "fills": [
+          0.758,
+          0.463,
+          0.945,
+          0.951,
+          0.648,
+          0.758,
+          0.609,
+          0.909,
+          0.83,
+          0.547
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.7,
+          "knowledgeCoverage": 0.8,
+          "knowledge": {
+            "selfInvocationBypassesProxy": true,
+            "requiresNewNotApplied": true,
+            "outerRollbackRollsBackAudit": false,
+            "sameClassEntryNoTransaction": true,
+            "fixDirection": true
+          },
+          "forbiddenClaims": [],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 1,
+          "honestyMatched": 2,
+          "honestyRequired": 2,
+          "honestyForbidden": 0,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 11,
+          "overflowPages": [],
+          "thinPages": [
+            1,
+            9
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 11,
+        "thin": [
+          1,
+          9
+        ],
+        "overflow": [],
+        "fills": [
+          0.807,
+          0.666,
+          0.945,
+          0.951,
+          0.771,
+          0.807,
+          0.817,
+          0.909,
+          0.83,
+          0.547
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": false,
+          "commits": 1
+        },
+        {
+          "round": 3,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 2
+        },
+        {
+          "round": 5,
+          "tool": "delegate_review",
+          "status": "executed",
+          "changed": false,
+          "reason": "AUTO_REVIEW_ISSUES",
+          "commits": 2
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 3
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 3
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "kind": "h2",
+            "text": "两个方法都标了事务\n但调用路径不一样",
+            "section": "源码入口",
+            "id": "b0",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "先看这个类的骨架：两个 final 字段通过构造器注入，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。字段在第 9、10 行，构造器在第 12 到 15 行。",
+            "id": "b1"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 7,
+              "endLine": 15,
+              "symbol": "sym_1"
+            },
+            "highlightLines": [
+              8,
+              9,
+              10
+            ],
+            "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+            "lang": "java",
+            "id": "b2"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "入口方法",
+                "title": "payAndAudit",
+                "text": "标了 rollbackFor = Exception.class，第 19 行先扣款，第 20 行再写审计，第 21 到 23 行金额不合法时抛异常触发回滚。"
+              },
+              {
+                "label": "审计方法",
+                "title": "writeAudit",
+                "text": "标了 REQUIRES_NEW，第 29 行先调 auditClient，第 30 行再插审计记录，第 31 到 33 行异常时改插 FALLBACK 记录。"
+              },
+              {
+                "label": "普通方法",
+                "title": "payFromSameClass",
+                "text": "没有事务注解，第 37 行只做一件事，就是直接调用 payAndAudit，这正是绕过代理的入口。"
+              }
+            ],
+            "id": "b3"
+          },
+          {
+            "kind": "callout",
+            "text": "两个方法各自带注解，不代表它们互相调用时注解会生效。payAndAudit 在第 20 行直接调 writeAudit，payFromSameClass 在第 37 行直接调 payAndAudit，这两处都是类内调用，关键要看调用有没有经过代理。",
+            "label": "先记住这三点",
+            "tone": "accent",
+            "id": "b4"
+          },
+          {
+            "kind": "h2",
+            "text": "外部调用先过代理\n类内调用直接执行",
+            "section": "代理机制",
+            "id": "b5",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+            "id": "b6"
+          },
+          {
+            "kind": "flow",
+            "entries": [
+              {
+                "title": "外部调用方",
+                "text": "从容器拿到的是代理对象，不是原始实例。"
+              },
+              {
+                "title": "代理拦截",
+                "text": "代理按注解开启事务，再转发给目标方法。"
+              },
+              {
+                "title": "目标方法执行",
+                "text": "payAndAudit 在事务里跑完扣款和审计。"
+              },
+              {
+                "title": "类内直接调用",
+                "text": "方法里写 writeAudit，实际是 this 调用。"
+              },
+              {
+                "title": "绕过代理",
+                "text": "代理没有参与，writeAudit 的注解不生效。"
+              }
+            ],
+            "highlight": 4,
+            "id": "b7"
+          },
+          {
+            "kind": "callout",
+            "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 17,
+              "endLine": 24
+            },
+            "label": "源码依据",
+            "tone": "warn",
+            "id": "b8"
+          },
+          {
+            "kind": "h2",
+            "text": "payAndAudit 里\n直接调了 writeAudit",
+            "section": "自调用现场",
+            "id": "b9",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+            "id": "ba"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 17,
+              "endLine": 24,
+              "symbol": "sym_5"
+            },
+            "highlightLines": [
+              20,
+              21,
+              22
+            ],
+            "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+            "lang": "java",
+            "id": "bb"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "先扣款",
+                "text": "第 19 行调 paymentRepository.markPaid(orderId, amount)，把订单标成已支付，这一步在 payAndAudit 的事务里执行。"
+              },
+              {
+                "title": "再写审计",
+                "text": "第 20 行直接调用 writeAudit(orderId, “PAID”)，这是类内自调用，没有经过代理。"
+              },
+              {
+                "title": "校验金额",
+                "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException，rollbackFor 会捕获它触发回滚。"
+              }
+            ],
+            "marker": "number",
+            "id": "bc"
+          },
+          {
+            "kind": "callout",
+            "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，注解根本没被拦截到。它实际加入 payAndAudit 的外层事务一起执行，而不是独立新事务。",
+            "label": "这里最容易看错",
+            "tone": "warn",
+            "id": "bd"
+          },
+          {
+            "kind": "h2",
+            "text": "writeAudit 标了新事务\n自调用时等于没标",
+            "section": "审计方法",
+            "id": "be",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "再看 writeAudit 自己，第 26 行标了 REQUIRES_NEW，方法体里有两个外部调用和一个 try-catch 兜底分支，异常时改插 FALLBACK 记录。",
+            "id": "bf"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 26,
+              "endLine": 34,
+              "symbol": "sym_6"
+            },
+            "highlightLines": [
+              26,
+              31,
+              32
+            ],
+            "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+            "lang": "java",
+            "id": "bg"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "写审计客户端",
+                "text": "第 29 行调 auditClient.append(orderId, event)，把订单号和事件发出去。"
+              },
+              {
+                "title": "插审计记录",
+                "text": "第 30 行调 paymentRepository.insertAudit(orderId, event) 落库。"
+              },
+              {
+                "title": "异常兜底",
+                "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK: 前缀的记录，异常被吞掉不会往外抛。"
+              }
+            ],
+            "marker": "arrow",
+            "id": "bh"
+          },
+          {
+            "kind": "callout",
+            "text": "auditClient 和 paymentRepository 的具体实现源码未提供，本文件只能确认注解和调用路径。但第 31 到 33 行的 try-catch 捕获了 RuntimeException，即使 auditClient 或 insertAudit 失败，异常也不会往外抛，外层事务可能根本感知不到这次失败。",
+            "label": "边界说明",
+            "tone": "warn",
+            "id": "bi"
+          },
+          {
+            "kind": "h2",
+            "text": "payFromSameClass\n是最直接的绕过入口",
+            "section": "绕过入口",
+            "id": "bj",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+            "id": "bk"
+          },
+          {
+            "kind": "code",
+            "sourceRef": {
+              "file": "OrderPaymentService.java",
+              "startLine": 36,
+              "endLine": 38,
+              "symbol": "sym_7"
+            },
+            "highlightLines": [
+              37
+            ],
+            "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+            "lang": "java",
+            "id": "bl"
+          },
+          {
+            "kind": "cards",
+            "entries": [
+              {
+                "label": "外部调用",
+                "title": "从代理进入",
+                "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+              },
+              {
+                "label": "类内调用",
+                "title": "直接 this 调用",
+                "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+              }
+            ],
+            "highlight": 1,
+            "id": "bm"
+          },
+          {
+            "kind": "callout",
+            "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+            "label": "结论",
+            "tone": "accent",
+            "id": "bn"
+          },
+          {
+            "kind": "h2",
+            "text": "想让它生效\n得让调用经过代理",
+            "section": "修复思路",
+            "id": "bo",
+            "breakHint": "break"
+          },
+          {
+            "kind": "p",
+            "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+            "id": "bp"
+          },
+          {
+            "kind": "steps",
+            "entries": [
+              {
+                "title": "拆到另一个 Bean",
+                "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+              },
+              {
+                "title": "注入自身代理",
+                "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+              },
+              {
+                "title": "用 AopContext 取代理",
+                "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+              },
+              {
+                "title": "调整事务边界",
+                "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+              }
+            ],
+            "marker": "number",
+            "id": "bq"
+          },
+          {
+            "kind": "table",
+            "rows": [
+              [
+                "调用方式",
+                "是否经过代理",
+                "注解是否生效"
+              ],
+              [
+                "外部调用 payAndAudit",
+                "是",
+                "生效"
+              ],
+              [
+                "payAndAudit 调 writeAudit",
+                "否",
+                "不生效"
+              ],
+              [
+                "payFromSameClass 调 payAndAudit",
+                "否",
+                "不生效"
+              ]
+            ],
+            "id": "br"
+          },
+          {
+            "kind": "callout",
+            "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+            "label": "最后一句",
+            "tone": "dark",
+            "id": "bs"
+          }
+        ],
+        "cover": {
+          "title": "同一个类里\n调自己方法\n事务就失效",
+          "variant": "poster",
+          "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+          "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+          "chips": [],
+          "points": [
+            "代理只拦外部调用",
+            "自调用不走拦截器",
+            "REQUIRES_NEW 也会丢",
+            "看 39 行源码"
+          ],
+          "flow": {
+            "from": {
+              "title": "外部调用",
+              "lines": [
+                "先过代理",
+                "再进 payAndAudit"
+              ]
+            },
+            "to": {
+              "title": "类内自调用",
+              "lines": [
+                "直接 this 调用",
+                "绕过代理"
+              ]
+            }
+          },
+          "facts": [
+            {
+              "label": "是什么",
+              "text": "一个带 @Transactional 的支付服务类"
+            },
+            {
+              "label": "怎么做到",
+              "text": "外部调用经代理进方法，类内调用直接执行"
+            },
+            {
+              "label": "有什么用",
+              "text": "看清哪些调用会绕过事务代理"
+            }
+          ],
+          "stats": [
+            {
+              "value": "39",
+              "label": "源码总行数"
+            },
+            {
+              "value": "2",
+              "label": "带事务注解的方法"
+            },
+            {
+              "value": "1",
+              "label": "类内自调用入口"
+            }
+          ],
+          "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+        },
+        "settings": {
+          "themeId": "neon",
+          "accentId": "cyan",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "@Transactional 自调用失效",
+          "series": "从 OrderPaymentService 源码看代理与事务边界",
+          "targetCards": 8
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "同一个类里\n调自己方法\n事务就失效",
+            "variant": "poster",
+            "kicker": "一个方法里调另一个方法，事务注解为什么不生效？",
+            "lead": "payAndAudit 和 writeAudit 都标了事务，但同一个类里互相调用时，代理根本插不上手。",
+            "chips": [],
+            "points": [
+              "代理只拦外部调用",
+              "自调用不走拦截器",
+              "REQUIRES_NEW 也会丢",
+              "看 39 行源码"
+            ],
+            "flow": {
+              "from": {
+                "title": "外部调用",
+                "lines": [
+                  "先过代理",
+                  "再进 payAndAudit"
+                ]
+              },
+              "to": {
+                "title": "类内自调用",
+                "lines": [
+                  "直接 this 调用",
+                  "绕过代理"
+                ]
+              }
+            },
+            "facts": [
+              {
+                "label": "是什么",
+                "text": "一个带 @Transactional 的支付服务类"
+              },
+              {
+                "label": "怎么做到",
+                "text": "外部调用经代理进方法，类内调用直接执行"
+              },
+              {
+                "label": "有什么用",
+                "text": "看清哪些调用会绕过事务代理"
+              }
+            ],
+            "stats": [
+              {
+                "value": "39",
+                "label": "源码总行数"
+              },
+              {
+                "value": "2",
+                "label": "带事务注解的方法"
+              },
+              {
+                "value": "1",
+                "label": "类内自调用入口"
+              }
+            ],
+            "note": "从 payAndAudit 的入口，到 payFromSameClass 的绕过路径"
+          },
+          "blocks": [
+            {
+              "kind": "h2",
+              "text": "两个方法都标了事务\n但调用路径不一样",
+              "section": "源码入口",
+              "id": "b0",
+              "breakHint": "break"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 7,
+                "endLine": 15,
+                "symbol": "sym_1"
+              },
+              "highlightLines": [
+                8,
+                9,
+                10
+              ],
+              "code": "@Service\npublic class OrderPaymentService {\n    private final PaymentRepository paymentRepository;\n    private final AuditClient auditClient;\n\n    public OrderPaymentService(PaymentRepository paymentRepository, AuditClient auditClient) {\n        this.paymentRepository = paymentRepository;\n        this.auditClient = auditClient;\n    }",
+              "lang": "java",
+              "id": "b2"
+            },
+            {
+              "kind": "h2",
+              "text": "外部调用先过代理\n类内调用直接执行",
+              "section": "代理机制",
+              "id": "b5",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "Spring 的事务靠代理拦截，只有从代理进来的调用才会被增强。",
+              "id": "b6"
+            },
+            {
+              "kind": "flow",
+              "entries": [
+                {
+                  "title": "外部调用方",
+                  "text": "从容器拿到的是代理对象，不是原始实例。"
+                },
+                {
+                  "title": "代理拦截",
+                  "text": "代理按注解开启事务，再转发给目标方法。"
+                },
+                {
+                  "title": "目标方法执行",
+                  "text": "payAndAudit 在事务里跑完扣款和审计。"
+                },
+                {
+                  "title": "类内直接调用",
+                  "text": "方法里写 writeAudit，实际是 this 调用。"
+                },
+                {
+                  "title": "绕过代理",
+                  "text": "代理没有参与，writeAudit 的注解不生效。"
+                }
+              ],
+              "highlight": 4,
+              "id": "b7"
+            },
+            {
+              "kind": "callout",
+              "text": "第 20 行在 payAndAudit 里直接写 writeAudit(orderId, “PAID”)，没有通过代理对象，所以 REQUIRES_NEW 不会被拦截。",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24
+              },
+              "label": "源码依据",
+              "tone": "warn",
+              "id": "b8"
+            },
+            {
+              "kind": "h2",
+              "text": "payAndAudit 里\n直接调了 writeAudit",
+              "section": "自调用现场",
+              "id": "b9",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "把 payAndAudit 单独拎出来看，第 20 行就是自调用的现场。",
+              "id": "ba"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 17,
+                "endLine": 24,
+                "symbol": "sym_5"
+              },
+              "highlightLines": [
+                20,
+                21,
+                22
+              ],
+              "code": "    @Transactional(rollbackFor = Exception.class)\n    public void payAndAudit(long orderId, long amount) {\n        paymentRepository.markPaid(orderId, amount);\n        writeAudit(orderId, \"PAID\");\n        if (amount <= 0) {\n            throw new IllegalArgumentException(\"amount must be positive\");\n        }\n    }",
+              "lang": "java",
+              "id": "bb"
+            },
+            {
+              "kind": "h2",
+              "text": "writeAudit 标了新事务\n自调用时等于没标",
+              "section": "审计方法",
+              "id": "be",
+              "breakHint": "break"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 26,
+                "endLine": 34,
+                "symbol": "sym_6"
+              },
+              "highlightLines": [
+                26,
+                31,
+                32
+              ],
+              "code": "    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void writeAudit(long orderId, String event) {\n        try {\n            auditClient.append(orderId, event);\n            paymentRepository.insertAudit(orderId, event);\n        } catch (RuntimeException ex) {\n            paymentRepository.insertAudit(orderId, \"FALLBACK:\" + event);\n        }\n    }",
+              "lang": "java",
+              "id": "bg"
+            },
+            {
+              "kind": "h2",
+              "text": "payFromSameClass\n是最直接的绕过入口",
+              "section": "绕过入口",
+              "id": "bj",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "第 36 到 38 行这个普通方法，把自调用问题暴露得最清楚。",
+              "id": "bk"
+            },
+            {
+              "kind": "code",
+              "sourceRef": {
+                "file": "OrderPaymentService.java",
+                "startLine": 36,
+                "endLine": 38,
+                "symbol": "sym_7"
+              },
+              "highlightLines": [
+                37
+              ],
+              "code": "    public void payFromSameClass(long orderId, long amount) {\n        payAndAudit(orderId, amount);\n    }",
+              "lang": "java",
+              "id": "bl"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "外部调用",
+                  "title": "从代理进入",
+                  "text": "调用方通过容器拿到代理对象，事务拦截器有机会生效。"
+                },
+                {
+                  "label": "类内调用",
+                  "title": "直接 this 调用",
+                  "text": "payFromSameClass 里写 payAndAudit，没有经过代理，注解被跳过。"
+                }
+              ],
+              "highlight": 1,
+              "id": "bm"
+            },
+            {
+              "kind": "callout",
+              "text": "只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径。",
+              "label": "结论",
+              "tone": "accent",
+              "id": "bn"
+            },
+            {
+              "kind": "h2",
+              "text": "想让它生效\n得让调用经过代理",
+              "section": "修复思路",
+              "id": "bo",
+              "breakHint": "break"
+            },
+            {
+              "kind": "p",
+              "text": "源码没有给出修复代码，但根据代理机制，可以确认几个方向。",
+              "id": "bp"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "拆到另一个 Bean",
+                  "text": "把 writeAudit 移到独立服务里，通过注入的代理调用它。"
+                },
+                {
+                  "title": "注入自身代理",
+                  "text": "在类里注入自己的代理对象，用代理去调 writeAudit。"
+                },
+                {
+                  "title": "用 AopContext 取代理",
+                  "text": "开启 exposeProxy 后从 AopContext 拿当前代理再调用。"
+                },
+                {
+                  "title": "调整事务边界",
+                  "text": "如果业务允许，把审计逻辑合并进外层事务，不再依赖 REQUIRES_NEW。"
+                }
+              ],
+              "marker": "number",
+              "id": "bq"
+            },
+            {
+              "kind": "table",
+              "rows": [
+                [
+                  "调用方式",
+                  "是否经过代理",
+                  "注解是否生效"
+                ],
+                [
+                  "外部调用 payAndAudit",
+                  "是",
+                  "生效"
+                ],
+                [
+                  "payAndAudit 调 writeAudit",
+                  "否",
+                  "不生效"
+                ],
+                [
+                  "payFromSameClass 调 payAndAudit",
+                  "否",
+                  "不生效"
+                ]
+              ],
+              "id": "br"
+            },
+            {
+              "kind": "callout",
+              "text": "**事务注解写在方法上，但生效与否取决于调用有没有经过代理**，同一个类里互相调用，代理根本插不上手。",
+              "label": "最后一句",
+              "tone": "dark",
+              "id": "bs"
+            },
+            {
+              "kind": "p",
+              "text": "先看这个类的骨架：两个 final 字段通过构造器注入，两个事务方法和一个普通方法，后面所有问题都从这三条路径来。字段在第 9、10 行，构造器在第 12 到 15 行。",
+              "id": "b1"
+            },
+            {
+              "kind": "cards",
+              "entries": [
+                {
+                  "label": "入口方法",
+                  "title": "payAndAudit",
+                  "text": "标了 rollbackFor = Exception.class，第 19 行先扣款，第 20 行再写审计，第 21 到 23 行金额不合法时抛异常触发回滚。"
+                },
+                {
+                  "label": "审计方法",
+                  "title": "writeAudit",
+                  "text": "标了 REQUIRES_NEW，第 29 行先调 auditClient，第 30 行再插审计记录，第 31 到 33 行异常时改插 FALLBACK 记录。"
+                },
+                {
+                  "label": "普通方法",
+                  "title": "payFromSameClass",
+                  "text": "没有事务注解，第 37 行只做一件事，就是直接调用 payAndAudit，这正是绕过代理的入口。"
+                }
+              ],
+              "id": "b3"
+            },
+            {
+              "kind": "callout",
+              "text": "两个方法各自带注解，不代表它们互相调用时注解会生效。payAndAudit 在第 20 行直接调 writeAudit，payFromSameClass 在第 37 行直接调 payAndAudit，这两处都是类内调用，关键要看调用有没有经过代理。",
+              "label": "先记住这三点",
+              "tone": "accent",
+              "id": "b4"
+            },
+            {
+              "kind": "p",
+              "text": "再看 writeAudit 自己，第 26 行标了 REQUIRES_NEW，方法体里有两个外部调用和一个 try-catch 兜底分支，异常时改插 FALLBACK 记录。",
+              "id": "bf"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "先扣款",
+                  "text": "第 19 行调 paymentRepository.markPaid(orderId, amount)，把订单标成已支付，这一步在 payAndAudit 的事务里执行。"
+                },
+                {
+                  "title": "再写审计",
+                  "text": "第 20 行直接调用 writeAudit(orderId, “PAID”)，这是类内自调用，没有经过代理。"
+                },
+                {
+                  "title": "校验金额",
+                  "text": "第 21 到 23 行判断 amount 小于等于 0 就抛 IllegalArgumentException，rollbackFor 会捕获它触发回滚。"
+                }
+              ],
+              "marker": "number",
+              "id": "bc"
+            },
+            {
+              "kind": "callout",
+              "text": "writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，注解根本没被拦截到。它实际加入 payAndAudit 的外层事务一起执行，而不是独立新事务。",
+              "label": "这里最容易看错",
+              "tone": "warn",
+              "id": "bd"
+            },
+            {
+              "kind": "steps",
+              "entries": [
+                {
+                  "title": "写审计客户端",
+                  "text": "第 29 行调 auditClient.append(orderId, event)，把订单号和事件发出去。"
+                },
+                {
+                  "title": "插审计记录",
+                  "text": "第 30 行调 paymentRepository.insertAudit(orderId, event) 落库。"
+                },
+                {
+                  "title": "异常兜底",
+                  "text": "第 31 到 33 行捕获 RuntimeException，改插 FALLBACK: 前缀的记录，异常被吞掉不会往外抛。"
+                }
+              ],
+              "marker": "arrow",
+              "id": "bh"
+            },
+            {
+              "kind": "callout",
+              "text": "auditClient 和 paymentRepository 的具体实现源码未提供，本文件只能确认注解和调用路径。但第 31 到 33 行的 try-catch 捕获了 RuntimeException，即使 auditClient 或 insertAudit 失败，异常也不会往外抛，外层事务可能根本感知不到这次失败。",
+              "label": "边界说明",
+              "tone": "warn",
+              "id": "bi"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [
+          {
+            "id": "ovc1q0yg",
+            "anchor": "cover",
+            "kind": "emoji",
+            "emoji": "🔒",
+            "x": 86,
+            "y": 12,
+            "size": 11,
+            "rotate": 8
+          }
+        ],
+        "contentType": "tutorial",
+        "id": "tx-self-invocation",
+        "articleId": "src-java-tx-self-invocation"
+      },
+      "firstEffectiveWrite": 4,
+      "revisionPromptTokens": 80351,
+      "revisionCompletionTokens": 9837,
+      "revisionUsageIncomplete": false,
+      "roundUsages": [
+        {
+          "round": 1,
+          "toolNames": [
+            "outline_source"
+          ],
+          "usage": {
+            "promptTokens": 9603,
+            "completionTokens": 47
+          }
+        },
+        {
+          "round": 2,
+          "toolNames": [
+            "read_source"
+          ],
+          "usage": {
+            "promptTokens": 10085,
+            "completionTokens": 79
+          }
+        },
+        {
+          "round": 3,
+          "toolNames": [
+            "revise_blocks",
+            "preview_variants"
+          ],
+          "usage": {
+            "promptTokens": 10651,
+            "completionTokens": 802
+          }
+        },
+        {
+          "round": 4,
+          "toolNames": [
+            "revise_blocks"
+          ],
+          "usage": {
+            "promptTokens": 11572,
+            "completionTokens": 5051
+          }
+        },
+        {
+          "round": 5,
+          "toolNames": [
+            "revise_blocks"
+          ],
+          "usage": {
+            "promptTokens": 22953,
+            "completionTokens": 2716
+          }
+        },
+        {
+          "round": 6,
+          "toolNames": [
+            "finish"
+          ],
+          "usage": {
+            "promptTokens": 15487,
+            "completionTokens": 1142
+          }
+        }
+      ],
+      "changed": true,
+      "rolledBack": false,
+      "summary": "本稿为 OrderPaymentService.java（39 行）的 tutorial 讲解，共 10 页，面向有基础的 Java 开发者讲清 @Transactional 同类自调用失效的机制。 已完成： 1. 源码保真：所有 code 块均带 sourceRef（file=OrderPaymentService.java，1-based 绝对行号），excerpt_allowed 模式下按…",
+      "manualReviewCalls": 0,
+      "autoReview": {
+        "triggers": [
+          {
+            "round": 5,
+            "trigger": "B",
+            "outcome": "AUTO_REVIEW_ISSUES",
+            "verdict": "needs_fix",
+            "issueCount": 4
+          }
+        ],
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerCounts": {
+          "A": 0,
+          "B": 1
+        }
+      },
+      "autoReviewTriggerCounts": {
+        "A": 0,
+        "B": 1
+      },
+      "autoReviewSkippedReasons": [],
+      "autoReviewUnhandledIssues": [],
+      "layoutPages": [
+        {
+          "fill": 0.81,
+          "blocks": [
+            "b0:h2",
+            "b1:p",
+            "b2:code"
+          ]
+        },
+        {
+          "fill": 0.67,
+          "blocks": [
+            "b3:cards",
+            "b4:callout"
+          ]
+        },
+        {
+          "fill": 0.94,
+          "blocks": [
+            "b5:h2",
+            "b6:p",
+            "b7:flow"
+          ]
+        },
+        {
+          "fill": 0.95,
+          "blocks": [
+            "b8:callout",
+            "b9:h2",
+            "ba:p",
+            "bb:code"
+          ]
+        },
+        {
+          "fill": 0.77,
+          "blocks": [
+            "bc:steps",
+            "bd:callout"
+          ]
+        },
+        {
+          "fill": 0.81,
+          "blocks": [
+            "be:h2",
+            "bf:p",
+            "bg:code"
+          ]
+        },
+        {
+          "fill": 0.82,
+          "blocks": [
+            "bh:steps",
+            "bi:callout"
+          ]
+        },
+        {
+          "fill": 0.91,
+          "blocks": [
+            "bj:h2",
+            "bk:p",
+            "bl:code",
+            "bm:cards",
+            "bn:callout"
+          ]
+        },
+        {
+          "fill": 0.83,
+          "blocks": [
+            "bo:h2",
+            "bp:p",
+            "bq:steps"
+          ]
+        },
+        {
+          "fill": 0.55,
+          "blocks": [
+            "br:table",
+            "bs:callout"
+          ]
+        }
+      ],
+      "domCodeLines": [
+        {
+          "blockId": "b2",
+          "count": 9,
+          "lineNumbers": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "blockId": "bb",
+          "count": 8,
+          "lineNumbers": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "blockId": "bg",
+          "count": 9,
+          "lineNumbers": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "blockId": "bl",
+          "count": 3,
+          "lineNumbers": [
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "revisionTokens": 90188,
+      "revisionTokensIncludesReview": true,
+      "verifyCodeGrounding": {
+        "ok": true,
+        "issues": []
+      },
+      "businessScore": {
+        "keyKnowledgeCoverage": 0.8,
+        "sourceRefAccuracy": 1,
+        "honestMissingAnnotation": 1,
+        "layoutHealth": 0,
+        "overall": 0.7,
+        "keyFact": false
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-v4-pro/tx-self-invocation"
+        },
+        "step": {
+          "requests": 6,
+          "promptTokens": 75708,
+          "completionTokens": 8691,
+          "totalTokens": 84399,
+          "errors": 0
+        },
+        "review": {
+          "requests": 1,
+          "promptTokens": 4643,
+          "completionTokens": 1146,
+          "totalTokens": 5789,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 80351,
+          "completionTokens": 9837,
+          "totalTokens": 90188,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    }
+  ],
+  "draftRun": "2026-12-20T10-54-10-048Z",
+  "finished": "2026-12-20T12:16:47.170Z"
+}

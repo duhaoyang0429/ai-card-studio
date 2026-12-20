@@ -154,6 +154,32 @@
 
 ---
 
+## M3.1.2 补充修订：审查优先于偏空页打靶 + 三模型配对复测
+
+**状态｜已确认实施（今日收官，明日进入 M3.2）**　　2026 年 12 月 20 日
+
+针对 [M3.1.1 实测报告](evals/benchmarks/exploration/M3.1.1审查门禁对照/验收报告.md) 暴露的两处具体工程干扰（`todo` 第 1 行的偏空页 `previewHint` 抢走了本应修复 3 条 `major` 事实错误的可写轮；`commit_only` 轮模型调用了只读工具 `inspect_deck` 漏掉 `finish`），做最小精准修复并跑三模型对照：
+
+1. **审查意见最高优先级（[exploration.ts](apps/web/src/agent/exploration.ts)、[runner.ts](apps/web/src/agent/runner.ts)）**：
+   - `ExplorationRun` 追踪当前未过期的 `pendingReview`（当手动 `delegate_review`、触发 A 或触发 B 返回 `verdict !== 'pass'` 且 `issues.length > 0` 时登记；画布发生有效改动或 `sourceVersion` 变化时清空）；
+   - 当存在未过期 `pendingReview` 且 `!commitOnly` 时：
+     - **屏蔽偏空页 `previewHint`**（事实纠错优先于排版微调，不抢戏）；
+     - 在 `todo` **第 1 行**输出醒目指令：`[优先核验·独立审查] 上次独立审查返回 needs_fix（共 N 条，其中 critical/major M 条）：...。请优先对照源码调用 revise_blocks 修正确认属实的事实越界或遗漏，先不要做偏空页试排；如确认某条属误报，可在 finish summary 中说明源码依据。`
+2. **强化 `commit_only` 显式指令**：
+   - 不删减 `COMMIT_ONLY_TOOLS`（保持旧单测兼容），在 `commitOnly` 轮 `todo` 第 1 行明确提示：`[最终提交轮·仅调用 finish] 当前为最后一轮，禁止继续调用 inspect_deck / read_source / measure_layout 或任何写入工具，否则任务将以未提交失败；请立即基于当前画布单独调用 finish。`
+3. **三模型同初稿配对实测（[explore-live.mjs](scripts/benchmarks/explore-live.mjs)、[m3-java-report.mjs](scripts/benchmarks/m3-java-report.mjs)）**：
+   - 允许 `--java --live --draft-run` 与 `--gpt63-host` 组合运行，并在 `runs.json` 落盘每条轨迹的 `roundUsages`（使当前轮 `roundMetric.usage` 回填可从 live 归档直接复核）；
+   - 复用 `2026-12-20T10-54-10-048Z` 的 4 份冻结 Java 生成初稿（0 次 `draft` 请求），依次实测 **DeepSeek Flash（关思考）**、**DeepSeek V4 Pro（关思考）**、**GPT-6.3 Astra（服务商默认配置）** 共 3 模型 × 4 案 × `auto-review-gate=off/on` = **24 条配对轨迹**，独立归档至 `evals/benchmarks/exploration/M3.1.2三模型审查门禁对照/`。
+
+**允许修改路径白名单**：
+- `apps/web/src/agent/exploration.ts`
+- `apps/web/src/agent/runner.ts`
+- `apps/web/src/agent/__tests__/explore-runner.spec.ts`
+- `scripts/benchmarks/explore-live.mjs`
+- `scripts/benchmarks/m3-java-report.mjs`
+
+---
+
 ## 附录　已完成里程碑索引
 
 - **M3.1 封板（Java 单文件源码讲解，已完成并归档）**：Batch 1 `1243dba`、Batch 2 `30af92c`（422 项单测、真实 PostgreSQL 实库升级同步）、16 条双开关实测归档 `2b2504a`（见 [M3.1源码讲解实测/验收报告.md](evals/benchmarks/exploration/M3.1源码讲解实测/验收报告.md)）。
