@@ -81,7 +81,7 @@ li:before{counter-increment:turn;content:counter(turn);color:#537275}li span{col
 <h1>同一份初稿，关掉一个开关会怎样？</h1>
 <p>4 篇合成文章 × 2 种阅读方式 × 4 组策略。兼容接口报告 ${esc(billing.providers.join(' / '))}，在真实浏览器里测量卡片。每组分母为 8，同一篇文章的两种读法相关。</p></header>
 <div class="scroll"><table><thead><tr><th>策略</th><th>正常提交</th><th>版面达标</th><th>事实命中</th><th>三项通过</th><th>首次写入中位轮</th><th>查稿次数</th><th>修版 Token</th></tr></thead><tbody>${table}</tbody></table></div>
-<p>事实命中按锁定的 v2 规则计算，可能漏判。每组按完整轨迹计量。${billing.reused} 轮共用回复只计费一次，实际发出 ${billing.requests} 次请求，接口报告 ${num(billing.prompt + billing.completion)} Token。</p>
+<p>事实命中按锁定的 v2 规则计算，可能漏判。每组按完整轨迹计量。${billing.reused} 轮共用回复只计费一次，实际发出 ${billing.requests} 次请求，接口报告 ${num(billing.prompt + billing.completion)} Token。${billing.abortedRequests > 0 ? `另有 ${billing.abortedRequests} 次中断后需重试的请求，接口报告输入与输出合计 ${num(billing.abortedPrompt + billing.abortedCompletion)} Token。` : ''}</p>
 <nav><h2>逐轮核对</h2><p>展开任一行查看工具调用、每轮剩余额度与成稿摘要。行末数字为修版 Token。</p>
 <p><b class="step">1</b> 未写入　<b class="step edit">2</b> 有效写入　<b class="step finish">3</b> 通过提交　<b class="step reuse">4</b> 点线表示共用另一组回复</p></nav>
 <input type="radio" name="mode" id="both" checked><label for="both">全部</label>

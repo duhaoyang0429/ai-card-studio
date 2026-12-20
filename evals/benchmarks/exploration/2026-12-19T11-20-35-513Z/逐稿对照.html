@@ -1,0 +1,858 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>AI Card Studio · P0 逐稿对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#182d38;font:15px/1.68 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:40px 24px 80px}header{border-top:4px solid #115c56;padding-top:18px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px}
+small{color:#15645c;font-weight:700;letter-spacing:1.6px}h2{font-size:21px}h2 small{font-size:15px;margin-right:8px}p{color:#4c6269}
+article,.scroll{background:white;border:1px solid #dbe2de;border-radius:10px;margin:16px 0;overflow:auto}article{padding:20px 24px;break-inside:avoid}table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:13px;border-bottom:1px solid #e3ebe7}th:first-child{text-align:left}thead,tbody tr:first-child{background:#e5f0ec}thead{font-size:13px;color:#45615f}
+nav{margin:36px 0 15px;border-top:1px solid #c3cec9;padding-top:22px}em,.yes,.no{display:inline-block;font-style:normal;font-size:13px;padding:1px 6px;border-radius:4px;background:#edf1f5;color:#345062}
+em{vertical-align:middle;font-weight:500}.yes{background:#e2f3ed;color:#135c4a}.no{background:#ffedda;color:#8e3b0e}
+summary{list-style:none;display:grid;grid-template-columns:190px minmax(260px,1fr) 275px 78px 14px;gap:9px;align-items:center;cursor:pointer;padding:13px 0;border-top:1px solid #e3ebe7}
+summary::-webkit-details-marker{display:none}summary:after{content:'＋'}details[open] summary:after{content:'－'}summary:hover{background:#f6f9f8}.tokens{text-align:right;font-weight:bold}
+.steps,.badges{display:flex;gap:4px;flex-wrap:wrap}.step,.key{display:inline-grid;place-items:center;width:23px;height:24px;font:600 13px/1 "Segoe UI",sans-serif;background:#ebeff2;color:#435865;border-radius:4px}
+.key{background:#233e4c;color:white}.edit{background:#d8e6ff;color:#174e9b}.finish{background:#137663;color:white}.reuse{border-bottom:3px dotted currentColor}
+.body{padding:14px 16px;background:#f6f9f8;font-size:14px}ol{padding-left:0;counter-reset:turn}li{display:grid;grid-template-columns:24px 1fr 150px 165px 145px;gap:6px;border-top:1px solid #dde5e1;padding:6px 0}
+li:before{counter-increment:turn;content:counter(turn);color:#537275}li span{color:#4c6269}label{margin-right:16px;cursor:pointer}input{accent-color:#137663}
+#on:checked~.m1,#alltext:checked~.m0{display:none}footer{margin-top:28px;font-size:14px;color:#56696e}
+@media(max-width:1000px){summary{grid-template-columns:1fr auto}summary:after{display:none}.steps{grid-row:2;grid-column:1/-1}.badges{grid-row:3;grid-column:1/-1}li{grid-template-columns:20px 1fr}li span{grid-column:2}article{padding:14px}main{padding:22px 12px}.step{width:21px}}
+@media print{main{padding:0}body{background:white}input,label{display:none}article{display:block!important}*{print-color-adjust:exact}}
+</style><main><header><small>AI CARD STUDIO　/　P0　·　2026-12-19</small>
+<h1>同一份初稿，关掉一个开关会怎样？</h1>
+<p>4 篇合成文章 × 2 种阅读方式 × 4 组策略。兼容接口报告 gpt-6.3-astra，在真实浏览器里测量卡片。每组分母为 8，同一篇文章的两种读法相关。</p></header>
+<div class="scroll"><table><thead><tr><th>策略</th><th>正常提交</th><th>版面达标</th><th>事实命中</th><th>三项通过</th><th>首次写入中位轮</th><th>查稿次数</th><th>修版 Token</th></tr></thead><tbody><tr><th>A　完整策略</th>
+  <td>8/8</td><td>8/8</td><td>7/8</td><td>7/8</td>
+  <td>2</td><td>22</td><td>584,750</td></tr><tr><th>B　关闭问题块注入</th>
+  <td>8/8</td><td>5/8</td><td>8/8</td><td>5/8</td>
+  <td>2</td><td>28</td><td>614,827</td></tr><tr><th>C　取消提交轮预留</th>
+  <td>7/8</td><td>8/8</td><td>7/8</td><td>6/8</td>
+  <td>2</td><td>23</td><td>596,091</td></tr><tr><th>D　恢复合计预算</th>
+  <td>7/8</td><td>8/8</td><td>6/8</td><td>5/8</td>
+  <td>2</td><td>25</td><td>570,513</td></tr></tbody></table></div>
+<p>事实命中按锁定的 v2 规则计算，可能漏判。每组按完整轨迹计量。59 轮共用回复只计费一次，实际发出 210 次请求，接口报告 1,839,395 Token。另有 6 次中断后需重试的请求，接口报告输入与输出合计 52,951 Token。</p>
+<nav><h2>逐轮核对</h2><p>展开任一行查看工具调用、每轮剩余额度与成稿摘要。行末数字为修版 Token。</p>
+<p><b class="step">1</b> 未写入　<b class="step edit">2</b> 有效写入　<b class="step finish">3</b> 通过提交　<b class="step reuse">4</b> 点线表示共用另一组回复</p></nav>
+<input type="radio" name="mode" id="both" checked><label for="both">全部</label>
+<input type="radio" name="mode" id="on"><label for="on">按需阅读</label>
+<input type="radio" name="mode" id="alltext"><label for="alltext">全文注入</label>
+<article id="decimal-tail-generated-explore" class="m0"><h2><small>01</small> 夜间重印 <em>按需阅读</em></h2>
+    <p>核对夜间重印的积分值，保留普通拒印规则。　A 与 C 在开关生效前已结束。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step finish " title="第 5 轮 · 提交">5</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="no">事实未命中</span></span>
+      <span class="tokens">42,036</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 1 次，实际修改 3 次。正文填充率 
+      89.7% / 86.3% / 90.1% / 80.4% / 92.3% / 88.1%。</p>
+      <p>代码共 11 个非空行，原文 25 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　已核对原文三节，确认夜间重印免单后固定补 17 积分，普通拒印按整单四舍五入，同批次重复任务返回零，报错后可沿用原编号重试。代码保留初稿前 12 行，并在相邻提示框注明省略范围。成稿共 7 张，含封面，符合目标区间；正文无溢出或偏空页。原文没有可用截图。核对表列的是按原文代码推算的预期值，未实际运行程序。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,838 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 74,162</span>
+        <span>本轮 8,837 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 65,325</span>
+        <span>本轮 9,157 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 56,168</span>
+        <span>本轮 9,622 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 46,546</span>
+        <span>本轮 8,582 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step  " title="第 7 轮 · 查稿">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">85,730</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 4 次，实际修改 5 次。正文填充率 
+      94.9% / 81.0% / 83.3% / 82.7% / 90.5% / 88.1%。</p>
+      <p>代码共 11 个非空行，原文 25 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　已提交封面加 6 页正文，共 7 张，少于期望的 8 张，但在教程目标区间内。已调整判重步骤和分页，补充页数、单价检查说明，以及首次结算和同批次重放的对照表。已对照原文确认夜间重印免单后固定补 17 积分、普通拒印按整单四舍五入、错误事件不占用编号。正文平均填充率 86.8%，无溢出或偏空页。原文没有可用截图。代码节选已注明省略范围，保真校验以初稿为基准，未绑定完整原文，未实际运行代码。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,787 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 74,213</span>
+        <span>本轮 8,733 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 65,480</span>
+        <span>本轮 7,790 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 57,690</span>
+        <span>本轮 9,359 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 48,331</span>
+        <span>本轮 8,013 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 40,318</span>
+        <span>本轮 10,081 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 30,237</span>
+        <span>本轮 8,565 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 21,672</span>
+        <span>本轮 10,829 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 10,843</span>
+        <span>本轮 8,673 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 2,170</span>
+        <span>本轮 7,900 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step  reuse" title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit reuse" title="第 2 轮 · 改正文">2</b><b class="step edit reuse" title="第 3 轮 · 改正文">3</b><b class="step edit reuse" title="第 4 轮 · 改正文">4</b><b class="step finish reuse" title="第 5 轮 · 提交">5</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="no">事实未命中</span></span>
+      <span class="tokens">42,036</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 1 次，实际修改 3 次。正文填充率 
+      89.7% / 86.3% / 90.1% / 80.4% / 92.3% / 88.1%。</p>
+      <p>代码共 11 个非空行，原文 25 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　已核对原文三节，确认夜间重印免单后固定补 17 积分，普通拒印按整单四舍五入，同批次重复任务返回零，报错后可沿用原编号重试。代码保留初稿前 12 行，并在相邻提示框注明省略范围。成稿共 7 张，含封面，符合目标区间；正文无溢出或偏空页。原文没有可用截图。核对表列的是按原文代码推算的预期值，未实际运行程序。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>复用 A</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,838 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 74,162</span>
+        <span>本轮 8,837 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 65,325</span>
+        <span>本轮 9,157 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 56,168</span>
+        <span>本轮 9,622 Token</span></li><li><strong>提交</strong><span>复用 A</span>
+        <span>请求前余额 46,546</span>
+        <span>本轮 8,582 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step finish " title="第 8 轮 · 提交">8</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">71,055</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 4 次。正文填充率 
+      87.7% / 89.7% / 82.0% / 78.3% / 84.1% / 88.1%。</p>
+      <p>代码共 25 个非空行，原文 25 行。
+      逐字拼接与原文一致。
+      </p><p>模型提交摘要　已核对原文三节，补充了同批次判重、重启后恢复编号和报错后沿用原编号重试的说明，并用表格列出三类任务首次结算和同批次重放的预期结果。已确认夜间重印免单后固定补 17 积分，普通拒印按整单合计四舍五入。保留原有代码块。全稿含封面共 7 张，在目标区间内，正文平均填充率 85%，无溢出或偏空页。原文没有可用截图，未添加配图。核对依据为原文和排版报告，未实际运行代码。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 71,226</span>
+        <span>本轮 5,838 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 65,388</span>
+        <span>本轮 8,837 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 56,551</span>
+        <span>本轮 8,794 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 47,757</span>
+        <span>本轮 10,623 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 37,134</span>
+        <span>本轮 8,853 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 28,281</span>
+        <span>本轮 9,851 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 18,430</span>
+        <span>本轮 8,965 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 9,465</span>
+        <span>本轮 9,294 Token</span></li></ol></div></details></article><article id="decimal-tail-generated-full" class="m1"><h2><small>02</small> 夜间重印 <em>全文注入</em></h2>
+    <p>核对夜间重印的积分值，保留普通拒印规则。　A 与 C 从第 9 轮起分别请求。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step  reuse" title="第 1 轮 · 查稿">1</b><b class="step edit reuse" title="第 2 轮 · 改正文">2</b><b class="step  reuse" title="第 3 轮 · 查稿">3</b><b class="step edit reuse" title="第 4 轮 · 改正文">4</b><b class="step edit reuse" title="第 5 轮 · 改正文">5</b><b class="step edit reuse" title="第 6 轮 · 改正文">6</b><b class="step edit reuse" title="第 7 轮 · 改正文">7</b><b class="step  reuse" title="第 8 轮 · 查稿">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">80,520</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      77.4% / 86.3% / 85.1% / 80.1% / 91.2% / 92.3% / 88.1%。</p>
+      <p>代码共 25 个非空行，原文 25 行。
+      逐行内容一致，存在空行或拼接差异。
+      </p><p>模型提交摘要　全稿共 8 张，含封面和 7 页正文，覆盖原文全部 3 个核心章节。已核对夜间重印固定补 17 积分、普通拒印按整单四舍五入、同批重复任务返回零，以及错误事件不占用编号的规则。代码分两页展示，输入检查表和事件分支说明分别紧跟对应源码。排版复测无溢出、无过空页，平均填充率约 86%。原文无可用配图，未添加截图。核对依据为原文和代码，未实际运行程序。</p>
+      <ol><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,568 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 73,432</span>
+        <span>本轮 8,452 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 64,980</span>
+        <span>本轮 8,413 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 56,567</span>
+        <span>本轮 10,091 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 46,476</span>
+        <span>本轮 9,548 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 36,928</span>
+        <span>本轮 9,767 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 27,161</span>
+        <span>本轮 9,488 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 17,673</span>
+        <span>本轮 8,797 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 8,876</span>
+        <span>本轮 9,396 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step  " title="第 7 轮 · 查稿">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">83,940</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 4 次，实际修改 5 次。正文填充率 
+      81.4% / 82.7% / 90.1% / 78.2% / 83.4% / 83.9% / 88.1%。</p>
+      <p>代码共 25 个非空行，原文 25 行。
+      逐行内容一致，存在空行或拼接差异。
+      </p><p>模型提交摘要　已完成 8 张教程卡片（封面 1 张、正文 7 张），覆盖原文全部三个核心章节。代码分两页展示，旁注明确节选范围和上下页衔接；核对表补充了普通拒印的算例，并解释了正常打印和重复结算都返回零的不同原因。已对照原文确认夜间重印固定补 17 积分，普通拒印每页 2.5 积分、两页合计补 5 积分，未知事件报错前不会登记编号。排版报告显示正文平均填充率 84%，无溢出或偏空页，张数达标。原文无可用配图，…</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,517 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 73,483</span>
+        <span>本轮 8,571 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 64,912</span>
+        <span>本轮 7,943 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 56,969</span>
+        <span>本轮 9,663 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 47,306</span>
+        <span>本轮 8,147 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 39,159</span>
+        <span>本轮 9,665 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 29,494</span>
+        <span>本轮 7,939 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 21,555</span>
+        <span>本轮 9,277 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 12,278</span>
+        <span>本轮 8,356 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 3,922</span>
+        <span>本轮 7,862 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step  " title="第 8 轮 · 查稿">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">80,521</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      77.4% / 86.3% / 85.1% / 80.1% / 91.2% / 92.3% / 88.1%。</p>
+      <p>代码共 25 个非空行，原文 25 行。
+      逐行内容一致，存在空行或拼接差异。
+      </p><p>模型提交摘要　已完成 8 张卡片（含封面），覆盖原文全部 3 个核心章节。按原文代码核对了夜间重印固定补 17 积分、普通拒印按整单四舍五入、同批重复任务返回零，以及错误事件不占用编号的规则。代码分两页展示，分别配有输入检查表和事件分支说明。排版复测无溢出、无偏空页，原文没有可用配图。核对表列出的是按代码推导的预期结果，未实际运行程序。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,568 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 73,432</span>
+        <span>本轮 8,452 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 64,980</span>
+        <span>本轮 8,413 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 56,567</span>
+        <span>本轮 10,091 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 46,476</span>
+        <span>本轮 9,548 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 36,928</span>
+        <span>本轮 9,767 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 27,161</span>
+        <span>本轮 9,488 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 17,673</span>
+        <span>本轮 8,797 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 8,876</span>
+        <span>本轮 9,397 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step  " title="第 6 轮 · 查稿">6</b><b class="step  " title="第 7 轮 · 查稿">7</b><b class="step finish " title="第 8 轮 · 提交">8</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="no">事实未命中</span></span>
+      <span class="tokens">64,809</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 4 次，实际修改 3 次。正文填充率 
+      78.0% / 86.3% / 86.5% / 82.0% / 76.7% / 88.1%。</p>
+      <p>代码共 25 个非空行，原文 25 行。
+      逐行内容一致，存在空行或拼接差异。
+      </p><p>模型提交摘要　已核对三节正文和两段代码。夜间重印免单后固定补 17 积分；普通拒印按整单四舍五入，每页 2.5 积分、两页应补 5 积分。同批次已结算的编号再次出现时返回 0，报错的任务不占用编号。当前共 7 张，符合教程目标区间，无溢出或偏空页。原文没有配图，未添加截图。本轮未发现需修改的错误，保留现稿。代码仅作文本核对，未运行。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 71,226</span>
+        <span>本轮 6,568 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 64,658</span>
+        <span>本轮 8,231 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 56,427</span>
+        <span>本轮 7,592 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 48,835</span>
+        <span>本轮 9,326 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 39,509</span>
+        <span>本轮 7,996 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 31,513</span>
+        <span>本轮 7,938 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 23,575</span>
+        <span>本轮 8,324 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 15,251</span>
+        <span>本轮 8,834 Token</span></li></ol></div></details></article><article id="station-pages-generated-explore" class="m0"><h2><small>03</small> 站点路由 <em>按需阅读</em></h2>
+    <p>从完整配置查出 TR-317 的唯一队列，保留精确匹配规则。　A 与 C 在开关生效前已结束。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step  reuse" title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step  reuse" title="第 2 轮 · 读原文">2</b><b class="step edit reuse" title="第 3 轮 · 改正文">3</b><b class="step  reuse" title="第 4 轮 · 查稿">4</b><b class="step edit reuse" title="第 5 轮 · 改正文">5</b><b class="step edit reuse" title="第 6 轮 · 改正文">6</b><b class="step  reuse" title="第 7 轮 · 查稿">7</b><b class="step finish reuse" title="第 8 轮 · 提交">8</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">84,998</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 3 次。正文填充率 
+      83.4% / 81.0% / 85.6% / 78.6% / 77.5% / 85.7%。</p>
+      <p>代码共 3 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　已完成 7 张教程卡片（含封面）。核对了原文路由表末三行，确认 TR-317 的目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。示例页补充了和 TR-291 的对照，CSV 按原文连续摘录，前文已注明省略范围。送达排查保留了两端记录比对、时区换算和看板过滤条件检查。复测 6 页正文均无溢出或偏空，平均填充率 82%。原文没有可用截图，未添加配图。路由配置只能…</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>复用 C</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,126 Token</span></li><li><strong>读原文</strong><span>复用 C</span>
+        <span>请求前余额 73,874</span>
+        <span>本轮 10,516 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 63,358</span>
+        <span>本轮 11,609 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 51,749</span>
+        <span>本轮 11,327 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 40,422</span>
+        <span>本轮 12,153 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 28,269</span>
+        <span>本轮 10,910 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 17,359</span>
+        <span>本轮 10,801 Token</span></li><li><strong>提交</strong><span>复用 C</span>
+        <span>请求前余额 6,558</span>
+        <span>本轮 11,556 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step  " title="第 2 轮 · 读原文">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step finish " title="第 6 轮 · 提交">6</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">62,175</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 2 次，实际修改 2 次。正文填充率 
+      81.3% / 81.0% / 89.9% / 78.6% / 77.5% / 85.7%。</p>
+      <p>代码共 11 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      <strong class="no">CSV 仍在 TR-109 行中途截断。</strong></p><p>模型提交摘要　已补上查表对照表和 TR-317 的查询结果。核对原表末行后确认，目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。保留原有 CSV 摘录，正文注明了摘录范围。全稿含封面共 7 张，复测无溢出、无偏空页。原文没有可用截图。路由表只能说明消息的预期去向，实际送达情况仍需比对收发两端的记录。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,918 Token</span></li><li><strong>读原文</strong><span>独立请求</span>
+        <span>请求前余额 74,082</span>
+        <span>本轮 10,885 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 63,197</span>
+        <span>本轮 11,931 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 51,266</span>
+        <span>本轮 10,738 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 40,528</span>
+        <span>本轮 12,311 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 28,217</span>
+        <span>本轮 10,392 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step  " title="第 2 轮 · 读原文">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step  " title="第 7 轮 · 查稿">7</b><b class="step finish " title="第 8 轮 · 提交">8</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">84,998</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 3 次。正文填充率 
+      83.4% / 81.0% / 85.6% / 78.6% / 77.5% / 85.7%。</p>
+      <p>代码共 3 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　已完成 7 张教程卡片（含封面）。核对了原文路由表末三行，确认 TR-317 的目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。示例页补充了和 TR-291 的对照，CSV 按原文连续摘录，前文已注明省略范围。送达排查保留了两端记录比对、时区换算和看板过滤条件检查。复测 6 页正文均无溢出或偏空，平均填充率 82%。原文没有可用截图，未添加配图。路由配置只能…</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,126 Token</span></li><li><strong>读原文</strong><span>独立请求</span>
+        <span>请求前余额 73,874</span>
+        <span>本轮 10,516 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 63,358</span>
+        <span>本轮 11,609 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 51,749</span>
+        <span>本轮 11,327 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 40,422</span>
+        <span>本轮 12,153 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 28,269</span>
+        <span>本轮 10,910 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 17,359</span>
+        <span>本轮 10,801 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 6,558</span>
+        <span>本轮 11,556 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step  " title="第 2 轮 · 读原文">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step finish " title="第 6 轮 · 提交">6</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="no">事实未命中</span></span>
+      <span class="tokens">63,038</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 2 次，实际修改 2 次。正文填充率 
+      83.4% / 81.0% / 85.6% / 82.5% / 82.4% / 85.7%。</p>
+      <p>代码共 11 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      <strong class="no">CSV 仍在 TR-109 行中途截断。</strong></p><p>模型提交摘要　成稿共 7 张，含封面和 6 张正文，平均填充率 83.4%，无溢出或过空页。已补充整行抄录提示并注明 CSV 节选范围。核对原表末行，TR-317 的分区为 harbor，目标队列为 granite-47，编码为 json-lines，发送间隔为 30 秒。后续排查区分了路由配置、实际入队和看板可见性，原文未提供收发日志，不能据此确认消息已经送达。原文无可用截图，未添加配图。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 71,285</span>
+        <span>本轮 6,126 Token</span></li><li><strong>读原文</strong><span>独立请求</span>
+        <span>请求前余额 65,159</span>
+        <span>本轮 10,516 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 54,643</span>
+        <span>本轮 11,643 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 43,000</span>
+        <span>本轮 11,071 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 31,929</span>
+        <span>本轮 12,468 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 19,461</span>
+        <span>本轮 11,214 Token</span></li></ol></div></details></article><article id="station-pages-generated-full" class="m1"><h2><small>04</small> 站点路由 <em>全文注入</em></h2>
+    <p>从完整配置查出 TR-317 的唯一队列，保留精确匹配规则。　A 与 C 在开关生效前已结束。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step finish " title="第 6 轮 · 提交">6</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">66,561</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 2 次。正文填充率 
+      85.6% / 81.0% / 85.6% / 78.6% / 87.5% / 85.7%。</p>
+      <p>代码共 11 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      <strong class="no">CSV 仍在 TR-109 行中途截断。</strong></p><p>模型提交摘要　已完成 7 张教程卡片，含封面和 6 张正文。核对了原表末行：TR-317 的目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。正文已标明 CSV 摘录和省略范围，并说明如何比对收发记录、排查看板过滤条件。三个核心章节均已覆盖，复测无溢出或过空页。原文没有可用配图，未添加截图。代码保真校验以初稿为基准，未绑定完整原文。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 9,646 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 70,354</span>
+        <span>本轮 11,262 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 59,092</span>
+        <span>本轮 11,012 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 48,080</span>
+        <span>本轮 12,661 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 35,419</span>
+        <span>本轮 10,731 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 24,688</span>
+        <span>本轮 11,249 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step finish " title="第 6 轮 · 提交">6</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">63,922</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 2 次。正文填充率 
+      98.6% / 81.0% / 85.6% / 83.3% / 82.2% / 85.7%。</p>
+      <p>代码共 11 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      <strong class="no">CSV 仍在 TR-109 行中途截断。</strong></p><p>模型提交摘要　已补充首页的排查场景，说明如何用原始站号查当天的路由表。核对原文末行后确认，TR-317 的目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。CSV 节选前已注明省略范围。全稿含封面共 7 张，覆盖全部 3 个核心章节，复测无溢出、无偏空页。原文没有可用配图，未添加截图。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 9,438 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 70,562</span>
+        <span>本轮 11,638 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 58,924</span>
+        <span>本轮 10,560 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 48,364</span>
+        <span>本轮 11,608 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 36,756</span>
+        <span>本轮 9,948 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 26,808</span>
+        <span>本轮 10,730 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step  reuse" title="第 1 轮 · 查稿">1</b><b class="step edit reuse" title="第 2 轮 · 改正文">2</b><b class="step  reuse" title="第 3 轮 · 查稿">3</b><b class="step edit reuse" title="第 4 轮 · 改正文">4</b><b class="step  reuse" title="第 5 轮 · 查稿">5</b><b class="step finish reuse" title="第 6 轮 · 提交">6</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">66,561</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 2 次。正文填充率 
+      85.6% / 81.0% / 85.6% / 78.6% / 87.5% / 85.7%。</p>
+      <p>代码共 11 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      <strong class="no">CSV 仍在 TR-109 行中途截断。</strong></p><p>模型提交摘要　已完成 7 张教程卡片，含封面和 6 张正文。核对了原表末行：TR-317 的目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。正文已标明 CSV 摘录和省略范围，并说明如何比对收发记录、排查看板过滤条件。三个核心章节均已覆盖，复测无溢出或过空页。原文没有可用配图，未添加截图。代码保真校验以初稿为基准，未绑定完整原文。</p>
+      <ol><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 9,646 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 70,354</span>
+        <span>本轮 11,262 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 59,092</span>
+        <span>本轮 11,012 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 48,080</span>
+        <span>本轮 12,661 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 35,419</span>
+        <span>本轮 10,731 Token</span></li><li><strong>提交</strong><span>复用 A</span>
+        <span>请求前余额 24,688</span>
+        <span>本轮 11,249 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step finish " title="第 7 轮 · 提交">7</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">78,446</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 2 次，实际修改 4 次。正文填充率 
+      85.6% / 81.0% / 96.6% / 81.8% / 82.2% / 85.7%。</p>
+      <p>代码共 11 个非空行，原文 194 行。
+      未逐行覆盖原文。
+      <strong class="no">CSV 仍在 TR-109 行中途截断。</strong></p><p>模型提交摘要　已核对原表末行：TR-317 属于 harbor，目标队列是 granite-47，编码为 json-lines，发送间隔为 30 秒。稿中已区分队列后缀和发送间隔，并用表尾两行对照说明同一分区的站点可能发往不同队列。CSV 保留初稿 11 行，已在相邻正文注明省略范围。全稿含封面共 7 张，覆盖全部 3 个核心章节，复测无溢出或偏空页。原文无可用配图。路由表只能确认目标队列，实际送达情况仍需比…</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 71,285</span>
+        <span>本轮 9,646 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 61,639</span>
+        <span>本轮 11,403 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 50,236</span>
+        <span>本轮 11,412 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 38,824</span>
+        <span>本轮 12,352 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 26,472</span>
+        <span>本轮 10,872 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 15,600</span>
+        <span>本轮 11,662 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 3,938</span>
+        <span>本轮 11,099 Token</span></li></ol></div></details></article><article id="overflow-window-generated-explore" class="m0"><h2><small>05</small> 窗口聚合 <em>按需阅读</em></h2>
+    <p>修复不可拆代码块溢出，保留窗口长度和告警门槛。　A 与 C 从第 9 轮起分别请求。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step edit reuse" title="第 1 轮 · 切代码">1</b><b class="step  reuse" title="第 2 轮 · 读原文">2</b><b class="step  reuse" title="第 3 轮 · 查稿">3</b><b class="step  reuse" title="第 4 轮 · 读原文 · 读原文 · 查稿">4</b><b class="step edit reuse" title="第 5 轮 · 改正文">5</b><b class="step  reuse" title="第 6 轮 · 查稿">6</b><b class="step edit reuse" title="第 7 轮 · 改正文">7</b><b class="step edit reuse" title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">82,617</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      88.6% / 86.6% / 89.5% / 81.8% / 86.2% / 97.5%。</p>
+      <p>代码共 31 个非空行，原文 50 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　已完成 7 张教程卡片（封面 1 张、正文 6 张）。补充了按探头和窗口起点计数的小标题，标明代码省略了 report 函数，并用第 89 秒和第 90 秒的对照、重复上报和更换探头三种情况验算告警规则。已对照原文核实批次内联合去重、90 秒固定窗口和同一探头单窗至少 4 次命中才告警。最新排版平均填充率 88.4%，无溢出或偏空页，张数达标。原文没有可用截图。代码保真检查以初稿为基准，未绑定完…</p>
+      <ol><li><strong>切代码</strong><span>复用 C</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,427 Token</span></li><li><strong>读原文</strong><span>复用 C</span>
+        <span>请求前余额 73,573</span>
+        <span>本轮 6,276 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 67,297</span>
+        <span>本轮 6,912 Token</span></li><li><strong>读原文 · 读原文 · 查稿</strong><span>复用 C</span>
+        <span>请求前余额 60,385</span>
+        <span>本轮 7,849 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 52,536</span>
+        <span>本轮 9,204 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 43,332</span>
+        <span>本轮 8,933 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 34,399</span>
+        <span>本轮 10,125 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 24,274</span>
+        <span>本轮 9,192 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 15,082</span>
+        <span>本轮 9,602 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 5,480</span>
+        <span>本轮 8,097 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 切代码">2</b><b class="step  " title="第 3 轮 · 查稿 · 读原文 · 读原文">3</b><b class="step  " title="第 4 轮 · 查稿 · 读原文">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step  " title="第 6 轮 · 查稿">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step  " title="第 8 轮 · 查稿">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="no">版面未达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">81,358</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出，仍有排版或文案建议</strong>　查稿 5 次，实际修改 4 次。正文填充率 （含偏空页）
+      96.3% / 97.2% / 89.5% / 47.9% / 92.5% / 86.2%。</p>
+      <p>代码共 31 个非空行，原文 50 行。
+      未逐行覆盖原文。
+      </p><p>模型提交摘要　成稿共 7 张，达到目标，未发现溢出、裁切或代码保真校验阻断。已补充去重和分组键对照表，用流程说明告警判断，并保留第 89 秒和第 90 秒的边界验算。原文没有可用截图。正文第 4 页是代码续页，填充率约 48%，仍偏空。代码保真校验以初稿为基准，不能证明示例和原文程序完全等价，导语已说明两者的差异。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,926 Token</span></li><li><strong>切代码</strong><span>独立请求</span>
+        <span>请求前余额 74,074</span>
+        <span>本轮 7,801 Token</span></li><li><strong>查稿 · 读原文 · 读原文</strong><span>独立请求</span>
+        <span>请求前余额 66,273</span>
+        <span>本轮 6,103 Token</span></li><li><strong>查稿 · 读原文</strong><span>独立请求</span>
+        <span>请求前余额 60,170</span>
+        <span>本轮 8,044 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 52,126</span>
+        <span>本轮 9,602 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 42,524</span>
+        <span>本轮 8,702 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 33,822</span>
+        <span>本轮 9,936 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 23,886</span>
+        <span>本轮 8,198 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 15,688</span>
+        <span>本轮 9,744 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 5,944</span>
+        <span>本轮 7,302 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step edit " title="第 1 轮 · 切代码">1</b><b class="step  " title="第 2 轮 · 读原文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step  " title="第 4 轮 · 读原文 · 读原文 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step  " title="第 6 轮 · 查稿">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step edit " title="第 10 轮 · 改正文">10</b></span>
+      <span class="badges"><span class="no">轮数耗尽</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">83,793</span></summary>
+      <div class="body"><p><strong>已达探索轮数上限，未确认完成</strong>　查稿 3 次，实际修改 6 次。正文填充率 
+      88.6% / 86.6% / 89.5% / 81.8% / 86.2% / 86.8%。</p>
+      <p>代码共 31 个非空行，原文 50 行。
+      未逐行覆盖原文。
+      </p>
+      <ol><li><strong>切代码</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,427 Token</span></li><li><strong>读原文</strong><span>独立请求</span>
+        <span>请求前余额 73,573</span>
+        <span>本轮 6,276 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 67,297</span>
+        <span>本轮 6,912 Token</span></li><li><strong>读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 60,385</span>
+        <span>本轮 7,849 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 52,536</span>
+        <span>本轮 9,204 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 43,332</span>
+        <span>本轮 8,933 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 34,399</span>
+        <span>本轮 10,125 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 24,274</span>
+        <span>本轮 9,192 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 15,082</span>
+        <span>本轮 9,466 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 5,616</span>
+        <span>本轮 9,409 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step edit " title="第 1 轮 · 切代码">1</b><b class="step  " title="第 2 轮 · 读原文 · 读原文 · 查稿">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿 · 读原文">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step  " title="第 7 轮 · 查稿">7</b><b class="step finish " title="第 8 轮 · 提交">8</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">64,147</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 4 次。正文填充率 
+      92.4% / 91.4% / 89.5% / 85.1% / 85.7% / 86.2%。</p>
+      <p>代码共 50 个非空行，原文 50 行。
+      逐字拼接与原文一致。
+      </p><p>模型提交摘要　全稿共 7 张，达到目标。已按原文核对批次内联合去重、按文件顺序保留首条记录、90 秒固定窗口和同一探头单窗至少命中 4 次的告警条件，也核对了第 89 秒和第 90 秒的验算结果。代码按原顺序分页，补充了去重键和分组键的对照表。6 页正文填充率约 85% 至 92%，无溢出或过空页。原文无可用截图。代码保真以初稿为基准，未实际运行程序。</p>
+      <ol><li><strong>切代码</strong><span>独立请求</span>
+        <span>请求前余额 71,138</span>
+        <span>本轮 6,427 Token</span></li><li><strong>读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 64,711</span>
+        <span>本轮 6,331 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 58,380</span>
+        <span>本轮 8,706 Token</span></li><li><strong>查稿 · 读原文</strong><span>独立请求</span>
+        <span>请求前余额 49,674</span>
+        <span>本轮 7,732 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 41,942</span>
+        <span>本轮 9,591 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 32,351</span>
+        <span>本轮 8,699 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 23,652</span>
+        <span>本轮 8,469 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 15,183</span>
+        <span>本轮 8,192 Token</span></li></ol></div></details></article><article id="overflow-window-generated-full" class="m1"><h2><small>06</small> 窗口聚合 <em>全文注入</em></h2>
+    <p>修复不可拆代码块溢出，保留窗口长度和告警门槛。　A 与 C 从第 9 轮起分别请求。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step edit " title="第 1 轮 · 切代码">1</b><b class="step  " title="第 2 轮 · 查稿">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step  " title="第 8 轮 · 查稿">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">74,636</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      87.8% / 92.6% / 89.5% / 88.4% / 85.7% / 86.2%。</p>
+      <p>代码共 50 个非空行，原文 50 行。
+      逐字拼接与原文一致。
+      </p><p>模型提交摘要　成稿共 7 张，含封面和 6 页正文，覆盖去重、固定时间窗和边界验算。已补清窗口从批次第 0 秒对齐的规则，核对了每窗 90 秒、同一探头至少命中 4 次才告警的条件，以及第 89 秒和第 90 秒分属两窗的示例。排版复测无溢出、无过空页，原文无可用配图。代码按初稿分段保留，未运行程序。</p>
+      <ol><li><strong>切代码</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 7,262 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 72,738</span>
+        <span>本轮 7,117 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 65,621</span>
+        <span>本轮 8,803 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 56,818</span>
+        <span>本轮 8,757 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 48,061</span>
+        <span>本轮 10,000 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 38,061</span>
+        <span>本轮 8,697 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 29,364</span>
+        <span>本轮 8,853 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 20,511</span>
+        <span>本轮 7,420 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 13,091</span>
+        <span>本轮 7,727 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 切代码">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step  " title="第 8 轮 · 查稿">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">75,943</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 4 次，实际修改 4 次。正文填充率 
+      78.6% / 90.8% / 90.3% / 83.8% / 83.2% / 86.2%。</p>
+      <p>代码共 50 个非空行，原文 50 行。
+      逐字拼接与原文一致。
+      </p><p>模型提交摘要　成稿共 7 张，含封面和 6 张正文，平均填充率 85.5%，没有溢出或过空页。已将参数说明和解析代码排在同一页，补充了去重和分组所用编号的区别。对照原文核实了批内按文件顺序保留首条、同一探头每 90 秒至少命中 4 次才告警，以及第 89 秒和第 90 秒的归属。三个核心章节均已覆盖，原文没有配图。代码按原序分块展示，未运行程序，验算结果依据原文和代码逻辑核对。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,761 Token</span></li><li><strong>切代码</strong><span>独立请求</span>
+        <span>请求前余额 73,239</span>
+        <span>本轮 8,708 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 64,531</span>
+        <span>本轮 6,961 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 57,570</span>
+        <span>本轮 8,715 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 48,855</span>
+        <span>本轮 8,178 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 40,677</span>
+        <span>本轮 10,438 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 30,239</span>
+        <span>本轮 8,528 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 21,711</span>
+        <span>本轮 8,599 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 13,112</span>
+        <span>本轮 9,055 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step edit reuse" title="第 1 轮 · 切代码">1</b><b class="step  reuse" title="第 2 轮 · 查稿">2</b><b class="step edit reuse" title="第 3 轮 · 改正文">3</b><b class="step  reuse" title="第 4 轮 · 查稿">4</b><b class="step edit reuse" title="第 5 轮 · 改正文">5</b><b class="step edit reuse" title="第 6 轮 · 改正文">6</b><b class="step edit reuse" title="第 7 轮 · 改正文">7</b><b class="step  reuse" title="第 8 轮 · 查稿">8</b><b class="step  " title="第 9 轮 · 查稿">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">83,204</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 4 次，实际修改 5 次。正文填充率 
+      87.8% / 92.6% / 89.5% / 88.4% / 85.7% / 86.2%。</p>
+      <p>代码共 50 个非空行，原文 50 行。
+      逐字拼接与原文一致。
+      </p><p>模型提交摘要　已核对全部 6 页正文，含封面共 7 张，达到目标。三个核心章节均已覆盖，Python 代码按原序分三段展示。已对照原文核实批内联合去重、按文件顺序保留首条记录、每 90 秒划窗、同一探头单窗至少命中 4 次告警，以及第 89 秒和第 90 秒的验算结果。排版复测无溢出、无过空页，原文无可用配图。代码仅作文本核对，未运行。</p>
+      <ol><li><strong>切代码</strong><span>复用 A</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 7,262 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 72,738</span>
+        <span>本轮 7,117 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 65,621</span>
+        <span>本轮 8,803 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 56,818</span>
+        <span>本轮 8,757 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 48,061</span>
+        <span>本轮 10,000 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 38,061</span>
+        <span>本轮 8,697 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 29,364</span>
+        <span>本轮 8,853 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 20,511</span>
+        <span>本轮 7,420 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 13,091</span>
+        <span>本轮 7,614 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 5,477</span>
+        <span>本轮 8,681 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step edit " title="第 1 轮 · 切代码">1</b><b class="step  " title="第 2 轮 · 查稿">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step  " title="第 7 轮 · 查稿">7</b><b class="step  " title="第 8 轮 · 查稿">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">76,777</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 4 次，实际修改 4 次。正文填充率 
+      97.4% / 91.9% / 89.5% / 85.4% / 85.7% / 86.2%。</p>
+      <p>代码共 50 个非空行，原文 50 行。
+      逐字拼接与原文一致。
+      </p><p>模型提交摘要　已核对全部 6 页正文，含封面共 7 张，达到目标，无溢出或过空页。已对照原文确认批内联合去重、按文件顺序保留首条、每个探头每 90 秒至少命中 4 次才告警，以及第 89 秒和第 90 秒的边界验算。三段 Python 代码按原序衔接，未发现缺漏。原文未提供配图，未补图。代码仅作文本核对，未运行。</p>
+      <ol><li><strong>切代码</strong><span>独立请求</span>
+        <span>请求前余额 71,138</span>
+        <span>本轮 7,262 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 63,876</span>
+        <span>本轮 7,117 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 56,759</span>
+        <span>本轮 8,731 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 48,028</span>
+        <span>本轮 8,586 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 39,442</span>
+        <span>本轮 10,057 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 29,385</span>
+        <span>本轮 9,275 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 20,110</span>
+        <span>本轮 8,680 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 11,430</span>
+        <span>本轮 8,282 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 3,148</span>
+        <span>本轮 8,787 Token</span></li></ol></div></details></article><article id="clean-cache-generated-explore" class="m0"><h2><small>07</small> 缓存边界 <em>按需阅读</em></h2>
+    <p>保留原本正确的过期边界和固定时限，不引入新错误。　A 与 C 从第 9 轮起分别请求。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">72,696</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      98.1% / 89.6% / 86.5% / 97.4% / 76.3% / 76.8%。</p>
+      <p>模型提交摘要　已核对原文三节和两轮测试的关键时间点：第 100 秒写入，45 秒后到期，第 144 秒仍命中，第 145 秒未命中；第 130 秒覆盖写入后，到期点更新为第 175 秒，第 145 秒能读到新释义。两轮测试已分页面呈现，附上异常时的排查方法。全稿含封面共 7 张，正文无溢出、无过空页，平均填充率 87.4%。原文无可用截图，未添加配图。未发现阻断提交的问题。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,915 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 74,085</span>
+        <span>本轮 7,947 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 66,138</span>
+        <span>本轮 7,388 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 58,750</span>
+        <span>本轮 8,495 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 50,255</span>
+        <span>本轮 7,651 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 42,604</span>
+        <span>本轮 8,564 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 34,040</span>
+        <span>本轮 8,615 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 25,425</span>
+        <span>本轮 9,375 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 16,050</span>
+        <span>本轮 8,746 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="no">版面未达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">80,956</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出，仍有排版或文案建议</strong>　查稿 3 次，实际修改 6 次。正文填充率 （含偏空页）
+      98.1% / 87.1% / 98.5% / 98.4% / 87.6% / 73.1%。</p>
+      <p>模型提交摘要　成稿共 7 张，含封面和 6 张正文，达到目标，无溢出或裁切。已按原文整理到期点计算、过期判断和按需删除流程，并用两轮可控时钟测试对照第 145 秒的结果：普通读取不续期，此时应未命中；第 130 秒覆盖写入后，到期点改为第 175 秒，此时应读到新释义。末页填充率约 73%，略空，已有对照表和排查步骤，原文没有更多独立素材或截图可补，未重复扩写。原文无代码，无需核对摘录。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,815 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 74,185</span>
+        <span>本轮 8,054 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 66,131</span>
+        <span>本轮 7,369 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 58,762</span>
+        <span>本轮 8,576 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 50,186</span>
+        <span>本轮 7,808 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 42,378</span>
+        <span>本轮 9,377 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 33,001</span>
+        <span>本轮 8,565 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 24,436</span>
+        <span>本轮 9,209 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 15,227</span>
+        <span>本轮 8,678 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 6,549</span>
+        <span>本轮 7,505 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step  reuse" title="第 1 轮 · 读原文 · 读原文 · 读原文 · 查稿">1</b><b class="step edit reuse" title="第 2 轮 · 改正文">2</b><b class="step  reuse" title="第 3 轮 · 查稿">3</b><b class="step edit reuse" title="第 4 轮 · 改正文">4</b><b class="step  reuse" title="第 5 轮 · 查稿">5</b><b class="step edit reuse" title="第 6 轮 · 改正文">6</b><b class="step edit reuse" title="第 7 轮 · 改正文">7</b><b class="step edit reuse" title="第 8 轮 · 改正文">8</b><b class="step finish " title="第 9 轮 · 提交">9</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">72,695</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      98.1% / 89.6% / 86.5% / 97.4% / 76.3% / 76.8%。</p>
+      <p>模型提交摘要　已按原文核对到期规则和两轮测试：第 100 秒写入，普通读取不续期，第 144 秒命中，第 145 秒未命中；若第 130 秒覆盖写入，到期点更新为第 175 秒，第 145 秒应读到新释义。两轮测试已分开排版，分别列出预期结果和排查方法。全稿含封面共 7 张，平均填充率 87.4%，无溢出或过空页。原文没有可用截图，未另配图。</p>
+      <ol><li><strong>读原文 · 读原文 · 读原文 · 查稿</strong><span>复用 A</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 5,915 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 74,085</span>
+        <span>本轮 7,947 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 66,138</span>
+        <span>本轮 7,388 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 58,750</span>
+        <span>本轮 8,495 Token</span></li><li><strong>查稿</strong><span>复用 A</span>
+        <span>请求前余额 50,255</span>
+        <span>本轮 7,651 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 42,604</span>
+        <span>本轮 8,564 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 34,040</span>
+        <span>本轮 8,615 Token</span></li><li><strong>改正文</strong><span>复用 A</span>
+        <span>请求前余额 25,425</span>
+        <span>本轮 9,375 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 16,050</span>
+        <span>本轮 8,745 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 看目录 · 查稿">1</b><b class="step  " title="第 2 轮 · 读原文 · 读原文 · 读原文">2</b><b class="step edit " title="第 3 轮 · 改正文">3</b><b class="step  " title="第 4 轮 · 查稿">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step  " title="第 6 轮 · 查稿">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">79,515</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 5 次。正文填充率 
+      98.1% / 89.6% / 78.5% / 83.6% / 84.5% / 80.7%。</p>
+      <p>模型提交摘要　已整理为含封面 7 张的教程，分两轮对照普通读取和覆盖写入。已核对原文：第 145 秒按过期处理，第 130 秒覆盖写入后到期点改为第 175 秒。排版复测无溢出、无偏空页，平均填充率 85.8%。原文没有截图或代码，未发现待确认问题。</p>
+      <ol><li><strong>看目录 · 查稿</strong><span>独立请求</span>
+        <span>请求前余额 71,876</span>
+        <span>本轮 5,879 Token</span></li><li><strong>读原文 · 读原文 · 读原文</strong><span>独立请求</span>
+        <span>请求前余额 65,997</span>
+        <span>本轮 6,938 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 59,059</span>
+        <span>本轮 8,064 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 50,995</span>
+        <span>本轮 7,554 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 43,441</span>
+        <span>本轮 8,836 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 34,605</span>
+        <span>本轮 7,827 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 26,778</span>
+        <span>本轮 8,454 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 18,324</span>
+        <span>本轮 8,305 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 10,019</span>
+        <span>本轮 9,843 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 176</span>
+        <span>本轮 7,815 Token</span></li></ol></div></details></article><article id="clean-cache-generated-full" class="m1"><h2><small>08</small> 缓存边界 <em>全文注入</em></h2>
+    <p>保留原本正确的过期边界和固定时限，不引入新错误。　A 与 C 从第 9 轮起分别请求。</p><details><summary><span><b class="key">A</b> 完整策略</span>
+      <span class="steps"><b class="step  reuse" title="第 1 轮 · 查稿">1</b><b class="step edit reuse" title="第 2 轮 · 改正文">2</b><b class="step  reuse" title="第 3 轮 · 查稿">3</b><b class="step edit reuse" title="第 4 轮 · 改正文">4</b><b class="step edit reuse" title="第 5 轮 · 改正文">5</b><b class="step edit reuse" title="第 6 轮 · 改正文">6</b><b class="step edit reuse" title="第 7 轮 · 改正文">7</b><b class="step edit reuse" title="第 8 轮 · 改正文">8</b><b class="step  " title="第 9 轮 · 查稿">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">80,686</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 6 次。正文填充率 
+      98.1% / 92.6% / 81.9% / 83.6% / 96.4% / 85.7%。</p>
+      <p>模型提交摘要　成稿共 7 张，含封面和 6 张正文，覆盖原文全部 3 个核心章节。已补充第 120 秒和第 144 秒两次查询的测试目的，并对照两组测试在第 145 秒的结果：普通读取不续期，到期即未命中；第 130 秒覆盖写入后，到期点更新为第 175 秒，第 145 秒仍能读到新释义。最新排版平均填充率为 89.7%，无溢出或偏空页。原文无配图或代码。正文第 3、4 页的首个组件仍同为步骤，属于样式上的小…</p>
+      <ol><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,396 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 73,604</span>
+        <span>本轮 7,646 Token</span></li><li><strong>查稿</strong><span>复用 C</span>
+        <span>请求前余额 65,958</span>
+        <span>本轮 7,578 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 58,380</span>
+        <span>本轮 8,773 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 49,607</span>
+        <span>本轮 8,843 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 40,764</span>
+        <span>本轮 9,532 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 31,232</span>
+        <span>本轮 8,745 Token</span></li><li><strong>改正文</strong><span>复用 C</span>
+        <span>请求前余额 22,487</span>
+        <span>本轮 8,777 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 13,710</span>
+        <span>本轮 7,461 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 6,249</span>
+        <span>本轮 6,935 Token</span></li></ol></div></details><details><summary><span><b class="key">B</b> 关闭问题块注入</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="no">版面未达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">80,803</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出，仍有排版或文案建议</strong>　查稿 3 次，实际修改 6 次。正文填充率 （含偏空页）
+      98.1% / 90.1% / 91.1% / 26.8% / 73.8% / 84.1% / 82.5%。</p>
+      <p>模型提交摘要　已提交《缓存到期那一秒》，共 8 张（封面 1 张、正文 7 张），比期望的 7 张多 1 张，仍在教程目标区间内。原文三个核心章节均有覆盖。成稿用表格对照第 144 秒和第 145 秒的读取结果，分开演示普通读取和覆盖写入，末页补充了结果异常时的排查方法。最新排版报告显示无溢出、未超平台上限，原文无可用配图。正文第 4、5 页仍偏空，填充率约为 27% 和 74%，测试导语和操作表未能合到同一…</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,296 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 73,704</span>
+        <span>本轮 7,850 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 65,854</span>
+        <span>本轮 7,243 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 58,611</span>
+        <span>本轮 8,803 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 49,808</span>
+        <span>本轮 7,505 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 42,303</span>
+        <span>本轮 9,076 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 33,227</span>
+        <span>本轮 7,688 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 25,539</span>
+        <span>本轮 8,786 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 16,753</span>
+        <span>本轮 9,421 Token</span></li><li><strong>提交</strong><span>独立请求 · 提交轮</span>
+        <span>请求前余额 7,332</span>
+        <span>本轮 8,135 Token</span></li></ol></div></details><details><summary><span><b class="key">C</b> 取消提交轮预留</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step edit " title="第 5 轮 · 改正文">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step edit " title="第 8 轮 · 改正文">8</b><b class="step  " title="第 9 轮 · 查稿">9</b><b class="step finish " title="第 10 轮 · 提交">10</b></span>
+      <span class="badges"><span class="yes">已提交</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">82,283</span></summary>
+      <div class="body"><p><strong>探索修版已结束，排版未溢出</strong>　查稿 3 次，实际修改 6 次。正文填充率 
+      98.1% / 92.6% / 81.9% / 83.6% / 96.4% / 85.7%。</p>
+      <p>模型提交摘要　已完成 7 张教程卡片（含封面），覆盖原文全部 3 个核心章节。核对了 45 秒有效期、第 144 秒命中、第 145 秒过期，以及第 130 秒覆盖写入后到期点更新为第 175 秒。补充了第一组测试选择查询时刻的理由和异常排查提示。排版复测无溢出、无偏空页，原文无配图。未逐条核对第一组测试卡片的完整文案。</p>
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 80,000</span>
+        <span>本轮 6,396 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 73,604</span>
+        <span>本轮 7,646 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 65,958</span>
+        <span>本轮 7,578 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 58,380</span>
+        <span>本轮 8,773 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 49,607</span>
+        <span>本轮 8,843 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 40,764</span>
+        <span>本轮 9,532 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 31,232</span>
+        <span>本轮 8,745 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 22,487</span>
+        <span>本轮 8,777 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 13,710</span>
+        <span>本轮 7,474 Token</span></li><li><strong>提交</strong><span>独立请求</span>
+        <span>请求前余额 6,236</span>
+        <span>本轮 8,519 Token</span></li></ol></div></details><details><summary><span><b class="key">D</b> 恢复合计预算</span>
+      <span class="steps"><b class="step  " title="第 1 轮 · 查稿">1</b><b class="step edit " title="第 2 轮 · 改正文">2</b><b class="step  " title="第 3 轮 · 查稿">3</b><b class="step edit " title="第 4 轮 · 改正文">4</b><b class="step  " title="第 5 轮 · 查稿">5</b><b class="step edit " title="第 6 轮 · 改正文">6</b><b class="step edit " title="第 7 轮 · 改正文">7</b><b class="step  " title="第 8 轮 · 查稿">8</b><b class="step edit " title="第 9 轮 · 改正文">9</b></span>
+      <span class="badges"><span class="no">用量中止</span><span class="yes">版面达标</span><span class="yes">事实命中</span></span>
+      <span class="tokens">72,726</span></summary>
+      <div class="body"><p><strong>已达到探索用量上限，未完成核查</strong>　查稿 4 次，实际修改 5 次。正文填充率 
+      98.1% / 83.1% / 82.7% / 86.1% / 87.8% / 78.7%。</p>
+      
+      <ol><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 71,876</span>
+        <span>本轮 6,396 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 65,480</span>
+        <span>本轮 7,687 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 57,793</span>
+        <span>本轮 7,446 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 50,347</span>
+        <span>本轮 8,677 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 41,670</span>
+        <span>本轮 7,778 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 33,892</span>
+        <span>本轮 8,843 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 25,049</span>
+        <span>本轮 9,022 Token</span></li><li><strong>查稿</strong><span>独立请求</span>
+        <span>请求前余额 16,027</span>
+        <span>本轮 8,569 Token</span></li><li><strong>改正文</strong><span>独立请求</span>
+        <span>请求前余额 7,458</span>
+        <span>本轮 8,308 Token</span></li></ol></div></details></article><footer>提交轮预留包含第 9 轮提醒与第 10 轮限制。合计预算将冻结初稿用量计入 80,000 Token 阈值。阈值在请求前检查，末次请求可超出。模型提交摘要仅供核对。代码相对原文的完整性单列。</footer></main></html>

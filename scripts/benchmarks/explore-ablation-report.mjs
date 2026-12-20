@@ -1,7 +1,7 @@
 // Offline auditor. Run from the repository root with a live ablation run ID.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { ablationQueue, conditions, digest, frozenRun, readingModes } from './explore-ablation.mjs';
+import { ablationQueue, conditions, digest, frozenRun, readingModes, splitInterruptedRun } from './explore-ablation.mjs';
 import { exploreCases } from './explore-cases.mjs';
 
 const root = 'evals/benchmarks/exploration/';
@@ -13,18 +13,28 @@ const previousId = '2026-12-19T10-25-14-794Z';
 const previous = load(previousId).rows.filter(r => readingModes.includes(r.arm));
 const frozen = load(frozenRun).drafts;
 const names = Object.keys(conditions);
-const { calls, rows } = run;
+let { calls, rows, abortedCalls = [] } = run;
 const preview = process.argv.includes('--partial');
 assert(run.live && run.draftRun === frozenRun && run.drafts.length === 0);
 assert.equal(run.concurrency, 1);
 assert.equal(run.shareThrough, 8);
 assert.deepEqual(run.conditions, conditions);
 assert.equal(run.models.length, 1);
-assert(calls.length <= run.maxCalls && run.maxCalls <= 272);
 const expected = ablationQueue(exploreCases, run.models[0]).map(t => [t.c.id, t.arm, t.condition]);
 assert.deepEqual(run.order, expected);
 assert.deepEqual(rows.map(r => [r.id, r.arm, r.condition]), expected.slice(0, rows.length));
 if (!preview) assert(run.finished && rows.length === 32, 'Incomplete run');
+if (preview && rows.at(-1)?.error) {
+  const interrupted = rows.at(-1);
+  ({ keptRows:rows, keptCalls:calls, abortedCalls } = splitInterruptedRun(run));
+  console.warn('Partial preview: excluded interrupted row; requests counted as aborted:',
+    interrupted.id, interrupted.arm, interrupted.condition);
+}
+assert(calls.length + abortedCalls.length <= run.maxCalls && run.maxCalls <= 272);
+for (const call of abortedCalls) {
+  assert.equal(call.model, run.models[0]);
+  assert(call.error || call.prompt > 0);
+}
 const drift = Object.entries(run.protocol).filter(([path, hash]) =>
   digest(readFileSync(path, 'utf8').replaceAll('\r\n', '\n')) !== hash).map(([path]) => path);
 if (drift.length) console.warn('Changed since run:', drift);
@@ -160,6 +170,8 @@ for (const other of ['B','C','D']) {
   }));
 }
 const billing = { requests:calls.length, retries:calls.length - actual.length, reused:sum(detail, r => r.reused),
+  abortedRequests:abortedCalls.length, abortedPrompt:sum(abortedCalls, call => call.prompt ?? 0),
+  abortedCompletion:sum(abortedCalls, call => call.completion ?? 0),
   prompt:sum(actual, c => c.prompt), completion:sum(actual, c => c.completion),
   cached:sum(actual, c => c.cached ?? 0), truncated:sum(actual, c => c.finish === 'length'),
   providers:[...new Set(actual.map(c => c.provider))] };

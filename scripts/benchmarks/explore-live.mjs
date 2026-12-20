@@ -10,11 +10,11 @@ import assert from 'node:assert/strict';
 import { withExploreBrowser } from './explore-browser.mjs';
 import { exploreCases } from './explore-cases.mjs';
 import { ablationQueue, auditPayload, checkRehearsal, conditions, createPairedRequester,
-  digest, frozenRun, readingModes, scriptedTurn } from './explore-ablation.mjs';
+  digest, frozenRun, planAblationResume, readingModes, scriptedTurn } from './explore-ablation.mjs';
 
 const { values: flags } = parseArgs({ options: {
   live: { type: 'boolean' }, 'max-calls': { type: 'string' },
-  ablation: { type: 'boolean' },
+  ablation: { type: 'boolean' }, resume: { type: 'string' },
   'gpt63-host': { type: 'string' },
   models: { type: 'string', default: 'deepseek-flash,deepseek-v4-pro' },
   thinking: { type: 'string', default: 'configured' },
@@ -50,6 +50,10 @@ for (const arm of arms) assert(['legacy','full','explore','generated-legacy','ge
 const cases = flags.cases ? flags.cases.split(',').map(id => exploreCases.find(c => c.id === id)) : exploreCases;
 assert(cases.length && cases.every(Boolean));
 const ablation = !!flags.ablation;
+if (flags.resume !== undefined) {
+  assert(ablation && live, '--resume requires --live --ablation');
+  assert(/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/.test(flags.resume), 'Invalid resume run ID');
+}
 if (ablation) {
   assert.deepEqual(arms, readingModes, 'Use --arms generated-explore,generated-full');
   assert.equal(flags['draft-run'], frozenRun);
@@ -91,13 +95,14 @@ if (live && gptHost) {
   assert(config.LLM_API_KEY && /^https:\/\/api\.deepseek\.com(?:\/v1)?\/?$/.test(config.LLM_BASE_URL), 'Expected DeepSeek config');
 }
 const started = new Date().toISOString();
-const dir = 'evals/benchmarks/exploration/' + started.replace(/[:.]/g, '-') + (live ? '' : '-offline');
+const dir = 'evals/benchmarks/exploration/' + (flags.resume ?? started.replace(/[:.]/g, '-')) + (live ? '' : '-offline');
 const result = { started, live, models, arms, ...(ablation ? { conditions, shareThrough:8 } : { policy:defaultPolicy }),
   thinking:flags.thinking, cases: cases.map(c => c.id), concurrency, maxCalls: maxCalls || 0,
   calls: [], drafts: [], rows: [] };
 if (live && gptHost) result.transport = { official: gptHost === 'api.openai.com', api: 'chat.completions',
   max_completion_tokens: 8192, reasoning: 'provider-default', temperature: 'provider-default' };
-if (live) mkdirSync(dir, { recursive: true });
+const totalPhysicalCalls = () => result.calls.length + (result.abortedCalls?.length ?? 0);
+if (live && !flags.resume) mkdirSync(dir, { recursive: true });
 const save = () => { if (live) writeFileSync(dir + '/runs.json', JSON.stringify(result, null, 2) + '\n'); };
 console.log('OUTPUT', live ? dir : 'offline');
 const cleanError = e => String(e.message).replaceAll(config?.LLM_API_KEY ?? 'never-match-this', '[redacted]').slice(0, 320);
@@ -126,7 +131,7 @@ function makeService(c, model, label, signal, row) {
     const request = async (body, retry = 0) => {
       if (!live) return scriptedTurn(row.steps.length + 1);
       signal?.throwIfAborted();
-      if (result.calls.length >= maxCalls) throw Error('Reached the explicit request limit');
+      if (totalPhysicalCalls() >= maxCalls) throw Error('Reached the explicit request limit');
       const rec = { model, id:c.id, label, hash:digest(body) };
       if (ablation) Object.assign(rec, { condition:row.condition, round:row.steps.length + 1, retry });
       result.calls.push(rec);
@@ -141,14 +146,12 @@ function makeService(c, model, label, signal, row) {
         return reply;
       } catch (error) {
         rec.error = error.status ?? 'transport';
-        if (!gptHost) throw error;
-        if (error.status === 429 && error.code === 'gateway_concurrency_limit' &&
-            retry < 2 && result.calls.length < maxCalls) {
-          // The gateway refused admission. Retry the same request without consuming an Agent step.
+        if (error.status === 429 && retry < 2 && totalPhysicalCalls() < maxCalls) {
           rec.retryDelay = Math.max(15000 * (retry + 1), (Number(error.headers?.['retry-after']) || 0) * 1000);
           await delay(rec.retryDelay, undefined, { signal });
           return request(body, retry + 1);
         }
+        if (!gptHost) throw error;
         // Provider error text can echo credentials. Keep only structured diagnostic codes.
         const code = [error.code, error.param, error.cause?.code].filter(x => typeof x === 'string' &&
           /^[a-z0-9_.-]{1,52}$/i.test(x) && !x.includes(config.LLM_API_KEY));
@@ -287,11 +290,19 @@ async function runCase(runOne, { c, model, arm, condition }) {
 }
 
 await withExploreBrowser(async runOne => {
-  const queue = ablation ? ablationQueue(cases, models[0]) :
+  let queue = ablation ? ablationQueue(cases, models[0]) :
     arms.flatMap(arm => cases.flatMap(c => models.map(model => ({ c, model, arm }))));
   if (ablation) {
     result.order = queue.map(({ c, arm, condition }) => [c.id, arm, condition]);
-    result.protocol = Object.fromEntries(['scripts/benchmarks/explore-ablation.mjs',
+    if (flags.resume) {
+      const prior = JSON.parse(readFileSync(dir + '/runs.json', 'utf8'));
+      assert.deepEqual(prior.models, [config.LLM_MODEL]);
+      const { keptRows, keptCalls, abortedCalls, remainingQueue } = planAblationResume(prior, queue);
+      Object.assign(result, { rows:keptRows, calls:keptCalls, abortedCalls, started:prior.started,
+        protocol:prior.protocol, resumedAt:[...(prior.resumedAt ?? []), new Date().toISOString()] });
+      assert(totalPhysicalCalls() <= maxCalls, 'Prior requests exceed --max-calls');
+      queue = remainingQueue;
+    } else result.protocol = Object.fromEntries(['scripts/benchmarks/explore-ablation.mjs',
       'scripts/benchmarks/explore-cases.mjs', 'scripts/benchmarks/explore-live.mjs',
       'scripts/benchmarks/explore-browser.mjs', 'apps/web/src/agent/runner.ts',
       'apps/web/src/agent/exploration.ts', 'packages/shared/src/exploration-context.ts',
@@ -302,7 +313,7 @@ await withExploreBrowser(async runOne => {
   }
   await Promise.all(Array.from({ length:concurrency }, async () => {
     while (queue.length) {
-      if (live && gptHost && (result.calls.length >= maxCalls || result.calls.some(c => [400,401,403,404].includes(c.error)))) break;
+      if (live && gptHost && (totalPhysicalCalls() >= maxCalls || result.calls.some(c => [400,401,403,404].includes(c.error)))) break;
       await runCase(runOne, queue.shift());
       if (ablation && result.rows.at(-1).error) break;
     }

@@ -26,6 +26,36 @@ export function ablationQueue(cases, model) {
   }));
 }
 
+export function splitInterruptedRun({ rows, calls, abortedCalls }) {
+  const interrupted = rows.at(-1)?.error ? rows.at(-1) : null;
+  const keptRows = interrupted ? rows.slice(0, -1) : rows.slice();
+  assert(keptRows.every(row => !row.error), 'Non-trailing error in ablation rows');
+  const belongs = (call, row) => call.id === row.id && call.label === row.arm && call.condition === row.condition;
+  const movedCalls = calls.filter(call => interrupted && belongs(call, interrupted));
+  const keptCalls = calls.filter(call => keptRows.some(row => belongs(call, row)));
+  assert.equal(keptCalls.length + movedCalls.length, calls.length, 'Unmatched ablation calls');
+  return { keptRows, keptCalls, abortedCalls:[...(abortedCalls ?? []), ...movedCalls] };
+}
+
+export function planAblationResume(priorRun, queue) {
+  assert.equal(priorRun.live, true);
+  assert.equal(priorRun.draftRun, frozenRun);
+  assert.equal(priorRun.concurrency, 1);
+  assert.equal(priorRun.shareThrough, 8);
+  assert.deepEqual(priorRun.conditions, conditions);
+  assert.deepEqual(priorRun.order, queue.map(job => [job.c.id, job.arm, job.condition]), 'Queue order mismatch');
+  assert.deepEqual(priorRun.rows.map(row => [row.id, row.arm, row.condition]),
+    priorRun.order.slice(0, priorRun.rows.length), 'Rows do not match queue prefix');
+  const plan = splitInterruptedRun(priorRun);
+  for (const { id, arm, condition } of plan.keptRows) {
+    if (condition !== 'A' && condition !== 'C') continue;
+    const peer = condition === 'A' ? 'C' : 'A';
+    assert(plan.keptRows.some(row => row.id === id && row.arm === arm && row.condition === peer),
+      `Unpaired A/C prefix for ${id} ${arm}`);
+  }
+  return { ...plan, remainingQueue:queue.slice(plan.keptRows.length) };
+}
+
 // A and C are identical up to and including step 8. Share a reply only after
 // comparing the *actual* serialized provider payload, including tools and IDs.
 // Cache one pair at a time, only in RAM. Record attribution, never the raw reply.
