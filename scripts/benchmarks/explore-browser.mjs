@@ -96,7 +96,7 @@ function browserMain() {
       };
       await runAgent(ctx, {
         deckId: id, mode, source, ...runOptions,
-        onDecision: (decision) => decisions.push(decision),
+        onDecision: (decision) => decisions.push(trackCommits ? { ...decision, commits } : decision),
         semanticConfirm: async () => 'reject',
         api: {
           draft: () => send('draft', {}),

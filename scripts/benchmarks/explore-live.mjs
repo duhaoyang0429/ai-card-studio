@@ -27,6 +27,9 @@ const { values: flags } = parseArgs({ options: {
   arms: { type: 'string', default: 'legacy,full,explore,generated-legacy,generated-explore' },
 } });
 const live = !!flags.live;
+// Stop the whole batch, including parallel workers and delayed retries.
+const stop = new AbortController();
+let consecutive429 = 0;
 const positive = value => {
   if (value === undefined) return;
   assert(Number.isSafeInteger(Number(value)) && Number(value) > 0);
@@ -133,7 +136,12 @@ if (live && gptHost) result.transport = { official: gptHost === 'api.openai.com'
   max_completion_tokens: 8192, reasoning: 'provider-default', temperature: 'provider-default' };
 const totalPhysicalCalls = () => result.calls.length + (result.abortedCalls?.length ?? 0);
 if (live && !flags.resume) mkdirSync(dir, { recursive: true });
-const save = () => { if (live) writeFileSync(dir + '/runs.json', JSON.stringify(result, null, 2) + '\n'); };
+const save = () => {
+  if (!live) return;
+  const data = JSON.stringify(result, null, 2);
+  assert(!data.includes(config.LLM_API_KEY), 'Refusing to write sensitive output');
+  writeFileSync(dir + '/runs.json', data + '\n');
+};
 console.log('OUTPUT', live ? dir : 'offline');
 const cleanError = e => String(e.message).replaceAll(config?.LLM_API_KEY ?? 'never-match-this', '[redacted]').slice(0, 320);
 
@@ -160,14 +168,20 @@ function makeService(c, model, label, signal, row) {
     const create = completions.create.bind(completions);
     const request = async (body, retry = 0) => {
       if (!live) return scriptedTurn(row.steps.length + 1);
-      signal?.throwIfAborted();
+      const active = signal ? AbortSignal.any([signal, stop.signal]) : stop.signal;
+      active.throwIfAborted();
       if (totalPhysicalCalls() >= maxCalls) throw Error('Reached the explicit request limit');
       const rec = { model, id:c.id, label, hash:digest(body) };
-      if (ablation) Object.assign(rec, { condition:row.condition, round:row.steps.length + 1, retry });
+      if (row) Object.assign(rec, { condition:row.condition, round:row.steps.length + 1, retry });
+      if (row && !ablation) {
+        rec.tools = body.tools.map(t => t.function.name);
+        rec.earlyFinishSignal = body.messages.at(-1).content?.includes('待办：当前硬校验与版面指标已全部达标') ?? false;
+      }
       result.calls.push(rec);
       const start = Date.now();
       try {
-        const reply = await create(body, { maxRetries: 0, signal, timeout: 150000 });
+        const reply = await create(body, { maxRetries: 0, signal:active, timeout: 150000 });
+        consecutive429 = 0;
         const usage = reply.usage;
         Object.assign(rec, { provider:reply.model, prompt:usage?.prompt_tokens, completion:usage?.completion_tokens,
           cached:usage?.prompt_cache_hit_tokens ?? usage?.prompt_tokens_details?.cached_tokens,
@@ -180,17 +194,23 @@ function makeService(c, model, label, signal, row) {
         }
         return reply;
       } catch (error) {
-        rec.error = error.status ?? 'transport';
-        if (error.status === 429 && retry < 2 && totalPhysicalCalls() < maxCalls) {
+        rec.error = error.status ?? (stop.signal.aborted ? 'cancelled' : 'transport');
+        if (error.status === 429 && ++consecutive429 === 1 && !retry && totalPhysicalCalls() < maxCalls && !stop.signal.aborted) {
           rec.retryDelay = Math.max(15000 * (retry + 1), (Number(error.headers?.['retry-after']) || 0) * 1000);
-          await delay(rec.retryDelay, undefined, { signal });
+          // Ablation resume only accepts calls paired with an already saved row.
+          if (!ablation) save();
+          await delay(rec.retryDelay, undefined, { signal:active });
           return request(body, retry + 1);
         }
-        if (!gptHost) throw error;
+        if (!stop.signal.aborted) {
+          result.stopped = rec.error;
+          stop.abort();
+          if (!ablation) save();
+        }
         // Provider error text can echo credentials. Keep only structured diagnostic codes.
         const code = [error.code, error.param, error.cause?.code].filter(x => typeof x === 'string' &&
           /^[a-z0-9_.-]{1,52}$/i.test(x) && !x.includes(config.LLM_API_KEY));
-        throw Error(['GPT request failed', rec.error, ...code].join(' '));
+        throw Error(['Model request failed', rec.error, ...code].join(' '));
       } finally {
         rec.ms = Date.now() - start;
       }
@@ -331,12 +351,14 @@ async function runCase(runOne, { c, model, arm, condition }) {
         return res;
       },
     };
+    const trackCommits = flags.safety || (live && !ablation && mode === 'explore');
     const { state, deck, snapshot, initialSnapshot, decisions, commits, committedStates } = await runOne({
-      ...(flags.safety && {initialDeck:draft, trackCommits:true}),
+      ...(flags.safety && {initialDeck:draft}), trackCommits,
       id:c.id, article:c.article, mode, api, timeoutMs:600000, codeFidelity, ...policy,
       enableDynamicBudget:policy.enableDynamicBudget, enablePreviewVariants:policy.enablePreviewVariants,
     });
-    Object.assign(row, { commits, ...(flags.safety && {committedStates, goal:c.goal}), ms:Date.now() - start, exit:state.exitStatus ?? state.phase, note:state.note,
+    Object.assign(row, { commits, ...(trackCommits && {committedStates}), ...(flags.safety && {goal:c.goal}),
+      ms:Date.now() - start, exit:state.exitStatus ?? state.phase, note:state.note,
       initial:score(c, draft, initialSnapshot), final:score(c, deck, snapshot), decisions, deck,
       firstEffectiveWrite:decisions.find(d => d.changed && (
         ['split_code','revise_blocks','revise_cover','adjust_settings'].includes(d.tool) ||
@@ -379,7 +401,7 @@ await withExploreBrowser(async runOne => {
   }
   await Promise.all(Array.from({ length:concurrency }, async () => {
     while (queue.length) {
-      if (live && (totalPhysicalCalls() >= maxCalls || result.calls.some(c => [400,401,403,404].includes(c.error)))) break;
+      if (live && (stop.signal.aborted || totalPhysicalCalls() >= maxCalls || result.calls.some(c => [400,401,403,404,503].includes(c.error)))) break;
       await runCase(runOne, queue.shift());
       if (ablation && result.rows.at(-1).error) break;
     }
