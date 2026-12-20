@@ -1,4 +1,4 @@
-import type { CardBlock, CardBlockKind, ContentType, CoverSpec, BreakHint, PageOverlay } from './deck.js';
+import type { CardBlock, CardBlockKind, ContentType, CoverSpec, BreakHint, DeckSettings, PageOverlay } from './deck.js';
 import type { LayoutReport } from './layout.js';
 import type { SemanticImageSelectionDiff } from '../semantic-confirm.js';
 
@@ -27,6 +27,8 @@ export type ReadObservation =
 export interface AgentTokenUsage {
   promptTokens: number;
   completionTokens: number;
+  /** 供应商可选的推理用量，已包含在 completionTokens 中。 */
+  reasoningTokens?: number;
 }
 
 /** 初稿生成阶段的运行指标（含补章追问汇总） */
@@ -117,6 +119,7 @@ export interface BlockPatch {
 export type AgentToolName =
   | SourceToolName
   | 'inspect_deck'
+  | 'preview_variants'
   | 'checkpoint'
   | 'split_code'
   | 'measure_layout'
@@ -209,6 +212,46 @@ export interface ReviseBlocksArgs {
   reason: string;
 }
 
+export interface PreviewVariantsArgs {
+  /** 自动结构方案和自定义方案合计最多试排 3 个。 */
+  includeSplitMerge?: boolean;
+  candidates?: Array<{
+    label: string;
+    patches?: BlockPatch[];
+    settings?: Partial<Pick<DeckSettings, 'fontSize' | 'imageScale' | 'targetCards'>>;
+  }>;
+  reason: string;
+}
+
+/** 模型只接收候选间的差异，完整稿件和保护状态由浏览器保管。 */
+export interface VariantSummary {
+  variantId: string;
+  label: string;
+  source: 'split_merge' | 'patches';
+  cards: number;
+  cardsDelta: number;
+  overflowPages: number[];
+  thinPages: number[];
+  minFill: number;
+  avgFill: number;
+  fontSize: number;
+  layoutHealthy: boolean;
+  lockOk: boolean;
+  codeOk: boolean;
+  blockedReason?: string;
+  changeBrief: string;
+}
+
+export interface PreviewVariantsResult {
+  ok: true;
+  variants: VariantSummary[];
+}
+
+export type CheckpointArgs =
+  | { action: 'save'; label?: string }
+  | { action: 'restore'; checkpointId: string }
+  | { action: 'apply_variant'; variantId: string };
+
 export interface ReviseCoverArgs {
   cover: Partial<CoverSpec>;
   reason: string;
@@ -255,6 +298,7 @@ export interface AgentMessage {
 export interface AgentStepRequest {
   mode?: AgentMode;
   stepPhase?: AgentStepPhase;
+  enablePreviewVariants?: boolean;
   deckId: string;
   messages: AgentMessage[];
   model?: string;

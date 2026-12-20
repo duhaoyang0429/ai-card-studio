@@ -27,7 +27,7 @@ import { DecksService } from '../decks/decks.service';
 import { FlywheelService } from '../flywheel/flywheel.service';
 import { PromptsService } from '../prompts/prompts.service';
 import { LlmService } from './llm.service';
-import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, EXPLORE_TOOLS } from './tools';
+import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, EXPLORE_TOOLS, EXPLORE_TOOLS_WITHOUT_VARIANTS } from './tools';
 import { renderArticleContext } from './article-context';
 import { observeSource } from './source-observation';
 import { DraftBlocks, mergeChapters, type RawBlock } from './draft-blocks';
@@ -259,6 +259,7 @@ export class AgentService {
     model?: string,
     mode: AgentMode = 'legacy',
     stepPhase: AgentStepPhase = 'work',
+    enablePreviewVariants = true,
   ): Promise<AgentStepResponse> {
     const explore = mode === 'explore';
     if (stepPhase === 'commit_only' && !explore) {
@@ -267,11 +268,14 @@ export class AgentService {
     const { article } = await this.load(deckId, userId);
     if (explore) validateToolGroups(messages);
     const rules = await this.systemPrompt('revise');
-    const tools = !explore ? AGENT_TOOLS : stepPhase === 'commit_only' ? COMMIT_ONLY_TOOLS : EXPLORE_TOOLS;
+    const variants = explore && stepPhase === 'work' && enablePreviewVariants;
+    const tools = !explore ? AGENT_TOOLS
+      : stepPhase === 'commit_only' ? COMMIT_ONLY_TOOLS
+      : variants ? EXPLORE_TOOLS : EXPLORE_TOOLS_WITHOUT_VARIANTS;
 
     const response = await this.llm.chat(
       [
-        { role: 'system', content: explore ? explorationPrompt(rules, stepPhase) : rules },
+        { role: 'system', content: explore ? explorationPrompt(rules, stepPhase, variants) : rules },
         { role: 'user', content: explore ? `原文标题：${article.title.slice(0, 160)}` : renderArticleContext(article) },
         ...messages,
       ],
@@ -325,7 +329,7 @@ export class AgentService {
   }
 }
 
-function explorationPrompt(rules: string, stepPhase: AgentStepPhase): string {
+function explorationPrompt(rules: string, stepPhase: AgentStepPhase, variants: boolean): string {
   // 继续沿用用户配置的修版、文风、封面与平台规则，移除旧默认提示里的提前停机指令。
   return [
     rules.replace('只改有问题的页，改完调用 measure_layout。指标达标或这一轮已经改不动，立刻 finish。不要空转。', ''),
@@ -345,6 +349,10 @@ function explorationPrompt(rules: string, stepPhase: AgentStepPhase): string {
       '可用 checkpoint 保存试改前的版本或恢复 cp_initial。遵守锁定约束，遇到冲突不要重试同一操作。truncatedFromSourceUnit 表示疑似截断，请核对对应章节。',
       '代码块过长时优先用 split_code 指定切点。写入后自动复测，依据实际 changes 和最新画布核对成稿。收到拒绝时按反馈处理。',
     ]),
+    ...(variants ? [
+      '处理偏空页或分页问题时，可用 preview_variants(includeSplitMerge=true) 对比方案，也可提供自定义候选。试排不改稿。',
+      '只选 lockOk 和 codeOk 均为真的候选，调用 checkpoint(action="apply_variant", variantId=候选编号) 应用，无需重抄补丁。画布或原文变化后旧编号失效。',
+    ] : []),
     '准备结束时必须单独调用 finish，根据实际成稿总结修改、检查结果和未确认事项。确定性检查不能证明语义正确。',
   ].join('\n');
 }

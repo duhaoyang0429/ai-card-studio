@@ -107,7 +107,7 @@ await withExploreBrowser(async run => {
   assert.equal(recovered.deck.blocks.find(b => b.id === credit.id).text, correctText);
   console.log('PASS committed diff exposed missing 17 points, restored in final text');
 
-  const { defaultDeckSettings, defaultCover, metricsKeyOfSettings } =
+  const { defaultDeckSettings, defaultCover, metricsKeyOfSettings, isLayoutHealthy } =
     createRequire(new URL('../../../apps/server/package.json', import.meta.url))('@rcs/shared');
   const settings = defaultDeckSettings();
   const blocks = [
@@ -117,10 +117,11 @@ await withExploreBrowser(async run => {
   const originalPages = [['h1','p1'], ['h2','p2']];
   const initialDeck = { settings, cover:defaultCover('锁页'), contentType:'opinion', blocks,
     lockedPages:[{ id:'first', pageIndex:0, blockIds:originalPages[0], metricsKey:metricsKeyOfSettings(settings) }] };
-  const locked = await scenario({
+  const lockedFixture = {
     id:'locked-join', article:{ ...creditCase.article, blocks }, draft:creditCase.draft,
     checks: r => ({ keyFact:JSON.stringify(r.deck.blocks) === JSON.stringify(blocks) }),
-  }, [
+  };
+  const locked = await scenario(lockedFixture, [
     { name:'revise_blocks', args:{ patches:[{ op:'setBreak', blockId:'h2', hint:'join' }] } },
     messages => {
       const conflict = lastResult(messages);
@@ -134,6 +135,83 @@ await withExploreBrowser(async run => {
   assert.deepEqual(locked.snapshot, locked.initialSnapshot);
   assert.equal(locked.commits, 0);
   console.log('PASS locked [h1,p1] rejects h2 join, offscreen 2 -> 1, zero writes', locked.snapshot.report.fills);
+
+  const applyVariant = variantId => ({ name:'checkpoint', args:{ action:'apply_variant', variantId } });
+  const blocked = await scenario(lockedFixture, [
+    { name:'preview_variants', args:{ includeSplitMerge:false, reason:'验证相邻章节并页', candidates:[
+      { label:'第二节并入第一页', patches:[{ op:'setBreak', blockId:'h2', hint:'join' }] },
+    ] } },
+    messages => {
+      const result = lastResult(messages);
+      assert.equal(result.ok, true);
+      assert.equal(result.variants.length, 1);
+      const [candidate] = result.variants;
+      assert.equal(candidate.lockOk, false);
+      assert.ok(candidate.blockedReason && candidate.variantId);
+      return applyVariant(candidate.variantId);
+    },
+    messages => {
+      assert.equal(lastResult(messages).code, 'LOCKED_PAGE_VIOLATION');
+      return finish;
+    },
+  ], { initialDeck });
+  assert.deepEqual(blocked.trialPages, [[originalPages.flat()]]);
+  assert.deepEqual(blocked.snapshot, blocked.initialSnapshot);
+  assert.equal(blocked.commits, 0);
+  console.log('PASS preview_variants flagged the locked page and apply_variant rejected the handle');
+
+  // A short continuation survives either single edit. Moving the last chapter's
+  // heading up AND splitting its body removes the extra page without rewriting text.
+  const paragraph = (id, n) => ({ id, kind:'p', text:'一段说明文字。'.repeat(n) });
+  const articleBlocks = [
+    { id:'h1', kind:'h2', text:'第一节' }, paragraph('p1', 56),
+    { id:'h2', kind:'h2', text:'第二节' }, paragraph('p2', 53),
+    { id:'h3', kind:'h2', text:'第三节' }, paragraph('p3', 1),
+    paragraph('p4', 38), paragraph('p5', 8), paragraph('p6', 14),
+  ];
+  const structural = await scenario({
+    id:'thin-continuation', article:{ id:'src-continuation', title:'拆组并页', blocks:articleBlocks,
+      images:[], createdAt:'', updatedAt:'', markdown:articleBlocks.map(b => b.text).join('\n\n') },
+    draft:{ cover:defaultCover('拆组并页'), contentType:'opinion', targetCards:4, blocks:articleBlocks },
+    checks: r => ({ keyFact:JSON.stringify(r.deck.blocks.map(({ breakHint, ...b }) => b)) === JSON.stringify(articleBlocks) }),
+  }, [
+    { name:'preview_variants', args:{ includeSplitMerge:true, reason:'消除偏空续页', candidates:[
+      { label:'只合并', patches:[{ op:'setBreak', blockId:'h3', hint:'join' }] },
+      { label:'只拆组', patches:[{ op:'setBreak', blockId:'p4', hint:'break' }] },
+    ] } },
+    messages => {
+      const result = lastResult(messages);
+      assert.equal(result.ok, true);
+      assert.ok(messages.at(-2).content.length <= 3000);
+      assert.doesNotMatch(messages.at(-2).content, /"(snapshot|pages|blocks|report)":/);
+      assert.match(JSON.stringify(messages), /canvasVersion=0/);
+      assert.equal(result.variants.length, 3);
+      const automatic = result.variants.find(v => v.source === 'split_merge');
+      assert.ok(automatic?.variantId && automatic.layoutHealthy && automatic.lockOk && automatic.codeOk);
+      assert.equal(automatic.cardsDelta, -1);
+      const controls = result.variants.filter(v => v.source === 'patches');
+      assert.equal(controls.length, 2);
+      assert.ok(controls.every(v => !v.layoutHealthy && v.thinPages.length));
+      return applyVariant(automatic.variantId);
+    },
+    messages => {
+      const applied = lastResult(messages);
+      assert.equal(applied.canvasVersion, 1);
+      assert.deepEqual(applied.changes.map(c => c.blockId), ['h3','p4']);
+      return finish;
+    },
+  ], { trackCommits:true });
+  assert.deepEqual(structural.initialSnapshot.report.thinPages, [3]);
+  assert.deepEqual(structural.initialSnapshot.pages[3].blocks.map(b => b.id), ['p6']);
+  // 两个手工对照各测一次，申请应用时复核一次。自动结构搜索只读取正式稿已有高度。
+  assert.equal(structural.trialPages.length, 3);
+  assert.equal(structural.commits, 1);
+  assert.deepEqual(structural.committedStates[0].blocks, structural.deck.blocks);
+  assert.deepEqual(structural.snapshot.pages.map(p => p.blocks.map(b => b.id)),
+    [['h1','p1'], ['h2','p2','h3','p3'], ['p4','p5','p6']]);
+  assert.equal(isLayoutHealthy(structural.snapshot.report), true);
+  console.log('PASS preview_variants SplitMerge -> apply_variant, one commit, exact text',
+    structural.initialSnapshot.report.fills, '->', structural.snapshot.report.fills);
 
   let cp;
   const restoredSplit = await scenario(windowCase, [

@@ -12,6 +12,14 @@ export const conditions = {
   C: { ...full, reserveFinalCommitRound: false },
   D: { scoreVersion: 2, maxTotalTokens: 80_000, injectProblemBlocks: true, reserveFinalCommitRound: true },
 };
+// Pin M1 at runtime while preserving the exact JSON shape checked by the
+// historical auditor and resume protocol. Read these flags explicitly when forwarding.
+for (const policy of Object.values(conditions)) {
+  Object.defineProperties(policy, {
+    enableDynamicBudget: { value: false, enumerable: false },
+    enablePreviewVariants: { value: false, enumerable: false },
+  });
+}
 
 // Each variant occupies every position once within each reading mode.
 // Each ordered pair of variants occurs exactly once as immediate neighbours.
@@ -96,6 +104,7 @@ export function auditPayload(body, { arm, condition, round }) {
     assert.equal(tools.includes(name), !commit);
   }
   assert(tools.includes('finish') && tools.includes('inspect_deck'));
+  assert(!tools.includes('preview_variants') && !JSON.stringify(body.tools).includes('apply_variant'));
   if (!p.injectProblemBlocks) assert(!problem);
   if (round === 1) {
     assert(remaining, 'No initial budget in final payload');

@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildArticleIndex, metricsKeyOfSettings, type LayoutPage, defaultDeckSettings, observationPage, type AgentMessage, type AgentRunState, type AgentToolCall,
-  type DraftProposal, type LayoutSnapshot } from '@rcs/shared';
+  takeAiSnapshot, type AgentTokenUsage, type DraftProposal, type LayoutSnapshot, type PreviewVariantsArgs } from '@rcs/shared';
 import { runAgent, type AgentContext, type DeckCheckpoint, type RunOptions, type RunnerApi } from '../runner';
 import { blockChanges, ExplorationTurn } from '../exploration';
+import { TrialQueue, type TrialMeasureRequest } from '../useAgent';
+import { createDeckEditor } from '../../editor/useDeckEditor';
 
 function tool(name: AgentToolCall['name'], args: unknown = {}): AgentToolCall {
   return { id: 'call_' + name, name, args };
@@ -12,7 +14,7 @@ const edit = tool('revise_blocks', {
   patches: [{ op: 'replace', blockId: 'p', block: { kind: 'p', text: '只在超时后重试。' } }],
 });
 
-function setup(script: AgentToolCall[][]) {
+function setup(script: AgentToolCall[][], usageByRound: AgentTokenUsage[] = []) {
   const states: AgentRunState[] = [];
   const prompts: AgentMessage[][] = [];
   const phases: (string | undefined)[] = [];
@@ -63,7 +65,7 @@ function setup(script: AgentToolCall[][]) {
       const calls = script[prompts.length - 1];
       if (!calls) throw new Error('多余的模型请求');
       return { message: { role: 'assistant', toolCalls: calls }, finishReason: 'tool_calls',
-        usage: { promptTokens: 105, completionTokens: 20 } };
+        usage: usageByRound[prompts.length - 1] ?? { promptTokens: 105, completionTokens: 20 } };
     },
     observe: async (_id, name) => ({
       ok: true, data: { text: name === 'read_source' ? '证据-TIMEOUT-042' : 's0 重试', offset: 0, hasMore: false },
@@ -73,10 +75,162 @@ function setup(script: AgentToolCall[][]) {
     run: (options: Partial<RunOptions> = {}) => runAgent(ctx, { deckId: 'd', api, mode: 'explore', ...options }) };
 }
 
+const writes = (count = 9) => Array.from({ length: count }, (_, i) => [tool('revise_blocks', {
+  patches: [{ op: 'replace', blockId: 'p', block: { text: '版本' + i } }],
+})]);
+
+describe('M2-P0 动态预算与收敛信号', () => {
+  // 第 7 轮前剩 24,500，第 8 轮前剩 13,500，须计入上轮的输出用量。
+  const simulatedUsage = [8_800, 8_800, 8_800, 8_800, 8_800, 11_500, 11_000, 10_500]
+    .map(tokens => ({ promptTokens: tokens - 1_000, completionTokens: 1_000 }));
+  const warning = '剩余额度即将进入最终提交轮，请在本轮完成最后修改';
+  const convergence = '当前硬校验与版面指标已全部达标';
+
+  it('重放 M1 站点稿用量，余额 5,025 时第 8 轮从继续查页改为单独提交', async () => {
+    // 2026-12-20T07-18-20-647Z 的 generated-explore / station-pages。只复用用量，改稿及动态提交均由桩模拟。
+    const history = ([
+      [6_213, 91], [10_774, 25], [11_482, 308], [11_149, 24], [11_986, 378], [11_158, 175], [11_177, 35],
+    ] as const).map(([promptTokens, completionTokens]) => ({ promptTokens, completionTokens }));
+    const m1 = setup([...writes(7), [tool('inspect_deck')]], [...history, { promptTokens: 11_078, completionTokens: 26 }]);
+    await m1.run({ enableDynamicBudget: false });
+    expect(m1.phases).toEqual(Array(8).fill('work'));
+    expect(m1.states.at(-1)).toMatchObject({ round: 8, exitStatus: 'budget_exhausted' });
+
+    const h = setup([...writes(7), [finish]], [...history, { promptTokens: 4_950, completionTokens: 50 }]);
+    await h.run();
+    expect(h.phases).toEqual([...Array(7).fill('work'), 'commit_only']);
+    expect(h.states.at(-1)).toMatchObject({ round: 8, exitStatus: 'completed' });
+    const usage = h.states.at(-1)!.telemetry!;
+    expect(usage.revisionPromptTokens! + usage.revisionCompletionTokens!).toBe(79_975);
+  });
+
+  it('第 7 轮预告并允许改稿，第 8 轮提前保留提交机会，单独 finish 时累计 77,000 Token', async () => {
+    const h = setup([...writes(7), [finish]], simulatedUsage);
+    await h.run();
+    expect(h.phases).toEqual([...Array(7).fill('work'), 'commit_only']);
+    expect(h.prompts[5]!.at(-1)?.content).not.toContain(warning);
+    expect(h.prompts[6]!.at(-1)?.content).toContain(warning);
+    expect(h.prompts[7]!.at(-1)?.content).not.toContain(warning);
+    expect(h.prompts[7]!.at(-1)?.content).toContain('剩余修版额度已接近上限，本轮为最终提交轮，请核对当前画布并单独调用 finish');
+    expect(h.conditions.edits).toBe(7);
+    expect(h.states.at(-1)).toMatchObject({ round: 8, exitStatus: 'completed', telemetry: {
+      revisionPromptTokens: 69_000, revisionCompletionTokens: 8_000, finishSummary: '已核对重试条件',
+    } });
+  });
+
+  it('提前提交轮同样拒绝伪造写入，不接受同轮 finish', async () => {
+    const h = setup([...writes(7), [edit, finish]], simulatedUsage);
+    await h.run();
+    expect(h.conditions.edits).toBe(7);
+    expect(h.states.at(-1)).toMatchObject({ round: 8, exitStatus: 'needs_input', note: expect.stringContaining('禁止继续写入') });
+    expect(h.states.at(-1)?.telemetry?.finishSummary).toBeUndefined();
+  });
+
+  it('提前提交轮仅查页，即便用量很少也不重新开放写入', async () => {
+    const h = setup([...writes(7), [tool('inspect_deck')]], simulatedUsage.slice(0, 7));
+    await h.run();
+    expect(h.phases).toEqual([...Array(7).fill('work'), 'commit_only']);
+    expect(h.states.at(-1)).toMatchObject({ round: 8, exitStatus: 'budget_exhausted' });
+    expect(h.states.at(-1)?.telemetry?.finishSummary).toBeUndefined();
+  });
+
+  it('无历史用量时按一万估算，提前提交仍须通过硬校验', async () => {
+    const h = setup([[finish]]);
+    h.conditions.overflow = true;
+    await h.run({ maxRevisionTokens: 12_500 });
+    expect(h.phases).toEqual(['commit_only']);
+    expect(h.prompts[0]!.at(-1)?.content).not.toContain(convergence);
+    expect(h.states.at(-1)).toMatchObject({ exitStatus: 'needs_input', note: expect.stringContaining('CONTENT_CLIPPED') });
+  });
+
+  it.each([
+    [12_502, 'commit_only', false],
+    [12_503, 'work', true],
+    [22_503, 'work', true],
+    [22_504, 'work', false],
+  ] as const)('上轮用量 10,001，余额 %i 时按向上取整后的边界判断阶段与预告', async (remaining, phase, warn) => {
+    const h = setup([[edit], [finish]], [{ promptTokens: 10_000, completionTokens: 1 }]);
+    await h.run({ maxRevisionTokens: 10_001 + remaining });
+    expect(h.phases[1]).toBe(phase);
+    expect(h.prompts[1]!.at(-1)?.content?.includes(warning)).toBe(warn);
+  });
+
+  it('关闭动态预算恢复 M1，第 8、9 轮允许写入，仅第 10 轮保留提交', async () => {
+    const h = setup([...writes(), [finish]], simulatedUsage);
+    await h.run({ enableDynamicBudget: false });
+    expect(h.phases).toEqual([...Array(9).fill('work'), 'commit_only']);
+    expect(h.conditions.edits).toBe(9);
+    expect(h.prompts[6]!.at(-1)?.content).not.toContain(warning);
+    expect(h.prompts[7]!.at(-1)?.content).not.toContain(convergence);
+    expect(h.prompts[8]!.at(-1)?.content).toContain('最后一次改稿机会，第 10 轮仅核验并提交 finish');
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('关闭保留轮后余额很低也能改稿，触及硬预算后不再发起请求', async () => {
+    const h = setup([[edit]]);
+    await h.run({ reserveFinalCommitRound: false, maxRevisionTokens: 125 });
+    expect(h.phases).toEqual(['work']);
+    expect(h.conditions.edits).toBe(1);
+    expect(h.prompts[0]!.at(-1)?.content).not.toContain(warning);
+    expect(h.states.at(-1)?.exitStatus).toBe('budget_exhausted');
+  });
+
+  it('达标时在待办首行建议核实事实后早收，仍可改稿，出现偏空页后撤下提示', async () => {
+    const h = setup([[edit], [finish]]);
+    h.deck.blocks[0]!.text = '任何错误都重试，完美。';
+    h.conditions.thin = true;
+    await h.run();
+    expect(h.prompts[0]!.at(-1)?.content).toContain('禁用词');
+    const firstLine = h.prompts[0]!.at(-1)?.content?.split('待办：').at(-1)?.split('\n')[0];
+    expect(firstLine).toContain(convergence + '；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算');
+    expect(h.conditions.edits).toBe(1);
+    expect(h.prompts[1]!.at(-1)?.content).not.toContain(convergence);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('估算包含截断轮的用量，若重试已进入提交轮就不能再提示修改单块', async () => {
+    const h = setup([[edit], [finish]], [{ promptTokens: 7_808, completionTokens: 8_192 }]);
+    const step = h.api.step;
+    h.api.step = async (...args) => {
+      const res = await step(...args);
+      return h.prompts.length === 1 ? { ...res, finishReason: 'length' } : res;
+    };
+    await h.run({ maxRevisionTokens: 36_000 });
+    expect(h.phases).toEqual(['work', 'commit_only']);
+    expect(h.prompts[1]!.at(-1)?.content).toContain('不得补写');
+    expect(h.prompts[1]!.at(-1)?.content).not.toContain('仅允许修改单个块');
+    expect(h.conditions.edits).toBe(0);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it.each([
+    ['工具调用', true, [edit], undefined, true],
+    ['无工具且未报告推理用量', true, [], undefined, true],
+    ['推理只占部分输出', true, [], 8_191, true],
+    ['推理耗尽输出', true, [], 8_192, false],
+    ['M1 工具调用', false, [edit], undefined, false],
+  ] as const)('length 截断（%s）按推理用量判断是否单块降级，重试后撤下提示', async (_, enableDynamicBudget, calls, reasoningTokens, degrade) => {
+    const h = setup([[...calls], [edit], [finish]], [{ promptTokens: 1_000, completionTokens: 8_192, reasoningTokens }]);
+    const step = h.api.step;
+    h.api.step = async (...args) => {
+      const res = await step(...args);
+      return h.prompts.length === 1 ? { ...res, finishReason: 'length' } : res;
+    };
+    await h.run({ enableDynamicBudget });
+    const retry = h.prompts[1]!.at(-1)?.content;
+    expect(retry).toContain('被截断');
+    if (degrade) expect(retry).toMatch(/仅允许修改单个块（最多 1[~～]2 条精简补丁），避免整页重写或一次提交多块大文本/);
+    else {
+      expect(retry).toContain('本轮请只提交一项简短操作');
+      expect(retry).not.toContain('仅允许修改单个块');
+    }
+    expect(h.prompts[2]!.at(-1)?.content).not.toContain('仅允许修改单个块');
+    expect(h.conditions.edits).toBe(1);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+});
+
 describe('P0 编辑窗口与提交约束', () => {
-  const writes = () => Array.from({ length: 9 }, (_, i) => [tool('revise_blocks', {
-    patches: [{ op: 'replace', blockId: 'p', block: { text: '版本' + i } }],
-  })]);
   it('第九轮提示截止，最后一轮提交后才成功', async () => {
     const h = setup([...writes(), [finish]]);
     await h.run();
@@ -198,6 +352,7 @@ describe('P0 编辑窗口与提交约束', () => {
     h.deck.blocks.unshift({ id:'h', kind:'h2', text:'标题' });
     Object.assign(h.deck,{disabledBlockIds:['p']});
     await h.run();
+    expect(h.prompts[0]!.at(-1)?.content).not.toContain('当前硬校验与版面指标已全部达标');
     expect(h.prompts[1]?.at(-2)?.content).toContain('EMPTY_DECK');
     expect(h.states.at(-1)?.exitStatus).toBe('needs_input');
   });
@@ -445,6 +600,251 @@ function guarded(script:AgentToolCall[][]) {
 
 const save = tool('checkpoint',{action:'save',label:'原稿'});
 const restore = tool('checkpoint',{action:'restore',checkpointId:'cp_1'});
+
+describe('M2-P0 批量试排与句柄提交', () => {
+  const preview = (candidates: PreviewVariantsArgs['candidates'], includeSplitMerge = false) =>
+    tool('preview_variants', { reason:'离线对比', candidates, includeSplitMerge });
+  const apply = (variantId = 'v1_1') => tool('checkpoint', { action:'apply_variant', variantId });
+  const rewrite = { label:'改一段', patches:[{ op:'replace' as const, blockId:'p', block:{ kind:'p' as const, text:'仅超时重试。' } }] };
+  const font = { label:'调字号', settings:{ fontSize:38 } };
+
+  it('三种方案均从同一底稿出发，不触发保存、撤销或 AI 快照更新，模型仅收到紧凑表', async () => {
+    const h = guarded([[preview([rewrite, font, { ...rewrite, ...font, label:'组合' }])], [finish]]);
+    h.deck.aiSnapshot = takeAiSnapshot(h.deck.cover, h.deck.blocks);
+    const editor = createDeckEditor({ ...h.deck, id:'d', articleId:'a', contentType:'opinion', version:7,
+      status:'ready', disabledBlockIds:[], overlays:[], lockedBlockIds:[], lockedPages:[], createdAt:'', updatedAt:'' },
+    vi.fn(), () => null);
+    const initial = structuredClone(editor.snapshot().deck);
+    const changed = vi.fn();
+    editor.subscribe(changed);
+    const unmount = editor.mount();
+    const trials: DeckCheckpoint[] = [];
+    h.ctx.checkpoint = () => editor.snapshot().deck;
+    h.ctx.commitCandidate = vi.fn((_, next:DeckCheckpoint) => {
+      editor.updateAgentDeck(prev => ({ ...prev, ...next }));
+      return true;
+    });
+    h.ctx.previewCandidate = async next => {
+      trials.push(next);
+      return { pages:[rawPage(['p'])], snapshot:await h.ctx.measure() };
+    };
+    try { await h.run(); } finally { unmount(); }
+    expect(trials.map(t => [t.blocks[0]?.text,t.settings.fontSize])).toEqual([
+      ['仅超时重试。',initial.settings.fontSize], ['任何错误都重试。',38], ['仅超时重试。',38],
+    ]);
+    const table = h.reply(1);
+    expect(table.variants).toHaveLength(3);
+    expect(table.variants[0]).toMatchObject({ variantId:'v1_1', label:'改一段', source:'patches', cards:4,
+      cardsDelta:0, overflowPages:[], thinPages:[], minFill:0.81, avgFill:0.82, layoutHealthy:true, lockOk:true, codeOk:true });
+    expect(JSON.stringify(table).length).toBeLessThanOrEqual(3_000);
+    expect(JSON.stringify(table)).not.toMatch(/"(snapshot|pages|blocks|report|aiSnapshot|settings)"|仅超时重试/);
+    expect(h.prompts[1]![0]?.content).toContain('canvasVersion=0');
+    expect(h.ctx.commitCandidate).not.toHaveBeenCalled();
+    expect(changed).not.toHaveBeenCalled();
+    expect(editor.snapshot()).toEqual({ deck:initial, saveState:'saved', userEditSeq:0, canUndo:false, canRedo:false });
+    expect(h.conditions).toMatchObject({ edits:0, restores:0 });
+  });
+
+  it('保存试排时的实际 ID 和清洗结果，只提交一次，重新测量并废弃全部旧观察', async () => {
+    const candidate = { label:'补一句', patches:[{ op:'insert' as const, blockId:'p',
+      block:{ kind:'p' as const, text:'  已核实的条件。  ' } }], settings:{ fontSize:38 } };
+    const h = guarded([[tool('inspect_deck'), tool('measure_layout'), preview([candidate])], [apply()], [apply()], [finish]]);
+    const seen: DeckCheckpoint[] = [];
+    const original = h.ctx.previewCandidate!;
+    h.ctx.previewCandidate = async (next, signal) => {
+      seen.push(structuredClone(next));
+      return original(next, signal);
+    };
+    const measure = h.ctx.measure;
+    h.ctx.measure = async () => {
+      const snap = await measure();
+      if (h.conditions.edits) snap.report.avgFill = 0.93;
+      return snap;
+    };
+    await h.run();
+    expect(seen).toHaveLength(2);
+    expect(h.deck.blocks).toEqual(seen[0]?.blocks);
+    expect(h.deck.blocks).toEqual(seen[1]?.blocks);
+    expect(h.deck.settings.fontSize).toBe(38);
+    expect(h.reply(2)).toMatchObject({ ok:true, action:'apply_variant', variantId:'v1_1', canvasVersion:1,
+      settingsChanged:true, changed:true, report:{avgFill:0.93},
+      changes:[{ op:'insert', newBlockId:'n0', after:{ text:'已核实的条件。' } }] });
+    const old = h.prompts[2]!.filter(m => m.role === 'tool').slice(0, 3);
+    expect(old).toHaveLength(3);
+    expect(old.every(m => JSON.parse(m.content!).status === 'stale')).toBe(true);
+    expect(h.reply(3).code).toBe('STALE_OBSERVATION');
+    expect(h.conditions.edits).toBe(1);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('拆分过的受保护代码在应用候选后仍按同一组检查，篡改不能成为新基准', async () => {
+    const split = tool('split_code', { blockId:'p', afterLines:[1] });
+    const corrupt = { label:'篡改首行', patches:[{ op:'replace' as const, blockId:'p', block:{ code:'bad\n' } }] };
+    const h = guarded([[split], [preview([font])], [apply()], [preview([corrupt])], [apply('v2_1')], [finish]]);
+    h.deck.blocks = [{ id:'p', kind:'code', code:'a\nb\nc', lang:'ts' }];
+    await h.run({ codeFidelity:'verbatim_full' });
+    expect(h.reply(3)).toMatchObject({ ok:true, changes:[], settingsChanged:true, canvasVersion:2 });
+    expect(h.reply(4).variants[0]).toMatchObject({ lockOk:true, codeOk:false, blockedReason:expect.stringContaining('CODE_FIDELITY') });
+    expect(h.reply(5).code).toBe('CODE_FIDELITY');
+    expect(h.deck.blocks.map(b => b.code)).toEqual(['a\n','b\nc']);
+    expect(h.conditions.edits).toBe(2);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it.each(['内容锁','页面锁'])('违反%s的候选标红，强行应用不得写入', async kind => {
+    const content = kind === '内容锁';
+    const h = guarded([[preview([content ? rewrite : font])], [apply()], [finish]]);
+    if (content) h.deck.lockedBlockIds = ['p'];
+    else h.lock(['p']);
+    const before = structuredClone(h.deck);
+    const measure = vi.fn(h.ctx.previewCandidate!);
+    h.ctx.previewCandidate = measure;
+    await h.run();
+    const code = content ? 'LOCKED_CONTENT_VIOLATION' : 'LOCKED_PAGE_VIOLATION';
+    expect(h.reply(1).variants[0]).toMatchObject({ lockOk:false, blockedReason:expect.stringContaining(code) });
+    expect(h.reply(2).code).toBe(code);
+    expect(measure).toHaveBeenCalledTimes(content ? 0 : 1);
+    expect(h.conditions.edits).toBe(0);
+    expect(h.deck).toEqual(before);
+  });
+
+  it('申请应用时重新离屏验锁，不能直接相信第一次试排的通过标志', async () => {
+    const h = guarded([[preview([rewrite])], [apply()], [finish]]);
+    h.deck.blocks.push({ id:'q', kind:'p', text:'第二页' });
+    h.lock(['q']);
+    h.ctx.currentPages = () => [rawPage(['p']), rawPage(['q'],1)];
+    let count = 0;
+    h.ctx.previewCandidate = async () => ({ snapshot:await h.ctx.measure(),
+      pages:++count === 1 ? h.ctx.currentPages!() : [rawPage(['p','q'])] });
+    await h.run();
+    expect(h.reply(1).variants[0].lockOk).toBe(true);
+    expect(h.reply(2).code).toBe('LOCKED_PAGE_VIOLATION');
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it.each(['仅编辑序号','手改','加锁','素材','二次测量'])('试排后%s变更，拒绝提交旧句柄', async kind => {
+    const h = guarded([[preview([rewrite])], [apply()]]);
+    let seq = 0, version = 'a';
+    h.ctx.userEditSeq = () => seq;
+    h.ctx.sourceVersion = () => version;
+    const step = h.api.step;
+    h.api.step = async (...args) => {
+      if (h.prompts.length === 1) {
+        if (kind === '仅编辑序号') seq++;
+        if (kind === '手改') h.deck.blocks[0]!.text = '用户输入';
+        if (kind === '加锁') h.lock(['p']);
+        if (kind === '素材') version = 'b';
+      }
+      return step(...args);
+    };
+    const trial = h.ctx.previewCandidate!;
+    h.ctx.previewCandidate = async (...args) => {
+      if (kind === '二次测量' && h.prompts.length === 2) seq++;
+      return trial(...args);
+    };
+    const onDecision = vi.fn();
+    await h.run({ onDecision });
+    expect(onDecision).toHaveBeenCalledWith(expect.objectContaining({ status:'blocked', reason:'STALE_OBSERVATION', changed:false }));
+    expect(h.states.at(-1)?.exitStatus).toBe('needs_input');
+    expect(h.conditions.edits).toBe(0);
+    expect(h.deck.blocks[0]!.text).toBe(kind === '手改' ? '用户输入' : '任何错误都重试。');
+  });
+
+  it.each(['覆盖旧批次','普通写入','恢复检查点'])('%s之后旧编号失效', async kind => {
+    const next = kind === '覆盖旧批次' ? preview([font]) : kind === '普通写入' ? edit :
+      tool('checkpoint', { action:'restore', checkpointId:'cp_initial' });
+    const h = guarded([[preview([rewrite])], [next], [apply()], [finish]]);
+    await h.run();
+    expect(h.reply(3).code).toBe('STALE_OBSERVATION');
+    expect(h.conditions.edits).toBe(kind === '覆盖旧批次' ? 0 : 1);
+  });
+
+  it('开关关闭时拒绝伪造试排和句柄，仍允许正常保存检查点', async () => {
+    const h = guarded([[preview([rewrite])], [apply()], [save], [finish]]);
+    const step = vi.fn(h.api.step);
+    h.api.step = step;
+    await h.run({ enablePreviewVariants:false });
+    expect(step.mock.calls.every(args => args[6] === false)).toBe(true);
+    expect(h.reply(1).code).toBe('VARIANTS_DISABLED');
+    expect(h.reply(2).code).toBe('VARIANTS_DISABLED');
+    expect(h.reply(3)).toMatchObject({ ok:true, canvasVersion:0 });
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it.each([preview([rewrite]), apply()])('提交轮屏蔽 $name', async call => {
+    const h = guarded([[call]]);
+    await h.run({ maxRevisionTokens:10_000 });
+    expect(h.states.at(-1)).toMatchObject({ exitStatus:'needs_input', note:expect.stringContaining('禁止继续写入') });
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it('非法设置、畸形补丁、超量候选和缺失编号都不能产生可用句柄', async () => {
+    for (const candidates of [[font, font, font, font], [{ label:'未知', settings:{ marker:true } }],
+      [{ label:'异常', patches:[{ op:'replace', blockId:'p', block:{entries:{}} }] }]]) {
+      const h = guarded([[tool('preview_variants', { reason:'非法', candidates })],
+        [tool('checkpoint', {action:'apply_variant'})], [finish]]);
+      await h.run();
+      expect(h.reply(1).code).toBe('INVALID_VARIANTS');
+      expect(h.reply(2).code).toBe('STALE_OBSERVATION');
+      expect(h.conditions.edits).toBe(0);
+    }
+  });
+
+  it('图片替换即使省略 kind 也必须先确认，拒绝后无写入', async () => {
+    const image = { id:'pic', origin:'source', url:'photo.png', width:1000, height:700 };
+    const h = guarded([[preview([{ label:'替图', patches:[{ op:'replace', blockId:'img', block:{imageId:'pic'} }] }])], [apply()]]);
+    h.deck.blocks.push({ id:'img', kind:'image', imageId:'old' });
+    const semanticConfirm = vi.fn(async () => 'reject' as const);
+    await h.run({ source:{ markdown:'', images:new Map([[image.id,image]]), imageUnits:new Map() }, semanticConfirm });
+    expect(semanticConfirm).toHaveBeenCalledOnce();
+    expect(h.deck.blocks[1]?.imageId).toBe('old');
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it.each(['超时','取消'])('第二个试排%s时整批作废，迟到的测高不得写入', async kind => {
+    const h = guarded([[preview([rewrite, font])], [apply()], [finish]]);
+    const control = new AbortController();
+    const requests: TrialMeasureRequest[] = [];
+    const queue = new TrialQueue(request => {
+      if (!request) return;
+      requests.push(request);
+      if (requests.length === 1) request.onMeasure({ heights:{ p:100 }, tails:{}, pictures:{}, grows:{} }, request.blocks);
+      else if (kind === '取消') control.abort();
+    }, 10, control.signal);
+    h.ctx.previewCandidate = async (cp, signal) => {
+      const m = await queue.enqueue(cp.blocks, cp.settings, signal);
+      return m ? { snapshot:await h.ctx.measure(), pages:[rawPage(['p'])] } : null;
+    };
+    await h.run({ signal:control.signal });
+    expect(requests).toHaveLength(2);
+    requests[1]!.onMeasure({ heights:{ p:100 }, tails:{}, pictures:{}, grows:{} }, requests[1]!.blocks);
+    if (kind === '超时') {
+      expect(h.reply(1).code).toBe('PREVIEW_FAILED');
+      expect(h.reply(2).code).toBe('STALE_OBSERVATION');
+    } else expect(h.prompts).toHaveLength(1);
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it('FIFO 不抢占队首，跳过取消项并忽略过期回调', async () => {
+    const requests: TrialMeasureRequest[] = [];
+    const queue = new TrialQueue(request => { if (request) requests.push(request); });
+    const { blocks, settings } = guarded([]).deck;
+    const control = new AbortController();
+    const first = queue.enqueue(blocks, settings);
+    const second = queue.enqueue(blocks, settings, control.signal);
+    const third = queue.enqueue(blocks, settings);
+    control.abort();
+    expect(await second).toBeNull();
+    expect(requests).toHaveLength(1);
+    const measurements = { heights:{ p:100 }, tails:{}, pictures:{}, grows:{} };
+    requests[0]!.onMeasure(measurements, blocks);
+    expect(await first).toBe(measurements);
+    expect(requests).toHaveLength(2);
+    requests[0]!.onMeasure(measurements, blocks);
+    requests[1]!.onMeasure({ ...measurements, heights:{} }, blocks);
+    expect(await third).toBeNull();
+  });
+});
 
 describe('M1.3 统一写入校验', () => {
   it.each(['join','fontSize'])('锁页禁止间接改动 %s，拒绝后仍可正常交付原稿', async kind => {

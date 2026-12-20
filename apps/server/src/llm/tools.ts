@@ -163,7 +163,7 @@ export const AGENT_TOOLS = [
 const offset = { type: 'integer', minimum: 0, description: '首次省略，续读时原样传入上次返回的 nextOffset。' };
 
 /** 仅探索模式开放按需阅读。原文由服务端按归属读取，画布由浏览器读取。 */
-export const EXPLORE_TOOLS: OpenAI.Chat.ChatCompletionTool[] = [
+const exploreBase: OpenAI.Chat.ChatCompletionTool[] = [
   ...AGENT_TOOLS.map((tool) => {
     const fn = tool.function;
     if (fn.name === 'measure_layout') {
@@ -234,23 +234,74 @@ export const EXPLORE_TOOLS: OpenAI.Chat.ChatCompletionTool[] = [
       },
     },
   },
-  {
+];
+
+function checkpointTool(variants: boolean): OpenAI.Chat.ChatCompletionTool {
+  return {
     type: 'function',
     function: {
       name: 'checkpoint',
-      description: '保存当前画布或恢复本次运行的检查点。恢复须传 checkpointId。初始稿 cp_initial 常驻，另保留最近 4 个保存点。',
+      description: '保存当前画布或恢复本次运行的检查点。恢复须传 checkpointId。初始稿 cp_initial 常驻，另保留最近 4 个保存点。' +
+        (variants ? '应用试排结果时用 apply_variant，必须传入有效的 variantId。' : ''),
       parameters: {
         type: 'object', additionalProperties: false, required: ['action'],
         properties: {
-          action: { type: 'string', enum: ['save', 'restore'] },
+          action: { type: 'string', enum: variants ? ['save', 'restore', 'apply_variant'] : ['save', 'restore'] },
           checkpointId: { type: 'string' }, label: { type: 'string', maxLength: 40 },
+          ...(variants && { variantId: { type: 'string', minLength: 1 } }),
         },
       },
     },
+  };
+}
+
+const previewVariants: OpenAI.Chat.ChatCompletionTool = {
+  type: 'function',
+  function: {
+    name: 'preview_variants',
+    description: '在当前稿上离屏试排，不写入。自动和自定义方案合计最多 3 个。返回版面差异、锁定与代码检查结果和候选编号。',
+    parameters: {
+      type: 'object', additionalProperties: false, required: ['reason'],
+      properties: {
+        includeSplitMerge: { type: 'boolean', description: '自动尝试 1 到 2 个拆组、合并分页方案。' },
+        candidates: {
+          type: 'array', minItems: 1, maxItems: 3,
+          items: {
+            type: 'object', additionalProperties: false, required: ['label'],
+            description: '每个方案至少提供 patches 或 settings 之一。',
+            properties: {
+              label: { type: 'string', minLength: 1 },
+              patches: {
+                type: 'array', minItems: 1, description: '与 revise_blocks 的 patches 格式相同。',
+                items: {
+                  type: 'object', required: ['op', 'blockId'], additionalProperties: false,
+                  properties: {
+                    op: { type: 'string', enum: ['replace', 'remove', 'insert', 'setBreak'] },
+                    blockId: { type: 'string' }, block: { type: 'object' },
+                    hint: { type: ['string', 'null'], enum: ['break', 'join', null] },
+                  },
+                },
+              },
+              settings: {
+                type: 'object', additionalProperties: false,
+                properties: {
+                  fontSize: { type: 'number' }, imageScale: { type: 'number' }, targetCards: { type: 'number' },
+                },
+              },
+            },
+          },
+        },
+        reason: { type: 'string', minLength: 1 },
+      },
+    },
   },
-];
+};
+
+// 每种策略使用独立的 checkpoint 声明，避免并发请求互相改写工具。
+export const EXPLORE_TOOLS_WITHOUT_VARIANTS = [...exploreBase, checkpointTool(false)];
+export const EXPLORE_TOOLS = [...exploreBase, checkpointTool(true), previewVariants];
 
 // 最后一轮只开放已知的只读工具和提交，新增工具不会意外获得写入权限。
-export const COMMIT_ONLY_TOOLS = EXPLORE_TOOLS.filter(({ function: fn }) =>
+export const COMMIT_ONLY_TOOLS = exploreBase.filter(({ function: fn }) =>
   ['measure_layout', 'outline_source', 'read_source', 'inspect_deck', 'finish'].includes(fn.name),
 );

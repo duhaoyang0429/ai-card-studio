@@ -288,6 +288,123 @@ describe('锁定与证据生命周期', () => {
   });
 });
 
+describe('试排候选的工作集', () => {
+  const preview = (id: string, variantId: string) => tool(id, { ok: true, variants: [{ variantId, cardsDelta: -1 }] });
+  const fold = (ctx: ExplorationContext) => {
+    for (const id of ['r1', 'r2']) ctx.record(assistant(call(id, 'measure_layout')), [tool(id, { ok: true })]);
+  };
+  const text = (ctx: ExplorationContext) => ctx.build(input).map(m => m.content).join('\n');
+
+  it('最近成功的对比表只出现一次，折叠后仍保留，失败的试排不会覆盖它', () => {
+    const ctx = new ExplorationContext();
+    const prior = preview('a', 'v1_1');
+    ctx.record(assistant(call('a', 'preview_variants')), [prior]);
+    const before = ctx.build(input);
+    ctx.record(assistant(call('b', 'preview_variants')), [preview('b', 'v2_1')]);
+    const recent = ctx.build(input);
+    expect(recent.find(m => m.toolCallId === 'a')!.content).toContain('stale');
+    expect(before.find(m => m.toolCallId === 'a')!.content).toContain('v1_1');
+    expect(JSON.stringify(recent)).not.toContain('v1_1');
+    expect(JSON.stringify(recent).match(/v2_1/g)).toHaveLength(1);
+    ctx.record(assistant(call('c', 'preview_variants')), [tool('c', { ok: false, error: '试排失败' })]);
+    fold(ctx);
+    const memory = text(ctx);
+    expect(memory.match(/v2_1/g)).toHaveLength(1);
+    expect(memory).toContain('"cardsDelta":-1');
+    expect(memory).not.toContain('v1_1');
+  });
+
+  it('同轮乱序回执按调用顺序处理，仅失效写入前的预览和观察', () => {
+    const ctx = new ExplorationContext();
+    const group = assistant(call('a', 'preview_variants'), call('b', 'inspect_deck'),
+      call('c', 'checkpoint', { action: 'apply_variant', variantId: 'v1_1' }),
+      call('d', 'measure_layout'), call('e', 'preview_variants'));
+    const measured = tool('d', { ok: true, report: snapshot.report });
+    const applied = tool('c', { ok: true, applied: 0, settingsChanged: true, canvasVersion: 1 });
+    const current = preview('e', 'v2_1');
+    ctx.record(group, [current, applied, preview('a', 'v1_1'), measured, tool('b', { ok: true })]);
+    expect(ctx.build(input).filter(m => m.role !== 'user')).toEqual([
+      group, expect.objectContaining({ toolCallId: 'a', content: expect.stringContaining('stale') }),
+      expect.objectContaining({ toolCallId: 'b', content: expect.stringContaining('stale') }), applied, measured, current,
+    ]);
+    fold(ctx);
+    expect(text(ctx)).toContain('v2_1');
+    expect(text(ctx)).not.toContain('v1_1');
+  });
+
+  it.each([
+    ['save', true, false], ['restore', false, false], ['apply_variant', false, false],
+    ['restore', true, true], ['apply_variant', true, true],
+  ] as const)('checkpoint %s 成功=%s 时，预览和测高结果过期=%s', (action, ok, stale) => {
+    const ctx = new ExplorationContext();
+    ctx.record(assistant(call('i', 'inspect_deck'), call('m', 'measure_layout'), call('p', 'preview_variants')),
+      [tool('i', { ok: true }), tool('m', { ok: true }), preview('p', 'v1_1')]);
+    ctx.record(assistant(call('c', 'checkpoint', { action })), [tool('c', { ok })]);
+    const old = ctx.build(input).filter(m => m.role === 'tool' && m.toolCallId !== 'c');
+    expect(old).toHaveLength(3);
+    for (const m of old) expect(m.content!.includes('stale')).toBe(stale);
+    fold(ctx);
+    expect(text(ctx).includes('stale')).toBe(stale);
+    expect(text(ctx).includes('v1_1')).toBe(!stale);
+  });
+
+  it('读操作、跳过和无变更保留折叠的候选，画布版本更新或收到过期拒绝后仅保留占位', () => {
+    for (const [name, result] of [
+      ['revise_blocks', { applied: 1 }], ['revise_cover', { ok: true }], ['split_code', { applied: 1 }],
+      ['adjust_settings', { ok: true, changed: false, canvasVersion: 2 }],
+      ['checkpoint', { ok: false, code: 'STALE_OBSERVATION' }],
+    ] as const) {
+      const ctx = new ExplorationContext();
+      ctx.record(assistant(call('p', 'preview_variants')), [preview('p', 'v1_1')]);
+      fold(ctx);
+      ctx.record(assistant(call('a', 'revise_blocks'), call('b', 'adjust_settings')),
+        [tool('a', { applied: 0 }), tool('b', { changed: false })]);
+      expect(text(ctx)).toContain('v1_1');
+      ctx.record(assistant(call('w', name, { action: 'apply_variant' })), [tool('w', result)]);
+      expect(text(ctx)).toContain('stale');
+      expect(text(ctx)).not.toContain('v1_1');
+    }
+  });
+
+  it('切换素材清空旧表与旧消息，仅保留过期占位，新试排替换占位', () => {
+    const ctx = new ExplorationContext();
+    ctx.build({ ...input, sourceVersion: 'v1' });
+    ctx.record(assistant(call('p', 'preview_variants', { reason: '旧素材' })), [preview('p', 'v1_1')]);
+    const changed = ctx.build({ ...input, sourceVersion: 'v2' });
+    expect(changed.every(m => m.role === 'user')).toBe(true);
+    expect(JSON.stringify(changed)).not.toMatch(/旧素材|v1_1/);
+    expect(JSON.stringify(changed)).toContain('stale');
+    ctx.record(assistant(call('n', 'preview_variants')), [preview('n', 'v2_1')]);
+    expect(text(ctx)).not.toContain('stale');
+    expect(text(ctx)).toContain('v2_1');
+  });
+
+  it('同轮读到新版本原文时不能把该轮的旧画布试排放回工作集', () => {
+    const ctx = new ExplorationContext();
+    ctx.build({ ...input, sourceVersion: 'v1' });
+    ctx.record(assistant(call('p', 'preview_variants'), call('s', 'read_source')), [
+      tool('s', { ok: true, data: { sourceVersion: 'v2', text: '新版证据' } }), preview('p', 'v1_1'),
+    ]);
+    expect(text(ctx)).toContain('stale');
+    expect(text(ctx)).toContain('新版证据');
+    fold(ctx);
+    expect(text(ctx)).not.toContain('v1_1');
+  });
+
+  it('序列化预算不足时整表折叠，工具配对保留，缩小上下文后能再次取回', () => {
+    const ctx = new ExplorationContext();
+    ctx.record(assistant(call('p', 'preview_variants')), [
+      tool('p', { ok: true, variants: [{ variantId: 'v1_1', changeBrief: '"'.repeat(500) }] }),
+    ]);
+    fold(ctx);
+    const out = ctx.build({ ...input, constraints: '重'.repeat(62_900) });
+    expect(JSON.stringify(out).length).toBeLessThanOrEqual(MAX_EXPLORATION_CHARS);
+    expect(JSON.stringify(out)).not.toContain('v1_1');
+    expect(out.filter(m => m.role === 'tool').map(m => m.toolCallId)).toEqual(['r1', 'r2']);
+    expect(text(ctx)).toContain('v1_1');
+  });
+});
+
 it('同轮存在两版素材时丢弃整个冲突消息组，不能重新引入旧版证据', () => {
   const ctx = new ExplorationContext();
   ctx.record(assistant(call('a','read_source'),call('b','read_source')),[

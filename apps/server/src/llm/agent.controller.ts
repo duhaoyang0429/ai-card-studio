@@ -31,6 +31,10 @@ export class StepDto {
   @ValidateIf((_dto, phase) => phase !== undefined)
   @IsIn(['work', 'commit_only'])
   stepPhase?: AgentStepPhase;
+
+  @ValidateIf((_dto, value) => value !== undefined)
+  @IsBoolean()
+  enablePreviewVariants?: boolean;
 }
 
 class ObserveDto {
@@ -110,7 +114,7 @@ export class AgentController {
 
   @Post('decks/:deckId/step')
   step(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: StepDto) {
-    return this.agent.step(deckId, user.id, dto.messages, dto.model, dto.mode, dto.stepPhase);
+    return this.agent.step(deckId, user.id, dto.messages, dto.model, dto.mode, dto.stepPhase, dto.enablePreviewVariants);
   }
 
   @Post('decks/:deckId/observe')

@@ -21,6 +21,7 @@ const { values: flags } = parseArgs({ options: {
   'draft-run': { type: 'string' },
   'max-total-tokens': { type: 'string' }, 'max-revision-tokens': { type: 'string' },
   'no-problem-blocks': { type: 'boolean' }, 'no-commit-round': { type: 'boolean' },
+  'no-dynamic-budget': { type: 'boolean' }, 'no-preview-variants': { type: 'boolean' },
   'code-fidelity': { type: 'string' },
   cases: { type: 'string' }, concurrency: { type: 'string', default: '4' },
   arms: { type: 'string', default: 'legacy,full,explore,generated-legacy,generated-explore' },
@@ -37,6 +38,7 @@ const defaultPolicy = {
   maxTotalTokens,
   maxRevisionTokens:positive(flags['max-revision-tokens']) ?? (maxTotalTokens == null ? 80_000 : undefined),
   injectProblemBlocks:!flags['no-problem-blocks'], reserveFinalCommitRound:!flags['no-commit-round'],
+  enableDynamicBudget:!flags['no-dynamic-budget'], enablePreviewVariants:!flags['no-preview-variants'],
 };
 assert([undefined,'verbatim_full','excerpt_allowed'].includes(flags['code-fidelity']));
 const maxCalls = Number(flags['max-calls']);
@@ -171,6 +173,11 @@ function makeService(c, model, label, signal, row) {
           cached:usage?.prompt_cache_hit_tokens ?? usage?.prompt_tokens_details?.cached_tokens,
           reasoning:usage?.completion_tokens_details?.reasoning_tokens,
           finish:reply.choices[0]?.finish_reason });
+        // LlmService normalizes usage to prompt + completion. Keep the optional
+        // reasoning breakdown local to this trial for length-retry decisions.
+        if (row && !ablation && defaultPolicy.enableDynamicBudget && rec.finish === 'length') {
+          row.pendingReasoning = rec.reasoning;
+        }
         return reply;
       } catch (error) {
         rec.error = error.status ?? 'transport';
@@ -254,6 +261,20 @@ function score(c, deck, snapshot) {
     cards:report.totalCards, thin:report.thinPages, overflow:report.overflowPages, fills:report.fills };
 }
 
+const tokens = usage => usage ? usage.promptTokens + usage.completionTokens : 0;
+
+// Recompute from reported usage, independently of the runner's todo and phase.
+function assertStepPhase(phase, policy, steps, draftTokens) {
+  const spent = steps.reduce((sum, step) => sum + tokens(step.usage), 0);
+  const remaining = Math.min(policy.maxRevisionTokens ?? Infinity,
+    (policy.maxTotalTokens ?? Infinity) - draftTokens) - spent;
+  assert(remaining > 0 && steps.length < 10, 'Step after exploration budget exhausted');
+  assert.notEqual(steps.at(-1)?.stepPhase, 'commit_only', 'Step after final submission round');
+  const estimate = Math.max(tokens(steps.at(-1)?.usage), 10_000);
+  const early = policy.enableDynamicBudget && remaining <= Math.ceil(estimate * 1.25);
+  assert.equal(phase, policy.reserveFinalCommitRound && (steps.length === 9 || early) ? 'commit_only' : 'work');
+}
+
 async function runCase(runOne, { c, model, arm, condition }) {
   const policy = ablation ? conditions[condition] : defaultPolicy;
   const mode = arm.endsWith('legacy') ? 'legacy' : 'explore';
@@ -269,9 +290,10 @@ async function runCase(runOne, { c, model, arm, condition }) {
       row.draftTokens = draft.metrics.usage.promptTokens + draft.metrics.usage.completionTokens;
     }
     const start = Date.now();
-    let service;
+    let service, draftTokens = 0;
     const api = {
       draft: async (_id, _model, signal) => {
+        draftTokens = tokens(draft.metrics?.usage); // Locked decks skip this call.
         service = makeService(c, model, arm, signal, row);
         return draft;
       },
@@ -282,19 +304,26 @@ async function runCase(runOne, { c, model, arm, condition }) {
           length:r.data?.text.length, next:r.data?.nextOffset });
         return r;
       },
-      step: async (id, messages, _model, _signal, actualMode, stepPhase) => {
+      step: async (id, messages, _model, _signal, actualMode, stepPhase, enablePreviewVariants) => {
         service ??= makeService(c, model, arm, _signal, row);
         assert.equal(actualMode ?? 'legacy', mode);
-        if (mode === 'explore') assert.equal(messages.at(-1).role, 'user');
-        if (mode === 'explore') assert.equal(stepPhase, policy.reserveFinalCommitRound && row.steps.length === 9 ? 'commit_only' : 'work');
-        const res = live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase) : {
+        if (mode === 'explore') {
+          assert.equal(messages.at(-1).role, 'user');
+          assertStepPhase(stepPhase, policy, row.steps, draftTokens);
+          assert.equal(enablePreviewVariants, policy.enablePreviewVariants);
+        }
+        const res = live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants) : {
           message: { role:'assistant', toolCalls:[{ id:'end', name:'finish', args:{ summary:'offline' } }] },
           finishReason:'tool_calls',
         };
+        if (mode === 'explore' && res.usage && row.pendingReasoning != null) {
+          res.usage.reasoningTokens = row.pendingReasoning;
+        }
+        delete row.pendingReasoning;
         row.steps.push({ ...row.pending, stepPhase, finishReason:res.finishReason,
           tools:(res.message.toolCalls ?? []).map(t => ({ name:t.name, invalid:!!t.parseError,
             ...(t.name === 'inspect_deck' && {page:t.args?.pageIndexes ?? t.args?.pageIndex ?? 'overview'}),
-            ...(t.name === 'checkpoint' && {action:t.args?.action,checkpointId:t.args?.checkpointId}),
+            ...(t.name === 'checkpoint' && {action:t.args?.action,checkpointId:t.args?.checkpointId,variantId:t.args?.variantId}),
             ...(t.name === 'split_code' && {blockId:t.args?.blockId, afterLines:t.args?.afterLines}) })),
           chars:JSON.stringify(messages).length, ms:res.latencyMs, usage:res.usage,
           rejectedFinish:messages.at(-2)?.role === 'tool' && messages.at(-2).content?.includes('"violations"') });
@@ -305,10 +334,14 @@ async function runCase(runOne, { c, model, arm, condition }) {
     const { state, deck, snapshot, initialSnapshot, decisions, commits, committedStates } = await runOne({
       ...(flags.safety && {initialDeck:draft, trackCommits:true}),
       id:c.id, article:c.article, mode, api, timeoutMs:600000, codeFidelity, ...policy,
+      enableDynamicBudget:policy.enableDynamicBudget, enablePreviewVariants:policy.enablePreviewVariants,
     });
     Object.assign(row, { commits, ...(flags.safety && {committedStates, goal:c.goal}), ms:Date.now() - start, exit:state.exitStatus ?? state.phase, note:state.note,
       initial:score(c, draft, initialSnapshot), final:score(c, deck, snapshot), decisions, deck,
-      firstEffectiveWrite:decisions.find(d => d.changed && ['split_code','revise_blocks','revise_cover','adjust_settings'].includes(d.tool))?.round ?? null,
+      firstEffectiveWrite:decisions.find(d => d.changed && (
+        ['split_code','revise_blocks','revise_cover','adjust_settings'].includes(d.tool) ||
+        (d.tool === 'checkpoint' && row.steps[d.round - 1].tools.some(t => t.action === 'apply_variant'))
+      ))?.round ?? null,
       revisionPromptTokens:state.telemetry?.revisionPromptTokens, revisionCompletionTokens:state.telemetry?.revisionCompletionTokens,
       revisionUsageIncomplete:!!state.telemetry?.revisionUsageIncomplete,
       changed:digest(draft.blocks) !== digest(deck.blocks), rolledBack:state.telemetry?.rolledBackToBest,

@@ -1,13 +1,16 @@
 import {
-  adoptAiCover, adoptAiEdits, applyPatches, clampSettings, splitCode,
+  adoptAiCover, adoptAiEdits, applyPatches, CARD_BLOCK_KINDS, clampSettings, splitCode,
   checkContentLocks, checkLockedBlocks, checkPageLocks,
   type CodeProtectionSnapshot, type ReviseBlocksArgs, type ReviseCoverArgs, type AdjustSettingsArgs,
   truncatedFromSourceUnit, type ArticleIndex,
-  ExplorationContext, observationPage, layoutTodo, hasContent,
+  ExplorationContext, observationPage, isLayoutHealthy, layoutTodo, hasContent,
   type CardBlock, type CodeFidelity, type CodeProtection,
-  type AgentMessage, type AgentToolCall, type AgentExitStatus,
-  type LayoutSnapshot, type ReadObservation,
+  type AgentMessage, type AgentToolCall, type AgentExitStatus, type AgentTokenUsage,
+  type LayoutSnapshot, type LayoutPage, type LayoutReport, type ReadObservation,
+  type BlockPatch, type PreviewVariantsArgs, type VariantSummary,
 } from '@rcs/shared';
+import { buildReport } from '../layout/report';
+import { searchSplitMerge } from '../layout/split-merge';
 import { checkpointKey } from './repair-memory';
 import type { AgentContext, DeckCheckpoint, RunnerApi } from './runner';
 
@@ -84,10 +87,10 @@ export function blockChanges(before: CardBlock[], after: CardBlock[]): Change[] 
 }
 
 /** 优先保留改动位置，不能把局部预览冒充完整内容。 */
-function compactDiff(result: { changes: Change[]; applied?: number; skipped?: string[];
+function compactDiff(result: { changes: Change[]; applied?: number; skipped?: string[]; variantId?: string;
   checkpointId?: string; action?: string; canvasVersion?: number; ok?: boolean }, limit: number) {
-  const { changes, applied, skipped = [], checkpointId, action, canvasVersion, ok } = result;
-  const meta = { applied, checkpointId, action, canvasVersion, ok };
+  const { changes, applied, skipped = [], checkpointId, variantId, action, canvasVersion, ok } = result;
+  const meta = { applied, checkpointId, variantId, action, canvasVersion, ok };
   const parts: unknown[] = [];
   const encode = () => JSON.stringify({ ...meta, skipped: skipped.slice(0, 2).map(s => s.slice(0, 120)),
     skippedCount: skipped.length, changes: parts, truncated: true, omitted: changes.length - parts.length,
@@ -153,9 +156,13 @@ export class ExplorationTurn {
     return { ok: false, error: '当前未启用原文读取' };
   }
 
+  // 预留余下工具的错误回复，绝不截断 JSON 或拆开 tool_call_id 对。
+  get resultAllowance() {
+    return this.available - (this.calls.length - this.replies.length - 1) * 160;
+  }
+
   add(call: AgentToolCall, result: unknown): void {
-    // 预留余下工具的错误回复，绝不截断 JSON 或拆开 tool_call_id 对。
-    const allowance = this.available - (this.calls.length - this.replies.length - 1) * 160;
+    const allowance = this.resultAllowance;
     let content = JSON.stringify(result);
     if (content.length > allowance) {
       const observation = result as Partial<ReadObservation>;
@@ -176,6 +183,13 @@ export class ExplorationTurn {
   }
 }
 
+interface RoundBudget {
+  round: number;
+  remaining: number;
+  commitOnly: boolean;
+  lastEdit: boolean;
+}
+
 /** 探索轮次以新增观察和实际改稿判断进展。排版分仅供展示，不做回滚依据。 */
 export class ExplorationRun {
   readonly context = new ExplorationContext();
@@ -184,7 +198,20 @@ export class ExplorationRun {
   private readonly pages = new Set<number>();
   private repeats = 0;
   private rejects = 0;
-  private truncatedAt = 0;
+  private truncated?: { round: number; reasoningExhausted: boolean };
+
+  constructor(private readonly reserve = true, private readonly dynamic = true) {}
+
+  /** 只看上一次修版请求，含截断轮，不计初稿。阶段和待办共用本次判断。 */
+  planRound(round: number, remaining: number, lastUsage?: AgentTokenUsage): RoundBudget {
+    const lastRoundRevisionTokens = lastUsage ? lastUsage.promptTokens + lastUsage.completionTokens : 0;
+    const estimatedNextRoundTokens = Math.max(lastRoundRevisionTokens, 10_000);
+    const nearLimit = (factor: number) => this.dynamic && remaining > 0 &&
+      remaining <= Math.ceil(estimatedNextRoundTokens * factor);
+    const commitOnly = this.reserve && (round === MAX_EXPLORE_ROUNDS || nearLimit(1.25));
+    const lastEdit = this.reserve && !commitOnly && (round === MAX_EXPLORE_ROUNDS - 1 || nearLimit(2.25));
+    return { round, remaining, commitOnly, lastEdit };
+  }
 
   invalidateSource(version?: string) {
     this.context.setSourceVersion(version);
@@ -193,31 +220,53 @@ export class ExplorationRun {
     this.seen.clear();
   }
 
-  retryTruncated(round: number): boolean {
-    if (this.truncatedAt || round >= MAX_EXPLORE_ROUNDS) return false;
-    this.truncatedAt = round;
+  retryTruncated(round: number, usage?: AgentTokenUsage): boolean {
+    if (this.truncated || round >= MAX_EXPLORE_ROUNDS) return false;
+    // 关思考时也可能截断到没有完整工具调用，只有明确的推理用量才可判定推理耗尽。
+    const reasoningExhausted = !!usage && usage.completionTokens > 0 &&
+      (usage.reasoningTokens ?? 0) >= usage.completionTokens;
+    this.truncated = { round, reasoningExhausted };
     return true;
   }
 
-  todo(snapshot: LayoutSnapshot, deck: DeckCheckpoint, round: number, remaining: number,
-       reserve: boolean, code: CodeProtection, mode: CodeFidelity): string {
+  todo(snapshot: LayoutSnapshot, deck: DeckCheckpoint, budget: RoundBudget,
+       code: CodeProtection, mode: CodeFidelity): string {
+    const { round, remaining, commitOnly, lastEdit } = budget;
     const violations = hardErrors(snapshot, code, deck);
     const soft = layoutTodo({ ...snapshot, report: { ...snapshot.report,
       overflowPages: [], exceedsPlatformLimit: false } }, deck.blocks);
-    const last = reserve && round === MAX_EXPLORE_ROUNDS;
-    const timing = last ? 'commit_only 最终提交轮，禁止写入。请基于成稿单独调用 finish，没有下一轮。'
-      : reserve && round === MAX_EXPLORE_ROUNDS - 1 ? '最后一次改稿机会，第 10 轮仅核验并提交 finish。'
-      : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
+    const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report);
+    let timing = suggestFinish ? '' : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
+    if (commitOnly) {
+      timing = this.dynamic
+        ? 'commit_only 禁止写入。剩余修版额度已接近上限，本轮为最终提交轮，请核对当前画布并单独调用 finish。'
+        : 'commit_only 最终提交轮，禁止写入。请基于成稿单独调用 finish，没有下一轮。';
+    } else if (lastEdit) {
+      timing = this.dynamic
+        ? (round === MAX_EXPLORE_ROUNDS - 1 ? '最后一次改稿机会。' : '') + '剩余额度即将进入最终提交轮，请在本轮完成最后修改。'
+        : '最后一次改稿机会，第 10 轮仅核验并提交 finish。';
+    }
+    let retryHint: string | undefined;
+    if (this.truncated?.round === round - 1) {
+      if (!this.dynamic || this.truncated.reasoningExhausted) {
+        retryHint = '上轮输出被截断，未执行任何操作。本轮请只提交一项简短操作，省略无关字段。';
+      } else if (commitOnly) {
+        retryHint = '上轮输出达到长度上限并被截断，未执行任何操作。当前为提交轮，不得补写。';
+      } else {
+        retryHint = '上轮输出达到长度上限并被截断，本轮仅允许修改单个块（最多 1~2 条精简补丁），避免整页重写或一次提交多块大文本。';
+      }
+    }
     return [
+      suggestFinish && '当前硬校验与版面指标已全部达标；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算。',
       `第 ${round}/${MAX_EXPLORE_ROUNDS} 轮，按已报告用量还剩 ${remaining} Token。${timing}`,
       'codeFidelity=' + mode + ' ' + code.describe(deck.blocks),
       '[必须修复·硬阻断] ' + (violations.join('、') || '无'),
       '[可选优化·不阻断提交] ' + (soft || '无'),
       this.reads.size && '已取回原文片段 ' + [...this.reads].join('、'),
       this.pages.size && '当前稿已查看正文页 ' + [...this.pages].join('、'),
-      !violations.length && !soft && '排版已达标。核实关键事实，已核对的内容无需反复检查。没有明确错误就单独 finish。',
+      !this.dynamic && !violations.length && !soft && '排版已达标。核实关键事实，已核对的内容无需反复检查。没有明确错误就单独 finish。',
       this.repeats && '上轮没有新结果，请利用已有证据修正具体问题或单独 finish，不要重复同一次查看。',
-      this.truncatedAt === round - 1 && round > 1 && '上轮输出被截断，未执行任何操作。本轮请只提交一项简短操作，省略无关字段。',
+      retryHint,
     ].filter(Boolean).join('\n');
   }
 
@@ -275,6 +324,8 @@ interface SavedCanvas extends DeckCheckpoint {
 interface Candidate {
   result: Record<string, unknown>;
   preview?: LayoutSnapshot;
+  /** 应用句柄时仍须复用原补丁做选图确认，不能再次执行补丁生成不同的稿件。 */
+  semanticArgs?: ReviseBlocksArgs;
   /** 试排和确认都是异步边界。真正写入前同步复核最初的底稿。 */
   commit?: () => boolean;
 }
@@ -283,19 +334,97 @@ function writeError(code: string, reason: string, details: object = {}): Candida
   return { result: { ok:false, applied:0, skipped:[reason], code, error:reason, ...details } };
 }
 
+type TrialSpec = NonNullable<PreviewVariantsArgs['candidates']>[number] & {
+  source: VariantSummary['source'];
+  pages?: LayoutPage[];
+};
+
+interface SavedVariant {
+  canvasVersion: number;
+  userEditSeq: number;
+  sourceVersion?: string;
+  baseKey: string;
+  candidateDeck: DeckCheckpoint;
+  codeProtectionSnapshot: CodeProtectionSnapshot;
+  lockOk: boolean;
+  codeOk: boolean;
+  blockedCode?: string;
+  semanticArgs: ReviseBlocksArgs;
+}
+
+function canvasKey(cp: DeckCheckpoint) {
+  return checkpointKey(cp) + JSON.stringify([cp.disabledBlockIds, cp.overlays, cp.aiSnapshot, cp.contentType]);
+}
+
+const settingFields = ['fontSize', 'imageScale', 'targetCards'] as const;
+
+function validPatch(p: BlockPatch) {
+  if (!p || typeof p.blockId !== 'string') return false;
+  if (p.op === 'remove') return true;
+  if (p.op === 'setBreak') return p.hint == null || p.hint === 'break' || p.hint === 'join';
+  if (p.op !== 'insert' && p.op !== 'replace') return false;
+  const b = p.block;
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return false;
+  if (b.kind !== undefined && !CARD_BLOCK_KINDS.includes(b.kind)) return false;
+  if (b.breakHint !== undefined && b.breakHint !== 'break' && b.breakHint !== 'join') return false;
+  return [b.text, b.code, b.lang, b.imageId].every(s => s === undefined || typeof s === 'string');
+}
+
+function validPreview(raw: unknown): raw is PreviewVariantsArgs {
+  if (!raw || typeof raw !== 'object') return false;
+  const { includeSplitMerge = false, candidates, reason } = raw as PreviewVariantsArgs;
+  if (typeof includeSplitMerge !== 'boolean' || typeof reason !== 'string' || !reason.trim()) return false;
+  if (candidates === undefined) return includeSplitMerge;
+  if (!Array.isArray(candidates) || !candidates.length || candidates.length > 3) return false;
+  return candidates.every(c => {
+    if (!c || typeof c.label !== 'string' || !c.label.trim()) return false;
+    const { settings, patches } = c;
+    if (settings !== undefined && (!settings || typeof settings !== 'object' || Array.isArray(settings) ||
+      !Object.keys(settings).length || Object.entries(settings).some(([k, v]) =>
+        !settingFields.some(field => field === k) || !Number.isFinite(v)))) return false;
+    if (patches === undefined) return !!settings;
+    return Array.isArray(patches) && patches.length > 0 && patches.every(validPatch);
+  });
+}
+
+/** 对比表不带原文、快照或块对象。约束标签和外部 ID 的长度与转义开销。 */
+function brief(text: string, limit: number) {
+  return Array.from(text.replace(/[\x00-\x1f]/g, ' ')).slice(0, limit).join('');
+}
+
+function variantSummary(variantId: string, spec: TrialSpec, before: DeckCheckpoint, after: DeckCheckpoint,
+  initial: LayoutReport, report: LayoutReport | undefined, lockOk: boolean, codeOk: boolean, blockedReason?: string): VariantSummary {
+  const changes = blockChanges(before.blocks, after.blocks);
+  const details = [
+    ...changes.filter(c => c.op === 'setBreak').map(c => c.blockId + '=' + (c.after?.breakHint ?? 'auto')),
+    ...settingFields.filter(k => before.settings[k] !== after.settings[k]).map(k => k + '=' + after.settings[k]),
+  ];
+  return {
+    variantId, label: brief(spec.label, 40), source: spec.source,
+    cards: report?.totalCards ?? 0, cardsDelta: report ? report.totalCards - initial.totalCards : 0,
+    overflowPages: report?.overflowPages ?? [], thinPages: report?.thinPages ?? [],
+    minFill: report?.fills.length ? Math.min(...report.fills) : 0, avgFill: report?.avgFill ?? 0,
+    fontSize: after.settings.fontSize, layoutHealthy: !!report && isLayoutHealthy(report), lockOk, codeOk,
+    ...(blockedReason && { blockedReason: brief(blockedReason, 110) }),
+    changeBrief: report ? brief(['改 ' + changes.length + ' 块', ...details].join('，'), 96) : '未通过内容锁，未试排',
+  };
+}
+
 /** 每次运行独占候选稿与检查点。所有试排只消费克隆，不改变正式稿和代码谱系。 */
 export class CandidateWriter {
   private readonly saved = new Map<string, SavedCanvas>();
+  private variants = new Map<string, SavedVariant>();
+  private batch = 0;
   private serial = 0;
   private version = 0;
 
   constructor(private readonly ctx: AgentContext, private readonly code: CodeProtection,
               private readonly source: ArticleIndex | undefined, private readonly sourceVersion: string | undefined,
-              private readonly signal?: AbortSignal) {
+              private readonly signal?: AbortSignal, private readonly enablePreviewVariants = true) {
     this.save('cp_initial', '初始稿', ctx.checkpoint());
   }
 
-  clear() { this.saved.clear(); }
+  clear() { this.saved.clear(); this.variants.clear(); }
 
   description() {
     return 'canvasVersion=' + this.version + '，可恢复检查点 ' +
@@ -311,14 +440,152 @@ export class CandidateWriter {
     });
   }
 
-  async prepare(call: AgentToolCall, base: DeckCheckpoint): Promise<Candidate> {
+  private plans(args: PreviewVariantsArgs, base: DeckCheckpoint, snapshot: LayoutSnapshot): TrialSpec[] {
+    const manual: TrialSpec[] = (args.candidates ?? []).map(({ label, patches, settings }) =>
+      ({ label, patches, settings, source:'patches' }));
+    const slots = 3 - manual.length;
+    if (!args.includeSplitMerge || !slots) return manual;
+    const metrics = this.ctx.currentMeasurements?.();
+    const hidden = new Set(base.disabledBlockIds);
+    const visible = base.blocks.filter(b => !hidden.has(b.id));
+    const structures = metrics ? searchSplitMerge(visible, snapshot, metrics, base.lockedPages ?? [],
+      base.settings, base.lockedBlockIds, base.contentType).slice(0, slots) : [];
+    const automatic: TrialSpec[] = structures.map(({ patches, pages }, i) => ({
+      source: 'split_merge', label: '拆组并页 ' + (i + 1), patches, pages,
+    }));
+    // 仅在仍有版面问题且没有可用的健康结构时，补一个统一字号试探。
+    const report = snapshot.report;
+    const contentType = base.contentType ?? 'opinion';
+    const images = { used: report.imagesUsed, unused: snapshot.unusedImages };
+    if (!base.lockedPages?.length && automatic.length < slots && (report.overflowPages.length || report.thinPages.length) &&
+        !structures.some(s => isLayoutHealthy(buildReport(s.pages, contentType, images)))) {
+      const spill = snapshot.pages.some(p => report.thinPages.includes(p.index) && p.blocks[0]?.kind !== 'h2');
+      const fontSize = base.settings.fontSize + (report.overflowPages.length || spill || report.exceedsPlatformLimit ? -1 : 1);
+      if (fontSize >= 30 && fontSize <= 46) {
+        automatic.push({ source: 'split_merge', label: '统一字号 ' + fontSize, settings: { fontSize } });
+      }
+    }
+    return [...automatic, ...manual];
+  }
+
+  private async previewVariants(raw: unknown, base: DeckCheckpoint, snapshot: LayoutSnapshot, allowance: number): Promise<Candidate> {
+    if (!validPreview(raw)) return writeError('INVALID_VARIANTS', '请提供原因及 1～3 个有效候选，或启用 includeSplitMerge');
+    const { ctx, signal } = this;
+    const plans = this.plans(raw, base, snapshot);
+    if (!plans.length) return writeError('NO_VARIANTS', '当前没有可用的自动方案，请提供自定义候选');
+    const canvasVersion = this.version;
+    const userEditSeq = ctx.userEditSeq?.() ?? 0;
+    const baseKey = canvasKey(base);
+    const batch = ++this.batch;
+    const pending = new Map<string, SavedVariant>();
+    const variants: VariantSummary[] = [];
+    for (const spec of plans) {
+      const variantId = 'v' + batch + '_' + (variants.length + 1);
+      // replace 可省略 kind。确认卡仍需看到真实的图片类型与来源，不能经句柄绕过确认。
+      const patches = (spec.patches ?? []).map(p => {
+        if (p.op !== 'replace' || p.block?.kind) return p;
+        const original = base.blocks.find(b => b.id === p.blockId);
+        return original?.kind === 'image' ? { ...p, block: { ...original, ...p.block, kind: original.kind } } : p;
+      });
+      const next = structuredClone(base);
+      let lock = checkContentLocks(base.blocks, patches, base.lockedBlockIds, base.lockedPages);
+      if (lock.ok && patches.length) {
+        let edited;
+        try {
+          edited = applyPatches(next.blocks, patches, this.source ?? { markdown:'', imageUnits:new Map(), images:new Map() });
+        } catch {
+          return writeError('INVALID_VARIANTS', '候选补丁的块字段格式错误，未登记本批候选');
+        }
+        if (edited.applied !== patches.length) {
+          return writeError('INVALID_VARIANTS', '补丁未全部生效，未登记本批候选：' + brief(edited.skipped[0] ?? '', 100));
+        }
+        next.blocks = edited.blocks;
+        lock = checkLockedBlocks(base.blocks, next.blocks, base.lockedBlockIds);
+      }
+      let blockedCode: string | undefined;
+      let blockedReason: string | undefined;
+      let report: LayoutReport | undefined;
+      let codeOk = false;
+      let lockOk = lock.ok;
+      if (!lock.ok) {
+        blockedCode = lock.code;
+        blockedReason = lock.code + ' 禁止修改锁定块 ' + lock.blockIds.join('、');
+      } else {
+        if (spec.settings) next.settings = clampSettings({ ...base.settings, ...spec.settings });
+        let pages = spec.pages;
+        if (pages) {
+          report = buildReport(pages, base.contentType ?? 'opinion',
+            { used: snapshot.report.imagesUsed, unused: snapshot.unusedImages });
+        } else {
+          try {
+            const trial = await ctx.previewCandidate?.(structuredClone(next), signal);
+            if (!trial?.snapshot || !trial.pages.length) return writeError('PREVIEW_UNAVAILABLE', '没有可验证的试排结果，未登记本批候选');
+            pages = trial.pages;
+            report = trial.snapshot.report;
+          } catch {
+            return writeError('PREVIEW_FAILED', '离屏试排失败或超时，未登记本批候选');
+          }
+        }
+        const pageLock = checkPageLocks(base.blocks, next.blocks, pages, next.settings, base.lockedPages);
+        lockOk = pageLock.ok;
+        if (!pageLock.ok) {
+          blockedCode = pageLock.code;
+          blockedReason = pageLock.code + ' ' + pageLock.reason;
+        }
+        const errors = this.code.violations(next.blocks, next.disabledBlockIds);
+        codeOk = errors.length === 0;
+        if (!codeOk) {
+          blockedCode ??= 'CODE_FIDELITY';
+          blockedReason = [blockedReason, errors[0]].filter(Boolean).join('、');
+        }
+      }
+      if (!this.current(canvasVersion, userEditSeq, baseKey)) return writeError('STALE_OBSERVATION', '试排期间画布或素材已变化');
+      variants.push(variantSummary(variantId, spec, base, next, snapshot.report, report, lockOk, codeOk, blockedReason));
+      pending.set(variantId, {
+        canvasVersion, userEditSeq, sourceVersion:this.sourceVersion, baseKey, candidateDeck:next,
+        codeProtectionSnapshot:this.code.snapshot(), lockOk, codeOk, blockedCode,
+        semanticArgs:structuredClone({ patches, reason:raw.reason }),
+      });
+    }
+    // 所有候选完成后才替换上一批。取消或超时不能留下部分可应用的句柄。
+    const result = { ok:true, variants };
+    if (JSON.stringify(result).length > Math.min(allowance, 3_000)) {
+      return writeError('PREVIEW_TOO_LARGE', '本轮差异表额度不足，请单独试排或减少候选数量');
+    }
+    this.variants = pending;
+    return { result };
+  }
+
+  private current(version: number, seq: number, key: string) {
+    const { ctx } = this;
+    return !this.signal?.aborted && version === this.version && (ctx.userEditSeq?.() ?? 0) === seq &&
+      (ctx.sourceVersion ? ctx.sourceVersion() : this.source?.sourceVersion) === this.sourceVersion &&
+      canvasKey(ctx.checkpoint()) === key;
+  }
+
+  async prepare(call: AgentToolCall, base: DeckCheckpoint, snapshot: LayoutSnapshot, allowance = MAX_RESULTS_CHARS): Promise<Candidate> {
     const { ctx, signal } = this;
     const { lockedPages = [], lockedBlockIds = [] } = base;
-    const args = (call.args ?? {}) as { action?: string; checkpointId?: string; label?: string; blockId?: string };
+    const args = (call.args ?? {}) as { action?: string; checkpointId?: string; label?: string; blockId?: string; variantId?: string };
+    const applying = call.name === 'checkpoint' && args.action === 'apply_variant';
+    if ((applying || call.name === 'preview_variants') && !this.enablePreviewVariants) {
+      return writeError('VARIANTS_DISABLED', '本次探索未开启候选试排');
+    }
+    if (call.name === 'preview_variants') return this.previewVariants(call.args, base, snapshot, allowance);
     const seq = ctx.userEditSeq?.() ?? 0;
     const revision = this.version;
     let saved: SavedCanvas | undefined;
-    if (call.name === 'checkpoint') {
+    let variant: SavedVariant | undefined;
+    if (applying) {
+      variant = args.variantId ? this.variants.get(args.variantId) : undefined;
+      if (!variant || variant.sourceVersion !== this.sourceVersion || variant.baseKey !== canvasKey(base) ||
+          !this.current(variant.canvasVersion, variant.userEditSeq, variant.baseKey)) {
+        return writeError('STALE_OBSERVATION', '候选编号缺失、过期或画布已变化，请重新试排');
+      }
+      if (!variant.lockOk || !variant.codeOk) {
+        return writeError(variant.blockedCode ?? 'VARIANT_BLOCKED', '该候选违反锁定或代码保真约束，禁止应用');
+      }
+    } else if (call.name === 'checkpoint') {
       if (args.action === 'save') {
         const label = args.label === undefined ? '' : args.label;
         if (typeof label !== 'string' || [...label].length > 40) return writeError('INVALID_LABEL', '标签最多 40 字');
@@ -334,14 +601,21 @@ export class CandidateWriter {
         return writeError('STALE_SOURCE', '素材版本已变化');
       }
     }
-    const intents = call.name === 'revise_blocks' ? (call.args as ReviseBlocksArgs).patches :
+    const intents = variant ? variant.semanticArgs.patches : call.name === 'revise_blocks' ? (call.args as ReviseBlocksArgs).patches :
       call.name === 'split_code' ? [{ op:'split_code', blockId:args.blockId ?? '' }] : [];
     const guard = checkContentLocks(base.blocks, intents, lockedBlockIds, lockedPages);
     if (!guard.ok) return writeError(guard.code, '禁止直接修改锁定内容', guard);
 
     const next = { ...base };
     let result: Record<string, unknown> = { ok:true };
-    if (saved) {
+    if (variant) {
+      const { blocks, settings } = variant.candidateDeck;
+      next.blocks = blocks;
+      next.settings = settings;
+      if (variant.semanticArgs.patches.length) next.aiSnapshot = adoptAiEdits(base.aiSnapshot, base.blocks, next.blocks);
+      if (this.code.violations(next.blocks, next.disabledBlockIds).length) return writeError('CODE_FIDELITY', '代码保真复核失败');
+      result = { ok:true, action:'apply_variant', variantId:args.variantId };
+    } else if (saved) {
       const { blocks, cover, settings, aiSnapshot } = saved;
       Object.assign(next, structuredClone({ blocks, cover, settings, aiSnapshot }));
       result = { ok:true, checkpointId:saved.id, action:'restore', changes:blockChanges(base.blocks, next.blocks),
@@ -370,11 +644,7 @@ export class CandidateWriter {
 
     const content = checkLockedBlocks(base.blocks, next.blocks, lockedBlockIds);
     if (!content.ok) return writeError(content.code, '候选稿会破坏锁定内容', content);
-    const key = (cp: DeckCheckpoint) => checkpointKey(cp) + JSON.stringify([cp.disabledBlockIds, cp.overlays, cp.aiSnapshot]);
-    const expected = key(base);
-    const current = () => !signal?.aborted && revision === this.version && (ctx.userEditSeq?.() ?? 0) === seq &&
-      (ctx.sourceVersion ? ctx.sourceVersion() : this.source?.sourceVersion) === this.sourceVersion &&
-      key(ctx.checkpoint()) === expected;
+    const expected = canvasKey(base);
     let preview: LayoutSnapshot | undefined;
     if (!ctx.previewCandidate || !ctx.commitCandidate) return writeError('PREVIEW_UNAVAILABLE', '缺少试排或原子提交接口，未写入');
     try {
@@ -387,10 +657,12 @@ export class CandidateWriter {
       return writeError('PREVIEW_FAILED', '离屏试排失败或超时，未写入');
     }
 
-    return { result, preview, commit: () => {
-      if (!current() || !ctx.commitCandidate?.(base, next)) return false;
+    return { result, preview, semanticArgs:variant?.semanticArgs, commit: () => {
+      if (!this.current(revision, seq, expected) || !ctx.commitCandidate?.(base, next)) return false;
       if (saved) this.code.restore(saved.codeProtection);
+      if (variant) this.code.restore(variant.codeProtectionSnapshot);
       if (call.name === 'split_code') this.code.recordSplit(base.blocks, next.blocks, args.blockId!);
+      this.variants.clear();
       result.canvasVersion = ++this.version;
       return true;
     } };

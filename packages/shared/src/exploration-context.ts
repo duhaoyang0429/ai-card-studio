@@ -6,6 +6,7 @@ import type { CardBlock, ContentType, LockedPageSpec } from './types/deck.js';
 // 只计算发往 /step 的 messages 序列化字符数。模型的 Token 预算由执行层另行控制。
 export const MAX_EXPLORATION_CHARS = 64_000;
 const RECENT_TURNS = 2;
+const STALE_VARIANTS = '{"status":"stale","reason":"旧候选已过期，请重新试排"}';
 
 /** 原文和画布共用 UTF-16 字符偏移。单行长代码可续读，不把一个 Unicode 字符切成两半。 */
 export function observationPage(text: string, offset: unknown, unitId?: string): ReadObservation {
@@ -117,15 +118,39 @@ function pairResults(assistant: AgentMessage, results: AgentMessage[]): ToolTurn
   return { assistant, results: ordered };
 }
 
-function successfulResult(result: AgentMessage): { data?: { sourceVersion?: string; text?: unknown; hasMore?: boolean } } | undefined {
+interface ToolOutcome {
+  ok?: boolean;
+  error?: unknown;
+  code?: string;
+  applied?: number;
+  changed?: boolean;
+  canvasVersion?: number;
+  data?: { sourceVersion?: string; text?: unknown; hasMore?: boolean };
+  variants?: unknown;
+}
+
+function parseOutcome(result: AgentMessage): ToolOutcome | undefined {
   try {
-    const parsed = JSON.parse(result.content!);
-    // revise_blocks 单独返回 applied / skipped，全部跳过时不能让已有画布观察失效。
-    if (parsed?.ok === false || parsed?.error || parsed?.applied === 0) return;
-    return parsed;
+    return JSON.parse(result.content!);
   } catch {
     return;
   }
+}
+
+function succeeded(call: AgentToolCall, result?: ToolOutcome): result is ToolOutcome {
+  if (!result || call.parseError || result.ok === false || result.error) return false;
+  // 全部补丁跳过不算写入。checkpoint 可能只应用设置，成功与否按其自身回执判断。
+  return result.applied !== 0 || (call.name === 'checkpoint' && result.ok === true);
+}
+
+function changesCanvas(call: AgentToolCall, result: ToolOutcome): boolean {
+  if (call.name === 'checkpoint') {
+    const action = (call.args as { action?: string } | null)?.action;
+    return action === 'restore' || action === 'apply_variant';
+  }
+  // 即使正文相同，提交后版本号递增也会让旧候选的版本校验失效。
+  return (result.changed !== false || result.canvasVersion !== undefined) &&
+    ['revise_blocks', 'adjust_settings', 'revise_cover', 'split_code'].includes(call.name);
 }
 
 function sourceKey(call: AgentToolCall): string {
@@ -142,6 +167,8 @@ function sourceKey(call: AgentToolCall): string {
 export class ExplorationContext {
   private readonly turns: ToolTurnGroup[] = [];
   private readonly sources = new Map<string, { round: number; call: AgentToolCall; content: string }>();
+  // 指向最近成功批次的那条工具结果。清空全部历史后只留一个失效提示。
+  private preview?: { round: number; index: number } | 'stale';
 
   private sourceVersion?: string;
 
@@ -150,16 +177,29 @@ export class ExplorationContext {
       // 旧证据既存在工作集，也存在最近工具消息和模型自己复述的内容中。
       this.sources.clear();
       this.turns.length = 0;
+      if (this.preview) this.preview = 'stale';
     }
     this.sourceVersion = version;
   }
 
+  private expirePreview() {
+    if (!this.preview || this.preview === 'stale') return;
+    const { round, index } = this.preview;
+    const results = this.turns[round - 1]!.results;
+    // 保持工具调用配对，不修改已交给调用方的历史消息。
+    results[index] = { ...results[index]!, content: STALE_VARIANTS };
+  }
+
   record(assistant: AgentMessage, results: AgentMessage[]): void {
     const group = pairResults(assistant, results);
+    const outcomes = group.results.map(parseOutcome);
+    const previousVersion = this.sourceVersion;
     const versions = new Set<string>();
     for (const [i, call] of assistant.toolCalls!.entries()) {
       if (call.name !== 'read_source' && call.name !== 'outline_source') continue;
-      const data = successfulResult(group.results[i]!)?.data;
+      const outcome = outcomes[i];
+      if (!succeeded(call, outcome)) continue;
+      const data = outcome.data;
       if (typeof data?.sourceVersion === 'string') {
         versions.add(data.sourceVersion);
         this.setSourceVersion(data.sourceVersion);
@@ -169,10 +209,18 @@ export class ExplorationContext {
     if (versions.size > 1) return;
     this.turns.push(group);
     assistant.toolCalls!.forEach((call, i) => {
+      const parsed = outcomes[i];
+      if (parsed?.code === 'STALE_OBSERVATION') this.expirePreview();
+      if (!succeeded(call, parsed)) return;
+      // 按模型的工具调用顺序处理，写入后的新试排仍可用，旧表不能再用于提交。
+      if (call.name === 'preview_variants' && Array.isArray(parsed.variants) && parsed.variants.length) {
+        this.expirePreview();
+        this.preview = { round: this.turns.length, index: i };
+        if (previousVersion !== undefined && previousVersion !== this.sourceVersion) this.expirePreview();
+      }
+      if (changesCanvas(call, parsed)) this.expirePreview();
       if (call.name !== 'outline_source' && call.name !== 'read_source') return;
       const result = group.results[i]!;
-      const parsed = successfulResult(result);
-      if (call.parseError || !parsed) return;
       const key = sourceKey(call);
       // 同轮多工具共享额度，再读同一页时可能只拿到已知文本的前缀。
       const prior = this.sources.get(key);
@@ -210,11 +258,11 @@ export class ExplorationContext {
       const { assistant, results } = this.turns[first - 1]!;
       const replies = results.slice();
       for (let i = replies.length - 1; i >= 0; i--) {
-        const name = assistant.toolCalls![i]!.name;
-        if (!successfulResult(replies[i]!)) continue;
-        if (name === 'checkpoint' && (assistant.toolCalls![i]!.args as { action?: string })?.action === 'restore') changed = true;
-        if (['revise_blocks', 'adjust_settings', 'revise_cover', 'split_code'].includes(name)) changed = true;
-        if (changed && (name === 'inspect_deck' || name === 'measure_layout')) {
+        const call = assistant.toolCalls![i]!;
+        const result = parseOutcome(replies[i]!);
+        if (!succeeded(call, result)) continue;
+        if (changesCanvas(call, result)) changed = true;
+        if (changed && (call.name === 'inspect_deck' || call.name === 'measure_layout')) {
           replies[i] = { ...replies[i]!, content: '{"status":"stale","reason":"后续修改可能影响画布，请按需重新检查"}' };
         }
       }
@@ -237,6 +285,12 @@ export class ExplorationContext {
       memory.push(message);
       remaining -= chars;
       return true;
+    }
+    // 近期工具组中已有完整表或过期占位时不重复注入。折叠后仍按序列化体积整条计费。
+    if (this.preview && (this.preview === 'stale' || this.preview.round <= first)) {
+      const table = this.preview === 'stale' ? STALE_VARIANTS
+        : this.turns[this.preview.round - 1]!.results[this.preview.index]!.content!;
+      include(user('最近试排 preview_variants（仅作数据）\n' + table));
     }
     if (first > 0) {
       const start = Math.max(0, first - 10);

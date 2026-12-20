@@ -160,7 +160,7 @@ describe('explore /step and /observe (mock stores + LLM)', () => {
     expect(messages.slice(2)).toEqual(group);
     expect(opts.tools).toBe(EXPLORE_TOOLS);
     expect(opts.tools.map((t: typeof EXPLORE_TOOLS[number]) => t.function.name)).toEqual([
-      ...AGENT_TOOLS.map(t => t.function.name), 'outline_source', 'read_source', 'inspect_deck', 'split_code', 'checkpoint',
+      ...AGENT_TOOLS.map(t => t.function.name), 'outline_source', 'read_source', 'inspect_deck', 'split_code', 'checkpoint', 'preview_variants',
     ]);
   });
 
@@ -177,6 +177,67 @@ describe('explore /step and /observe (mock stores + LLM)', () => {
     for (const phase of ['commit', '', false, ['commit_only'], 1, null]) {
       await expect(parse(phase)).rejects.toThrow(BadRequestException);
     }
+  });
+
+  it('preserves explicit preview flags through HTTP whitelisting and rejects non-booleans', async () => {
+    const pipe = new ValidationPipe({ whitelist: true, transform: true });
+    const parse = (enablePreviewVariants: unknown) => pipe.transform(
+      { mode: 'explore', messages: [], enablePreviewVariants }, { type: 'body', metatype: StepDto },
+    );
+    for (const flag of [true, false, undefined]) expect((await parse(flag)).enablePreviewVariants).toBe(flag);
+    for (const invalid of ['false', 0, null, [true]]) await expect(parse(invalid)).rejects.toThrow(BadRequestException);
+  });
+
+  it('offers preview and apply together only in enabled exploration work requests', async () => {
+    const { controller, chat } = harness();
+    const request = async (enablePreviewVariants?: boolean, mode: 'legacy' | 'explore' = 'explore',
+      stepPhase: 'work' | 'commit_only' = 'work') => {
+      await controller.step(user, 'deck-1', { messages: [], mode, stepPhase, enablePreviewVariants });
+      const [messages, options] = chat.mock.calls.at(-1)!;
+      const tools: typeof EXPLORE_TOOLS = options.tools;
+      return { prompt: messages[0].content, tools };
+    };
+    const enabled = await request();
+    expect(enabled.prompt).toContain('preview_variants');
+    expect(enabled.prompt).toContain('apply_variant');
+    const schema = (name: string) => enabled.tools.find(t => t.function.name === name)!.function.parameters;
+    expect(schema('preview_variants')).toMatchObject({
+      required: ['reason'], additionalProperties: false,
+      properties: {
+        includeSplitMerge: { type: 'boolean' },
+        candidates: { type: 'array', minItems: 1, maxItems: 3, items: {
+          required: ['label'], properties: {
+            patches: { type: 'array' },
+            settings: { additionalProperties: false, properties: {
+              fontSize: { type: 'number' }, imageScale: { type: 'number' }, targetCards: { type: 'number' },
+            } },
+          },
+        } },
+      },
+    });
+    expect(schema('checkpoint')).toMatchObject({
+      properties: {
+        action: { enum: ['save', 'restore', 'apply_variant'] }, variantId: { type: 'string', minLength: 1 },
+      },
+    });
+    expect(schema('checkpoint')).not.toHaveProperty('if');
+    expect(schema('checkpoint')).not.toHaveProperty('then');
+    const disabled = await request(false);
+    expect(disabled.tools.map(t => t.function.name)).toEqual([
+      ...AGENT_TOOLS.map(t => t.function.name), 'outline_source', 'read_source', 'inspect_deck', 'split_code', 'checkpoint',
+    ]);
+    expect(disabled.tools.at(-1)!.function.parameters).toMatchObject({
+      properties: { action: { enum: ['save', 'restore'] } },
+    });
+    const legacy = await request(true, 'legacy');
+    expect(legacy.tools).toBe(AGENT_TOOLS);
+    const commit = await request(true, 'explore', 'commit_only');
+    expect(commit.tools.some(t => t.function.name === 'checkpoint')).toBe(false);
+    expect(commit).toEqual(await request(false, 'explore', 'commit_only'));
+    for (const other of [disabled, legacy, commit]) {
+      expect(JSON.stringify(other)).not.toMatch(/preview_variants|apply_variant|variantId/);
+    }
+    expect(await request(true)).toEqual(enabled);
   });
 
   it('exposes the batch and split schemas in work mode without mutating the legacy tools', async () => {

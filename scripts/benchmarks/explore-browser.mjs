@@ -43,7 +43,7 @@ function browserMain() {
       const { initialDeck, trackCommits, ...runOptions } = options;
       const committedStates = [];
       if (initialDeck) deck = { ...deck, ...initialDeck };
-      let currentPages = [], commits = 0;
+      let currentPages = [], currentMeasurements, commits = 0;
       const trialPages = [];
       const checkpoint = () => ({ blocks: deck.blocks, cover: deck.cover, settings: deck.settings,
         lockedBlockIds: deck.lockedBlockIds, lockedPages: deck.lockedPages, aiSnapshot: deck.aiSnapshot,
@@ -58,17 +58,19 @@ function browserMain() {
         });
         const pages = paginate(blocks, metrics);
         const snapshot = buildSnapshot(pages, blocks, contentType, settings, imageUsage(blocks, source));
-        return { snapshot, pages };
+        return { snapshot, pages, metrics };
       };
       const measure = async () => {
-        const { snapshot, pages } = await render(root, deck);
+        const { snapshot, pages, metrics } = await render(root, deck);
         currentPages = pages;
+        currentMeasurements = metrics;
         initialSnapshot ??= snapshot;
         return snapshot;
       };
       const ctx = {
         checkpoint, measure,
         currentPages: () => currentPages,
+        currentMeasurements: () => currentMeasurements,
         previewCandidate: async candidate => {
           const trial = await render(trialRoot, candidate);
           trialPages.push(trial.pages.map(p => p.blockIds));
@@ -98,8 +100,8 @@ function browserMain() {
         semanticConfirm: async () => 'reject',
         api: {
           draft: () => send('draft', {}),
-          step: (_id, messages, _model, _signal, requestedMode, stepPhase) =>
-            send('step', { messages, mode: requestedMode, stepPhase }),
+          step: (_id, messages, _model, _signal, requestedMode, stepPhase, enablePreviewVariants) =>
+            send('step', { messages, mode: requestedMode, stepPhase, enablePreviewVariants }),
           observe: (_id, name, args) => send('observe', { name, args }),
         },
       });
@@ -152,7 +154,7 @@ async function buildClient(dir) {
 }
 
 /** runOne accepts { id, article, mode, api, maxTotalTokens?, maxRevisionTokens?,
- * reserveFinalCommitRound?, injectProblemBlocks?, codeFidelity?, timeoutMs? }.
+ * reserveFinalCommitRound?, enableDynamicBudget?, enablePreviewVariants?, injectProblemBlocks?, codeFidelity?, timeoutMs? }.
  * Simultaneous runOne calls share one local browser process, never a deck or a model session. */
 export async function withExploreBrowser(run) {
   const browser = process.env.BENCH_CHROME ?? [
@@ -215,7 +217,8 @@ export async function withExploreBrowser(run) {
         signal.throwIfAborted();
         let result;
         if (op === 'draft') result = await api.draft(id, undefined, signal);
-        else if (op === 'step') result = await api.step(id, body.messages, undefined, signal, body.mode, body.stepPhase);
+        else if (op === 'step') result = await api.step(id, body.messages, undefined, signal,
+          body.mode, body.stepPhase, body.enablePreviewVariants);
         else if (op === 'observe' && ['read_source', 'outline_source'].includes(body.name)) {
           result = await api.observe(id, body.name, body.args, signal);
         } else if (op === 'result' || op === 'failure') {
@@ -256,7 +259,7 @@ export async function withExploreBrowser(run) {
     clearTimeout(bootTimer);
 
     function runOne({ id, article, mode, api, maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound,
-      injectProblemBlocks, codeFidelity, initialDeck, trackCommits, timeoutMs = 240000 }) {
+      enableDynamicBudget, enablePreviewVariants, injectProblemBlocks, codeFidelity, initialDeck, trackCommits, timeoutMs = 240000 }) {
       if (stream.destroyed) throw Error('Browser disconnected');
       if (article.images?.length) throw Error('Only synthetic articles without images are supported');
       const token = randomUUID();
@@ -271,7 +274,8 @@ export async function withExploreBrowser(run) {
         }
         jobs.set(token, { id, api, signal: controller.signal, finish });
         try {
-          const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
+          const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, enableDynamicBudget,
+            enablePreviewVariants, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
           stream.write('data: ' + JSON.stringify({ token, id, article, mode, options }) + '\n\n');
         } catch (error) { finish(error); }
       });

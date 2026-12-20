@@ -3,7 +3,6 @@ import { create } from 'zustand';
 import {
   MAX_AGENT_ROUNDS,
   metricsKeyOfSettings as metricsKeyOf,
-  type LayoutPage,
   adoptAiCover,
   adoptAiEdits,
   applyDraft,
@@ -68,7 +67,7 @@ export interface TrialMeasureRequest {
 }
 
 export interface UseAgentOptions extends Pick<RunOptions, 'maxTotalTokens' | 'maxRevisionTokens' |
-  'injectProblemBlocks' | 'reserveFinalCommitRound' | 'codeFidelity'> {
+  'injectProblemBlocks' | 'reserveFinalCommitRound' | 'enableDynamicBudget' | 'enablePreviewVariants' | 'codeFidelity'> {
   /** 启用独立离屏试排通道（需由调用方渲染 agent.trial 对应的 Measurer） */
   isolatedTrial?: boolean;
   userEditSeq?: () => number;
@@ -87,7 +86,7 @@ export interface UseAgentResult {
   running: boolean;
   start: (model?: string) => void;
   stop: () => void;
-  /** 隔离试排请求；仅在自动补图试排期间非空，不触碰正式稿、自动保存与历史 */
+  /** 隔离试排队首的测量请求，不触碰正式稿、自动保存与历史 */
   trial: TrialMeasureRequest | null;
   /** 语义选图待确认卡（phase === 'awaiting_confirm' 时非空，确认前零副作用） */
   pendingConfirmation: SemanticConfirmProposal | null;
@@ -105,16 +104,85 @@ interface MeasureWaiter {
   cleanupAbort: () => void;
 }
 
-type TrialResult = { snapshot: LayoutSnapshot; pages: LayoutPage[] };
-
-interface ActiveTrial {
-  id: number;
-  runId: number;
-  blocks: CardBlock[];
-  timer: ReturnType<typeof setTimeout>;
-  cleanupAbort: () => void;
-  resolve: (s: TrialResult | null) => void;
+interface TrialJob {
+  request: TrialMeasureRequest;
+  signal?: AbortSignal;
+  onAbort: () => void;
+  timer?: ReturnType<typeof setTimeout>;
+  resolve: (m: Measurements | null) => void;
   reject: (err: Error) => void;
+}
+
+/** 每次运行独占一个队列。只将队首交给离屏 Measurer，等待期间不占用测高超时额度。 */
+export class TrialQueue {
+  private static serial = 0;
+  private readonly jobs: TrialJob[] = [];
+
+  constructor(
+    private readonly render: (request: TrialMeasureRequest | null) => void,
+    private readonly timeoutMs = MEASURE_TIMEOUT,
+    private readonly runSignal?: AbortSignal,
+  ) {}
+
+  enqueue(blocks: CardBlock[], settings: DeckSettings, signal?: AbortSignal): Promise<Measurements | null> {
+    if (!blocks.length || this.runSignal?.aborted || signal?.aborted) return Promise.resolve(null);
+    return new Promise((resolve, reject) => {
+      const job: TrialJob = {
+        resolve, reject, signal,
+        onAbort: () => this.finish(job, null),
+        request: {
+          id: ++TrialQueue.serial, blocks, settings,
+          onMeasure: (m, measured) => {
+            if (this.jobs[0] !== job || measured !== blocks) return;
+            const valid = blocks.every(b => Number.isFinite(m.heights[b.id]));
+            this.finish(job, valid ? m : null);
+          },
+        },
+      };
+      this.jobs.push(job);
+      if (this.jobs.length === 1) this.runSignal?.addEventListener('abort', this.clear, { once: true });
+      signal?.addEventListener('abort', job.onAbort, { once: true });
+      if (this.jobs.length === 1) this.showNext();
+    });
+  }
+
+  clear = () => {
+    if (!this.jobs.length) return;
+    for (const job of this.jobs.splice(0)) {
+      this.cleanup(job);
+      job.resolve(null);
+    }
+    this.showNext();
+  };
+
+  private cleanup(job: TrialJob) {
+    clearTimeout(job.timer);
+    job.signal?.removeEventListener('abort', job.onAbort);
+  }
+
+  private finish(job: TrialJob, measurements: Measurements | null, error?: Error) {
+    const index = this.jobs.indexOf(job);
+    if (index < 0) return;
+    this.jobs.splice(index, 1);
+    this.cleanup(job);
+    if (error) job.reject(error);
+    else job.resolve(measurements);
+    if (index === 0) this.showNext();
+  }
+
+  private showNext(): void {
+    const job = this.jobs[0];
+    if (!job) {
+      this.runSignal?.removeEventListener('abort', this.clear);
+      this.render(null);
+      return;
+    }
+    if (job.signal?.aborted || this.runSignal?.aborted) return this.finish(job, null);
+    job.timer = setTimeout(() => {
+      this.finish(job, null, new Error('排版测量超时，尚未确认本次试排的效果，请稍后重试'));
+    }, this.timeoutMs);
+    this.render(job.request);
+  }
 }
 
 interface TentativeState {
@@ -177,8 +245,18 @@ export function useAgent(
   // staleDeckRef 记录发起布局改动前的已渲染 deck；只有 React 提交新 deck 且 layout.settled 为 true 才放行 measure。
   const staleDeckRef = useRef<Deck | null>(null);
   const waiterRef = useRef<MeasureWaiter | null>(null);
-  const trialSeqRef = useRef(0);
-  const activeTrialRef = useRef<ActiveTrial | null>(null);
+  // useDeckLayout 每次渲染返回新的布局对象。复用正式 Measurer 的回调和实测数据，
+  // 同字号搜索不再挂载第二份 DOM，试排通道的测量结果也不会进入正式缓存。
+  const measuredRef = useRef<{
+    blocks: CardBlock[]; key: string | null; sourceVersion?: string; measurements: Measurements;
+  } | null>(null);
+  const onMeasure = layout.onMeasure;
+  const key = deck && metricsKeyOf(deck.settings);
+  const sourceVersion = source.sourceVersion;
+  layout.onMeasure = useCallback((measurements: Measurements, blocks: CardBlock[]) => {
+    if (blocks === layoutRef.current.activeBlocks) measuredRef.current = { blocks, key, sourceVersion, measurements };
+    onMeasure(measurements, blocks);
+  }, [onMeasure, key, sourceVersion]);
   const tentativeRef = useRef<TentativeState | null>(null);
   const confirmWaiterRef = useRef<ConfirmWaiter | null>(null);
   const checkpointSnapshotsRef = useRef(new WeakMap<DeckCheckpoint, AiSnapshot | undefined>());
@@ -190,17 +268,6 @@ export function useAgent(
     clearTimeout(w.timer);
     w.cleanupAbort();
     if (error) w.reject(error);
-  }, []);
-
-  const clearActiveTrial = useCallback((outcome?: { error?: Error; value?: TrialResult | null }) => {
-    const t = activeTrialRef.current;
-    if (!t) return;
-    activeTrialRef.current = null;
-    clearTimeout(t.timer);
-    t.cleanupAbort();
-    setTrial(null);
-    if (outcome?.error) t.reject(outcome.error);
-    else if (outcome && 'value' in outcome) t.resolve(outcome.value ?? null);
   }, []);
 
   const resolveConfirmWaiter = useCallback((decision: SemanticConfirmDecision, expectedRunId?: number) => {
@@ -300,57 +367,19 @@ export function useAgent(
         });
       };
 
-      const previewCandidate: NonNullable<AgentContext['previewCandidate']> = (cp, signal) => {
-        if (!isCurrent() || signal?.aborted) return Promise.resolve(null);
+      const trials = new TrialQueue(setTrial, timeoutMs, controller.signal);
+      const previewCandidate: NonNullable<AgentContext['previewCandidate']> = async (cp, signal) => {
+        if (!isCurrent() || signal?.aborted) return null;
         const cur = liveDeckRef.current;
-        if (!cur) return Promise.resolve(null);
+        if (!cur) return null;
+        const input = sourceRef.current;
         const disabled = new Set(cp.disabledBlockIds);
         const activeBlocks = cp.blocks.filter((b) => !disabled.has(b.id));
-        if (!activeBlocks.length) return Promise.resolve(null);
-
-        const trialId = ++trialSeqRef.current;
-        return new Promise<TrialResult | null>((resolve, reject) => {
-          clearActiveTrial({ value: null });
-          const onAbort = () => {
-            if (activeTrialRef.current?.id !== trialId) return;
-            clearActiveTrial({ value: null });
-          };
-          const timer = setTimeout(() => {
-            if (activeTrialRef.current?.id !== trialId) return;
-            clearActiveTrial({ error: new Error('排版测量超时，尚未确认本次试排的效果，请稍后重试') });
-          }, timeoutMs);
-          const entry: ActiveTrial = {
-            id: trialId,
-            runId,
-            blocks: activeBlocks,
-            timer,
-            cleanupAbort: () => {
-              controller.signal.removeEventListener('abort', onAbort);
-              signal?.removeEventListener('abort', onAbort);
-            },
-            resolve,
-            reject,
-          };
-          activeTrialRef.current = entry;
-          controller.signal.addEventListener('abort', onAbort, { once: true });
-          signal?.addEventListener('abort', onAbort, { once: true });
-          setTrial({
-            id: trialId,
-            blocks: activeBlocks,
-            settings: cp.settings,
-            onMeasure: (m, measuredBlocks) => {
-              if (activeTrialRef.current?.id !== trialId || measuredBlocks !== activeBlocks) return;
-              if (!isCurrent()) {
-                clearActiveTrial({ value: null });
-                return;
-              }
-              const pages = paginate(activeBlocks, m);
-              const usage = imageUsage(activeBlocks, sourceRef.current);
-              const snap = buildSnapshot(pages, activeBlocks, cur.contentType, cp.settings, usage);
-              clearActiveTrial({ value: { snapshot:snap, pages } });
-            },
-          });
-        });
+        const measured = await trials.enqueue(activeBlocks, cp.settings, signal);
+        if (!measured || !isCurrent() || signal?.aborted || input.sourceVersion !== sourceRef.current.sourceVersion) return null;
+        const pages = paginate(activeBlocks, measured);
+        const usage = imageUsage(activeBlocks, input);
+        return { snapshot: buildSnapshot(pages, activeBlocks, cur.contentType, cp.settings, usage), pages };
       };
       const previewPatches: PreviewPatches | undefined = optionsRef.current?.isolatedTrial
         ? async (cp, args, signal) => {
@@ -364,6 +393,15 @@ export function useAgent(
         userEditSeq: () => optionsRef.current?.userEditSeq?.() ?? 0,
         sourceVersion: () => sourceRef.current.sourceVersion,
         currentPages: () => layoutRef.current.settled ? layoutRef.current.pages : [],
+        currentMeasurements: () => {
+          const cur = liveDeckRef.current;
+          const cached = measuredRef.current;
+          const current = layoutRef.current;
+          if (!isCurrent() || !cur || cur !== renderedDeckRef.current || !current.settled || !cached ||
+              cached.blocks !== current.activeBlocks || cached.key !== metricsKeyOf(cur.settings) ||
+              cached.sourceVersion !== sourceRef.current.sourceVersion) return undefined;
+          return cached.measurements;
+        },
         previewCandidate: optionsRef.current?.isolatedTrial ? previewCandidate : async () => null,
         commitCandidate: (base, next) => {
           if (!isCurrent()) return false;
@@ -578,6 +616,8 @@ export function useAgent(
         maxTotalTokens: optionsRef.current?.maxTotalTokens,
         maxRevisionTokens: optionsRef.current?.maxRevisionTokens,
         reserveFinalCommitRound: optionsRef.current?.reserveFinalCommitRound,
+        enableDynamicBudget: optionsRef.current?.enableDynamicBudget,
+        enablePreviewVariants: optionsRef.current?.enablePreviewVariants,
         injectProblemBlocks: optionsRef.current?.injectProblemBlocks,
         codeFidelity: optionsRef.current?.codeFidelity,
         model,
@@ -596,12 +636,12 @@ export function useAgent(
         .finally(() => {
           if (abortRef.current === controller) abortRef.current = null;
           if (waiterRef.current?.runId === runId) clearMeasureWaiter();
-          if (activeTrialRef.current?.runId === runId) clearActiveTrial({ value: null });
+          trials.clear();
           if (confirmWaiterRef.current?.runId === runId) resolveConfirmWaiter('reject', runId);
           if (tentativeRef.current?.runId === runId) tentativeRef.current = null;
         });
     },
-    [updateDeck, clearMeasureWaiter, clearActiveTrial, resolveConfirmWaiter],
+    [updateDeck, clearMeasureWaiter, resolveConfirmWaiter],
   );
 
   const confirmProposal = useCallback(() => {
@@ -625,9 +665,8 @@ export function useAgent(
     if (prevRunId) rollbackTentativeIfOwned(prevRunId);
     controller?.abort();
     clearMeasureWaiter(abortError('已手动停止'));
-    clearActiveTrial({ value: null });
     setState((prev) => ({ ...prev, phase: 'done', exitStatus: 'cancelled', pendingConfirmation: undefined, note: '已手动停止' }));
-  }, [clearMeasureWaiter, clearActiveTrial, rollbackTentativeIfOwned, resolveConfirmWaiter]);
+  }, [clearMeasureWaiter, rollbackTentativeIfOwned, resolveConfirmWaiter]);
 
   useEffect(
     () => () => {
@@ -637,9 +676,8 @@ export function useAgent(
       if (prevRunId) rollbackTentativeIfOwned(prevRunId);
       abortRef.current?.abort();
       clearMeasureWaiter(abortError('组件已卸载'));
-      clearActiveTrial({ value: null });
     },
-    [clearMeasureWaiter, clearActiveTrial, rollbackTentativeIfOwned, resolveConfirmWaiter],
+    [clearMeasureWaiter, rollbackTentativeIfOwned, resolveConfirmWaiter],
   );
 
   return {
