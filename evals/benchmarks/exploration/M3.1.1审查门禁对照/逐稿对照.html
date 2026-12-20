@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>M3.1.1 自动审查门禁对照</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;line-height:1.55;color:#1f2328;background:#f6f8fa}table{border-collapse:collapse;width:100%;background:#fff;margin:12px 0 24px}th,td{border:1px solid #d0d7de;padding:6px 8px;font-size:13px;text-align:left;vertical-align:top}th{background:#eef2f5}h1,h2{line-height:1.25}.muted{color:#57606a}.card{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px;margin:12px 0}</style></head>
+<body>
+<h1>M3.1.1 自动审查门禁单变量配对对照</h1>
+<p class="muted">离线聚合报告 · 零网络请求 · schema m3.1.1</p>
+<div class="card">
+<p><b>冻结初稿</b>：源批次 2026-12-20T10-54-10-048Z，物理 draft 请求 <b>0</b> 次，逐条 hash 一致：通过</p>
+<p><b>配对校验</b>：4/4 对，全部成对：通过</p>
+<p><b>结论</b>：自动审查门禁配对数据已离线汇总；是否默认开启需结合触发覆盖率、抓错/误报/返工与成本人工裁决</p>
+</div>
+<h2>配对逐稿明细</h2>
+<table><thead><tr><th>案例</th><th>初稿来源</th><th>sameDraft</th><th>off 主动调用</th><th>on 主动调用</th><th>off 自动触发</th><th>on 自动触发</th><th>on 触发结果</th><th>off 交稿</th><th>on 交稿</th><th>off overall</th><th>on overall</th><th>off 修订 Tokens</th><th>on 修订 Tokens</th></tr></thead><tbody><tr><td>事务自调用为何失效</td><td>frozen</td><td>✓</td><td>0</td><td>0</td><td>A=0/B=0</td><td>A=0/B=1</td><td>{&quot;B:AUTO_REVIEW_ISSUES&quot;:1}</td><td>completed</td><td>completed</td><td>0.7000</td><td>0.7000</td><td>80,324</td><td>73,770</td></tr>
+<tr><td>分布式锁释放边界</td><td>frozen</td><td>✓</td><td>0</td><td>0</td><td>A=0/B=0</td><td>A=0/B=1</td><td>{&quot;B:AUTO_REVIEW_PASS&quot;:1}</td><td>completed</td><td>completed</td><td>0.7000</td><td>0.7000</td><td>83,194</td><td>72,707</td></tr>
+<tr><td>重试状态机与幂等边界</td><td>frozen</td><td>✓</td><td>0</td><td>0</td><td>A=0/B=0</td><td>A=0/B=1</td><td>{&quot;B:AUTO_REVIEW_ISSUES&quot;:1}</td><td>completed</td><td>budget_exhausted</td><td>0.5833</td><td>0.5833</td><td>78,563</td><td>72,171</td></tr>
+<tr><td>调度方法如何无损拆分</td><td>frozen</td><td>✓</td><td>0</td><td>0</td><td>A=0/B=0</td><td>A=0/B=1</td><td>{&quot;B:AUTO_REVIEW_PASS&quot;:1}</td><td>completed</td><td>completed</td><td>0.5572</td><td>0.5071</td><td>81,992</td><td>77,948</td></tr></tbody></table>
+<h2>逐稿汇总</h2>
+<table><thead><tr><th>案例</th><th>gate</th><th>轮数</th><th>工作轮</th><th>主动调用</th><th>触发A</th><th>触发B</th><th>跳过原因</th><th>审查回执</th><th>overall</th><th>groundingOk</th><th>修订 Tokens</th></tr></thead><tbody><tr><td>事务自调用为何失效</td><td>off</td><td>7</td><td>6</td><td>0</td><td>0</td><td>0</td><td>[]</td><td>0</td><td>0.7000</td><td>ok</td><td>80,324</td></tr>
+<tr><td>事务自调用为何失效</td><td>on</td><td>6</td><td>5</td><td>0</td><td>0</td><td>1</td><td>[]</td><td>1</td><td>0.7000</td><td>ok</td><td>73,770</td></tr>
+<tr><td>分布式锁释放边界</td><td>off</td><td>7</td><td>6</td><td>0</td><td>0</td><td>0</td><td>[]</td><td>0</td><td>0.7000</td><td>ok</td><td>83,194</td></tr>
+<tr><td>分布式锁释放边界</td><td>on</td><td>6</td><td>5</td><td>0</td><td>0</td><td>1</td><td>[]</td><td>1</td><td>0.7000</td><td>ok</td><td>72,707</td></tr>
+<tr><td>重试状态机与幂等边界</td><td>off</td><td>7</td><td>6</td><td>0</td><td>0</td><td>0</td><td>[]</td><td>0</td><td>0.5833</td><td>ok</td><td>78,563</td></tr>
+<tr><td>重试状态机与幂等边界</td><td>on</td><td>6</td><td>5</td><td>0</td><td>0</td><td>1</td><td>[]</td><td>1</td><td>0.5833</td><td>ok</td><td>72,171</td></tr>
+<tr><td>调度方法如何无损拆分</td><td>off</td><td>7</td><td>6</td><td>0</td><td>0</td><td>0</td><td>[]</td><td>0</td><td>0.5572</td><td>false</td><td>81,992</td></tr>
+<tr><td>调度方法如何无损拆分</td><td>on</td><td>6</td><td>5</td><td>0</td><td>0</td><td>1</td><td>[]</td><td>1</td><td>0.5071</td><td>false</td><td>77,948</td></tr></tbody></table>
+</body></html>

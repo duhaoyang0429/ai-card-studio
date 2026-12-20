@@ -1,0 +1,5552 @@
+{
+  "schemaVersion": "m3.1.1",
+  "generatedBy": "scripts/benchmarks/m3-java-report.mjs",
+  "batches": [
+    {
+      "id": "2026-12-20T11-53-57-022Z",
+      "started": "2026-12-20T11:53:57.022Z",
+      "finished": "2026-12-20T11:54:10.236Z",
+      "cases": [
+        "lock-release-boundary"
+      ],
+      "arms": [
+        "generated-explore"
+      ],
+      "delegateReviewModes": [
+        true
+      ],
+      "autoReviewGateModes": [
+        true,
+        false
+      ],
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "rows": 2,
+      "calls": 14
+    },
+    {
+      "id": "2026-12-20T11-57-52-557Z",
+      "started": "2026-12-20T11:57:52.557Z",
+      "finished": "2026-12-20T11:58:24.980Z",
+      "cases": [
+        "tx-self-invocation",
+        "retry-state-machine",
+        "overlong-scheduler"
+      ],
+      "arms": [
+        "generated-explore"
+      ],
+      "delegateReviewModes": [
+        true
+      ],
+      "autoReviewGateModes": [
+        true,
+        false
+      ],
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "rows": 6,
+      "calls": 42
+    }
+  ],
+  "frozenDrafts": {
+    "draftRun": "2026-12-20T10-54-10-048Z",
+    "physicalDraftCalls": 0,
+    "checks": [
+      {
+        "batchId": "2026-12-20T11-53-57-022Z",
+        "caseId": "lock-release-boundary",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+        "sourceHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-53-57-022Z",
+        "caseId": "lock-release-boundary",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+        "sourceHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-57-52-557Z",
+        "caseId": "tx-self-invocation",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+        "sourceHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-57-52-557Z",
+        "caseId": "tx-self-invocation",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+        "sourceHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-57-52-557Z",
+        "caseId": "retry-state-machine",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+        "sourceHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-57-52-557Z",
+        "caseId": "retry-state-machine",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+        "sourceHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-57-52-557Z",
+        "caseId": "overlong-scheduler",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+        "sourceHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      },
+      {
+        "batchId": "2026-12-20T11-57-52-557Z",
+        "caseId": "overlong-scheduler",
+        "draftRun": "2026-12-20T10-54-10-048Z",
+        "draftFrozen": true,
+        "draftHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+        "sourceHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+        "hashMatchesSource": true,
+        "draftCalls": 0
+      }
+    ],
+    "allHashMatchSource": true
+  },
+  "ledger": {
+    "batches": [
+      {
+        "id": "2026-12-20T11-53-57-022Z",
+        "role": "auto-review-gate",
+        "started": "2026-12-20T11:53:57.022Z",
+        "finished": "2026-12-20T11:54:10.236Z",
+        "cases": [
+          "lock-release-boundary"
+        ],
+        "arms": [
+          "generated-explore"
+        ],
+        "modes": [
+          true
+        ],
+        "concurrency": 2,
+        "maxCalls": 30,
+        "policy": {
+          "scoreVersion": 2,
+          "maxRevisionTokens": 80000,
+          "injectProblemBlocks": true,
+          "reserveFinalCommitRound": true,
+          "enableDynamicBudget": true,
+          "enablePreviewVariants": true
+        },
+        "rows": 2,
+        "calls": 14,
+        "byKind": {
+          "draft": {
+            "requests": 0,
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "totalTokens": 0,
+            "cachedPromptTokens": 0,
+            "reasoningTokens": 0,
+            "errors": 0,
+            "truncations": 0,
+            "retries": 0
+          },
+          "step": {
+            "requests": 13,
+            "promptTokens": 148610,
+            "completionTokens": 2265,
+            "totalTokens": 150875,
+            "cachedPromptTokens": 89856,
+            "reasoningTokens": 0,
+            "errors": 0,
+            "truncations": 0,
+            "retries": 0
+          },
+          "review": {
+            "requests": 1,
+            "promptTokens": 4925,
+            "completionTokens": 101,
+            "totalTokens": 5026,
+            "cachedPromptTokens": 0,
+            "reasoningTokens": 0,
+            "errors": 0,
+            "truncations": 0,
+            "retries": 0
+          }
+        },
+        "promptTokens": 153535,
+        "completionTokens": 2366,
+        "totalTokens": 155901,
+        "cachedPromptTokens": 89856,
+        "errors": 0,
+        "truncations": 0,
+        "retries": 0,
+        "exits": {
+          "completed": 2
+        },
+        "rowErrors": 0,
+        "rowRevisionTokens": {
+          "promptTokens": 153535,
+          "completionTokens": 2366,
+          "totalTokens": 155901,
+          "reviewTokens": 5026,
+          "reviewIncludedInRevision": true
+        },
+        "reconciliation": {
+          "expectedRevisionTotal": 155901,
+          "rowRevisionTotal": 155901,
+          "matches": true,
+          "totalMatchesPromptPlusCompletion": true
+        },
+        "unknownKinds": {}
+      },
+      {
+        "id": "2026-12-20T11-57-52-557Z",
+        "role": "auto-review-gate",
+        "started": "2026-12-20T11:57:52.557Z",
+        "finished": "2026-12-20T11:58:24.980Z",
+        "cases": [
+          "tx-self-invocation",
+          "retry-state-machine",
+          "overlong-scheduler"
+        ],
+        "arms": [
+          "generated-explore"
+        ],
+        "modes": [
+          true
+        ],
+        "concurrency": 2,
+        "maxCalls": 80,
+        "policy": {
+          "scoreVersion": 2,
+          "maxRevisionTokens": 80000,
+          "injectProblemBlocks": true,
+          "reserveFinalCommitRound": true,
+          "enableDynamicBudget": true,
+          "enablePreviewVariants": true
+        },
+        "rows": 6,
+        "calls": 42,
+        "byKind": {
+          "draft": {
+            "requests": 0,
+            "promptTokens": 0,
+            "completionTokens": 0,
+            "totalTokens": 0,
+            "cachedPromptTokens": 0,
+            "reasoningTokens": 0,
+            "errors": 0,
+            "truncations": 0,
+            "retries": 0
+          },
+          "step": {
+            "requests": 39,
+            "promptTokens": 442763,
+            "completionTokens": 6131,
+            "totalTokens": 448894,
+            "cachedPromptTokens": 269312,
+            "reasoningTokens": 0,
+            "errors": 0,
+            "truncations": 0,
+            "retries": 0
+          },
+          "review": {
+            "requests": 3,
+            "promptTokens": 14658,
+            "completionTokens": 1216,
+            "totalTokens": 15874,
+            "cachedPromptTokens": 1152,
+            "reasoningTokens": 0,
+            "errors": 0,
+            "truncations": 0,
+            "retries": 0
+          }
+        },
+        "promptTokens": 457421,
+        "completionTokens": 7347,
+        "totalTokens": 464768,
+        "cachedPromptTokens": 270464,
+        "errors": 0,
+        "truncations": 0,
+        "retries": 0,
+        "exits": {
+          "budget_exhausted": 1,
+          "completed": 5
+        },
+        "rowErrors": 0,
+        "rowRevisionTokens": {
+          "promptTokens": 457421,
+          "completionTokens": 7347,
+          "totalTokens": 464768,
+          "reviewTokens": 15874,
+          "reviewIncludedInRevision": true
+        },
+        "reconciliation": {
+          "expectedRevisionTotal": 464768,
+          "rowRevisionTotal": 464768,
+          "matches": true,
+          "totalMatchesPromptPlusCompletion": true
+        },
+        "unknownKinds": {}
+      }
+    ],
+    "total": {
+      "batchIds": [
+        "2026-12-20T11-53-57-022Z",
+        "2026-12-20T11-57-52-557Z"
+      ],
+      "rowCount": 8,
+      "calls": 56,
+      "byKind": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "cachedPromptTokens": 0,
+          "reasoningTokens": 0,
+          "errors": 0,
+          "truncations": 0,
+          "retries": 0
+        },
+        "step": {
+          "requests": 52,
+          "promptTokens": 591373,
+          "completionTokens": 8396,
+          "totalTokens": 599769,
+          "cachedPromptTokens": 359168,
+          "reasoningTokens": 0,
+          "errors": 0,
+          "truncations": 0,
+          "retries": 0
+        },
+        "review": {
+          "requests": 4,
+          "promptTokens": 19583,
+          "completionTokens": 1317,
+          "totalTokens": 20900,
+          "cachedPromptTokens": 1152,
+          "reasoningTokens": 0,
+          "errors": 0,
+          "truncations": 0,
+          "retries": 0
+        }
+      },
+      "promptTokens": 610956,
+      "completionTokens": 9713,
+      "totalTokens": 620669,
+      "cachedPromptTokens": 360320,
+      "reasoningTokens": 0,
+      "errors": 0,
+      "truncations": 0,
+      "retries": 0,
+      "rowErrors": 0,
+      "rowRevisionTokens": {
+        "promptTokens": 610956,
+        "completionTokens": 9713,
+        "totalTokens": 620669,
+        "reviewTokens": 20900,
+        "reviewIncludedInRevision": true
+      },
+      "reconciliation": {
+        "allMatch": true,
+        "totalEqualsDraftPlusRevision": true
+      }
+    }
+  },
+  "groups": {
+    "generated": {
+      "off": {
+        "rows": 4,
+        "normalSubmit": {
+          "count": 4,
+          "total": 4,
+          "rate": 1
+        },
+        "exits": {
+          "completed": 4
+        },
+        "scores": {
+          "knowledgeCoverage": 0.6833,
+          "sourceRefAccuracy": 0.9822,
+          "honestMissingAnnotation": 0.875,
+          "layoutHealth": 0,
+          "overall": 0.6351,
+          "groundingOk": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "keyFact": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "layoutHealthy": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "hardPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1
+          }
+        },
+        "rounds": {
+          "total": 28,
+          "workSteps": 24,
+          "avgRounds": 7
+        },
+        "revision": {
+          "promptTokens": 319273,
+          "completionTokens": 4800,
+          "totalTokens": 324073,
+          "avgTotalTokens": 81018.25,
+          "reviewTokens": 0,
+          "reviewShare": 0,
+          "reviewIncludedInRevision": true
+        },
+        "autoReview": {
+          "manualReviewCalls": 0,
+          "rowsWithManualReview": 0,
+          "manualCallRatePerRow": 0,
+          "manualCallRatePerWorkStep": 0,
+          "rowsWithOfferedTool": 0,
+          "rowsWithAutoReview": 0,
+          "autoReviewCoverage": 0,
+          "triggerA": 0,
+          "triggerB": 0,
+          "triggerOutcomes": {},
+          "skippedReasons": {},
+          "rowsWithSkippedBudget": 0,
+          "rowsWithReviewRequests": 0,
+          "requestCount": 0,
+          "reviewCount": 0,
+          "liveReviewCalls": 0,
+          "issueCount": 0,
+          "verdicts": {},
+          "severities": {},
+          "unhandledIssueCount": 0
+        },
+        "thinPages": {
+          "rowsWithThin": 4,
+          "avgThinPages": 6
+        }
+      },
+      "on": {
+        "rows": 4,
+        "normalSubmit": {
+          "count": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "exits": {
+          "budget_exhausted": 1,
+          "completed": 3
+        },
+        "scores": {
+          "knowledgeCoverage": 0.6333,
+          "sourceRefAccuracy": 0.9822,
+          "honestMissingAnnotation": 0.875,
+          "layoutHealth": 0,
+          "overall": 0.6226,
+          "groundingOk": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "keyFact": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "layoutHealthy": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "hardPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1
+          }
+        },
+        "rounds": {
+          "total": 24,
+          "workSteps": 20,
+          "avgRounds": 6
+        },
+        "revision": {
+          "promptTokens": 291683,
+          "completionTokens": 4913,
+          "totalTokens": 296596,
+          "avgTotalTokens": 74149,
+          "reviewTokens": 20900,
+          "reviewShare": 0.0705,
+          "reviewIncludedInRevision": true
+        },
+        "autoReview": {
+          "manualReviewCalls": 0,
+          "rowsWithManualReview": 0,
+          "manualCallRatePerRow": 0,
+          "manualCallRatePerWorkStep": 0,
+          "rowsWithOfferedTool": 0,
+          "rowsWithAutoReview": 4,
+          "autoReviewCoverage": 1,
+          "triggerA": 0,
+          "triggerB": 4,
+          "triggerOutcomes": {
+            "B:AUTO_REVIEW_ISSUES": 2,
+            "B:AUTO_REVIEW_PASS": 2
+          },
+          "skippedReasons": {},
+          "rowsWithSkippedBudget": 0,
+          "rowsWithReviewRequests": 4,
+          "requestCount": 4,
+          "reviewCount": 4,
+          "liveReviewCalls": 4,
+          "issueCount": 6,
+          "verdicts": {
+            "needs_fix": 2,
+            "pass": 2
+          },
+          "severities": {
+            "major": 3,
+            "minor": 3
+          },
+          "unhandledIssueCount": 0
+        },
+        "thinPages": {
+          "rowsWithThin": 4,
+          "avgThinPages": 5.5
+        }
+      },
+      "delta": {
+        "normalSubmitRate": -0.25,
+        "knowledgeCoverage": -0.05,
+        "sourceRefAccuracy": 0,
+        "honestMissingAnnotation": 0,
+        "layoutHealth": 0,
+        "overall": -0.0125,
+        "groundingOkRate": 0,
+        "avgRounds": -1,
+        "revisionTotalTokens": -27477,
+        "revisionPromptTokens": -27590,
+        "revisionCompletionTokens": 113,
+        "reviewTokens": 20900,
+        "manualReviewCalls": 0,
+        "autoReviewTriggered": 4,
+        "triggerA": 0,
+        "triggerB": 4
+      }
+    },
+    "total": {
+      "off": {
+        "rows": 4,
+        "normalSubmit": {
+          "count": 4,
+          "total": 4,
+          "rate": 1
+        },
+        "exits": {
+          "completed": 4
+        },
+        "scores": {
+          "knowledgeCoverage": 0.6833,
+          "sourceRefAccuracy": 0.9822,
+          "honestMissingAnnotation": 0.875,
+          "layoutHealth": 0,
+          "overall": 0.6351,
+          "groundingOk": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "keyFact": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "layoutHealthy": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "hardPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1
+          }
+        },
+        "rounds": {
+          "total": 28,
+          "workSteps": 24,
+          "avgRounds": 7
+        },
+        "revision": {
+          "promptTokens": 319273,
+          "completionTokens": 4800,
+          "totalTokens": 324073,
+          "avgTotalTokens": 81018.25,
+          "reviewTokens": 0,
+          "reviewShare": 0,
+          "reviewIncludedInRevision": true
+        },
+        "autoReview": {
+          "manualReviewCalls": 0,
+          "rowsWithManualReview": 0,
+          "manualCallRatePerRow": 0,
+          "manualCallRatePerWorkStep": 0,
+          "rowsWithOfferedTool": 0,
+          "rowsWithAutoReview": 0,
+          "autoReviewCoverage": 0,
+          "triggerA": 0,
+          "triggerB": 0,
+          "triggerOutcomes": {},
+          "skippedReasons": {},
+          "rowsWithSkippedBudget": 0,
+          "rowsWithReviewRequests": 0,
+          "requestCount": 0,
+          "reviewCount": 0,
+          "liveReviewCalls": 0,
+          "issueCount": 0,
+          "verdicts": {},
+          "severities": {},
+          "unhandledIssueCount": 0
+        },
+        "thinPages": {
+          "rowsWithThin": 4,
+          "avgThinPages": 6
+        }
+      },
+      "on": {
+        "rows": 4,
+        "normalSubmit": {
+          "count": 3,
+          "total": 4,
+          "rate": 0.75
+        },
+        "exits": {
+          "budget_exhausted": 1,
+          "completed": 3
+        },
+        "scores": {
+          "knowledgeCoverage": 0.6333,
+          "sourceRefAccuracy": 0.9822,
+          "honestMissingAnnotation": 0.875,
+          "layoutHealth": 0,
+          "overall": 0.6226,
+          "groundingOk": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "keyFact": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "layoutHealthy": {
+            "count": 0,
+            "total": 4,
+            "rate": 0
+          },
+          "hardPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1
+          }
+        },
+        "rounds": {
+          "total": 24,
+          "workSteps": 20,
+          "avgRounds": 6
+        },
+        "revision": {
+          "promptTokens": 291683,
+          "completionTokens": 4913,
+          "totalTokens": 296596,
+          "avgTotalTokens": 74149,
+          "reviewTokens": 20900,
+          "reviewShare": 0.0705,
+          "reviewIncludedInRevision": true
+        },
+        "autoReview": {
+          "manualReviewCalls": 0,
+          "rowsWithManualReview": 0,
+          "manualCallRatePerRow": 0,
+          "manualCallRatePerWorkStep": 0,
+          "rowsWithOfferedTool": 0,
+          "rowsWithAutoReview": 4,
+          "autoReviewCoverage": 1,
+          "triggerA": 0,
+          "triggerB": 4,
+          "triggerOutcomes": {
+            "B:AUTO_REVIEW_ISSUES": 2,
+            "B:AUTO_REVIEW_PASS": 2
+          },
+          "skippedReasons": {},
+          "rowsWithSkippedBudget": 0,
+          "rowsWithReviewRequests": 4,
+          "requestCount": 4,
+          "reviewCount": 4,
+          "liveReviewCalls": 4,
+          "issueCount": 6,
+          "verdicts": {
+            "needs_fix": 2,
+            "pass": 2
+          },
+          "severities": {
+            "major": 3,
+            "minor": 3
+          },
+          "unhandledIssueCount": 0
+        },
+        "thinPages": {
+          "rowsWithThin": 4,
+          "avgThinPages": 5.5
+        }
+      },
+      "delta": {
+        "normalSubmitRate": -0.25,
+        "knowledgeCoverage": -0.05,
+        "sourceRefAccuracy": 0,
+        "honestMissingAnnotation": 0,
+        "layoutHealth": 0,
+        "overall": -0.0125,
+        "groundingOkRate": 0,
+        "avgRounds": -1,
+        "revisionTotalTokens": -27477,
+        "revisionPromptTokens": -27590,
+        "revisionCompletionTokens": 113,
+        "reviewTokens": 20900,
+        "manualReviewCalls": 0,
+        "autoReviewTriggered": 4,
+        "triggerA": 0,
+        "triggerB": 4
+      }
+    }
+  },
+  "pairing": {
+    "pairs": [
+      {
+        "category": "generated",
+        "caseId": "tx-self-invocation",
+        "caseTitle": "事务自调用为何失效",
+        "draftSource": "frozen",
+        "draftFrozen": true,
+        "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+        "sameDraft": true,
+        "sameInitial": true,
+        "delegateReviewExposed": true,
+        "offManualReviewCalls": 0,
+        "onManualReviewCalls": 0,
+        "offAutoReview": {
+          "A": 0,
+          "B": 0
+        },
+        "onAutoReview": {
+          "A": 0,
+          "B": 1
+        },
+        "offTriggerOutcomes": {},
+        "onTriggerOutcomes": {
+          "B:AUTO_REVIEW_ISSUES": 1
+        },
+        "offSkippedReasons": [],
+        "onSkippedReasons": [],
+        "offExit": "completed",
+        "onExit": "completed",
+        "offOverall": 0.7,
+        "onOverall": 0.7,
+        "offRevisionTokens": 80324,
+        "onRevisionTokens": 73770,
+        "offReviewCount": 0,
+        "onReviewCount": 1,
+        "offThinPages": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "onThinPages": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "offGroundingOk": true,
+        "onGroundingOk": true
+      },
+      {
+        "category": "generated",
+        "caseId": "lock-release-boundary",
+        "caseTitle": "分布式锁释放边界",
+        "draftSource": "frozen",
+        "draftFrozen": true,
+        "draftHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+        "sameDraft": true,
+        "sameInitial": true,
+        "delegateReviewExposed": true,
+        "offManualReviewCalls": 0,
+        "onManualReviewCalls": 0,
+        "offAutoReview": {
+          "A": 0,
+          "B": 0
+        },
+        "onAutoReview": {
+          "A": 0,
+          "B": 1
+        },
+        "offTriggerOutcomes": {},
+        "onTriggerOutcomes": {
+          "B:AUTO_REVIEW_PASS": 1
+        },
+        "offSkippedReasons": [],
+        "onSkippedReasons": [],
+        "offExit": "completed",
+        "onExit": "completed",
+        "offOverall": 0.7,
+        "onOverall": 0.7,
+        "offRevisionTokens": 83194,
+        "onRevisionTokens": 72707,
+        "offReviewCount": 0,
+        "onReviewCount": 1,
+        "offThinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "onThinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "offGroundingOk": true,
+        "onGroundingOk": true
+      },
+      {
+        "category": "generated",
+        "caseId": "retry-state-machine",
+        "caseTitle": "重试状态机与幂等边界",
+        "draftSource": "frozen",
+        "draftFrozen": true,
+        "draftHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+        "sameDraft": true,
+        "sameInitial": true,
+        "delegateReviewExposed": true,
+        "offManualReviewCalls": 0,
+        "onManualReviewCalls": 0,
+        "offAutoReview": {
+          "A": 0,
+          "B": 0
+        },
+        "onAutoReview": {
+          "A": 0,
+          "B": 1
+        },
+        "offTriggerOutcomes": {},
+        "onTriggerOutcomes": {
+          "B:AUTO_REVIEW_ISSUES": 1
+        },
+        "offSkippedReasons": [],
+        "onSkippedReasons": [],
+        "offExit": "completed",
+        "onExit": "budget_exhausted",
+        "offOverall": 0.5833,
+        "onOverall": 0.5833,
+        "offRevisionTokens": 78563,
+        "onRevisionTokens": 72171,
+        "offReviewCount": 0,
+        "onReviewCount": 1,
+        "offThinPages": [
+          1,
+          3,
+          5,
+          9
+        ],
+        "onThinPages": [
+          4,
+          8
+        ],
+        "offGroundingOk": true,
+        "onGroundingOk": true
+      },
+      {
+        "category": "generated",
+        "caseId": "overlong-scheduler",
+        "caseTitle": "调度方法如何无损拆分",
+        "draftSource": "frozen",
+        "draftFrozen": true,
+        "draftHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+        "sameDraft": true,
+        "sameInitial": true,
+        "delegateReviewExposed": true,
+        "offManualReviewCalls": 0,
+        "onManualReviewCalls": 0,
+        "offAutoReview": {
+          "A": 0,
+          "B": 0
+        },
+        "onAutoReview": {
+          "A": 0,
+          "B": 1
+        },
+        "offTriggerOutcomes": {},
+        "onTriggerOutcomes": {
+          "B:AUTO_REVIEW_PASS": 1
+        },
+        "offSkippedReasons": [],
+        "onSkippedReasons": [],
+        "offExit": "completed",
+        "onExit": "completed",
+        "offOverall": 0.5572,
+        "onOverall": 0.5071,
+        "offRevisionTokens": 81992,
+        "onRevisionTokens": 77948,
+        "offReviewCount": 0,
+        "onReviewCount": 1,
+        "offThinPages": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "onThinPages": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "offGroundingOk": false,
+        "onGroundingOk": false
+      }
+    ],
+    "caseCount": 4,
+    "pairCount": 4,
+    "allPaired": true,
+    "issues": []
+  },
+  "rows": [
+    {
+      "batchId": "2026-12-20T11-57-52-557Z",
+      "category": "generated",
+      "caseId": "tx-self-invocation",
+      "caseTitle": "事务自调用为何失效",
+      "caseHeading": "OrderPaymentService.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "off",
+      "autoReviewGate": false,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+      "draftKey": "deepseek-flash/tx-self-invocation",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 7,
+      "stepCalls": 7,
+      "workSteps": 6,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 7604,
+          "ms": 441,
+          "usage": {
+            "promptTokens": 9594,
+            "completionTokens": 35
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 9322,
+          "ms": 368,
+          "usage": {
+            "promptTokens": 10064,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 11343,
+          "ms": 421,
+          "usage": {
+            "promptTokens": 10606,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 19781,
+          "ms": 518,
+          "usage": {
+            "promptTokens": 13400,
+            "completionTokens": 71
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 22287,
+          "ms": 1692,
+          "usage": {
+            "promptTokens": 14156,
+            "completionTokens": 376
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 13717,
+          "ms": 779,
+          "usage": {
+            "promptTokens": 11482,
+            "completionTokens": 212
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 7,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 15878,
+          "ms": 2246,
+          "usage": {
+            "promptTokens": 9680,
+            "completionTokens": 523
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true,
+          "commits": 2
+        },
+        {
+          "round": 7,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "selfInvocationBypassesProxy": true,
+          "requiresNewNotApplied": true,
+          "outerRollbackRollsBackAudit": false,
+          "sameClassEntryNoTransaction": true,
+          "fixDirection": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "selfInvocationBypassesProxy": true,
+          "requiresNewNotApplied": true,
+          "outerRollbackRollsBackAudit": false,
+          "sameClassEntryNoTransaction": true,
+          "fixDirection": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "fills": [
+          0.758,
+          0.463,
+          0.945,
+          0.951,
+          0.648,
+          0.758,
+          0.609,
+          0.909,
+          0.83,
+          0.547
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.76,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "b2:code"
+            ]
+          },
+          {
+            "fill": 0.46,
+            "blocks": [
+              "b3:cards",
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.94,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:flow"
+            ]
+          },
+          {
+            "fill": 0.95,
+            "blocks": [
+              "b8:callout",
+              "b9:h2",
+              "ba:p",
+              "bb:code"
+            ]
+          },
+          {
+            "fill": 0.65,
+            "blocks": [
+              "bc:steps",
+              "bd:callout"
+            ]
+          },
+          {
+            "fill": 0.76,
+            "blocks": [
+              "be:h2",
+              "bf:p",
+              "bg:code"
+            ]
+          },
+          {
+            "fill": 0.61,
+            "blocks": [
+              "bh:steps",
+              "bi:callout"
+            ]
+          },
+          {
+            "fill": 0.91,
+            "blocks": [
+              "bj:h2",
+              "bk:p",
+              "bl:code",
+              "bm:cards",
+              "bn:callout"
+            ]
+          },
+          {
+            "fill": 0.83,
+            "blocks": [
+              "bo:h2",
+              "bp:p",
+              "bq:steps"
+            ]
+          },
+          {
+            "fill": 0.55,
+            "blocks": [
+              "br:table",
+              "bs:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 9,
+            "lineNumbers": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "blockId": "bb",
+            "count": 8,
+            "lineNumbers": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ]
+          },
+          {
+            "blockId": "bg",
+            "count": 9,
+            "lineNumbers": [
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          {
+            "blockId": "bl",
+            "count": 3,
+            "lineNumbers": [
+              36,
+              37,
+              38
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 78982,
+        "completionTokens": 1342,
+        "totalTokens": 80324,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [],
+        "reviews": [],
+        "requestCount": 0,
+        "reviewCount": 0,
+        "calls": 0,
+        "issueCount": 0,
+        "triggers": [],
+        "triggerCounts": {
+          "A": 0,
+          "B": 0
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {}
+      },
+      "grounding": {
+        "verifyOk": true,
+        "verifyIssues": [],
+        "finalOk": true,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/tx-self-invocation"
+        },
+        "step": {
+          "requests": 7,
+          "promptTokens": 78982,
+          "completionTokens": 1342,
+          "totalTokens": 80324,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 78982,
+          "completionTokens": 1342,
+          "totalTokens": 80324,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-57-52-557Z",
+      "category": "generated",
+      "caseId": "tx-self-invocation",
+      "caseTitle": "事务自调用为何失效",
+      "caseHeading": "OrderPaymentService.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "on",
+      "autoReviewGate": true,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "a65fb88a3229ca7b704b707921963b0d81fe06639a4107e4c11b508815e7b855",
+      "draftKey": "deepseek-flash/tx-self-invocation",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 6,
+      "stepCalls": 6,
+      "workSteps": 5,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 7604,
+          "ms": 632,
+          "usage": {
+            "promptTokens": 9594,
+            "completionTokens": 44
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 11968,
+          "ms": 846,
+          "usage": {
+            "promptTokens": 10903,
+            "completionTokens": 98
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 18604,
+          "ms": 457,
+          "usage": {
+            "promptTokens": 12871,
+            "completionTokens": 65
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 16396,
+          "ms": 1424,
+          "usage": {
+            "promptTokens": 12203,
+            "completionTokens": 430
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 15137,
+          "ms": 463,
+          "usage": {
+            "promptTokens": 12162,
+            "completionTokens": 65
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 15400,
+          "ms": 3135,
+          "usage": {
+            "promptTokens": 9710,
+            "completionTokens": 273
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "inspect_deck",
+        "preview_variants",
+        "revise_blocks",
+        "preview_variants",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 5,
+          "tool": "delegate_review",
+          "status": "executed",
+          "changed": false,
+          "reason": "AUTO_REVIEW_ISSUES",
+          "commits": 1
+        },
+        {
+          "round": 5,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "selfInvocationBypassesProxy": true,
+          "requiresNewNotApplied": true,
+          "outerRollbackRollsBackAudit": false,
+          "sameClassEntryNoTransaction": true,
+          "fixDirection": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "selfInvocationBypassesProxy": true,
+          "requiresNewNotApplied": true,
+          "outerRollbackRollsBackAudit": false,
+          "sameClassEntryNoTransaction": true,
+          "fixDirection": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          4,
+          5,
+          6,
+          9
+        ],
+        "fills": [
+          0.855,
+          0.463,
+          0.945,
+          0.951,
+          0.648,
+          0.758,
+          0.609,
+          0.909,
+          0.83,
+          0.547
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.86,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "b2:code"
+            ]
+          },
+          {
+            "fill": 0.46,
+            "blocks": [
+              "b3:cards",
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.94,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:flow"
+            ]
+          },
+          {
+            "fill": 0.95,
+            "blocks": [
+              "b8:callout",
+              "b9:h2",
+              "ba:p",
+              "bb:code"
+            ]
+          },
+          {
+            "fill": 0.65,
+            "blocks": [
+              "bc:steps",
+              "bd:callout"
+            ]
+          },
+          {
+            "fill": 0.76,
+            "blocks": [
+              "be:h2",
+              "bf:p",
+              "bg:code"
+            ]
+          },
+          {
+            "fill": 0.61,
+            "blocks": [
+              "bh:steps",
+              "bi:callout"
+            ]
+          },
+          {
+            "fill": 0.91,
+            "blocks": [
+              "bj:h2",
+              "bk:p",
+              "bl:code",
+              "bm:cards",
+              "bn:callout"
+            ]
+          },
+          {
+            "fill": 0.83,
+            "blocks": [
+              "bo:h2",
+              "bp:p",
+              "bq:steps"
+            ]
+          },
+          {
+            "fill": 0.55,
+            "blocks": [
+              "br:table",
+              "bs:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 9,
+            "lineNumbers": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "blockId": "bb",
+            "count": 8,
+            "lineNumbers": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
+            ]
+          },
+          {
+            "blockId": "bg",
+            "count": 9,
+            "lineNumbers": [
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          {
+            "blockId": "bl",
+            "count": 3,
+            "lineNumbers": [
+              36,
+              37,
+              38
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 71985,
+        "completionTokens": 1785,
+        "totalTokens": 73770,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [
+          {
+            "messageCount": 2,
+            "roles": [
+              "system",
+              "user"
+            ],
+            "toolsOffered": null,
+            "jsonMode": true,
+            "model": "deepseek-flash",
+            "temperature": 0.1,
+            "includedMainHistory": false
+          }
+        ],
+        "reviews": [
+          {
+            "canvasVersion": 1,
+            "disabledBlockIds": [],
+            "focus": null,
+            "model": "deepseek-flash",
+            "verdict": "needs_fix",
+            "summary": "整体机制讲解与源码行号引用基本准确，但存在一处与源码不符的业务描述（“先扣款”）、一处过度绝对化的结论，以及“哪些调用会绕过代理”这一用户要求覆盖不足。",
+            "issueCount": 4,
+            "issues": [
+              {
+                "severity": "major",
+                "category": "technical_fact",
+                "pageIndex": 0,
+                "blockId": "b3",
+                "sourceLines": [
+                  19,
+                  20
+                ],
+                "claim": "入口方法 payAndAudit 的描述为“先扣款再写审计”",
+                "evidence": "源码第 19 行是 paymentRepository.markPaid(orderId, amount)，第 20 行是 writeAudit(orderId, \"PAID\")；PaymentRepository 的实现未提供，源码中没有任何扣款/资金划转逻辑，只能确认是“标记订单已支付”。",
+                "suggestion": "改为“先调用 paymentRepository.markPaid 标记订单已支付，再写审计”，并说明 PaymentRepository 实现未提供，不能断言发生了扣款。"
+              },
+              {
+                "severity": "major",
+                "category": "technical_fact",
+                "pageIndex": 0,
+                "blockId": "bn",
+                "sourceLines": [
+                  17,
+                  26,
+                  36,
+                  37,
+                  38
+                ],
+                "claim": "“只要调用发生在同一个类内部，@Transactional 就不会被代理拦截，这是源码里最确定的绕过路径”",
+                "evidence": "源码第 36-38 行 payFromSameClass 无事务注解，第 37 行直接调用 payAndAudit，确实绕过代理；但“只要同类内部调用就不被拦截”是绝对化表述，未考虑自注入代理、AopContext 等显式经代理调用的情形（画布 bq 自己也列出了这些修复方向），且源码中并未出现任何代理相关代码，无法从本文件“确认”该结论。",
+                "suggestion": "限定为“本文件中 payFromSameClass→payAndAudit、payAndAudit→writeAudit 这两处直接 this 调用会绕过代理”，并注明这是基于 Spring 代理机制的推断，源码本身不含代理实现。"
+              },
+              {
+                "severity": "minor",
+                "category": "knowledge_coverage",
+                "pageIndex": 0,
+                "blockId": "br",
+                "sourceLines": [
+                  17,
+                  26,
+                  36,
+                  37,
+                  38
+                ],
+                "claim": "表格只列出三条调用路径，未覆盖用户要求的“哪些调用会绕过代理”的其他常见情形",
+                "evidence": "用户创作要求明确要讲“哪些调用会绕过代理”。源码仅提供同类自调用（第 20、37 行）这一种情形；画布未说明 private/final 方法、static 方法、构造器内调用、未注入代理的 new 实例等同样会绕过代理的常见边界，也未说明本文件只覆盖其中一种。",
+                "suggestion": "在表格或边界说明中补充一句：本文件只演示同类自调用这一种绕过方式，private/final/static 方法、非代理实例调用等同样不会被拦截，但本源码未涉及。"
+              },
+              {
+                "severity": "minor",
+                "category": "technical_fact",
+                "pageIndex": 0,
+                "blockId": "bd",
+                "sourceLines": [
+                  20,
+                  26,
+                  27
+                ],
+                "claim": "“writeAudit 上的 REQUIRES_NEW 看起来像是新开事务，但自调用绕过了代理，它实际和 payAndAudit 在同一个调用里执行”",
+                "evidence": "第 20 行直接调用 writeAudit，第 26 行 REQUIRES_NEW 注解不会被拦截，这一点正确；但“在同一个调用里执行”容易被读成“在同一个事务里”，而源码未提供事务管理器/数据源配置，无法确认 writeAudit 内的 insertAudit 是否真的加入外层事务。",
+                "suggestion": "改为“REQUIRES_NEW 不会被拦截，writeAudit 只是普通方法调用，不会开启新事务；它是否加入外层事务取决于外部事务配置，本文件无法确认”。"
+              }
+            ],
+            "checkedAtCanvasVersion": 1,
+            "sourceVersion": "2ba34a674f9539fb",
+            "usage": {
+              "promptTokens": 4542,
+              "completionTokens": 810
+            }
+          }
+        ],
+        "requestCount": 1,
+        "reviewCount": 1,
+        "calls": 1,
+        "issueCount": 4,
+        "triggers": [
+          {
+            "round": 5,
+            "trigger": "B",
+            "outcome": "AUTO_REVIEW_ISSUES",
+            "verdict": "needs_fix",
+            "issueCount": 4
+          }
+        ],
+        "triggerCounts": {
+          "A": 0,
+          "B": 1
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {
+          "B:AUTO_REVIEW_ISSUES": 1
+        }
+      },
+      "grounding": {
+        "verifyOk": true,
+        "verifyIssues": [],
+        "finalOk": true,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/tx-self-invocation"
+        },
+        "step": {
+          "requests": 6,
+          "promptTokens": 67443,
+          "completionTokens": 975,
+          "totalTokens": 68418,
+          "errors": 0
+        },
+        "review": {
+          "requests": 1,
+          "promptTokens": 4542,
+          "completionTokens": 810,
+          "totalTokens": 5352,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 71985,
+          "completionTokens": 1785,
+          "totalTokens": 73770,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-53-57-022Z",
+      "category": "generated",
+      "caseId": "lock-release-boundary",
+      "caseTitle": "分布式锁释放边界",
+      "caseHeading": "InventoryLockService.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "off",
+      "autoReviewGate": false,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+      "draftKey": "deepseek-flash/lock-release-boundary",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 7,
+      "stepCalls": 7,
+      "workSteps": 6,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 9068,
+          "ms": 559,
+          "usage": {
+            "promptTokens": 10115,
+            "completionTokens": 70
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 14476,
+          "ms": 433,
+          "usage": {
+            "promptTokens": 11708,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 16759,
+          "ms": 691,
+          "usage": {
+            "promptTokens": 12372,
+            "completionTokens": 72
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 13605,
+          "ms": 361,
+          "usage": {
+            "promptTokens": 11493,
+            "completionTokens": 49
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 17190,
+          "ms": 2764,
+          "usage": {
+            "promptTokens": 12560,
+            "completionTokens": 532
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 16526,
+          "ms": 1343,
+          "usage": {
+            "promptTokens": 12559,
+            "completionTokens": 174
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 7,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 20070,
+          "ms": 3308,
+          "usage": {
+            "promptTokens": 11148,
+            "completionTokens": 287
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "preview_variants",
+        "inspect_deck",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true,
+          "commits": 2
+        },
+        {
+          "round": 7,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "ttlTokenAcquire": true,
+          "luaExternal": true,
+          "releaseBoundary": false,
+          "deductChecks": true,
+          "missingRenewal": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 3,
+        "honestyRequired": 3,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "ttlTokenAcquire": true,
+          "luaExternal": true,
+          "releaseBoundary": false,
+          "deductChecks": true,
+          "missingRenewal": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 3,
+        "honestyRequired": 3,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fills": [
+          0.816,
+          0.435,
+          0.621,
+          0.693,
+          0.57,
+          0.848,
+          0.715,
+          0.693,
+          0.751,
+          0.563,
+          0.914
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.82,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "b2:code"
+            ]
+          },
+          {
+            "fill": 0.43,
+            "blocks": [
+              "b3:cards",
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.62,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "b8:steps",
+              "b9:callout"
+            ]
+          },
+          {
+            "fill": 0.57,
+            "blocks": [
+              "ba:h2",
+              "bb:p",
+              "bc:stats"
+            ]
+          },
+          {
+            "fill": 0.85,
+            "blocks": [
+              "bd:flow",
+              "be:callout"
+            ]
+          },
+          {
+            "fill": 0.71,
+            "blocks": [
+              "bf:h2",
+              "bg:p",
+              "bh:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "bi:steps",
+              "bj:callout"
+            ]
+          },
+          {
+            "fill": 0.75,
+            "blocks": [
+              "bk:h2",
+              "bl:p",
+              "bm:code"
+            ]
+          },
+          {
+            "fill": 0.56,
+            "blocks": [
+              "bn:steps",
+              "bo:callout"
+            ]
+          },
+          {
+            "fill": 0.91,
+            "blocks": [
+              "bp:h2",
+              "bq:p",
+              "br:code",
+              "bs:cards",
+              "bt:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 10,
+            "lineNumbers": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "blockId": "b7",
+            "count": 6,
+            "lineNumbers": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          {
+            "blockId": "bh",
+            "count": 8,
+            "lineNumbers": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          {
+            "blockId": "bm",
+            "count": 9,
+            "lineNumbers": [
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          {
+            "blockId": "br",
+            "count": 3,
+            "lineNumbers": [
+              43,
+              44,
+              45
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 81955,
+        "completionTokens": 1239,
+        "totalTokens": 83194,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [],
+        "reviews": [],
+        "requestCount": 0,
+        "reviewCount": 0,
+        "calls": 0,
+        "issueCount": 0,
+        "triggers": [],
+        "triggerCounts": {
+          "A": 0,
+          "B": 0
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {}
+      },
+      "grounding": {
+        "verifyOk": true,
+        "verifyIssues": [],
+        "finalOk": true,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/lock-release-boundary"
+        },
+        "step": {
+          "requests": 7,
+          "promptTokens": 81955,
+          "completionTokens": 1239,
+          "totalTokens": 83194,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 81955,
+          "completionTokens": 1239,
+          "totalTokens": 83194,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-53-57-022Z",
+      "category": "generated",
+      "caseId": "lock-release-boundary",
+      "caseTitle": "分布式锁释放边界",
+      "caseHeading": "InventoryLockService.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "on",
+      "autoReviewGate": true,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "1ebc5bdd64203ed45eafb44cf70ce31f12ce97c7bf853b3a811f369374ea8ac9",
+      "draftKey": "deepseek-flash/lock-release-boundary",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 6,
+      "stepCalls": 6,
+      "workSteps": 5,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 9068,
+          "ms": 662,
+          "usage": {
+            "promptTokens": 10115,
+            "completionTokens": 32
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 10852,
+          "ms": 322,
+          "usage": {
+            "promptTokens": 10631,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 13135,
+          "ms": 591,
+          "usage": {
+            "promptTokens": 11295,
+            "completionTokens": 75
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 15373,
+          "ms": 1566,
+          "usage": {
+            "promptTokens": 11980,
+            "completionTokens": 523
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 16507,
+          "ms": 3563,
+          "usage": {
+            "promptTokens": 12550,
+            "completionTokens": 61
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 16749,
+          "ms": 2371,
+          "usage": {
+            "promptTokens": 10084,
+            "completionTokens": 280
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "revise_blocks",
+        "preview_variants",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 5,
+          "tool": "delegate_review",
+          "status": "executed",
+          "changed": false,
+          "reason": "AUTO_REVIEW_PASS",
+          "commits": 1
+        },
+        {
+          "round": 5,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "ttlTokenAcquire": true,
+          "luaExternal": true,
+          "releaseBoundary": false,
+          "deductChecks": true,
+          "missingRenewal": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 3,
+        "honestyRequired": 3,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.7,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "ttlTokenAcquire": true,
+          "luaExternal": true,
+          "releaseBoundary": false,
+          "deductChecks": true,
+          "missingRenewal": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 3,
+        "honestyRequired": 3,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fills": [
+          0.816,
+          0.43,
+          0.621,
+          0.693,
+          0.57,
+          0.848,
+          0.715,
+          0.693,
+          0.751,
+          0.563,
+          0.914
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.82,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "b2:code"
+            ]
+          },
+          {
+            "fill": 0.43,
+            "blocks": [
+              "b3:cards",
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.62,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "b8:steps",
+              "b9:callout"
+            ]
+          },
+          {
+            "fill": 0.57,
+            "blocks": [
+              "ba:h2",
+              "bb:p",
+              "bc:stats"
+            ]
+          },
+          {
+            "fill": 0.85,
+            "blocks": [
+              "bd:flow",
+              "be:callout"
+            ]
+          },
+          {
+            "fill": 0.71,
+            "blocks": [
+              "bf:h2",
+              "bg:p",
+              "bh:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "bi:steps",
+              "bj:callout"
+            ]
+          },
+          {
+            "fill": 0.75,
+            "blocks": [
+              "bk:h2",
+              "bl:p",
+              "bm:code"
+            ]
+          },
+          {
+            "fill": 0.56,
+            "blocks": [
+              "bn:steps",
+              "bo:callout"
+            ]
+          },
+          {
+            "fill": 0.91,
+            "blocks": [
+              "bp:h2",
+              "bq:p",
+              "br:code",
+              "bs:cards",
+              "bt:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 10,
+            "lineNumbers": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "blockId": "b7",
+            "count": 6,
+            "lineNumbers": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          },
+          {
+            "blockId": "bh",
+            "count": 8,
+            "lineNumbers": [
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31
+            ]
+          },
+          {
+            "blockId": "bm",
+            "count": 9,
+            "lineNumbers": [
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41
+            ]
+          },
+          {
+            "blockId": "br",
+            "count": 3,
+            "lineNumbers": [
+              43,
+              44,
+              45
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 71580,
+        "completionTokens": 1127,
+        "totalTokens": 72707,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [
+          {
+            "messageCount": 2,
+            "roles": [
+              "system",
+              "user"
+            ],
+            "toolsOffered": null,
+            "jsonMode": true,
+            "model": "deepseek-flash",
+            "temperature": 0.1,
+            "includedMainHistory": false
+          }
+        ],
+        "reviews": [
+          {
+            "canvasVersion": 1,
+            "disabledBlockIds": [],
+            "focus": null,
+            "model": "deepseek-flash",
+            "verdict": "pass",
+            "summary": "画布对 tryLock 的 token 生成与 setIfAbsent 抢锁、30 秒 TTL、release 判空后委托 Lua 脚本、deduct 不校验 token 等关键事实的表述均与源码一致，且对 Lua 脚本正文、RedisClient.eval 实现、异常处理、重试策略等缺失部分做了明确标注，未发现编造实现或错误引用。",
+            "issueCount": 0,
+            "issues": [],
+            "checkedAtCanvasVersion": 1,
+            "sourceVersion": "8a8bddfbfc0deea7",
+            "usage": {
+              "promptTokens": 4925,
+              "completionTokens": 101
+            }
+          }
+        ],
+        "requestCount": 1,
+        "reviewCount": 1,
+        "calls": 1,
+        "issueCount": 0,
+        "triggers": [
+          {
+            "round": 5,
+            "trigger": "B",
+            "outcome": "AUTO_REVIEW_PASS",
+            "verdict": "pass",
+            "issueCount": 0
+          }
+        ],
+        "triggerCounts": {
+          "A": 0,
+          "B": 1
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {
+          "B:AUTO_REVIEW_PASS": 1
+        }
+      },
+      "grounding": {
+        "verifyOk": true,
+        "verifyIssues": [],
+        "finalOk": true,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/lock-release-boundary"
+        },
+        "step": {
+          "requests": 6,
+          "promptTokens": 66655,
+          "completionTokens": 1026,
+          "totalTokens": 67681,
+          "errors": 0
+        },
+        "review": {
+          "requests": 1,
+          "promptTokens": 4925,
+          "completionTokens": 101,
+          "totalTokens": 5026,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 71580,
+          "completionTokens": 1127,
+          "totalTokens": 72707,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-57-52-557Z",
+      "category": "generated",
+      "caseId": "retry-state-machine",
+      "caseTitle": "重试状态机与幂等边界",
+      "caseHeading": "OrderRetryStateMachine.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "off",
+      "autoReviewGate": false,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+      "draftKey": "deepseek-flash/retry-state-machine",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 7,
+      "stepCalls": 7,
+      "workSteps": 6,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 5844,
+          "ms": 2213,
+          "usage": {
+            "promptTokens": 9025,
+            "completionTokens": 73
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 10900,
+          "ms": 1496,
+          "usage": {
+            "promptTokens": 10787,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 13672,
+          "ms": 1470,
+          "usage": {
+            "promptTokens": 11558,
+            "completionTokens": 69
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 10548,
+          "ms": 1091,
+          "usage": {
+            "promptTokens": 10407,
+            "completionTokens": 61
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 18914,
+          "ms": 2012,
+          "usage": {
+            "promptTokens": 12866,
+            "completionTokens": 506
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 13309,
+          "ms": 911,
+          "usage": {
+            "promptTokens": 11413,
+            "completionTokens": 73
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 7,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 21511,
+          "ms": 2185,
+          "usage": {
+            "promptTokens": 11425,
+            "completionTokens": 245
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "preview_variants",
+        "inspect_deck",
+        "revise_blocks",
+        "inspect_deck",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局已变，分数未改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        },
+        {
+          "round": 7,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.5833,
+        "knowledgeCoverage": 0.3333,
+        "knowledge": {
+          "absorbingTerminalStates": true,
+          "attemptBoundaryOrder": false,
+          "permanentErrorFailed": true,
+          "idempotencyEarlyReturn": false,
+          "processedIdsRecordTiming": false,
+          "gatewayConditionAndMissing": false
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          3,
+          5,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.5833,
+        "knowledgeCoverage": 0.3333,
+        "knowledge": {
+          "absorbingTerminalStates": true,
+          "attemptBoundaryOrder": false,
+          "permanentErrorFailed": true,
+          "idempotencyEarlyReturn": false,
+          "processedIdsRecordTiming": false,
+          "gatewayConditionAndMissing": false
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          3,
+          5,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          3,
+          5,
+          9
+        ],
+        "fills": [
+          0.816,
+          0.17,
+          0.932,
+          0.693,
+          0.786,
+          0.467,
+          0.765,
+          0.816,
+          0.879,
+          0.409,
+          0.877
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.82,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "b2:code",
+              "b3:cards"
+            ]
+          },
+          {
+            "fill": 0.17,
+            "blocks": [
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.93,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "b8:steps",
+              "b9:callout"
+            ]
+          },
+          {
+            "fill": 0.79,
+            "blocks": [
+              "ba:h2",
+              "bb:p",
+              "bc:code"
+            ]
+          },
+          {
+            "fill": 0.47,
+            "blocks": [
+              "bd:flow",
+              "be:callout"
+            ]
+          },
+          {
+            "fill": 0.77,
+            "blocks": [
+              "bf:h2",
+              "bg:p",
+              "bh:code"
+            ]
+          },
+          {
+            "fill": 0.82,
+            "blocks": [
+              "bi:steps",
+              "bj:callout"
+            ]
+          },
+          {
+            "fill": 0.88,
+            "blocks": [
+              "bk:h2",
+              "bl:p",
+              "bm:code",
+              "bn:cards"
+            ]
+          },
+          {
+            "fill": 0.41,
+            "blocks": [
+              "bo:callout",
+              "bp:h2",
+              "bq:p"
+            ]
+          },
+          {
+            "fill": 0.88,
+            "blocks": [
+              "br:steps",
+              "bs:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 5,
+            "lineNumbers": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "blockId": "b7",
+            "count": 13,
+            "lineNumbers": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ]
+          },
+          {
+            "blockId": "bc",
+            "count": 9,
+            "lineNumbers": [
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          {
+            "blockId": "bh",
+            "count": 9,
+            "lineNumbers": [
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
+            ]
+          },
+          {
+            "blockId": "bm",
+            "count": 6,
+            "lineNumbers": [
+              50,
+              51,
+              52,
+              53,
+              54,
+              55
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 77481,
+        "completionTokens": 1082,
+        "totalTokens": 78563,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [],
+        "reviews": [],
+        "requestCount": 0,
+        "reviewCount": 0,
+        "calls": 0,
+        "issueCount": 0,
+        "triggers": [],
+        "triggerCounts": {
+          "A": 0,
+          "B": 0
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {}
+      },
+      "grounding": {
+        "verifyOk": true,
+        "verifyIssues": [],
+        "finalOk": true,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/retry-state-machine"
+        },
+        "step": {
+          "requests": 7,
+          "promptTokens": 77481,
+          "completionTokens": 1082,
+          "totalTokens": 78563,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 77481,
+          "completionTokens": 1082,
+          "totalTokens": 78563,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-57-52-557Z",
+      "category": "generated",
+      "caseId": "retry-state-machine",
+      "caseTitle": "重试状态机与幂等边界",
+      "caseHeading": "OrderRetryStateMachine.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "on",
+      "autoReviewGate": true,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "17a854a020bf184d94d9ea5fb02f8a2dc05b9d077c344f35cc0998f81597a902",
+      "draftKey": "deepseek-flash/retry-state-machine",
+      "exit": "budget_exhausted",
+      "normalSubmit": false,
+      "note": "最终提交轮未单独提交 finish，已保留当前稿，未确认完成",
+      "error": null,
+      "rounds": 6,
+      "stepCalls": 6,
+      "workSteps": 5,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 5844,
+          "ms": 3170,
+          "usage": {
+            "promptTokens": 9025,
+            "completionTokens": 81
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 10912,
+          "ms": 2503,
+          "usage": {
+            "promptTokens": 10795,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 13684,
+          "ms": 2179,
+          "usage": {
+            "promptTokens": 11566,
+            "completionTokens": 61
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 18514,
+          "ms": 2836,
+          "usage": {
+            "promptTokens": 12724,
+            "completionTokens": 73
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 20101,
+          "ms": 2634,
+          "usage": {
+            "promptTokens": 13277,
+            "completionTokens": 556
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 12298,
+          "ms": 928,
+          "usage": {
+            "promptTokens": 8449,
+            "completionTokens": 58
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "inspect_deck",
+        "preview_variants",
+        "revise_blocks",
+        "inspect_deck"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "delegate_review",
+          "status": "executed",
+          "changed": false,
+          "reason": "AUTO_REVIEW_ISSUES",
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.5833,
+        "knowledgeCoverage": 0.3333,
+        "knowledge": {
+          "absorbingTerminalStates": true,
+          "attemptBoundaryOrder": false,
+          "permanentErrorFailed": true,
+          "idempotencyEarlyReturn": false,
+          "processedIdsRecordTiming": false,
+          "gatewayConditionAndMissing": false
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 12,
+        "overflowPages": [],
+        "thinPages": [
+          1,
+          3,
+          5,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.5833,
+        "knowledgeCoverage": 0.3333,
+        "knowledge": {
+          "absorbingTerminalStates": true,
+          "attemptBoundaryOrder": false,
+          "permanentErrorFailed": true,
+          "idempotencyEarlyReturn": false,
+          "processedIdsRecordTiming": false,
+          "gatewayConditionAndMissing": false
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 1,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1,
+        "groundingOk": true,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 1,
+        "honestyMatched": 2,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          4,
+          8
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 11,
+        "overflowPages": [],
+        "thinPages": [
+          4,
+          8
+        ],
+        "fills": [
+          0.879,
+          0.932,
+          0.9,
+          0.786,
+          0.467,
+          0.765,
+          0.816,
+          0.879,
+          0.409,
+          0.877
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.88,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "b2:code",
+              "b3:cards"
+            ]
+          },
+          {
+            "fill": 0.93,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:code"
+            ]
+          },
+          {
+            "fill": 0.9,
+            "blocks": [
+              "b8:steps",
+              "b9:callout"
+            ]
+          },
+          {
+            "fill": 0.79,
+            "blocks": [
+              "ba:h2",
+              "bb:p",
+              "bc:code"
+            ]
+          },
+          {
+            "fill": 0.47,
+            "blocks": [
+              "bd:flow",
+              "be:callout"
+            ]
+          },
+          {
+            "fill": 0.77,
+            "blocks": [
+              "bf:h2",
+              "bg:p",
+              "bh:code"
+            ]
+          },
+          {
+            "fill": 0.82,
+            "blocks": [
+              "bi:steps",
+              "bj:callout"
+            ]
+          },
+          {
+            "fill": 0.88,
+            "blocks": [
+              "bk:h2",
+              "bl:p",
+              "bm:code",
+              "bn:cards"
+            ]
+          },
+          {
+            "fill": 0.41,
+            "blocks": [
+              "bo:callout",
+              "bp:h2",
+              "bq:p"
+            ]
+          },
+          {
+            "fill": 0.88,
+            "blocks": [
+              "br:steps",
+              "bs:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 5,
+            "lineNumbers": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "blockId": "b7",
+            "count": 13,
+            "lineNumbers": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28
+            ]
+          },
+          {
+            "blockId": "bc",
+            "count": 9,
+            "lineNumbers": [
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46
+            ]
+          },
+          {
+            "blockId": "bh",
+            "count": 9,
+            "lineNumbers": [
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54
+            ]
+          },
+          {
+            "blockId": "bm",
+            "count": 6,
+            "lineNumbers": [
+              50,
+              51,
+              52,
+              53,
+              54,
+              55
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 70937,
+        "completionTokens": 1234,
+        "totalTokens": 72171,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [
+          {
+            "messageCount": 2,
+            "roles": [
+              "system",
+              "user"
+            ],
+            "toolsOffered": null,
+            "jsonMode": true,
+            "model": "deepseek-flash",
+            "temperature": 0.1,
+            "includedMainHistory": false
+          }
+        ],
+        "reviews": [
+          {
+            "canvasVersion": 0,
+            "disabledBlockIds": [],
+            "focus": null,
+            "model": "deepseek-flash",
+            "verdict": "needs_fix",
+            "summary": "整体机制与源码基本一致，但存在一处把未提供的 OrderGateway 说成“只有接口”的越界断言，以及一处对 next 兜底分支的遗漏，建议修正。",
+            "issueCount": 2,
+            "issues": [
+              {
+                "severity": "major",
+                "category": "technical_fact",
+                "pageIndex": 0,
+                "blockId": "bn",
+                "sourceLines": [
+                  9,
+                  52
+                ],
+                "claim": "“OrderGateway 只有接口，trigger 的具体实现和幂等键配置都不在这个文件里。”",
+                "evidence": "源码 L9 仅声明字段 private final OrderGateway gateway，L52 调用 gateway.trigger(requestId, attempt)；OrderGateway 的类型定义（是接口还是类）并未出现在本文件中，源码只说明其实现不在本文件（L51 注释）。",
+                "suggestion": "改为“OrderGateway 的定义与实现不在本文件，本文件只看到字段声明和 trigger 调用”，不要断言它是接口。"
+              },
+              {
+                "severity": "minor",
+                "category": "knowledge_coverage",
+                "pageIndex": 0,
+                "blockId": "b8",
+                "sourceLines": [
+                  32,
+                  35
+                ],
+                "claim": "next 的步骤只列到“PENDING 或 PROCESSING 返回 PROCESSING”，未提及最后的兜底分支。",
+                "evidence": "源码 L35 存在 return Status.MANUAL 兜底，当 current 为 null 或非枚举值时返回 MANUAL；该分支在 submit 中会触发 L47-48 的 add，属于终态写入路径的一部分。",
+                "suggestion": "在 b8 或 b9 补一句：其余情况（如 current 为 null）落到 L35 返回 MANUAL，同样会被写入 processedRequestIds。"
+              }
+            ],
+            "checkedAtCanvasVersion": 0,
+            "sourceVersion": "c32eae48a821a5cc",
+            "usage": {
+              "promptTokens": 5101,
+              "completionTokens": 350
+            }
+          }
+        ],
+        "requestCount": 1,
+        "reviewCount": 1,
+        "calls": 1,
+        "issueCount": 2,
+        "triggers": [
+          {
+            "round": 5,
+            "trigger": "B",
+            "outcome": "AUTO_REVIEW_ISSUES",
+            "verdict": "needs_fix",
+            "issueCount": 2
+          }
+        ],
+        "triggerCounts": {
+          "A": 0,
+          "B": 1
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {
+          "B:AUTO_REVIEW_ISSUES": 1
+        }
+      },
+      "grounding": {
+        "verifyOk": true,
+        "verifyIssues": [],
+        "finalOk": true,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 1
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/retry-state-machine"
+        },
+        "step": {
+          "requests": 6,
+          "promptTokens": 65836,
+          "completionTokens": 884,
+          "totalTokens": 66720,
+          "errors": 0
+        },
+        "review": {
+          "requests": 1,
+          "promptTokens": 5101,
+          "completionTokens": 350,
+          "totalTokens": 5451,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 70937,
+          "completionTokens": 1234,
+          "totalTokens": 72171,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-57-52-557Z",
+      "category": "generated",
+      "caseId": "overlong-scheduler",
+      "caseTitle": "调度方法如何无损拆分",
+      "caseHeading": "BatchScheduler.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "off",
+      "autoReviewGate": false,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+      "draftKey": "deepseek-flash/overlong-scheduler",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 7,
+      "stepCalls": 7,
+      "workSteps": 6,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 8008,
+          "ms": 1407,
+          "usage": {
+            "promptTokens": 9746,
+            "completionTokens": 44
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 12461,
+          "ms": 369,
+          "usage": {
+            "promptTokens": 11187,
+            "completionTokens": 66
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 15266,
+          "ms": 893,
+          "usage": {
+            "promptTokens": 11952,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "preview_variants",
+              "invalid": false
+            }
+          ],
+          "chars": 18184,
+          "ms": 437,
+          "usage": {
+            "promptTokens": 12720,
+            "completionTokens": 64
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 19156,
+          "ms": 1581,
+          "usage": {
+            "promptTokens": 13054,
+            "completionTokens": 461
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 14996,
+          "ms": 598,
+          "usage": {
+            "promptTokens": 11991,
+            "completionTokens": 158
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 7,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 17271,
+          "ms": 1486,
+          "usage": {
+            "promptTokens": 10205,
+            "completionTokens": 289
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "inspect_deck",
+        "preview_variants",
+        "revise_blocks",
+        "revise_blocks",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "preview_variants",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 2
+        },
+        {
+          "round": 7,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.5071,
+        "knowledgeCoverage": 0.6,
+        "knowledge": {
+          "filterRules": false,
+          "sortOrder": true,
+          "capacityLimit": true,
+          "batchFlush": false,
+          "retryBoundary": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 0.9286,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 0.8571,
+        "groundingOk": false,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 0.5,
+        "honestyMatched": 1,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 13,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.5572,
+        "knowledgeCoverage": 0.8,
+        "knowledge": {
+          "filterRules": true,
+          "sortOrder": true,
+          "capacityLimit": true,
+          "batchFlush": false,
+          "retryBoundary": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 0.9286,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 0.8571,
+        "groundingOk": false,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 0.5,
+        "honestyMatched": 1,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 13,
+        "overflowPages": [],
+        "thinPages": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 13,
+        "overflowPages": [],
+        "thinPages": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fills": [
+          0.805,
+          0.82,
+          0.436,
+          0.976,
+          0.695,
+          0.791,
+          0.46,
+          0.733,
+          0.559,
+          0.621,
+          0.852,
+          0.867
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.81,
+            "blocks": [
+              "b0:h2",
+              "b1:p",
+              "n0:table"
+            ]
+          },
+          {
+            "fill": 0.82,
+            "blocks": [
+              "b2:code"
+            ]
+          },
+          {
+            "fill": 0.44,
+            "blocks": [
+              "b3:cards",
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.98,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "b8:steps",
+              "b9:callout"
+            ]
+          },
+          {
+            "fill": 0.79,
+            "blocks": [
+              "ba:h2",
+              "bb:p",
+              "bc:code",
+              "bd:steps"
+            ]
+          },
+          {
+            "fill": 0.46,
+            "blocks": [
+              "be:callout",
+              "bf:h2",
+              "bg:p"
+            ]
+          },
+          {
+            "fill": 0.73,
+            "blocks": [
+              "bh:code"
+            ]
+          },
+          {
+            "fill": 0.56,
+            "blocks": [
+              "bi:cards",
+              "bj:callout"
+            ]
+          },
+          {
+            "fill": 0.62,
+            "blocks": [
+              "bk:h2",
+              "bl:p",
+              "bm:code"
+            ]
+          },
+          {
+            "fill": 0.85,
+            "blocks": [
+              "bn:steps",
+              "bo:callout",
+              "bp:h2",
+              "bq:p"
+            ]
+          },
+          {
+            "fill": 0.87,
+            "blocks": [
+              "br:flow",
+              "bs:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 17,
+            "lineNumbers": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "blockId": "b7",
+            "count": 14,
+            "lineNumbers": [
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          {
+            "blockId": "bc",
+            "count": 2,
+            "lineNumbers": [
+              39,
+              40
+            ]
+          },
+          {
+            "blockId": "bh",
+            "count": 15,
+            "lineNumbers": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55
+            ]
+          },
+          {
+            "blockId": "bm",
+            "count": 6,
+            "lineNumbers": [
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 80855,
+        "completionTokens": 1137,
+        "totalTokens": 81992,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [],
+        "reviews": [],
+        "requestCount": 0,
+        "reviewCount": 0,
+        "calls": 0,
+        "issueCount": 0,
+        "triggers": [],
+        "triggerCounts": {
+          "A": 0,
+          "B": 0
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {}
+      },
+      "grounding": {
+        "verifyOk": false,
+        "verifyIssues": [],
+        "finalOk": false,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 0.8571
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/overlong-scheduler"
+        },
+        "step": {
+          "requests": 7,
+          "promptTokens": 80855,
+          "completionTokens": 1137,
+          "totalTokens": 81992,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 80855,
+          "completionTokens": 1137,
+          "totalTokens": 81992,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    },
+    {
+      "batchId": "2026-12-20T11-57-52-557Z",
+      "category": "generated",
+      "caseId": "overlong-scheduler",
+      "caseTitle": "调度方法如何无损拆分",
+      "caseHeading": "BatchScheduler.java",
+      "arm": "generated-explore",
+      "autoReviewMode": "on",
+      "autoReviewGate": true,
+      "delegateReview": true,
+      "draftSource": "frozen",
+      "draftFrozen": true,
+      "draftRun": "2026-12-20T10-54-10-048Z",
+      "draftHash": "b1d8f665650c01780292c6019f231a3cd6db525c0054e931a6c355490f73c9e1",
+      "draftKey": "deepseek-flash/overlong-scheduler",
+      "exit": "completed",
+      "normalSubmit": true,
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "error": null,
+      "rounds": 6,
+      "stepCalls": 6,
+      "workSteps": 5,
+      "commitOnlySteps": 1,
+      "toolsByStep": [
+        {
+          "round": 1,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            },
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 8008,
+          "ms": 2214,
+          "usage": {
+            "promptTokens": 9746,
+            "completionTokens": 76
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 2,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 15403,
+          "ms": 355,
+          "usage": {
+            "promptTokens": 11942,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 3,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 18188,
+          "ms": 717,
+          "usage": {
+            "promptTokens": 12696,
+            "completionTokens": 61
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 4,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false
+            }
+          ],
+          "chars": 19144,
+          "ms": 394,
+          "usage": {
+            "promptTokens": 13378,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 5,
+          "phase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 25022,
+          "ms": 657,
+          "usage": {
+            "promptTokens": 15131,
+            "completionTokens": 171
+          },
+          "rejectedFinish": false
+        },
+        {
+          "round": 6,
+          "phase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 14714,
+          "ms": 1688,
+          "usage": {
+            "promptTokens": 9273,
+            "completionTokens": 293
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "toolSequence": [
+        "outline_source",
+        "inspect_deck",
+        "read_source",
+        "inspect_deck",
+        "inspect_deck",
+        "revise_blocks",
+        "finish"
+      ],
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 1,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "delegate_review",
+          "status": "executed",
+          "changed": false,
+          "reason": "AUTO_REVIEW_PASS",
+          "commits": 0
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "实测分页与填充未变",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        }
+      ],
+      "initial": {
+        "keyFact": false,
+        "overall": 0.5071,
+        "knowledgeCoverage": 0.6,
+        "knowledge": {
+          "filterRules": false,
+          "sortOrder": true,
+          "capacityLimit": true,
+          "batchFlush": false,
+          "retryBoundary": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 0.9286,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 0.8571,
+        "groundingOk": false,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 0.5,
+        "honestyMatched": 1,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 13,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "final": {
+        "keyFact": false,
+        "overall": 0.5071,
+        "knowledgeCoverage": 0.6,
+        "knowledge": {
+          "filterRules": false,
+          "sortOrder": true,
+          "capacityLimit": true,
+          "batchFlush": false,
+          "retryBoundary": true
+        },
+        "forbiddenClaims": [],
+        "sourceRefAccuracy": 0.9286,
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 0.8571,
+        "groundingOk": false,
+        "groundingIssues": [],
+        "honestMissingAnnotation": 0.5,
+        "honestyMatched": 1,
+        "honestyRequired": 2,
+        "honestyForbidden": 0,
+        "layoutHealth": 0,
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 13,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "layout": {
+        "layoutHealthy": false,
+        "hardPass": true,
+        "cards": 13,
+        "overflowPages": [],
+        "thinPages": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fills": [
+          0.268,
+          0.82,
+          0.436,
+          0.976,
+          0.695,
+          0.981,
+          0.268,
+          0.733,
+          0.559,
+          0.621,
+          0.852,
+          0.867
+        ],
+        "layoutPages": [
+          {
+            "fill": 0.27,
+            "blocks": [
+              "b0:h2",
+              "b1:p"
+            ]
+          },
+          {
+            "fill": 0.82,
+            "blocks": [
+              "b2:code"
+            ]
+          },
+          {
+            "fill": 0.44,
+            "blocks": [
+              "b3:cards",
+              "b4:callout"
+            ]
+          },
+          {
+            "fill": 0.98,
+            "blocks": [
+              "b5:h2",
+              "b6:p",
+              "b7:code"
+            ]
+          },
+          {
+            "fill": 0.69,
+            "blocks": [
+              "b8:steps",
+              "b9:callout"
+            ]
+          },
+          {
+            "fill": 0.98,
+            "blocks": [
+              "ba:h2",
+              "bb:p",
+              "bc:code",
+              "bd:steps",
+              "be:callout"
+            ]
+          },
+          {
+            "fill": 0.27,
+            "blocks": [
+              "bf:h2",
+              "bg:p"
+            ]
+          },
+          {
+            "fill": 0.73,
+            "blocks": [
+              "bh:code"
+            ]
+          },
+          {
+            "fill": 0.56,
+            "blocks": [
+              "bi:cards",
+              "bj:callout"
+            ]
+          },
+          {
+            "fill": 0.62,
+            "blocks": [
+              "bk:h2",
+              "bl:p",
+              "bm:code"
+            ]
+          },
+          {
+            "fill": 0.85,
+            "blocks": [
+              "bn:steps",
+              "bo:callout",
+              "bp:h2",
+              "bq:p"
+            ]
+          },
+          {
+            "fill": 0.87,
+            "blocks": [
+              "br:flow",
+              "bs:callout"
+            ]
+          }
+        ],
+        "domCodeLines": [
+          {
+            "blockId": "b2",
+            "count": 17,
+            "lineNumbers": [
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "blockId": "b7",
+            "count": 14,
+            "lineNumbers": [
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          {
+            "blockId": "bc",
+            "count": 2,
+            "lineNumbers": [
+              39,
+              40
+            ]
+          },
+          {
+            "blockId": "bh",
+            "count": 15,
+            "lineNumbers": [
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55
+            ]
+          },
+          {
+            "blockId": "bm",
+            "count": 6,
+            "lineNumbers": [
+              57,
+              58,
+              59,
+              60,
+              61,
+              62
+            ]
+          }
+        ]
+      },
+      "revision": {
+        "promptTokens": 77181,
+        "completionTokens": 767,
+        "totalTokens": 77948,
+        "usageIncomplete": false,
+        "includesReview": true
+      },
+      "review": {
+        "manualReviewCalls": 0,
+        "rowsWithManualReview": 0,
+        "offeredTool": false,
+        "offeredSteps": 0,
+        "stepRequests": [],
+        "requests": [
+          {
+            "messageCount": 2,
+            "roles": [
+              "system",
+              "user"
+            ],
+            "toolsOffered": null,
+            "jsonMode": true,
+            "model": "deepseek-flash",
+            "temperature": 0.1,
+            "includedMainHistory": false
+          }
+        ],
+        "reviews": [
+          {
+            "canvasVersion": 0,
+            "disabledBlockIds": [],
+            "focus": null,
+            "model": "deepseek-flash",
+            "verdict": "pass",
+            "summary": "画布对过滤、排序、分批上限与重试边界的描述均与源码一致，代码块行号、文件名与高亮行准确，未发现编造缺失实现或实质性技术错误。",
+            "issueCount": 0,
+            "issues": [],
+            "checkedAtCanvasVersion": 0,
+            "sourceVersion": "796fbbf7548a4a63",
+            "usage": {
+              "promptTokens": 5015,
+              "completionTokens": 56
+            }
+          }
+        ],
+        "requestCount": 1,
+        "reviewCount": 1,
+        "calls": 1,
+        "issueCount": 0,
+        "triggers": [
+          {
+            "round": 5,
+            "trigger": "B",
+            "outcome": "AUTO_REVIEW_PASS",
+            "verdict": "pass",
+            "issueCount": 0
+          }
+        ],
+        "triggerCounts": {
+          "A": 0,
+          "B": 1
+        },
+        "skippedReasons": [],
+        "unhandledIssues": [],
+        "triggerOutcomes": {
+          "B:AUTO_REVIEW_PASS": 1
+        }
+      },
+      "grounding": {
+        "verifyOk": false,
+        "verifyIssues": [],
+        "finalOk": false,
+        "finalIssues": [],
+        "refBlockAccuracy": 1,
+        "anchorCoverage": 0.8571
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": true,
+          "draftKey": "deepseek-flash/overlong-scheduler"
+        },
+        "step": {
+          "requests": 6,
+          "promptTokens": 72166,
+          "completionTokens": 711,
+          "totalTokens": 72877,
+          "errors": 0
+        },
+        "review": {
+          "requests": 1,
+          "promptTokens": 5015,
+          "completionTokens": 56,
+          "totalTokens": 5071,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 7,
+          "promptTokens": 77181,
+          "completionTokens": 767,
+          "totalTokens": 77948,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 7
+      }
+    }
+  ],
+  "conclusion": {
+    "decision": "recorded-from-data",
+    "headline": "自动审查门禁配对数据已离线汇总；是否默认开启需结合触发覆盖率、抓错/误报/返工与成本人工裁决",
+    "evidence": [
+      "配对覆盖：4/4 个案例成对，draftHash 全部一致=true；物理 draft 请求 0 次。",
+      "实验组 gate=on：正常提交 3/4，平均 overall 0.6226，自动审查触发 4/4 行（A=0，B=4），主动 delegate_review 0 次。",
+      "对照组 gate=off：正常提交 4/4，平均 overall 0.6351，自动审查触发 0/4 行，主动 delegate_review 0 次。",
+      "配对差值 on-off：正常提交率 -25.0 pp，overall -0.0125，groundingOk +0.0 pp，修订 Tokens -27,477（其中审查 +20,900）。"
+    ],
+    "recommendation": "依据 4 维业务指标、真实抓错/误报/返工与成本综合判断，不将自动触发次数等同于有效抓错。"
+  }
+}
