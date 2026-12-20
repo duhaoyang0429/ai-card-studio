@@ -1,0 +1,2863 @@
+{
+  "started": "2026-12-20T10:51:26.163Z",
+  "live": true,
+  "models": [
+    "deepseek-flash"
+  ],
+  "arms": [
+    "explore"
+  ],
+  "policy": {
+    "scoreVersion": 2,
+    "maxRevisionTokens": 80000,
+    "injectProblemBlocks": true,
+    "reserveFinalCommitRound": true,
+    "enableDynamicBudget": true,
+    "enablePreviewVariants": true
+  },
+  "thinking": "disabled",
+  "cases": [
+    "lock-release-boundary"
+  ],
+  "concurrency": 2,
+  "maxCalls": 30,
+  "java": true,
+  "delegateReviewModes": [
+    true,
+    false
+  ],
+  "calls": [
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "af75b44bb2dbf80c0499af1d062965a30debc891e0d458116f6cd4a954530713",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 1,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 7751,
+      "completion": 32,
+      "cached": 2304,
+      "finish": "tool_calls",
+      "ms": 405
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "3b403ae21398aa60c0103c96b9d011d6ae02fe5b4c7b3a981619e305abe1b684",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 1,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 7558,
+      "completion": 30,
+      "cached": 2304,
+      "finish": "tool_calls",
+      "ms": 645
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "d980189841db46b93457074e801e02e0e86d3f10e9681dc342610753b4693f47",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 2,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 8267,
+      "completion": 55,
+      "cached": 6656,
+      "finish": "tool_calls",
+      "ms": 531
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "13754333e38df4b0ff3ced98cfb34f03251fe788c1ef258d0adc6b491dec83a3",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 2,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 8072,
+      "completion": 55,
+      "cached": 6400,
+      "finish": "tool_calls",
+      "ms": 793
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "dbd8b57a6701bb1f1e5db292b2d7bb3a43005198443636049b0cca73df8d1ca6",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 3,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 8930,
+      "completion": 46,
+      "cached": 7168,
+      "finish": "tool_calls",
+      "ms": 466
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "a3576f2e664e4a5c735830319c3cd9eb963b1750a67ee2a1b605301454d08b52",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 4,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 9638,
+      "completion": 576,
+      "cached": 6656,
+      "finish": "tool_calls",
+      "ms": 2114
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "ae106d083940a9f6bf3e893f555247965ae55d1753d54660f31966a5f9416cba",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 3,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 8735,
+      "completion": 46,
+      "cached": 6912,
+      "finish": "tool_calls",
+      "ms": 516
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "0c08240e14930c701727a65ce22e2d9d7d24d5c4129f4362615f4945e563796e",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 4,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 9445,
+      "completion": 588,
+      "cached": 6400,
+      "finish": "tool_calls",
+      "ms": 2416
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "b5c37f4ba5d484023668f609696c31d63798d503bd3b9f82c66a89b7534fb1ab",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 5,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 10497,
+      "completion": 478,
+      "cached": 6528,
+      "finish": "tool_calls",
+      "ms": 1688
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "878514c40d79822ce12e0df213ff9e29a75312cc14b105cdeb38d181452bcaf2",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 5,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 10122,
+      "completion": 49,
+      "cached": 6400,
+      "finish": "tool_calls",
+      "ms": 324
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "c34ae15425df62463a61e61659336cccd81735fca5c952946dfd7888786fd06f",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 6,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 11227,
+      "completion": 655,
+      "cached": 6528,
+      "finish": "tool_calls",
+      "ms": 2528
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "3e51f5f63992ea60e11dd049ef154a006dd283a2d1dc659148b06354cae4f153",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 6,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 10735,
+      "completion": 49,
+      "cached": 6528,
+      "finish": "tool_calls",
+      "ms": 650
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "6f8e2aeb4937876853194563434c4f7ac446d518495ef57d9a09f3f01838a0f4",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 7,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants",
+        "delegate_review"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 10821,
+      "completion": 405,
+      "cached": 6656,
+      "finish": "tool_calls",
+      "ms": 1647
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "f9f92fade88027898466cb16cd0e1662015cc75256d98fdd1dacf44be4d161aa",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 7,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 10139,
+      "completion": 52,
+      "cached": 6400,
+      "finish": "tool_calls",
+      "ms": 466
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "4ee93c13f03efd86b6d20f80a4cb701e946928006e027b09e7aab3be397f1610",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "arm": "explore",
+      "round": 8,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 7336,
+      "completion": 52,
+      "cached": 2816,
+      "finish": "tool_calls",
+      "ms": 759
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "f6f411fd15647c63d59b7e31850ccb39ac566ae1419a5552f9630ce579d94b59",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 8,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "revise_blocks",
+        "revise_cover",
+        "adjust_settings",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck",
+        "split_code",
+        "checkpoint",
+        "preview_variants"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 11636,
+      "completion": 43,
+      "cached": 6528,
+      "finish": "tool_calls",
+      "ms": 1398
+    },
+    {
+      "kind": "step",
+      "model": "deepseek-flash",
+      "id": "lock-release-boundary",
+      "label": "explore",
+      "hash": "11b399beb02e148263a57bda0f9919ad78228e2230d5d50c7bd0fc956c009c00",
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "arm": "explore",
+      "round": 9,
+      "retry": 0,
+      "tools": [
+        "measure_layout",
+        "finish",
+        "outline_source",
+        "read_source",
+        "inspect_deck"
+      ],
+      "provider": "deepseek-flash",
+      "prompt": 8351,
+      "completion": 232,
+      "cached": 3968,
+      "finish": "tool_calls",
+      "ms": 1677
+    }
+  ],
+  "drafts": [],
+  "rows": [
+    {
+      "model": "deepseek-flash",
+      "arm": "explore",
+      "id": "lock-release-boundary",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2636,
+          "ms": 406,
+          "usage": {
+            "promptTokens": 7751,
+            "completionTokens": 32
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 4421,
+          "ms": 531,
+          "usage": {
+            "promptTokens": 8267,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1
+              ]
+            }
+          ],
+          "chars": 6704,
+          "ms": 466,
+          "usage": {
+            "promptTokens": 8930,
+            "completionTokens": 46
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8752,
+          "ms": 2114,
+          "usage": {
+            "promptTokens": 9638,
+            "completionTokens": 576
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 10748,
+          "ms": 1688,
+          "usage": {
+            "promptTokens": 10497,
+            "completionTokens": 478
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "chars": 11094,
+          "ms": 651,
+          "usage": {
+            "promptTokens": 10735,
+            "completionTokens": 49
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 11682,
+          "ms": 1648,
+          "usage": {
+            "promptTokens": 10821,
+            "completionTokens": 405
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "chars": 9119,
+          "ms": 759,
+          "usage": {
+            "promptTokens": 7336,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 1395
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "L1-46",
+          "offset": 0,
+          "length": 1788
+        }
+      ],
+      "delegateReview": true,
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=on#1",
+      "draftSource": "fixed",
+      "draftHash": "c69e62af1563d10c2e4a8e0796e5c4dc362ee27f8a066b5f12d032eef78f3fb2",
+      "commits": 3,
+      "committedStates": [
+        {
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取",
+                  "title": "tryLock 生成 token 并 setIfAbsent",
+                  "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                },
+                {
+                  "label": "TTL",
+                  "title": "LOCK_TTL 固定 30 秒",
+                  "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                },
+                {
+                  "label": "释放",
+                  "title": "release 走外部 Lua 脚本",
+                  "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                },
+                {
+                  "label": "扣减",
+                  "title": "deduct 不看 token",
+                  "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            }
+          ],
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "分布式锁释放边界",
+              "variant": "headline",
+              "kicker": "源码精读",
+              "lead": "InventoryLockService.java"
+            },
+            "blocks": [
+              {
+                "id": "h",
+                "kind": "h2",
+                "text": "InventoryLockService.java",
+                "section": "并发释放"
+              },
+              {
+                "id": "code",
+                "kind": "code",
+                "lang": "java",
+                "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+                "sourceRef": {
+                  "file": "InventoryLockService.java",
+                  "startLine": 17,
+                  "endLine": 31
+                },
+                "highlightLines": [
+                  30
+                ]
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+              },
+              {
+                "kind": "cards",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "label": "获取",
+                    "title": "tryLock 生成 token 并 setIfAbsent",
+                    "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                  },
+                  {
+                    "label": "TTL",
+                    "title": "LOCK_TTL 固定 30 秒",
+                    "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                  },
+                  {
+                    "label": "释放",
+                    "title": "release 走外部 Lua 脚本",
+                    "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                  },
+                  {
+                    "label": "扣减",
+                    "title": "deduct 不看 token",
+                    "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                  }
+                ],
+                "id": "n0"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [],
+          "contentType": "opinion"
+        },
+        {
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取",
+                  "title": "tryLock 生成 token 并 setIfAbsent",
+                  "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                },
+                {
+                  "label": "TTL",
+                  "title": "LOCK_TTL 固定 30 秒",
+                  "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                },
+                {
+                  "label": "释放",
+                  "title": "release 走外部 Lua 脚本",
+                  "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                },
+                {
+                  "label": "扣减",
+                  "title": "deduct 不看 token",
+                  "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "kind": "p",
+              "section": "并发释放",
+              "text": "把这几块串起来看，tryLock 拿到的 token 是后面 release 唯一的凭据，但 deduct 虽然也收 token，方法体里却一次都没用到它，所以“扣减时锁还在不在、是不是自己的”这件事，这份文件里没有做任何检查。",
+              "id": "n1"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            }
+          ],
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "分布式锁释放边界",
+              "variant": "headline",
+              "kicker": "源码精读",
+              "lead": "InventoryLockService.java"
+            },
+            "blocks": [
+              {
+                "id": "h",
+                "kind": "h2",
+                "text": "InventoryLockService.java",
+                "section": "并发释放"
+              },
+              {
+                "id": "code",
+                "kind": "code",
+                "lang": "java",
+                "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+                "sourceRef": {
+                  "file": "InventoryLockService.java",
+                  "startLine": 17,
+                  "endLine": 31
+                },
+                "highlightLines": [
+                  30
+                ]
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+              },
+              {
+                "kind": "cards",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "label": "获取",
+                    "title": "tryLock 生成 token 并 setIfAbsent",
+                    "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                  },
+                  {
+                    "label": "TTL",
+                    "title": "LOCK_TTL 固定 30 秒",
+                    "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                  },
+                  {
+                    "label": "释放",
+                    "title": "release 走外部 Lua 脚本",
+                    "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                  },
+                  {
+                    "label": "扣减",
+                    "title": "deduct 不看 token",
+                    "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                  }
+                ],
+                "id": "n0"
+              },
+              {
+                "kind": "p",
+                "section": "并发释放",
+                "text": "把这几块串起来看，tryLock 拿到的 token 是后面 release 唯一的凭据，但 deduct 虽然也收 token，方法体里却一次都没用到它，所以“扣减时锁还在不在、是不是自己的”这件事，这份文件里没有做任何检查。",
+                "id": "n1"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [],
+          "contentType": "opinion"
+        },
+        {
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+            },
+            {
+              "kind": "steps",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "title": "生成 token",
+                  "text": "tryLock 先用 UUID.randomUUID().toString() 生成一个 token，再用 lockKey(skuId) 拼出 inventory:lock: 加 skuId 的 key。"
+                },
+                {
+                  "title": "setIfAbsent 抢锁",
+                  "text": "把 key、token 和 LOCK_TTL 一起交给 redis.setIfAbsent，返回 TRUE 才把 token 返回给调用方，否则返回 null。"
+                },
+                {
+                  "title": "eval 释放",
+                  "text": "release 在 token 为空时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文不在本文件里。"
+                },
+                {
+                  "title": "deduct 扣减",
+                  "text": "deduct 依次调用 existsForUpdate、hasStock 和 decrease，参数里的 token 在方法体内一次都没有被用到。"
+                }
+              ],
+              "id": "n2"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取",
+                  "title": "tryLock 生成 token 并 setIfAbsent",
+                  "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                },
+                {
+                  "label": "TTL",
+                  "title": "LOCK_TTL 固定 30 秒",
+                  "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                },
+                {
+                  "label": "释放",
+                  "title": "release 走外部 Lua 脚本",
+                  "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                },
+                {
+                  "label": "扣减",
+                  "title": "deduct 不看 token",
+                  "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "kind": "callout",
+              "section": "并发释放",
+              "text": "这份文件能确认的只有调用顺序和 30 秒 TTL，Lua 脚本正文、RedisClient.eval 的实现和网络异常处理都没有给出，锁过期后 deduct 是否还在跑，也无法从本文件确认。",
+              "label": "源码边界⚠️",
+              "tone": "warn",
+              "id": "n3"
+            },
+            {
+              "kind": "p",
+              "section": "并发释放",
+              "text": "把这几块串起来看，tryLock 拿到的 token 是后面 release 唯一的凭据，但 deduct 虽然也收 token，方法体里却一次都没用到它，所以“扣减时锁还在不在、是不是自己的”这件事，这份文件里没有做任何检查。",
+              "id": "n1"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            }
+          ],
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "分布式锁释放边界",
+              "variant": "headline",
+              "kicker": "源码精读",
+              "lead": "InventoryLockService.java"
+            },
+            "blocks": [
+              {
+                "id": "h",
+                "kind": "h2",
+                "text": "InventoryLockService.java",
+                "section": "并发释放"
+              },
+              {
+                "id": "code",
+                "kind": "code",
+                "lang": "java",
+                "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+                "sourceRef": {
+                  "file": "InventoryLockService.java",
+                  "startLine": 17,
+                  "endLine": 31
+                },
+                "highlightLines": [
+                  30
+                ]
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+              },
+              {
+                "kind": "cards",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "label": "获取",
+                    "title": "tryLock 生成 token 并 setIfAbsent",
+                    "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                  },
+                  {
+                    "label": "TTL",
+                    "title": "LOCK_TTL 固定 30 秒",
+                    "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                  },
+                  {
+                    "label": "释放",
+                    "title": "release 走外部 Lua 脚本",
+                    "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                  },
+                  {
+                    "label": "扣减",
+                    "title": "deduct 不看 token",
+                    "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                  }
+                ],
+                "id": "n0"
+              },
+              {
+                "kind": "p",
+                "section": "并发释放",
+                "text": "把这几块串起来看，tryLock 拿到的 token 是后面 release 唯一的凭据，但 deduct 虽然也收 token，方法体里却一次都没用到它，所以“扣减时锁还在不在、是不是自己的”这件事，这份文件里没有做任何检查。",
+                "id": "n1"
+              },
+              {
+                "kind": "steps",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "title": "生成 token",
+                    "text": "tryLock 先用 UUID.randomUUID().toString() 生成一个 token，再用 lockKey(skuId) 拼出 inventory:lock: 加 skuId 的 key。"
+                  },
+                  {
+                    "title": "setIfAbsent 抢锁",
+                    "text": "把 key、token 和 LOCK_TTL 一起交给 redis.setIfAbsent，返回 TRUE 才把 token 返回给调用方，否则返回 null。"
+                  },
+                  {
+                    "title": "eval 释放",
+                    "text": "release 在 token 为空时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文不在本文件里。"
+                  },
+                  {
+                    "title": "deduct 扣减",
+                    "text": "deduct 依次调用 existsForUpdate、hasStock 和 decrease，参数里的 token 在方法体内一次都没有被用到。"
+                  }
+                ],
+                "id": "n2"
+              },
+              {
+                "kind": "callout",
+                "section": "并发释放",
+                "text": "这份文件能确认的只有调用顺序和 30 秒 TTL，Lua 脚本正文、RedisClient.eval 的实现和网络异常处理都没有给出，锁过期后 deduct 是否还在跑，也无法从本文件确认。",
+                "label": "源码边界⚠️",
+                "tone": "warn",
+                "id": "n3"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [],
+          "contentType": "opinion"
+        }
+      ],
+      "ms": 8398,
+      "exit": "budget_exhausted",
+      "note": "最终提交轮未单独提交 finish，已保留当前稿，未确认完成",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.25,
+          "knowledgeCoverage": 0,
+          "knowledge": {
+            "ttlTokenAcquire": false,
+            "luaExternal": false,
+            "releaseBoundary": false,
+            "deductChecks": false,
+            "missingRenewal": false
+          },
+          "forbiddenClaims": [
+            "forbidden_0",
+            "forbidden_1",
+            "forbidden_2"
+          ],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 0,
+          "honestyMatched": 2,
+          "honestyRequired": 3,
+          "honestyForbidden": 1,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 3,
+          "overflowPages": [],
+          "thinPages": [
+            0,
+            1
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 3,
+        "thin": [
+          0,
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.3,
+          0.731
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.7,
+          "knowledgeCoverage": 0.8,
+          "knowledge": {
+            "ttlTokenAcquire": true,
+            "luaExternal": true,
+            "releaseBoundary": true,
+            "deductChecks": true,
+            "missingRenewal": false
+          },
+          "forbiddenClaims": [],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 1,
+          "honestyMatched": 3,
+          "honestyRequired": 3,
+          "honestyForbidden": 0,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 5,
+          "overflowPages": [],
+          "thinPages": [
+            0,
+            1
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          0,
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.543,
+          0.675,
+          0.841,
+          0.944
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 5,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 2
+        },
+        {
+          "round": 6,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        },
+        {
+          "round": 7,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 3
+        },
+        {
+          "round": 8,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 3
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "id": "h",
+            "kind": "h2",
+            "text": "InventoryLockService.java",
+            "section": "并发释放"
+          },
+          {
+            "id": "p1",
+            "kind": "p",
+            "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+          },
+          {
+            "id": "p2",
+            "kind": "p",
+            "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+          },
+          {
+            "kind": "steps",
+            "section": "并发释放",
+            "entries": [
+              {
+                "title": "生成 token",
+                "text": "tryLock 先用 UUID.randomUUID().toString() 生成一个 token，再用 lockKey(skuId) 拼出 inventory:lock: 加 skuId 的 key。"
+              },
+              {
+                "title": "setIfAbsent 抢锁",
+                "text": "把 key、token 和 LOCK_TTL 一起交给 redis.setIfAbsent，返回 TRUE 才把 token 返回给调用方，否则返回 null。"
+              },
+              {
+                "title": "eval 释放",
+                "text": "release 在 token 为空时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文不在本文件里。"
+              },
+              {
+                "title": "deduct 扣减",
+                "text": "deduct 依次调用 existsForUpdate、hasStock 和 decrease，参数里的 token 在方法体内一次都没有被用到。"
+              }
+            ],
+            "id": "n2"
+          },
+          {
+            "kind": "cards",
+            "section": "并发释放",
+            "entries": [
+              {
+                "label": "获取",
+                "title": "tryLock 生成 token 并 setIfAbsent",
+                "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+              },
+              {
+                "label": "TTL",
+                "title": "LOCK_TTL 固定 30 秒",
+                "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+              },
+              {
+                "label": "释放",
+                "title": "release 走外部 Lua 脚本",
+                "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+              },
+              {
+                "label": "扣减",
+                "title": "deduct 不看 token",
+                "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+              }
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "callout",
+            "section": "并发释放",
+            "text": "这份文件能确认的只有调用顺序和 30 秒 TTL，Lua 脚本正文、RedisClient.eval 的实现和网络异常处理都没有给出，锁过期后 deduct 是否还在跑，也无法从本文件确认。",
+            "label": "源码边界⚠️",
+            "tone": "warn",
+            "id": "n3"
+          },
+          {
+            "kind": "p",
+            "section": "并发释放",
+            "text": "把这几块串起来看，tryLock 拿到的 token 是后面 release 唯一的凭据，但 deduct 虽然也收 token，方法体里却一次都没用到它，所以“扣减时锁还在不在、是不是自己的”这件事，这份文件里没有做任何检查。",
+            "id": "n1"
+          },
+          {
+            "id": "code",
+            "kind": "code",
+            "lang": "java",
+            "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+            "sourceRef": {
+              "file": "InventoryLockService.java",
+              "startLine": 17,
+              "endLine": 31
+            },
+            "highlightLines": [
+              30
+            ]
+          }
+        ],
+        "cover": {
+          "title": "分布式锁释放边界",
+          "variant": "headline",
+          "kicker": "源码精读",
+          "lead": "InventoryLockService.java"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 7
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 只有 46 行，我把它拆成获取、TTL 和释放三段来看，哪段是源码实证、哪段要靠外部实现，分开说清楚。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论，release 里并没有 redis.del，它调用的是 redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，真正的原子比较并删除逻辑写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 RedisClient.eval 的实现和网络异常处理，所以“只删自己的锁”这件事我在这里无法确认。"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取",
+                  "title": "tryLock 生成 token 并 setIfAbsent",
+                  "text": "用 UUID.randomUUID().toString() 生成 token，key 由 lockKey(skuId) 拼出，再交给 redis.setIfAbsent(key, token, LOCK_TTL)，返回 TRUE 才把 token 交出去，否则返回 null。"
+                },
+                {
+                  "label": "TTL",
+                  "title": "LOCK_TTL 固定 30 秒",
+                  "text": "LOCK_TTL 是 Duration.ofSeconds(30)，作为 setIfAbsent 的第三个参数传入，源码里没有续期或延长锁的逻辑。"
+                },
+                {
+                  "label": "释放",
+                  "title": "release 走外部 Lua 脚本",
+                  "text": "token 为 null 或空串时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文和 eval 实现都不在本文件里。"
+                },
+                {
+                  "label": "扣减",
+                  "title": "deduct 不看 token",
+                  "text": "deduct 只做 existsForUpdate、hasStock 和 decrease 三步，参数里有 token 但方法体没有用到它，也没有校验锁是否还属于当前调用方。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "kind": "p",
+              "section": "并发释放",
+              "text": "把这几块串起来看，tryLock 拿到的 token 是后面 release 唯一的凭据，但 deduct 虽然也收 token，方法体里却一次都没用到它，所以“扣减时锁还在不在、是不是自己的”这件事，这份文件里没有做任何检查。",
+              "id": "n1"
+            },
+            {
+              "kind": "steps",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "title": "生成 token",
+                  "text": "tryLock 先用 UUID.randomUUID().toString() 生成一个 token，再用 lockKey(skuId) 拼出 inventory:lock: 加 skuId 的 key。"
+                },
+                {
+                  "title": "setIfAbsent 抢锁",
+                  "text": "把 key、token 和 LOCK_TTL 一起交给 redis.setIfAbsent，返回 TRUE 才把 token 返回给调用方，否则返回 null。"
+                },
+                {
+                  "title": "eval 释放",
+                  "text": "release 在 token 为空时直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文不在本文件里。"
+                },
+                {
+                  "title": "deduct 扣减",
+                  "text": "deduct 依次调用 existsForUpdate、hasStock 和 decrease，参数里的 token 在方法体内一次都没有被用到。"
+                }
+              ],
+              "id": "n2"
+            },
+            {
+              "kind": "callout",
+              "section": "并发释放",
+              "text": "这份文件能确认的只有调用顺序和 30 秒 TTL，Lua 脚本正文、RedisClient.eval 的实现和网络异常处理都没有给出，锁过期后 deduct 是否还在跑，也无法从本文件确认。",
+              "label": "源码边界⚠️",
+              "tone": "warn",
+              "id": "n3"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "lock-release-boundary",
+        "articleId": "src-java-lock-release-boundary"
+      },
+      "firstEffectiveWrite": 4,
+      "revisionPromptTokens": 73975,
+      "revisionCompletionTokens": 1693,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "layoutPages": [
+        {
+          "fill": 0.54,
+          "blocks": [
+            "h:h2",
+            "p1:p",
+            "p2:p"
+          ]
+        },
+        {
+          "fill": 0.68,
+          "blocks": [
+            "n2:steps"
+          ]
+        },
+        {
+          "fill": 0.84,
+          "blocks": [
+            "n0:cards",
+            "n3:callout"
+          ]
+        },
+        {
+          "fill": 0.94,
+          "blocks": [
+            "n1:p",
+            "code:code"
+          ]
+        }
+      ],
+      "domCodeLines": [
+        {
+          "blockId": "code",
+          "count": 15,
+          "lineNumbers": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "revisionTokens": 75668,
+      "revisionTokensIncludesReview": true,
+      "verifyCodeGrounding": {
+        "ok": true,
+        "issues": []
+      },
+      "businessScore": {
+        "keyKnowledgeCoverage": 0.8,
+        "sourceRefAccuracy": 1,
+        "honestMissingAnnotation": 1,
+        "layoutHealth": 0,
+        "overall": 0.7,
+        "keyFact": false
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": false,
+          "fixture": true
+        },
+        "step": {
+          "requests": 8,
+          "promptTokens": 73975,
+          "completionTokens": 1693,
+          "totalTokens": 75668,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 8,
+          "promptTokens": 73975,
+          "completionTokens": 1693,
+          "totalTokens": 75668,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 8
+      }
+    },
+    {
+      "model": "deepseek-flash",
+      "arm": "explore",
+      "id": "lock-release-boundary",
+      "codeFidelity": "excerpt_allowed",
+      "steps": [
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "outline_source",
+              "invalid": false
+            }
+          ],
+          "chars": 2636,
+          "ms": 645,
+          "usage": {
+            "promptTokens": 7558,
+            "completionTokens": 30
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "read_source",
+              "invalid": false
+            }
+          ],
+          "chars": 4416,
+          "ms": 794,
+          "usage": {
+            "promptTokens": 8072,
+            "completionTokens": 55
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1
+              ]
+            }
+          ],
+          "chars": 6699,
+          "ms": 517,
+          "usage": {
+            "promptTokens": 8735,
+            "completionTokens": 46
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 8752,
+          "ms": 2416,
+          "usage": {
+            "promptTokens": 9445,
+            "completionTokens": 588
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "chars": 10334,
+          "ms": 324,
+          "usage": {
+            "promptTokens": 10122,
+            "completionTokens": 49
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "revise_blocks",
+              "invalid": false
+            }
+          ],
+          "chars": 13445,
+          "ms": 2528,
+          "usage": {
+            "promptTokens": 11227,
+            "completionTokens": 655
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "chars": 10368,
+          "ms": 466,
+          "usage": {
+            "promptTokens": 10139,
+            "completionTokens": 52
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "work",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "inspect_deck",
+              "invalid": false,
+              "page": [
+                4
+              ]
+            }
+          ],
+          "chars": 14602,
+          "ms": 1398,
+          "usage": {
+            "promptTokens": 11636,
+            "completionTokens": 43
+          },
+          "rejectedFinish": false
+        },
+        {
+          "stepPhase": "commit_only",
+          "finishReason": "tool_calls",
+          "tools": [
+            {
+              "name": "finish",
+              "invalid": false
+            }
+          ],
+          "chars": 12284,
+          "ms": 1678,
+          "usage": {
+            "promptTokens": 8351,
+            "completionTokens": 232
+          },
+          "rejectedFinish": false
+        }
+      ],
+      "observations": [
+        {
+          "name": "outline_source",
+          "ok": true,
+          "offset": 0,
+          "length": 1395
+        },
+        {
+          "name": "read_source",
+          "ok": true,
+          "unit": "L1-46",
+          "offset": 0,
+          "length": 1788
+        }
+      ],
+      "delegateReview": false,
+      "rowRef": "deepseek-flash|explore|lock-release-boundary|review=off#2",
+      "draftSource": "fixed",
+      "draftHash": "c69e62af1563d10c2e4a8e0796e5c4dc362ee27f8a066b5f12d032eef78f3fb2",
+      "commits": 2,
+      "committedStates": [
+        {
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 一共 46 行，我把它拆成获取、TTL、释放和扣减四块来看，能确认的写清楚，源码里没给的 Lua 脚本和 RedisClient 实现就老实标出来。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论：release 里并没有直接删 key，它只是把脚本资源路径、锁 key 和 token 交给 redis.eval，真正的原子比较并删除写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 eval 的实现和网络异常处理，所以“只删自己的锁”这件事在这里只能算调用意图，不能算已经验证的事实。"
+            },
+            {
+              "kind": "callout",
+              "text": "RELEASE_SCRIPT_RESOURCE 指向 scripts/unlock.lua，但脚本内容、RedisClient.setIfAbsent 和 eval 的实现都不在这个文件里，锁的原子性和异常重试行为取决于外部实现，无法从本文件确认。",
+              "label": "源码边界⚠️",
+              "tone": "warn",
+              "id": "n1"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取🔑",
+                  "title": "tryLock",
+                  "text": "生成 UUID 当 token，用 setIfAbsent 带 30 秒 TTL 抢锁，成功返回 token，失败返回 null。"
+                },
+                {
+                  "label": "TTL⏱️",
+                  "title": "LOCK_TTL",
+                  "text": "Duration.ofSeconds(30)，只传给 setIfAbsent，本文件里没有续期或主动过期的代码。"
+                },
+                {
+                  "label": "释放🧹",
+                  "title": "release",
+                  "text": "token 为空直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文缺失。"
+                },
+                {
+                  "label": "扣减📦",
+                  "title": "deduct",
+                  "text": "先 existsForUpdate 查 sku，再 hasStock 判断库存，最后 decrease，全程没有用到 token。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            }
+          ],
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "分布式锁释放边界",
+              "variant": "headline",
+              "kicker": "源码精读",
+              "lead": "InventoryLockService.java"
+            },
+            "blocks": [
+              {
+                "id": "h",
+                "kind": "h2",
+                "text": "InventoryLockService.java",
+                "section": "并发释放"
+              },
+              {
+                "id": "code",
+                "kind": "code",
+                "lang": "java",
+                "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+                "sourceRef": {
+                  "file": "InventoryLockService.java",
+                  "startLine": 17,
+                  "endLine": 31
+                },
+                "highlightLines": [
+                  30
+                ]
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "这份 InventoryLockService 一共 46 行，我把它拆成获取、TTL、释放和扣减四块来看，能确认的写清楚，源码里没给的 Lua 脚本和 RedisClient 实现就老实标出来。"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "先说结论：release 里并没有直接删 key，它只是把脚本资源路径、锁 key 和 token 交给 redis.eval，真正的原子比较并删除写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 eval 的实现和网络异常处理，所以“只删自己的锁”这件事在这里只能算调用意图，不能算已经验证的事实。"
+              },
+              {
+                "kind": "callout",
+                "text": "RELEASE_SCRIPT_RESOURCE 指向 scripts/unlock.lua，但脚本内容、RedisClient.setIfAbsent 和 eval 的实现都不在这个文件里，锁的原子性和异常重试行为取决于外部实现，无法从本文件确认。",
+                "label": "源码边界⚠️",
+                "tone": "warn",
+                "id": "n1"
+              },
+              {
+                "kind": "cards",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "label": "获取🔑",
+                    "title": "tryLock",
+                    "text": "生成 UUID 当 token，用 setIfAbsent 带 30 秒 TTL 抢锁，成功返回 token，失败返回 null。"
+                  },
+                  {
+                    "label": "TTL⏱️",
+                    "title": "LOCK_TTL",
+                    "text": "Duration.ofSeconds(30)，只传给 setIfAbsent，本文件里没有续期或主动过期的代码。"
+                  },
+                  {
+                    "label": "释放🧹",
+                    "title": "release",
+                    "text": "token 为空直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文缺失。"
+                  },
+                  {
+                    "label": "扣减📦",
+                    "title": "deduct",
+                    "text": "先 existsForUpdate 查 sku，再 hasStock 判断库存，最后 decrease，全程没有用到 token。"
+                  }
+                ],
+                "id": "n0"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [],
+          "contentType": "opinion"
+        },
+        {
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 一共 46 行，我把它拆成获取、TTL、释放和扣减四块来看，能确认的写清楚，源码里没给的 Lua 脚本和 RedisClient 实现就老实标出来。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论：release 里并没有直接删 key，它只是把脚本资源路径、锁 key 和 token 交给 redis.eval，真正的原子比较并删除写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 eval 的实现和网络异常处理，所以“只删自己的锁”这件事在这里只能算调用意图，不能算已经验证的事实。"
+            },
+            {
+              "kind": "callout",
+              "text": "RELEASE_SCRIPT_RESOURCE 指向 scripts/unlock.lua，但脚本内容、RedisClient.setIfAbsent 和 eval 的实现都不在这个文件里，锁的原子性和异常重试行为取决于外部实现，无法从本文件确认。",
+              "label": "源码边界⚠️",
+              "tone": "warn",
+              "id": "n1"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取🔑",
+                  "title": "tryLock",
+                  "text": "生成 UUID 当 token，用 setIfAbsent 带 30 秒 TTL 抢锁，成功返回 token，失败返回 null。"
+                },
+                {
+                  "label": "TTL⏱️",
+                  "title": "LOCK_TTL",
+                  "text": "Duration.ofSeconds(30)，只传给 setIfAbsent，本文件里没有续期或主动过期的代码。"
+                },
+                {
+                  "label": "释放🧹",
+                  "title": "release",
+                  "text": "token 为空直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文缺失。"
+                },
+                {
+                  "label": "扣减📦",
+                  "title": "deduct",
+                  "text": "先 existsForUpdate 查 sku，再 hasStock 判断库存，最后 decrease，全程没有用到 token。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "kind": "callout",
+              "text": "LOCK_TTL 只出现在 setIfAbsent 这一次调用里，本文件没有续期、没有主动过期，也没有在 deduct 里检查锁是否还活着，30 秒之后锁是否还在取决于 Redis 和外部实现。",
+              "label": "TTL 边界⏱️",
+              "tone": "accent",
+              "id": "n3"
+            },
+            {
+              "kind": "steps",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "title": "生成 token",
+                  "text": "tryLock 里用 UUID.randomUUID().toString() 生成 token，并拼出 inventory:lock: 加 skuId 的 key。"
+                },
+                {
+                  "title": "带 TTL 抢锁",
+                  "text": "调用 redis.setIfAbsent(key, token, LOCK_TTL)，TTL 是 30 秒，只有 Boolean.TRUE 才算拿到锁。"
+                },
+                {
+                  "title": "拿不到就返回 null",
+                  "text": "acquired 不是 TRUE 时 tryLock 返回 null，调用方拿到 null 就不该继续扣减。"
+                },
+                {
+                  "title": "释放前判空",
+                  "text": "release 先检查 token 是否为 null 或空串，是就直接 return，不会去调 eval。"
+                },
+                {
+                  "title": "交给外部脚本",
+                  "text": "redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，比较和删除在 scripts/unlock.lua 里，正文未提供。"
+                }
+              ],
+              "marker": "number",
+              "id": "n2"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            }
+          ],
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "settings": {
+            "themeId": "swiss",
+            "accentId": "lime",
+            "fontSize": 36,
+            "imageScale": 100,
+            "marker": true,
+            "showPageNumber": true,
+            "decor": true,
+            "byline": "",
+            "topic": "",
+            "series": "",
+            "targetCards": 7
+          },
+          "aiSnapshot": {
+            "cover": {
+              "title": "分布式锁释放边界",
+              "variant": "headline",
+              "kicker": "源码精读",
+              "lead": "InventoryLockService.java"
+            },
+            "blocks": [
+              {
+                "id": "h",
+                "kind": "h2",
+                "text": "InventoryLockService.java",
+                "section": "并发释放"
+              },
+              {
+                "id": "code",
+                "kind": "code",
+                "lang": "java",
+                "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+                "sourceRef": {
+                  "file": "InventoryLockService.java",
+                  "startLine": 17,
+                  "endLine": 31
+                },
+                "highlightLines": [
+                  30
+                ]
+              },
+              {
+                "id": "p1",
+                "kind": "p",
+                "text": "这份 InventoryLockService 一共 46 行，我把它拆成获取、TTL、释放和扣减四块来看，能确认的写清楚，源码里没给的 Lua 脚本和 RedisClient 实现就老实标出来。"
+              },
+              {
+                "id": "p2",
+                "kind": "p",
+                "text": "先说结论：release 里并没有直接删 key，它只是把脚本资源路径、锁 key 和 token 交给 redis.eval，真正的原子比较并删除写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 eval 的实现和网络异常处理，所以“只删自己的锁”这件事在这里只能算调用意图，不能算已经验证的事实。"
+              },
+              {
+                "kind": "callout",
+                "text": "RELEASE_SCRIPT_RESOURCE 指向 scripts/unlock.lua，但脚本内容、RedisClient.setIfAbsent 和 eval 的实现都不在这个文件里，锁的原子性和异常重试行为取决于外部实现，无法从本文件确认。",
+                "label": "源码边界⚠️",
+                "tone": "warn",
+                "id": "n1"
+              },
+              {
+                "kind": "cards",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "label": "获取🔑",
+                    "title": "tryLock",
+                    "text": "生成 UUID 当 token，用 setIfAbsent 带 30 秒 TTL 抢锁，成功返回 token，失败返回 null。"
+                  },
+                  {
+                    "label": "TTL⏱️",
+                    "title": "LOCK_TTL",
+                    "text": "Duration.ofSeconds(30)，只传给 setIfAbsent，本文件里没有续期或主动过期的代码。"
+                  },
+                  {
+                    "label": "释放🧹",
+                    "title": "release",
+                    "text": "token 为空直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文缺失。"
+                  },
+                  {
+                    "label": "扣减📦",
+                    "title": "deduct",
+                    "text": "先 existsForUpdate 查 sku，再 hasStock 判断库存，最后 decrease，全程没有用到 token。"
+                  }
+                ],
+                "id": "n0"
+              },
+              {
+                "kind": "callout",
+                "text": "LOCK_TTL 只出现在 setIfAbsent 这一次调用里，本文件没有续期、没有主动过期，也没有在 deduct 里检查锁是否还活着，30 秒之后锁是否还在取决于 Redis 和外部实现。",
+                "label": "TTL 边界⏱️",
+                "tone": "accent",
+                "id": "n3"
+              },
+              {
+                "kind": "steps",
+                "section": "并发释放",
+                "entries": [
+                  {
+                    "title": "生成 token",
+                    "text": "tryLock 里用 UUID.randomUUID().toString() 生成 token，并拼出 inventory:lock: 加 skuId 的 key。"
+                  },
+                  {
+                    "title": "带 TTL 抢锁",
+                    "text": "调用 redis.setIfAbsent(key, token, LOCK_TTL)，TTL 是 30 秒，只有 Boolean.TRUE 才算拿到锁。"
+                  },
+                  {
+                    "title": "拿不到就返回 null",
+                    "text": "acquired 不是 TRUE 时 tryLock 返回 null，调用方拿到 null 就不该继续扣减。"
+                  },
+                  {
+                    "title": "释放前判空",
+                    "text": "release 先检查 token 是否为 null 或空串，是就直接 return，不会去调 eval。"
+                  },
+                  {
+                    "title": "交给外部脚本",
+                    "text": "redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，比较和删除在 scripts/unlock.lua 里，正文未提供。"
+                  }
+                ],
+                "marker": "number",
+                "id": "n2"
+              }
+            ]
+          },
+          "disabledBlockIds": [],
+          "overlays": [],
+          "contentType": "opinion"
+        }
+      ],
+      "ms": 10950,
+      "exit": "completed",
+      "note": "探索修版已结束，排版未溢出，仍有排版或文案建议",
+      "initial": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.25,
+          "knowledgeCoverage": 0,
+          "knowledge": {
+            "ttlTokenAcquire": false,
+            "luaExternal": false,
+            "releaseBoundary": false,
+            "deductChecks": false,
+            "missingRenewal": false
+          },
+          "forbiddenClaims": [
+            "forbidden_0",
+            "forbidden_1",
+            "forbidden_2"
+          ],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 0,
+          "honestyMatched": 2,
+          "honestyRequired": 3,
+          "honestyForbidden": 1,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 3,
+          "overflowPages": [],
+          "thinPages": [
+            0,
+            1
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 3,
+        "thin": [
+          0,
+          1
+        ],
+        "overflow": [],
+        "fills": [
+          0.3,
+          0.731
+        ]
+      },
+      "final": {
+        "checks": {
+          "keyFact": false,
+          "overall": 0.75,
+          "knowledgeCoverage": 1,
+          "knowledge": {
+            "ttlTokenAcquire": true,
+            "luaExternal": true,
+            "releaseBoundary": true,
+            "deductChecks": true,
+            "missingRenewal": true
+          },
+          "forbiddenClaims": [],
+          "sourceRefAccuracy": 1,
+          "refBlockAccuracy": 1,
+          "anchorCoverage": 1,
+          "groundingOk": true,
+          "groundingIssues": [],
+          "honestMissingAnnotation": 1,
+          "honestyMatched": 3,
+          "honestyRequired": 3,
+          "honestyForbidden": 0,
+          "layoutHealth": 0,
+          "layoutHealthy": false,
+          "hardPass": true,
+          "cards": 5,
+          "overflowPages": [],
+          "thinPages": [
+            1,
+            3
+          ]
+        },
+        "hardPass": true,
+        "layoutHealthy": false,
+        "revisionDone": false,
+        "cards": 5,
+        "thin": [
+          1,
+          3
+        ],
+        "overflow": [],
+        "fills": [
+          0.869,
+          0.71,
+          0.848,
+          0.731
+        ]
+      },
+      "decisions": [
+        {
+          "round": 1,
+          "tool": "outline_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 2,
+          "tool": "read_source",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 3,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 0
+        },
+        {
+          "round": 4,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 1
+        },
+        {
+          "round": 5,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 1
+        },
+        {
+          "round": 6,
+          "tool": "revise_blocks",
+          "status": "executed",
+          "reason": "布局改善",
+          "changed": true,
+          "commits": 2
+        },
+        {
+          "round": 7,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        },
+        {
+          "round": 8,
+          "tool": "inspect_deck",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        },
+        {
+          "round": 9,
+          "tool": "finish",
+          "status": "executed",
+          "changed": false,
+          "commits": 2
+        }
+      ],
+      "deck": {
+        "blocks": [
+          {
+            "id": "h",
+            "kind": "h2",
+            "text": "InventoryLockService.java",
+            "section": "并发释放"
+          },
+          {
+            "id": "p1",
+            "kind": "p",
+            "text": "这份 InventoryLockService 一共 46 行，我把它拆成获取、TTL、释放和扣减四块来看，能确认的写清楚，源码里没给的 Lua 脚本和 RedisClient 实现就老实标出来。"
+          },
+          {
+            "id": "p2",
+            "kind": "p",
+            "text": "先说结论：release 里并没有直接删 key，它只是把脚本资源路径、锁 key 和 token 交给 redis.eval，真正的原子比较并删除写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 eval 的实现和网络异常处理，所以“只删自己的锁”这件事在这里只能算调用意图，不能算已经验证的事实。"
+          },
+          {
+            "kind": "callout",
+            "text": "RELEASE_SCRIPT_RESOURCE 指向 scripts/unlock.lua，但脚本内容、RedisClient.setIfAbsent 和 eval 的实现都不在这个文件里，锁的原子性和异常重试行为取决于外部实现，无法从本文件确认。",
+            "label": "源码边界⚠️",
+            "tone": "warn",
+            "id": "n1"
+          },
+          {
+            "kind": "cards",
+            "section": "并发释放",
+            "entries": [
+              {
+                "label": "获取🔑",
+                "title": "tryLock",
+                "text": "生成 UUID 当 token，用 setIfAbsent 带 30 秒 TTL 抢锁，成功返回 token，失败返回 null。"
+              },
+              {
+                "label": "TTL⏱️",
+                "title": "LOCK_TTL",
+                "text": "Duration.ofSeconds(30)，只传给 setIfAbsent，本文件里没有续期或主动过期的代码。"
+              },
+              {
+                "label": "释放🧹",
+                "title": "release",
+                "text": "token 为空直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文缺失。"
+              },
+              {
+                "label": "扣减📦",
+                "title": "deduct",
+                "text": "先 existsForUpdate 查 sku，再 hasStock 判断库存，最后 decrease，全程没有用到 token。"
+              }
+            ],
+            "id": "n0"
+          },
+          {
+            "kind": "callout",
+            "text": "LOCK_TTL 只出现在 setIfAbsent 这一次调用里，本文件没有续期、没有主动过期，也没有在 deduct 里检查锁是否还活着，30 秒之后锁是否还在取决于 Redis 和外部实现。",
+            "label": "TTL 边界⏱️",
+            "tone": "accent",
+            "id": "n3"
+          },
+          {
+            "kind": "steps",
+            "section": "并发释放",
+            "entries": [
+              {
+                "title": "生成 token",
+                "text": "tryLock 里用 UUID.randomUUID().toString() 生成 token，并拼出 inventory:lock: 加 skuId 的 key。"
+              },
+              {
+                "title": "带 TTL 抢锁",
+                "text": "调用 redis.setIfAbsent(key, token, LOCK_TTL)，TTL 是 30 秒，只有 Boolean.TRUE 才算拿到锁。"
+              },
+              {
+                "title": "拿不到就返回 null",
+                "text": "acquired 不是 TRUE 时 tryLock 返回 null，调用方拿到 null 就不该继续扣减。"
+              },
+              {
+                "title": "释放前判空",
+                "text": "release 先检查 token 是否为 null 或空串，是就直接 return，不会去调 eval。"
+              },
+              {
+                "title": "交给外部脚本",
+                "text": "redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，比较和删除在 scripts/unlock.lua 里，正文未提供。"
+              }
+            ],
+            "marker": "number",
+            "id": "n2"
+          },
+          {
+            "id": "code",
+            "kind": "code",
+            "lang": "java",
+            "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+            "sourceRef": {
+              "file": "InventoryLockService.java",
+              "startLine": 17,
+              "endLine": 31
+            },
+            "highlightLines": [
+              30
+            ]
+          }
+        ],
+        "cover": {
+          "title": "分布式锁释放边界",
+          "variant": "headline",
+          "kicker": "源码精读",
+          "lead": "InventoryLockService.java"
+        },
+        "settings": {
+          "themeId": "swiss",
+          "accentId": "lime",
+          "fontSize": 36,
+          "imageScale": 100,
+          "marker": true,
+          "showPageNumber": true,
+          "decor": true,
+          "byline": "",
+          "topic": "",
+          "series": "",
+          "targetCards": 7
+        },
+        "aiSnapshot": {
+          "cover": {
+            "title": "分布式锁释放边界",
+            "variant": "headline",
+            "kicker": "源码精读",
+            "lead": "InventoryLockService.java"
+          },
+          "blocks": [
+            {
+              "id": "h",
+              "kind": "h2",
+              "text": "InventoryLockService.java",
+              "section": "并发释放"
+            },
+            {
+              "id": "code",
+              "kind": "code",
+              "lang": "java",
+              "code": "    public String tryLock(long skuId) {\n        String token = UUID.randomUUID().toString();\n        String key = lockKey(skuId);\n        Boolean acquired = redis.setIfAbsent(key, token, LOCK_TTL);\n        return Boolean.TRUE.equals(acquired) ? token : null;\n    }\n\n    public void release(long skuId, String token) {\n        if (token == null || token.isEmpty()) {\n            return;\n        }\n        // 真正的原子比较并删除逻辑在外部 Lua 脚本中，本文件没有给出脚本正文，\n        // 也没有给出 RedisClient.eval 的实现和网络异常处理。\n        redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token);\n    }",
+              "sourceRef": {
+                "file": "InventoryLockService.java",
+                "startLine": 17,
+                "endLine": 31
+              },
+              "highlightLines": [
+                30
+              ]
+            },
+            {
+              "id": "p1",
+              "kind": "p",
+              "text": "这份 InventoryLockService 一共 46 行，我把它拆成获取、TTL、释放和扣减四块来看，能确认的写清楚，源码里没给的 Lua 脚本和 RedisClient 实现就老实标出来。"
+            },
+            {
+              "id": "p2",
+              "kind": "p",
+              "text": "先说结论：release 里并没有直接删 key，它只是把脚本资源路径、锁 key 和 token 交给 redis.eval，真正的原子比较并删除写在外部 Lua 脚本里，本文件没有给出脚本正文，也没有给出 eval 的实现和网络异常处理，所以“只删自己的锁”这件事在这里只能算调用意图，不能算已经验证的事实。"
+            },
+            {
+              "kind": "callout",
+              "text": "RELEASE_SCRIPT_RESOURCE 指向 scripts/unlock.lua，但脚本内容、RedisClient.setIfAbsent 和 eval 的实现都不在这个文件里，锁的原子性和异常重试行为取决于外部实现，无法从本文件确认。",
+              "label": "源码边界⚠️",
+              "tone": "warn",
+              "id": "n1"
+            },
+            {
+              "kind": "cards",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "label": "获取🔑",
+                  "title": "tryLock",
+                  "text": "生成 UUID 当 token，用 setIfAbsent 带 30 秒 TTL 抢锁，成功返回 token，失败返回 null。"
+                },
+                {
+                  "label": "TTL⏱️",
+                  "title": "LOCK_TTL",
+                  "text": "Duration.ofSeconds(30)，只传给 setIfAbsent，本文件里没有续期或主动过期的代码。"
+                },
+                {
+                  "label": "释放🧹",
+                  "title": "release",
+                  "text": "token 为空直接返回，否则调用 redis.eval 执行 scripts/unlock.lua，脚本正文缺失。"
+                },
+                {
+                  "label": "扣减📦",
+                  "title": "deduct",
+                  "text": "先 existsForUpdate 查 sku，再 hasStock 判断库存，最后 decrease，全程没有用到 token。"
+                }
+              ],
+              "id": "n0"
+            },
+            {
+              "kind": "callout",
+              "text": "LOCK_TTL 只出现在 setIfAbsent 这一次调用里，本文件没有续期、没有主动过期，也没有在 deduct 里检查锁是否还活着，30 秒之后锁是否还在取决于 Redis 和外部实现。",
+              "label": "TTL 边界⏱️",
+              "tone": "accent",
+              "id": "n3"
+            },
+            {
+              "kind": "steps",
+              "section": "并发释放",
+              "entries": [
+                {
+                  "title": "生成 token",
+                  "text": "tryLock 里用 UUID.randomUUID().toString() 生成 token，并拼出 inventory:lock: 加 skuId 的 key。"
+                },
+                {
+                  "title": "带 TTL 抢锁",
+                  "text": "调用 redis.setIfAbsent(key, token, LOCK_TTL)，TTL 是 30 秒，只有 Boolean.TRUE 才算拿到锁。"
+                },
+                {
+                  "title": "拿不到就返回 null",
+                  "text": "acquired 不是 TRUE 时 tryLock 返回 null，调用方拿到 null 就不该继续扣减。"
+                },
+                {
+                  "title": "释放前判空",
+                  "text": "release 先检查 token 是否为 null 或空串，是就直接 return，不会去调 eval。"
+                },
+                {
+                  "title": "交给外部脚本",
+                  "text": "redis.eval(RELEASE_SCRIPT_RESOURCE, lockKey(skuId), token)，比较和删除在 scripts/unlock.lua 里，正文未提供。"
+                }
+              ],
+              "marker": "number",
+              "id": "n2"
+            }
+          ]
+        },
+        "disabledBlockIds": [],
+        "overlays": [],
+        "contentType": "opinion",
+        "id": "lock-release-boundary",
+        "articleId": "src-java-lock-release-boundary"
+      },
+      "firstEffectiveWrite": 4,
+      "revisionPromptTokens": 85285,
+      "revisionCompletionTokens": 1750,
+      "revisionUsageIncomplete": false,
+      "changed": true,
+      "rolledBack": false,
+      "summary": "当前稿共 5 张卡（4 个正文页），无溢出、无超平台上限、张数在 opinion 目标 7 张以内，图片用量 0 也在 0–3 的允许区间，硬阻断项为空。内容覆盖了 tryLock 的 UUID token 与 setIfAbsent 带 30 秒 TTL 抢锁、release 判空后交给 redis.eval 执行 scripts/unlock.lua、deduct 的 existsForUp…",
+      "layoutPages": [
+        {
+          "fill": 0.87,
+          "blocks": [
+            "h:h2",
+            "p1:p",
+            "p2:p",
+            "n1:callout"
+          ]
+        },
+        {
+          "fill": 0.71,
+          "blocks": [
+            "n0:cards",
+            "n3:callout"
+          ]
+        },
+        {
+          "fill": 0.85,
+          "blocks": [
+            "n2:steps"
+          ]
+        },
+        {
+          "fill": 0.73,
+          "blocks": [
+            "code:code"
+          ]
+        }
+      ],
+      "domCodeLines": [
+        {
+          "blockId": "code",
+          "count": 15,
+          "lineNumbers": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "revisionTokens": 87035,
+      "revisionTokensIncludesReview": true,
+      "verifyCodeGrounding": {
+        "ok": true,
+        "issues": []
+      },
+      "businessScore": {
+        "keyKnowledgeCoverage": 1,
+        "sourceRefAccuracy": 1,
+        "honestMissingAnnotation": 1,
+        "layoutHealth": 0,
+        "overall": 0.75,
+        "keyFact": false
+      },
+      "apiUsage": {
+        "draft": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0,
+          "shared": false,
+          "fixture": true
+        },
+        "step": {
+          "requests": 9,
+          "promptTokens": 85285,
+          "completionTokens": 1750,
+          "totalTokens": 87035,
+          "errors": 0
+        },
+        "review": {
+          "requests": 0,
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0,
+          "errors": 0
+        },
+        "revision": {
+          "requests": 9,
+          "promptTokens": 85285,
+          "completionTokens": 1750,
+          "totalTokens": 87035,
+          "errors": 0
+        },
+        "reviewIncludedInRevision": true,
+        "rowPhysicalRequests": 9
+      }
+    }
+  ],
+  "finished": "2026-12-20T10:51:39.311Z"
+}

@@ -59,13 +59,13 @@ const models = live ? (gptHost ? [] : flags.models.split(',')) : ['offline'];
 const arms = (flags.arms ?? (java ? 'explore' : 'legacy,full,explore,generated-legacy,generated-explore')).split(',');
 for (const arm of arms) assert(['legacy','full','explore','generated-legacy','generated-full','generated-explore'].includes(arm));
 if (java) {
-  assert(!live, 'Java 源码离线演练不带 --live，严禁产生付费模型请求');
   assert(!flags.ablation && !flags.safety && !flags['draft-run'] && !gptHost, 'Java 模式不支持消融/安全/冻结稿参数');
-  assert(arms.every(arm => arm === 'explore'), '--java 当前只支持 --arms explore');
+  assert(arms.every(arm => arm === 'explore' || arm === 'generated-explore'),
+    '--java 只支持 --arms explore 或 generated-explore');
   assert(flags['code-fidelity'] === undefined, '--java 使用默认 codeFidelity，无需另行指定');
-  assert(flags.thinking === 'configured');
+  if (!live) assert(flags.thinking === 'configured');
 } else {
-  assert(flags['delegate-review'] === undefined, '--delegate-review 仅用于 --java 离线演练');
+  assert(flags['delegate-review'] === undefined, '--delegate-review 仅用于 --java 演练');
 }
 // Separate directed scenarios, never pooled with natural runs. No customer decks or external files.
 function safetyCases() {
@@ -272,7 +272,96 @@ function makeJavaLlm(c, row, delegateReview) {
   };
 }
 
-function makeJavaReviewService(c, row) {
+// Java 源码讲解真实模型模式下的请求级用量账本：draft / step / review 各自独立标记。
+function instrumentJavaLiveLlm(llm, { c, model, signal, row, op }) {
+  const completions = llm.client.chat.completions;
+  const create = completions.create.bind(completions);
+  const request = async (body, retry = 0) => {
+    const active = signal ? AbortSignal.any([signal, stop.signal]) : stop.signal;
+    active.throwIfAborted();
+    if (totalPhysicalCalls() >= maxCalls) throw Error('Reached the explicit request limit');
+    const rec = {
+      kind: op,
+      model,
+      id: c.id,
+      label: row ? row.arm : op,
+      hash: digest(body),
+      ...(row?.rowRef ? { rowRef: row.rowRef } : {}),
+      ...(op === 'draft' ? { draftKey: `${model}/${c.id}` } : {}),
+    };
+    if (row && op === 'step') Object.assign(rec, { arm: row.arm, round: row.steps.length + 1, retry });
+    if (row && op === 'review') Object.assign(rec, { arm: row.arm, delegateReview: row.delegateReview, retry });
+    if (row?.condition) rec.condition = row.condition;
+    if (body.tools) rec.tools = body.tools.map(t => t.function.name);
+    if (op === 'review') {
+      rec.messageCount = body.messages.length;
+      rec.roles = body.messages.map(m => m.role);
+      rec.toolsOffered = body.tools ? body.tools.map(t => t.function.name) : null;
+      rec.jsonMode = body.response_format?.type === 'json_object';
+    }
+    result.calls.push(rec);
+    const start = Date.now();
+    try {
+      const reply = await create(body, { maxRetries: 0, signal: active, timeout: 150000 });
+      consecutive429 = 0;
+      const usage = reply.usage;
+      Object.assign(rec, {
+        provider: reply.model,
+        prompt: usage?.prompt_tokens,
+        completion: usage?.completion_tokens,
+        cached: usage?.prompt_cache_hit_tokens ?? usage?.prompt_tokens_details?.cached_tokens,
+        reasoning: usage?.completion_tokens_details?.reasoning_tokens,
+        finish: reply.choices[0]?.finish_reason,
+      });
+      if (row && op === 'review') {
+        (row.reviewRequests ??= []).push({
+          messageCount: body.messages.length,
+          roles: body.messages.map(m => m.role),
+          toolsOffered: body.tools ? body.tools.map(t => t.function.name) : null,
+          jsonMode: body.response_format?.type === 'json_object',
+          model: body.model ?? model,
+          temperature: body.temperature,
+          includedMainHistory: body.messages.length !== 2 || body.messages.some(m => m.role === 'tool'),
+        });
+      }
+      if (row && defaultPolicy.enableDynamicBudget && rec.finish === 'length') {
+        row.pendingReasoning = rec.reasoning;
+      }
+      return reply;
+    } catch (error) {
+      rec.error = error.status ?? (stop.signal.aborted ? 'cancelled' : 'transport');
+      if (error.status === 429 && ++consecutive429 === 1 && !retry && totalPhysicalCalls() < maxCalls && !stop.signal.aborted) {
+        rec.retryDelay = Math.max(15000 * (retry + 1), (Number(error.headers?.['retry-after']) || 0) * 1000);
+        save();
+        await delay(rec.retryDelay, undefined, { signal: active });
+        return request(body, retry + 1);
+      }
+      if (!stop.signal.aborted) {
+        result.stopped = rec.error;
+        stop.abort();
+        save();
+      }
+      const code = [error.code, error.param, error.cause?.code].filter(x => typeof x === 'string' &&
+        /^[a-z0-9_.-]{1,52}$/i.test(x) && !x.includes(config.LLM_API_KEY));
+      throw Error(['Model request failed', rec.error, ...code].join(' '));
+    } finally {
+      rec.ms = Date.now() - start;
+    }
+  };
+  completions.create = async body => request(body);
+}
+
+function makeJavaReviewService(c, row, { model, signal } = {}) {
+  if (live) {
+    const serviceConfig = config ?? { LLM_BASE_URL:'http://127.0.0.1:1', LLM_API_KEY:'offline' };
+    const llm = new LlmService({ get: (key, def) => serviceConfig[key] ?? def });
+    instrumentJavaLiveLlm(llm, { c, model, signal, row, op: 'review' });
+    return new CodeReviewService(
+      llm,
+      { get: async () => c.article },
+      { get: async (deckId) => ({ id: deckId, articleId: c.article.id }) },
+    );
+  }
   const reviewLlm = {
     async chat(messages, opts = {}) {
       // 严格隔离：每次独立单轮，仅 system 审查规则 + user 源码/大纲/要求/画布/校验结果，无工具。
@@ -332,10 +421,19 @@ function makeJavaReviewService(c, row) {
 
 function makeService(c, model, label, signal, row, javaDelegateReview) {
   const serviceConfig = config ?? { LLM_BASE_URL:'http://127.0.0.1:1', LLM_API_KEY:'offline' };
-  const llm = java
-    ? makeJavaLlm(c, row, javaDelegateReview)
-    : live || ablation ? new LlmService({ get: (key, def) => serviceConfig[key] ?? def }) : {};
-  if (!java && (live || ablation)) {
+  if (java) {
+    const llm = live
+      ? new LlmService({ get: (key, def) => serviceConfig[key] ?? def })
+      : makeJavaLlm(c, row, javaDelegateReview);
+    if (live) {
+      instrumentJavaLiveLlm(llm, { c, model, signal, row, op: label === 'draft' ? 'draft' : 'step' });
+    }
+    return new AgentService(llm, { get:key => DEFAULT_PROMPTS.find(p => p.key === key).content },
+      { get: () => c.article }, { get: () => ({ articleId:c.article.id }) },
+      { retrieveForArticle: () => ({ mode:'none', matches:[], injectedChars:0, promptContext:'' }) });
+  }
+  const llm = live || ablation ? new LlmService({ get: (key, def) => serviceConfig[key] ?? def }) : {};
+  if (live || ablation) {
     const completions = llm.client.chat.completions;
     const create = completions.create.bind(completions);
     const request = async (body, retry = 0) => {
@@ -418,6 +516,7 @@ function makeService(c, model, label, signal, row, javaDelegateReview) {
 }
 
 const generated = new Map();
+let rowSeq = 0;
 // Use one frozen synthetic draft for every model and policy. No extra draft request or charge.
 const frozen = new Map();
 if (flags['draft-run']) {
@@ -436,13 +535,56 @@ async function sharedDraft(c, model) {
   const key = model + '/' + c.id;
   if (!generated.has(key)) {
     const promise = makeService(c, model, 'draft').draft(c.id, 'synthetic', model).then(draft => {
-      result.drafts.push({ model, id:c.id, draft, hash:digest(draft) });
+      const draftCalls = result.calls.filter(call => call.kind === 'draft' && call.draftKey === key);
+      result.drafts.push({
+        model, id:c.id, draft, hash:digest(draft),
+        ...(java ? {
+          draftSource: 'generated',
+          usage: draft.metrics?.usage ?? null,
+          gapRetries: draft.metrics?.gapRetries ?? 0,
+          latencyMs: draft.metrics?.latencyMs ?? null,
+          providerModel: draft.metrics?.model ?? null,
+          ...summarizeJavaCalls(draftCalls),
+        } : {}),
+      });
       save();
       return draft;
     });
     generated.set(key, promise);
   }
   return generated.get(key);
+}
+
+function summarizeJavaCalls(calls) {
+  const promptTokens = calls.reduce((sum, call) => sum + (call.prompt ?? 0), 0);
+  const completionTokens = calls.reduce((sum, call) => sum + (call.completion ?? 0), 0);
+  return {
+    requests: calls.length,
+    promptTokens,
+    completionTokens,
+    totalTokens: promptTokens + completionTokens,
+    errors: calls.filter(call => call.error != null).length,
+  };
+}
+
+function buildJavaApiUsage(row, c, model, arm) {
+  const rowCalls = result.calls.filter(call => call.rowRef === row.rowRef);
+  const generatedDraft = arm.startsWith('generated-');
+  const draftCalls = generatedDraft
+    ? result.calls.filter(call => call.kind === 'draft' && call.draftKey === `${model}/${c.id}`)
+    : [];
+  const stepCalls = rowCalls.filter(call => call.kind === 'step');
+  const reviewCalls = rowCalls.filter(call => call.kind === 'review');
+  return {
+    draft: generatedDraft
+      ? { ...summarizeJavaCalls(draftCalls), shared: true, draftKey: `${model}/${c.id}` }
+      : { requests: 0, promptTokens: 0, completionTokens: 0, totalTokens: 0, errors: 0, shared: false, fixture: true },
+    step: summarizeJavaCalls(stepCalls),
+    review: summarizeJavaCalls(reviewCalls),
+    revision: summarizeJavaCalls([...stepCalls, ...reviewCalls]),
+    reviewIncludedInRevision: true,
+    rowPhysicalRequests: rowCalls.length,
+  };
 }
 
 function score(c, deck, snapshot) {
@@ -519,11 +661,24 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview }) {
     ? 'verbatim_full' : 'excerpt_allowed');
   const row = { model, arm, id:c.id, codeFidelity, steps:[], observations:[] };
   if (ablation) row.condition = condition;
-  if (java) row.delegateReview = delegateReview;
+  if (java) {
+    row.delegateReview = delegateReview;
+    row.rowRef = `${model}|${arm}|${c.id}|review=${delegateReview ? 'on' : 'off'}#${++rowSeq}`;
+    row.draftSource = arm.startsWith('generated-') ? 'generated' : 'fixed';
+  }
   let reviewService;
   try {
     const draft = (live || frozen.has(c.id)) && arm.startsWith('generated-') ? await sharedDraft(c, model) : c.draft;
     row.draftHash = digest(draft);
+    if (arm.startsWith('generated-')) row.draftKey = `${model}/${c.id}`;
+    if (java && live && arm.startsWith('generated-') && draft.metrics) {
+      row.draftMetrics = {
+        usage: draft.metrics.usage ?? null,
+        gapRetries: draft.metrics.gapRetries ?? 0,
+        latencyMs: draft.metrics.latencyMs ?? null,
+        model: draft.metrics.model ?? null,
+      };
+    }
     if (ablation) {
       row.sourceHash = digest(c.article);
       row.draftTokens = draft.metrics.usage.promptTokens + draft.metrics.usage.completionTokens;
@@ -549,14 +704,19 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview }) {
           assert.ifError(signal?.aborted ? new Error('aborted') : undefined);
           assert.ok(Array.isArray(input.blocks) && input.blocks.length > 0);
           assert.ok(Number.isSafeInteger(input.canvasVersion));
-          reviewService ??= makeJavaReviewService(c, row);
-          const report = await reviewService.review(id, 'synthetic', input);
+          reviewService ??= makeJavaReviewService(c, row, { model, signal });
+          const reviewInput = input.model ? input : { ...input, model };
+          const report = await reviewService.review(id, 'synthetic', reviewInput);
           row.reviews ??= [];
           row.reviews.push({
-            canvasVersion: input.canvasVersion,
-            disabledBlockIds: input.disabledBlockIds,
+            canvasVersion: reviewInput.canvasVersion,
+            disabledBlockIds: reviewInput.disabledBlockIds,
+            focus: reviewInput.focus ?? null,
+            model: reviewInput.model ?? null,
             verdict: report.verdict,
+            summary: report.summary,
             issueCount: report.issues.length,
+            issues: report.issues,
             checkedAtCanvasVersion: report.checkedAtCanvasVersion,
             sourceVersion: report.sourceVersion,
             usage: report.usage,
@@ -569,7 +729,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview }) {
         assert.equal(actualMode ?? 'legacy', mode);
         if (mode === 'explore') {
           assert.equal(messages.at(-1).role, 'user');
-          assertStepPhase(stepPhase, policy, row.steps, draftTokens);
+          if (!(java && live)) assertStepPhase(stepPhase, policy, row.steps, draftTokens);
           assert.equal(enablePreviewVariants, policy.enablePreviewVariants);
           if (java) assert.equal(enableDelegateReviewArg, delegateReview, 'step 必须传递 enableDelegateReview');
         }
@@ -618,11 +778,28 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview }) {
         blocks: p.blocks.map(b => `${b.id}:${b.kind}`),
       }));
       row.domCodeLines = domCodeLines;
+      row.revisionTokens = (row.revisionPromptTokens ?? 0) + (row.revisionCompletionTokens ?? 0);
+      row.revisionTokensIncludesReview = true;
+      if (row.final?.checks) {
+        row.verifyCodeGrounding = {
+          ok: row.final.checks.groundingOk,
+          issues: row.final.checks.groundingIssues,
+        };
+        row.businessScore = {
+          keyKnowledgeCoverage: row.final.checks.knowledgeCoverage,
+          sourceRefAccuracy: row.final.checks.sourceRefAccuracy,
+          honestMissingAnnotation: row.final.checks.honestMissingAnnotation,
+          layoutHealth: row.final.checks.layoutHealth,
+          overall: row.final.checks.overall,
+          keyFact: row.final.checks.keyFact,
+        };
+      }
     }
-    if (java) assertJavaRow(c, row, delegateReview);
+    if (java && !live) assertJavaRow(c, row, delegateReview);
   } catch(e) {
     row.error = cleanError(e);
   }
+  if (java && live) row.apiUsage = buildJavaApiUsage(row, c, model, arm);
   result.rows.push(row);
   save();
   console.log(result.rows.length, condition ?? model, arm, c.id, java ? `review=${delegateReview ? 'on' : 'off'}` : '',
@@ -681,8 +858,12 @@ const expectedRows = arms.length * cases.length * models.length * (ablation ? 4 
 if (result.rows.some(r => r.error) || result.rows.length !== expectedRows) process.exitCode = 1;
 else if (ablation && !live) checkRehearsal(result.rows);
 else if (java) {
-  assert.equal(result.calls.length, 0, 'Java 离线演练不得调用任何真实模型 API');
-  console.log('PASS Java offline rehearsal:', result.rows.length, 'runs,',
-    cases.length, 'fixtures,', result.rows.filter(r => r.delegateReview).length, 'review-on,',
-    result.rows.filter(r => !r.delegateReview).length, 'review-off, 0 model requests');
+  if (!live) {
+    assert.equal(result.calls.length, 0, 'Java 离线演练不得调用任何真实模型 API');
+    console.log('PASS Java offline rehearsal:', result.rows.length, 'runs,',
+      cases.length, 'fixtures,', result.rows.filter(r => r.delegateReview).length, 'review-on,',
+      result.rows.filter(r => !r.delegateReview).length, 'review-off, 0 model requests');
+  } else {
+    console.log('Java live batch:', result.rows.length, 'runs,', result.calls.length, 'physical calls');
+  }
 }
