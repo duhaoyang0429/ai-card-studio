@@ -18,6 +18,8 @@ import type { AgentContext, DeckCheckpoint, RunnerApi } from './runner';
 export const MAX_EXPLORE_ROUNDS = 10;
 const MAX_RESULTS_CHARS = 18_000;
 const MAX_CALLS = 8;
+/** 单次探索修版运行最多调用 2 次 delegate_review。 */
+export const MAX_DELEGATE_REVIEW_CALLS = 2;
 
 export interface ExplorationExit {
   status: AgentExitStatus;
@@ -202,9 +204,21 @@ export class ExplorationRun {
   private readonly pages = new Set<number>();
   private repeats = 0;
   private rejects = 0;
+  private reviewCalls = 0;
   private truncated?: { round: number; reasoningExhausted: boolean };
 
   constructor(private readonly reserve = true, private readonly dynamic = true) {}
+
+  /** 每次成功占用一个 delegate_review 名额；返回 false 表示已达到 2 次上限。 */
+  reserveDelegateReview(): boolean {
+    if (this.reviewCalls >= MAX_DELEGATE_REVIEW_CALLS) return false;
+    this.reviewCalls += 1;
+    return true;
+  }
+
+  get delegateReviewCalls(): number {
+    return this.reviewCalls;
+  }
 
   /** 只看上一次修版请求，含截断轮，不计初稿。阶段和待办共用本次判断。 */
   planRound(round: number, remaining: number, lastUsage?: AgentTokenUsage): RoundBudget {
@@ -430,6 +444,10 @@ export class CandidateWriter {
   }
 
   clear() { this.saved.clear(); this.variants.clear(); }
+
+  get canvasVersion(): number {
+    return this.version;
+  }
 
   description() {
     return 'canvasVersion=' + this.version + '，可恢复检查点 ' +

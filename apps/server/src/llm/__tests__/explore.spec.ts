@@ -6,9 +6,10 @@ import type { AgentMessage, SourceArticle, SourceBlock, SourceToolName } from '@
 import { DEFAULT_PROMPTS } from '../../prompts/default-prompts';
 import { AgentController, StepDto } from '../agent.controller';
 import { AgentService } from '../agent.service';
+import { CodeReviewService } from '../code-review.service';
 import { LlmService } from '../llm.service';
 import { observeSource } from '../source-observation';
-import { AGENT_TOOLS, EXPLORE_TOOLS } from '../tools';
+import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, DELEGATE_REVIEW_TOOL, EXPLORE_TOOLS } from '../tools';
 
 const create = vi.hoisted(() => vi.fn());
 vi.mock('openai', () => ({
@@ -502,5 +503,222 @@ describe('M3.1 源码模式按需读码与扁平 schema', () => {
     };
     expect(revise.properties.patches.items.properties.block.properties).toHaveProperty('sourceRef');
     expect(revise.properties.patches.items.properties.block.properties).toHaveProperty('highlightLines');
+  });
+
+  it('源码模式 draft 注入要求、AST 大纲和带行号源码，按 sourceRef 水合并保留非法引用诊断', async () => {
+    const { chat, parseJson, getArticle, service } = harness();
+    getArticle.mockResolvedValue(codeSource);
+    chat.mockResolvedValueOnce({
+      message: { role: 'assistant', content: '{}' },
+      usage: { promptTokens: 100, completionTokens: 50 },
+    });
+    parseJson.mockReturnValueOnce({
+      contentType: 'tutorial',
+      targetCards: 4,
+      rationale: '',
+      cover: { title: 'Demo' },
+      blocks: [
+        { kind: 'h2', text: 'Demo.java' },
+        { kind: 'code', sourceRef: { file: 'Demo.java', startLine: 7, endLine: 10 }, highlightLines: [8] },
+        { kind: 'p', text: '讲解' },
+      ],
+    });
+
+    const proposal = await service.draft('deck-1', user.id, 'm');
+    const [messages, opts] = chat.mock.calls[0]!;
+    const content = messages[1]!.content!;
+    expect(content).toContain('Demo.java');
+    expect(content).toContain('讲清楚调用链');
+    expect(content).toContain('[sym_4] method Demo.run L7-L10 @Override');
+    expect(content).toContain('7 |   @Override');
+    expect(content).toContain('sourceRef');
+    expect(content).toContain('highlightLines');
+    expect(content).toMatch(/禁止编造|不得编造/);
+    expect(content).toContain('源码未提供');
+    expect(opts).toMatchObject({ model: 'm', jsonMode: true });
+    const code = proposal.blocks.find((b) => b.kind === 'code')!;
+    expect(code).toMatchObject({
+      code: javaRaw.split('\n').slice(6, 10).join('\n'),
+      lang: 'java',
+      sourceRef: { file: 'Demo.java', startLine: 7, endLine: 10 },
+      highlightLines: [8],
+    });
+    expect(proposal.metrics?.gapRetries).toBe(0);
+
+    getArticle.mockResolvedValue(codeSource);
+    chat.mockResolvedValueOnce({
+      message: { role: 'assistant', content: '{}' },
+      usage: { promptTokens: 100, completionTokens: 50 },
+    });
+    parseJson.mockReturnValueOnce({
+      contentType: 'tutorial',
+      targetCards: 4,
+      rationale: '',
+      cover: { title: 'Demo' },
+      blocks: [
+        { kind: 'h2', text: 'Demo.java' },
+        {
+          kind: 'code', code: 'public class Demo {}',
+          sourceRef: { file: 'Other.java', startLine: 1, endLine: 2 },
+        },
+        { kind: 'code', code: 'public class Demo {}' },
+        { kind: 'p', text: '讲解' },
+      ],
+    });
+    const bad = await service.draft('deck-1', user.id, 'm');
+    const codeBlocks = bad.blocks.filter((b) => b.kind === 'code');
+    expect(codeBlocks).toHaveLength(2);
+    expect(codeBlocks[0]!.note).toContain('INVALID_SOURCE_REF_FILE');
+    expect(codeBlocks[1]!.note).toContain('MISSING_SOURCE_REF');
+  });
+
+  it('源码超过 400 行时初稿只注入大纲与头部窗口并提示修版用 read_source 补读', async () => {
+    const body = Array.from({ length: 450 }, (_, i) => `    int v${i + 1} = ${i + 1};`);
+    const longRaw = ['package demo;', 'public class LongDemo {', ...body, '}'].join('\n');
+    const lineCount = longRaw.split('\n').length;
+    const longSource: SourceArticle = {
+      ...codeSource,
+      id: 'article-long',
+      title: 'LongDemo',
+      markdown: longRaw,
+      sourceMeta: {
+        ...codeSource.sourceMeta!,
+        fileName: 'LongDemo.java',
+        instruction: '说明长方法的分段逻辑',
+        lineCount,
+        imports: [],
+        symbols: [{ id: 'sym_0', kind: 'class', name: 'LongDemo', signature: 'public class LongDemo', startLine: 2, endLine: lineCount }],
+      },
+      blocks: [
+        { id: 'sb0', kind: 'h2', text: 'LongDemo.java' },
+        { id: 'sb1', kind: 'code', lang: 'java', code: longRaw },
+      ],
+    };
+    const { chat, parseJson, getArticle, service } = harness();
+    getArticle.mockResolvedValue(longSource);
+    chat.mockResolvedValueOnce({
+      message: { role: 'assistant', content: '{}' },
+      usage: { promptTokens: 1, completionTokens: 1 },
+    });
+    parseJson.mockReturnValueOnce({
+      contentType: 'tutorial', targetCards: 4, rationale: '', cover: { title: 'LongDemo' },
+      blocks: [{ kind: 'h2', text: 'LongDemo.java' }],
+    });
+    await service.draft('deck-1', user.id);
+    const content = chat.mock.calls[0]![0][1]!.content!;
+    expect(content).toContain('仅展示前 400 行');
+    expect(content).toContain('400 | ');
+    expect(content).not.toContain('401 | ');
+    expect(content).toContain('read_source');
+    expect(content).toContain(String(lineCount));
+  });
+
+  it('源码模式 step 只给文件信息与读码规则，按开关扁平暴露 delegate_review 且 commit_only 强制移除', async () => {
+    const { controller, chat, getArticle } = harness();
+    getArticle.mockResolvedValue(codeSource);
+    await controller.step(user, 'deck-1', {
+      mode: 'explore', messages: [], enablePreviewVariants: true, enableDelegateReview: false,
+    });
+    let [messages, opts] = chat.mock.calls.at(-1)!;
+    expect(messages[0]!.content).toContain('sourceRef');
+    expect(messages[0]!.content).toContain('highlightLines');
+    expect(messages[0]!.content).toContain('源码未提供');
+    expect(messages[0]!.content).not.toContain('delegate_review');
+    expect(messages[1]!.content).toContain('Demo.java');
+    expect(messages[1]!.content).toContain('14 行');
+    expect(messages[1]!.content).toContain('讲清楚调用链');
+    expect(messages[1]!.content).toContain('outline_source');
+    expect(messages[1]!.content).toContain('read_source');
+    expect(messages[1]!.content).not.toContain('public class Demo');
+    expect(messages[1]!.content).not.toContain('private String helper');
+    expect(opts.tools).toBe(EXPLORE_TOOLS);
+
+    await controller.step(user, 'deck-1', {
+      mode: 'explore', messages: [], enablePreviewVariants: true, enableDelegateReview: true,
+    });
+    [messages, opts] = chat.mock.calls.at(-1)!;
+    expect(messages[0]!.content).toContain('delegate_review');
+    expect(opts.tools.map((t: typeof EXPLORE_TOOLS[number]) => t.function.name)).toEqual([
+      ...EXPLORE_TOOLS.map((t) => t.function.name), 'delegate_review',
+    ]);
+    const reviewTool = opts.tools.find((t: typeof EXPLORE_TOOLS[number]) => t.function.name === 'delegate_review')!;
+    expect(reviewTool).toEqual(DELEGATE_REVIEW_TOOL);
+    const forbidden = new Set(['if', 'then', 'oneOf', 'anyOf']);
+    const walk = (value: unknown): void => {
+      if (!value || typeof value !== 'object') return;
+      if (Array.isArray(value)) { value.forEach(walk); return; }
+      for (const [key, child] of Object.entries(value)) {
+        expect(forbidden.has(key)).toBe(false);
+        walk(child);
+      }
+    };
+    walk(reviewTool);
+    expect(reviewTool.function.parameters).toMatchObject({
+      type: 'object',
+      additionalProperties: false,
+      properties: { focus: { type: 'string' } },
+    });
+
+    await controller.step(user, 'deck-1', {
+      mode: 'explore', messages: [], stepPhase: 'commit_only', enableDelegateReview: true,
+    });
+    [messages, opts] = chat.mock.calls.at(-1)!;
+    expect(opts.tools).toBe(COMMIT_ONLY_TOOLS);
+    expect(opts.tools.some((t: typeof EXPLORE_TOOLS[number]) => t.function.name === 'delegate_review')).toBe(false);
+    expect(messages[0]!.content).not.toContain('delegate_review');
+
+    const pipe = new ValidationPipe({ whitelist: true, transform: true });
+    const parse = (enableDelegateReview: unknown) => pipe.transform(
+      { mode: 'explore', messages: [], enableDelegateReview }, { type: 'body', metatype: StepDto },
+    );
+    for (const flag of [true, false, undefined]) expect((await parse(flag)).enableDelegateReview).toBe(flag);
+    for (const invalid of ['true', 0, null, [true]]) await expect(parse(invalid)).rejects.toThrow(BadRequestException);
+  });
+
+  it('POST /review 隔离路由不接收主 Agent 历史、无 tools 声明并透传真实 usage 与围栏 JSON 容错', async () => {
+    const { service } = harness();
+    const reviewChat = vi.fn().mockResolvedValueOnce({
+      message: {
+        role: 'assistant',
+        content: '评审如下：\n```json\n{"verdict":"pass","summary":"通过","issues":[]}\n```\n结束。',
+      },
+      finishReason: 'stop',
+      usage: { promptTokens: 210, completionTokens: 30 },
+    });
+    const reviewLlm = {
+      chat: reviewChat,
+      parseJson: (raw: string) => {
+        const fenced = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
+        return JSON.parse(fenced?.[1] ?? raw);
+      },
+    };
+    const reviewArticles = { get: vi.fn().mockResolvedValue(codeSource) };
+    const reviewDecks = { get: vi.fn().mockResolvedValue({ id: 'deck-1', articleId: codeSource.id }) };
+    const reviewService = new CodeReviewService(reviewLlm as never, reviewArticles as never, reviewDecks as never);
+    const controller = new AgentController(service, {} as never, reviewService);
+    const report = await controller.review(user, 'deck-1', {
+      cover: { title: 'Demo', variant: 'headline' },
+      blocks: [{ id: 'b1', kind: 'p', text: '讲解正文' }],
+      disabledBlockIds: [],
+      canvasVersion: 2,
+      model: 'review-model',
+      messages: [{ role: 'assistant', content: 'MAIN-HISTORY-SECRET' }],
+    } as never);
+    expect(reviewChat).toHaveBeenCalledTimes(1);
+    const [reviewMessages, reviewOptions] = reviewChat.mock.calls[0]!;
+    expect(reviewMessages).toHaveLength(2);
+    expect(JSON.stringify(reviewMessages)).not.toContain('MAIN-HISTORY-SECRET');
+    expect(reviewOptions).not.toHaveProperty('tools');
+    expect(reviewOptions).toMatchObject({ jsonMode: true, model: 'review-model' });
+    expect(reviewMessages[1]!.content).toContain('7 |   @Override');
+    expect(reviewMessages[1]!.content).toContain('讲解正文');
+    expect(report).toMatchObject({
+      verdict: 'pass',
+      summary: '通过',
+      issues: [],
+      checkedAtCanvasVersion: 2,
+      sourceVersion: computeSourceVersion(codeSource),
+      usage: { promptTokens: 210, completionTokens: 30 },
+    });
   });
 });

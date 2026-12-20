@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { buildArticleIndex, metricsKeyOfSettings, defaultDeckSettings, observationPage, type AgentMessage, type AgentRunState, type AgentToolCall,
-  type AgentTokenUsage, type CardBlock, type DraftProposal, type LayoutPage, type LayoutSnapshot, type PreviewVariantsArgs, type SourceArticle,
-  takeAiSnapshot } from '@rcs/shared';
+  type AgentTokenUsage, type CardBlock, type DraftProposal, type LayoutPage, type LayoutSnapshot, type PreviewVariantsArgs, type ReviewReport,
+  type SourceArticle, takeAiSnapshot } from '@rcs/shared';
 import { runAgent, type AgentContext, type DeckCheckpoint, type RunOptions, type RunnerApi } from '../runner';
 import { blockChanges, ExplorationTurn } from '../exploration';
 import { TrialQueue, type TrialMeasureRequest } from '../useAgent';
 import { createDeckEditor } from '../../editor/useDeckEditor';
+import type { CodeReviewCanvasInput } from '../../api/endpoints';
 
 function tool(name: AgentToolCall['name'], args: unknown = {}): AgentToolCall {
   return { id: 'call_' + name, name, args };
@@ -1187,5 +1188,167 @@ describe('M3.1 源码讲解确定性溯源', () => {
     expect(h.prompts[1]!.at(-1)?.content).not.toContain(convergence);
     expect(h.prompts[2]!.at(-1)?.content).toContain(convergence);
     expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  describe('M3.1 Batch 2 delegate_review 独立审查', () => {
+    const sampleReport = (summary = '请核对事务边界'): ReviewReport => ({
+      verdict: 'needs_fix',
+      summary,
+      issues: [{
+        severity: 'major',
+        category: 'technical_fact',
+        blockId: 'p',
+        sourceLines: [4, 5],
+        claim: '画布对调用链的描述不完整',
+        evidence: '源码第 4-5 行可见 helper 调用',
+        suggestion: '补充 helper 调用与返回值说明',
+      }],
+      checkedAtCanvasVersion: 0,
+      sourceVersion: codeIndex.sourceVersion!,
+      usage: { promptTokens: 700, completionTokens: 300 },
+    });
+    const reviewCall = (id: string, focus?: string): AgentToolCall => ({
+      id, name: 'delegate_review', args: focus ? { focus } : {},
+    });
+    const wrapStep = (h: ReturnType<typeof codeFixture>) => {
+      const flags: (boolean | undefined)[] = [];
+      const step = h.api.step;
+      h.api.step = async (...args) => {
+        flags.push(args[7] as boolean | undefined);
+        return step(...args);
+      };
+      return flags;
+    };
+
+    it('源码模式默认独立调用审查、回传结构化建议且 usage 强制并入修版预算与剩余额度', async () => {
+      const h = codeFixture([[reviewCall('r1', '核对边界')], [finish]]);
+      const flags = wrapStep(h);
+      const reviewMock = vi.fn(async (_deckId: string, _input: CodeReviewCanvasInput) => sampleReport());
+      h.api.review = reviewMock;
+
+      await h.run({ source: codeIndex, maxRevisionTokens: 20_000, enableDynamicBudget: false });
+
+      expect(flags).toEqual([true, true]);
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(reviewMock.mock.calls[0]![0]).toBe('d');
+      expect(reviewMock.mock.calls[0]![1]).toMatchObject({
+        blocks: h.deck.blocks,
+        disabledBlockIds: [],
+        canvasVersion: 0,
+        focus: '核对边界',
+        cover: h.deck.cover,
+      });
+      const toolReply = h.prompts[1]!.find(m => m.role === 'tool' && m.toolCallId === 'r1');
+      expect(toolReply?.content).toBeTruthy();
+      expect(JSON.parse(toolReply!.content!)).toMatchObject({
+        verdict: 'needs_fix',
+        summary: '请核对事务边界',
+        issues: [{ blockId: 'p', sourceLines: [4, 5] }],
+        sourceVersion: codeIndex.sourceVersion,
+        usage: { promptTokens: 700, completionTokens: 300 },
+      });
+      // 审查意见只作为建议回写，不阻断 Finish Gate。
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      // 1000 review Tokens 立即从剩余修版预算扣除：20000 - 125(step1) - 1000 = 18875。
+      expect(h.prompts[1]!.at(-1)!.content).toContain('还剩 18875 Token');
+      const telemetry = h.states.at(-1)!.telemetry!;
+      expect(telemetry.revisionPromptTokens).toBe(105 + 700 + 105);
+      expect(telemetry.revisionCompletionTokens).toBe(20 + 300 + 20);
+      expect(telemetry.totalPromptTokens).toBe(105 + 700 + 105);
+      expect(telemetry.totalCompletionTokens).toBe(20 + 300 + 20);
+      expect(telemetry.rounds[0]!.usage).toEqual({ promptTokens: 805, completionTokens: 320 });
+    });
+
+    it('Markdown 默认关闭 delegate_review，可通过 RunOptions 独立开启；源码模式也可显式关闭', async () => {
+      const markdown = setup([[finish]]);
+      const markdownFlags: (boolean | undefined)[] = [];
+      const markdownStep = markdown.api.step;
+      markdown.api.step = async (...args) => {
+        markdownFlags.push(args[7] as boolean | undefined);
+        return markdownStep(...args);
+      };
+      await markdown.run();
+      expect(markdownFlags).toEqual([false]);
+
+      const enabledMarkdown = setup([[reviewCall('r1')], [finish]]);
+      const reviewMock = vi.fn(async () => sampleReport('Markdown 审查'));
+      enabledMarkdown.api.review = reviewMock;
+      const enabledFlags: (boolean | undefined)[] = [];
+      const enabledStep = enabledMarkdown.api.step;
+      enabledMarkdown.api.step = async (...args) => {
+        enabledFlags.push(args[7] as boolean | undefined);
+        return enabledStep(...args);
+      };
+      await enabledMarkdown.run({ enableDelegateReview: true });
+      expect(enabledFlags).toEqual([true, true]);
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(enabledMarkdown.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it('显式关闭开关后拒绝 delegate_review，不调用审查接口且继续允许 finish', async () => {
+      const h = codeFixture([[reviewCall('r1', '核对边界')], [finish]]);
+      const flags = wrapStep(h);
+      const reviewMock = vi.fn(async () => sampleReport());
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex, enableDelegateReview: false });
+      expect(flags).toEqual([false, false]);
+      expect(reviewMock).not.toHaveBeenCalled();
+      const reply = JSON.parse(h.prompts[1]!.find(m => m.role === 'tool' && m.toolCallId === 'r1')!.content!);
+      expect(reply).toMatchObject({ ok: false, code: 'REVIEW_DISABLED', error: expect.stringContaining('delegate_review') });
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    });
+
+    it('单次运行最多调用 2 次 delegate_review，第 3 次直接拒绝并说明上限', async () => {
+      const h = codeFixture([
+        [reviewCall('r1', '第一次')],
+        [reviewCall('r2', '第二次')],
+        [reviewCall('r3', '第三次')],
+        [finish],
+      ]);
+      let count = 0;
+      const reviewMock = vi.fn(async () => sampleReport('审查结论-' + (++count)));
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex });
+
+      expect(reviewMock).toHaveBeenCalledTimes(2);
+      const third = JSON.parse(h.prompts[3]!.find(m => m.role === 'tool' && m.toolCallId === 'r3')!.content!);
+      expect(third).toMatchObject({
+        ok: false,
+        code: 'REVIEW_LIMIT',
+        error: expect.stringContaining('2 次'),
+      });
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      const telemetry = h.states.at(-1)!.telemetry!;
+      expect(telemetry.revisionPromptTokens).toBe(4 * 105 + 2 * 700);
+      expect(telemetry.revisionCompletionTokens).toBe(4 * 20 + 2 * 300);
+    });
+
+    it('commit_only 阶段禁用 delegate_review，直接拒绝并给出说明，不调用审查接口', async () => {
+      const h = codeFixture([[reviewCall('r1', '最终轮禁止')]]);
+      const flags = wrapStep(h);
+      const reviewMock = vi.fn(async () => sampleReport());
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex, maxRevisionTokens: 12_500 });
+      expect(h.phases).toEqual(['commit_only']);
+      expect(flags).toEqual([true]);
+      expect(reviewMock).not.toHaveBeenCalled();
+      expect(h.states.at(-1)).toMatchObject({
+        exitStatus: 'needs_input',
+        note: expect.stringMatching(/commit_only.*delegate_review|delegate_review.*commit_only/),
+      });
+    });
+
+    it('画布写入后旧审查结果在上下文中自动标 stale 并折叠为占位', async () => {
+      const h = codeFixture([[reviewCall('r1', '核对旧稿')], [edit], [finish]]);
+      const reviewMock = vi.fn(async () => sampleReport('旧审查结论-XYZ'));
+      h.api.review = reviewMock;
+      await h.run({ source: codeIndex });
+      expect(reviewMock).toHaveBeenCalledTimes(1);
+      expect(h.states.at(-1)?.exitStatus).toBe('completed');
+      const thirdPrompt = JSON.stringify(h.prompts[2]);
+      expect(thirdPrompt).toContain('旧审查结论已过期');
+      expect(thirdPrompt).not.toContain('旧审查结论-XYZ');
+      expect(h.prompts[2]!.some(m => m.role === 'tool' && m.toolCallId === 'r1')).toBe(true);
+    });
   });
 });

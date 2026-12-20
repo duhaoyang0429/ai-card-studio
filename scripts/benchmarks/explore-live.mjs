@@ -1,5 +1,7 @@
 // From the repository root after building shared + server. Offline unless --live is explicit.
 // node scripts/benchmarks/explore-live.mjs --live --max-calls 256
+// Java offline rehearsal (0 model calls, real browser + real AgentService/CodeReviewService with scripted LLM):
+// node scripts/benchmarks/explore-live.mjs --java [--delegate-review on|off|both] [--cases id,...]
 // To compare GPT-6.3, set LLM_BASE_URL, LLM_MODEL, LLM_API_KEY in apps/server/.env.gpt63.local
 // and pass --gpt63-host <hostname[:port]> --draft-run <frozen-run-id> --concurrency 1.
 import { createRequire } from 'node:module';
@@ -9,12 +11,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import { withExploreBrowser } from './explore-browser.mjs';
 import { exploreCases } from './explore-cases.mjs';
+import { javaCases } from './java-cases.mjs';
 import { ablationQueue, auditPayload, checkRehearsal, conditions, createPairedRequester,
   digest, frozenRun, planAblationResume, readingModes, scriptedTurn } from './explore-ablation.mjs';
 
 const { values: flags } = parseArgs({ options: {
   live: { type: 'boolean' }, 'max-calls': { type: 'string' },
   safety: { type: 'boolean' }, ablation: { type: 'boolean' }, resume: { type: 'string' },
+  java: { type: 'boolean' }, 'delegate-review': { type: 'string' },
   'gpt63-host': { type: 'string' },
   models: { type: 'string', default: 'deepseek-flash,deepseek-v4-pro' },
   thinking: { type: 'string', default: 'configured' },
@@ -24,9 +28,11 @@ const { values: flags } = parseArgs({ options: {
   'no-dynamic-budget': { type: 'boolean' }, 'no-preview-variants': { type: 'boolean' },
   'code-fidelity': { type: 'string' },
   cases: { type: 'string' }, concurrency: { type: 'string', default: '4' },
-  arms: { type: 'string', default: 'legacy,full,explore,generated-legacy,generated-explore' },
+  arms: { type: 'string' },
 } });
 const live = !!flags.live;
+const java = !!flags.java;
+assert(['on', 'off', 'both'].includes(flags['delegate-review'] ?? 'both'), '--delegate-review 只支持 on/off/both');
 // Stop the whole batch, including parallel workers and delayed retries.
 const stop = new AbortController();
 let consecutive429 = 0;
@@ -50,8 +56,17 @@ assert(Number.isSafeInteger(concurrency) && concurrency > 0 && concurrency <= 8)
 const gptHost = flags['gpt63-host'];
 if (gptHost !== undefined) assert(gptHost.length > 0, 'Specify the GPT endpoint host');
 const models = live ? (gptHost ? [] : flags.models.split(',')) : ['offline'];
-const arms = flags.arms.split(',');
+const arms = (flags.arms ?? (java ? 'explore' : 'legacy,full,explore,generated-legacy,generated-explore')).split(',');
 for (const arm of arms) assert(['legacy','full','explore','generated-legacy','generated-full','generated-explore'].includes(arm));
+if (java) {
+  assert(!live, 'Java 源码离线演练不带 --live，严禁产生付费模型请求');
+  assert(!flags.ablation && !flags.safety && !flags['draft-run'] && !gptHost, 'Java 模式不支持消融/安全/冻结稿参数');
+  assert(arms.every(arm => arm === 'explore'), '--java 当前只支持 --arms explore');
+  assert(flags['code-fidelity'] === undefined, '--java 使用默认 codeFidelity，无需另行指定');
+  assert(flags.thinking === 'configured');
+} else {
+  assert(flags['delegate-review'] === undefined, '--delegate-review 仅用于 --java 离线演练');
+}
 // Separate directed scenarios, never pooled with natural runs. No customer decks or external files.
 function safetyCases() {
   const { defaultDeckSettings, defaultCover, metricsKeyOfSettings } = createRequire(new URL('../../apps/server/package.json',import.meta.url))('@rcs/shared');
@@ -80,8 +95,14 @@ function safetyCases() {
   });
 }
 if (flags.safety) assert(!flags.ablation && !flags.cases && arms.join() === 'explore' && !flags['draft-run']);
-const cases = flags.safety ? safetyCases() : flags.cases ? flags.cases.split(',').map(id => exploreCases.find(c => c.id === id)) : exploreCases;
+const cases = java
+  ? (flags.cases ? flags.cases.split(',').map(id => javaCases.find(c => c.id === id)) : javaCases)
+  : flags.safety ? safetyCases()
+    : flags.cases ? flags.cases.split(',').map(id => exploreCases.find(c => c.id === id)) : exploreCases;
 assert(cases.length && cases.every(Boolean));
+const delegateModes = java
+  ? (flags['delegate-review'] === 'on' ? [true] : flags['delegate-review'] === 'off' ? [false] : [true, false])
+  : [undefined];
 const ablation = !!flags.ablation;
 if (flags.resume !== undefined) {
   assert(ablation && live, '--resume requires --live --ablation');
@@ -99,6 +120,7 @@ const dispatch = createPairedRequester();
 const req = createRequire(new URL('../../apps/server/package.json', import.meta.url));
 const { isLayoutHealthy, isRevisionDone } = req('@rcs/shared');
 const { AgentService } = req('./dist/llm/agent.service');
+const { CodeReviewService } = req('./dist/llm/code-review.service');
 const { renderArticleContext } = req('./dist/llm/article-context');
 const { LlmService } = req('./dist/llm/llm.service');
 const { DEFAULT_PROMPTS } = req('./dist/prompts/default-prompts');
@@ -131,6 +153,7 @@ const started = new Date().toISOString();
 const dir = 'evals/benchmarks/exploration/' + (flags.resume ?? started.replace(/[:.]/g, '-')) + (live ? '' : '-offline');
 const result = { started, live, models, arms, ...(ablation ? { conditions, shareThrough:8 } : { policy:defaultPolicy }),
   thinking:flags.thinking, cases: cases.map(c => c.id), concurrency, maxCalls: maxCalls || 0,
+  ...(java && { java:true, delegateReviewModes:delegateModes.map(Boolean) }),
   ...(flags.safety && {directed:true}), calls: [], drafts: [], rows: [] };
 if (live && gptHost) result.transport = { official: gptHost === 'api.openai.com', api: 'chat.completions',
   max_completion_tokens: 8192, reasoning: 'provider-default', temperature: 'provider-default' };
@@ -160,10 +183,159 @@ function expandCode(content, article) {
   return content;
 }
 
-function makeService(c, model, label, signal, row) {
+function javaTargetBlocks(c) {
+  const blocks = [];
+  for (const section of c.layoutSections ?? []) {
+    blocks.push({ kind: 'h2', text: section.heading });
+    if (section.prose) blocks.push({ kind: 'p', text: section.prose });
+  }
+  assert(blocks.length >= 4, `${c.id}: layoutSections 需要至少两个章节和正文`);
+  return blocks;
+}
+
+function buildJavaRevision(c) {
+  const target = javaTargetBlocks(c);
+  // 复用现稿的 h/p1，移除错误段 p2；先在 p1 后放最后一个目标块，其余目标块逆序插入，
+  // 这样每次 revise_blocks 都不超过 4 个补丁，最终顺序恰好是 h2_0, p_0, h2_1, p_1, ...
+  const first = [
+    { op: 'replace', blockId: 'h', block: target[0] },
+    { op: 'replace', blockId: 'p1', block: target[1] },
+    { op: 'remove', blockId: 'p2' },
+    { op: 'insert', blockId: 'p1', block: target.at(-1) },
+  ];
+  const second = [];
+  for (let i = target.length - 2; i >= 2; i--) second.push({ op: 'insert', blockId: 'p1', block: target[i] });
+  assert(second.length > 0 && second.length <= 4);
+  return [first, second];
+}
+
+function buildJavaTurns(c, delegateReview) {
+  const [first, second] = buildJavaRevision(c);
+  const turns = [{ calls: [
+    { name: 'outline_source', args: {} },
+    { name: 'read_source', args: { symbolId: c.readSymbolId } },
+  ] }];
+  if (delegateReview) {
+    turns.push({ calls: [{ name: 'delegate_review', args: { focus: c.reviewFocus } }] });
+  }
+  turns.push({ calls: [{ name: 'revise_blocks', args: { reason: '依据源码修正关键事实并重组章节', patches: first } }] });
+  turns.push({ calls: [{ name: 'revise_blocks', args: { reason: '补齐源码讲解章节结构', patches: second } }] });
+  if (c.splitAfterLines?.length) {
+    turns.push({ calls: [{ name: 'split_code', args: { blockId: 'code', afterLines: c.splitAfterLines } }] });
+  }
+  turns.push({ calls: [{ name: 'finish', args: { summary: '已按真实源码修正关键事实、缺失实现标注与代码引用，并完成排版核验。' } }] });
+  return turns;
+}
+
+function makeJavaLlm(c, row, delegateReview) {
+  const turns = buildJavaTurns(c, delegateReview);
+  let index = 0;
+  return {
+    async chat(messages, opts = {}) {
+      const stepNo = index + 1;
+      const turn = turns[index++];
+      if (!turn) throw Error(`${c.id}: Java 离线脚本在第 ${stepNo} 轮意外耗尽`);
+      const toolNames = (opts.tools ?? []).map(t => t.function.name);
+      const system = messages[0]?.content ?? '';
+      const context = messages[1]?.content ?? '';
+      const serialized = JSON.stringify(messages);
+      const commitOnly = system.includes('当前为最终提交轮 commit_only');
+      assert.equal(toolNames.includes('delegate_review'), delegateReview && !commitOnly,
+        `${c.id}: delegate_review 工具暴露状态错误（round ${stepNo}）`);
+      assert.equal(opts.temperature, 0.4);
+      assert.ok(!/package demo\./.test(context),
+        `${c.id}: 源码模式 step 上下文不应包含整段源码`);
+      row.stepRequests ??= [];
+      row.stepRequests.push({
+        round: stepNo,
+        tools: toolNames,
+        hasDelegateReview: toolNames.includes('delegate_review'),
+        codeContextHasSource: /package demo\./.test(context),
+        sawReviewReport: c.reviewClaim ? serialized.includes(c.reviewClaim) : false,
+        sawStaleReview: serialized.includes('旧审查结论已过期'),
+        messageCount: messages.length,
+      });
+      return {
+        message: {
+          role: 'assistant',
+          toolCalls: turn.calls.map((call, i) => ({
+            id: `java-${stepNo}-${i}`, name: call.name, args: structuredClone(call.args),
+          })),
+        },
+        finishReason: 'tool_calls',
+        usage: { promptTokens: 3000, completionTokens: 200 },
+        latencyMs: 1,
+        model: 'offline',
+      };
+    },
+    parseJson(raw) { return JSON.parse(raw); },
+  };
+}
+
+function makeJavaReviewService(c, row) {
+  const reviewLlm = {
+    async chat(messages, opts = {}) {
+      // 严格隔离：每次独立单轮，仅 system 审查规则 + user 源码/大纲/要求/画布/校验结果，无工具。
+      assert.deepEqual(messages.map(m => m.role), ['system', 'user'], 'review 必须是全新单轮对话');
+      assert.equal(opts.tools, undefined, 'review 不得暴露任何工具');
+      assert.equal(opts.jsonMode, true);
+      assert.equal(opts.temperature, 0.1);
+      const [system, user] = messages;
+      assert.ok(system.content.includes('独立的 Java 技术评审员'));
+      assert.ok(user.content.includes(c.article.sourceMeta.instruction));
+      assert.ok(user.content.includes('## AST 符号大纲'));
+      assert.ok(user.content.includes('## 真实源码（1-based 行号）'));
+      assert.ok(user.content.includes(`${c.article.markdown.split('\n')[0]}`));
+      assert.ok(user.content.includes('## 服务端确定性源码溯源校验（verifyCodeGrounding）'));
+      assert.ok(user.content.includes('## 当前可见画布 JSON'));
+      row.reviewRequests ??= [];
+      row.reviewRequests.push({
+        messageCount: messages.length,
+        roles: messages.map(m => m.role),
+        toolsOffered: opts.tools ?? null,
+        jsonMode: !!opts.jsonMode,
+        model: opts.model ?? null,
+        temperature: opts.temperature,
+        includedMainHistory: false,
+      });
+      const sourceLines = c.anchorLines?.length ? c.anchorLines.slice(0, 3) : [1];
+      const report = {
+        verdict: 'needs_fix',
+        summary: `独立审查发现：${c.reviewClaim}`,
+        issues: [{
+          severity: 'critical',
+          category: 'technical_fact',
+          pageIndex: 1,
+          blockId: c.faultBlockId,
+          sourceLines,
+          claim: c.reviewClaim,
+          evidence: c.reviewEvidence,
+          suggestion: c.reviewSuggestion,
+        }],
+      };
+      return {
+        message: { role: 'assistant', content: JSON.stringify(report) },
+        finishReason: 'stop',
+        usage: { promptTokens: 450, completionTokens: 90 },
+        latencyMs: 1,
+        model: 'offline-review',
+      };
+    },
+    parseJson(raw) { return JSON.parse(raw); },
+  };
+  return new CodeReviewService(
+    reviewLlm,
+    { get: async () => c.article },
+    { get: async (deckId) => ({ id: deckId, articleId: c.article.id }) },
+  );
+}
+
+function makeService(c, model, label, signal, row, javaDelegateReview) {
   const serviceConfig = config ?? { LLM_BASE_URL:'http://127.0.0.1:1', LLM_API_KEY:'offline' };
-  const llm = live || ablation ? new LlmService({ get: (key, def) => serviceConfig[key] ?? def }) : {};
-  if (live || ablation) {
+  const llm = java
+    ? makeJavaLlm(c, row, javaDelegateReview)
+    : live || ablation ? new LlmService({ get: (key, def) => serviceConfig[key] ?? def }) : {};
+  if (!java && (live || ablation)) {
     const completions = llm.client.chat.completions;
     const create = completions.create.bind(completions);
     const request = async (body, retry = 0) => {
@@ -295,13 +467,60 @@ function assertStepPhase(phase, policy, steps, draftTokens) {
   assert.equal(phase, policy.reserveFinalCommitRound && (steps.length === 9 || early) ? 'commit_only' : 'work');
 }
 
-async function runCase(runOne, { c, model, arm, condition }) {
+function assertJavaRow(c, row, delegateReview) {
+  assert.equal(row.error, undefined, row.error);
+  assert.equal(row.exit, 'completed', `${c.id}: ${row.note}`);
+  assert.equal(row.final.hardPass, true, `${c.id}: 确定性硬校验未通过`);
+  assert.equal(row.final.layoutHealthy, true,
+    `${c.id}: 排版不健康 ${JSON.stringify({ fills: row.final.fills, thin: row.final.thin, overflow: row.final.overflow, pages: row.layoutPages, dom: row.domCodeLines })}`);
+  assert.equal(row.final.checks.groundingOk, true, `${c.id}: 源码溯源未通过 ${JSON.stringify(row.final.checks.groundingIssues)}`);
+  assert.equal(row.final.checks.keyFact, true,
+    `${c.id}: Java 多维业务评分未通过 ${JSON.stringify(row.final.checks)}`);
+  assert.equal(row.final.checks.knowledgeCoverage, 1, `${c.id}: 关键知识点未覆盖全`);
+  assert.equal(row.final.checks.sourceRefAccuracy, 1, `${c.id}: 源码引用准确率不足`);
+  assert.equal(row.final.checks.honestMissingAnnotation, 1, `${c.id}: 缺失实现诚实标注不足`);
+  assert.equal(row.final.checks.layoutHealth, 1, `${c.id}: 排版健康分不足`);
+  assert.equal(row.reviews?.length ?? 0, delegateReview ? 1 : 0, `${c.id}: 审查调用次数不符合开关`);
+  assert.equal(row.reviewRequests?.length ?? 0, delegateReview ? 1 : 0);
+  if (delegateReview) {
+    const req = row.reviewRequests[0];
+    assert.deepEqual(req.roles, ['system', 'user'], '独立审查必须只有单轮 system+user');
+    assert.equal(req.messageCount, 2);
+    assert.equal(req.toolsOffered, null, '独立审查不得暴露工具');
+    assert.equal(req.jsonMode, true);
+    assert.equal(req.includedMainHistory, false);
+    const review = row.reviews[0];
+    assert.equal(review.verdict, 'needs_fix');
+    assert.equal(review.issueCount, 1);
+    assert.equal(review.usage.promptTokens, 450);
+    assert.equal(review.usage.completionTokens, 90);
+    assert.ok(review.sourceVersion, '审查回执应包含当前 sourceVersion');
+    const reviewStepIndex = row.steps.findIndex(s => s.tools.some(t => t.name === 'delegate_review'));
+    assert.ok(reviewStepIndex >= 0, '开启审查时工作轮应调用 delegate_review');
+    assert.equal(row.stepRequests[reviewStepIndex + 1]?.sawReviewReport, true, '审查建议应回写上下文供主 Agent 核验');
+    assert.equal(row.stepRequests.some(s => s.sawStaleReview), true, '画布写入后旧审查结果应过期');
+  } else {
+    assert.ok(row.steps.every(s => !s.tools.some(t => t.name === 'delegate_review')));
+    assert.ok(row.stepRequests.every(s => !s.hasDelegateReview), '关闭审查时不得暴露 delegate_review');
+  }
+  assert.equal(row.revisionPromptTokens, row.steps.length * 3000 + (delegateReview ? 450 : 0),
+    `${c.id}: revisionPromptTokens 应强制包含独立审查 token`);
+  assert.equal(row.revisionCompletionTokens, row.steps.length * 200 + (delegateReview ? 90 : 0),
+    `${c.id}: revisionCompletionTokens 应强制包含独立审查 token`);
+  assert.equal(row.revisionUsageIncomplete, false);
+  assert.ok(row.observations.some(o => o.name === 'outline_source' && o.ok));
+  assert.ok(row.observations.some(o => o.name === 'read_source' && o.ok));
+}
+
+async function runCase(runOne, { c, model, arm, condition, delegateReview }) {
   const policy = ablation ? conditions[condition] : defaultPolicy;
   const mode = arm.endsWith('legacy') ? 'legacy' : 'explore';
   const codeFidelity = flags['code-fidelity'] ?? (c.id === 'overflow-window' && !arm.startsWith('generated-')
     ? 'verbatim_full' : 'excerpt_allowed');
   const row = { model, arm, id:c.id, codeFidelity, steps:[], observations:[] };
   if (ablation) row.condition = condition;
+  if (java) row.delegateReview = delegateReview;
+  let reviewService;
   try {
     const draft = (live || frozen.has(c.id)) && arm.startsWith('generated-') ? await sharedDraft(c, model) : c.draft;
     row.draftHash = digest(draft);
@@ -314,28 +533,52 @@ async function runCase(runOne, { c, model, arm, condition }) {
     const api = {
       draft: async (_id, _model, signal) => {
         draftTokens = tokens(draft.metrics?.usage); // Locked decks skip this call.
-        service = makeService(c, model, arm, signal, row);
+        service = makeService(c, model, arm, signal, row, delegateReview);
         return draft;
       },
       observe: async (id, name, args, signal) => {
-        service ??= makeService(c, model, arm, signal, row);
+        service ??= makeService(c, model, arm, signal, row, delegateReview);
         const r = await service.observe(id, 'synthetic', name, args);
         row.observations.push({ name, ok:r.ok, unit:r.data?.unitId, offset:r.data?.offset,
           length:r.data?.text.length, next:r.data?.nextOffset });
         return r;
       },
-      step: async (id, messages, _model, _signal, actualMode, stepPhase, enablePreviewVariants) => {
-        service ??= makeService(c, model, arm, _signal, row);
+      ...(java ? {
+        review: async (id, input, signal) => {
+          assert.ok(delegateReview, '关闭 delegate_review 时不应发起审查请求');
+          assert.ifError(signal?.aborted ? new Error('aborted') : undefined);
+          assert.ok(Array.isArray(input.blocks) && input.blocks.length > 0);
+          assert.ok(Number.isSafeInteger(input.canvasVersion));
+          reviewService ??= makeJavaReviewService(c, row);
+          const report = await reviewService.review(id, 'synthetic', input);
+          row.reviews ??= [];
+          row.reviews.push({
+            canvasVersion: input.canvasVersion,
+            disabledBlockIds: input.disabledBlockIds,
+            verdict: report.verdict,
+            issueCount: report.issues.length,
+            checkedAtCanvasVersion: report.checkedAtCanvasVersion,
+            sourceVersion: report.sourceVersion,
+            usage: report.usage,
+          });
+          return report;
+        },
+      } : {}),
+      step: async (id, messages, _model, _signal, actualMode, stepPhase, enablePreviewVariants, enableDelegateReviewArg) => {
+        service ??= makeService(c, model, arm, _signal, row, delegateReview);
         assert.equal(actualMode ?? 'legacy', mode);
         if (mode === 'explore') {
           assert.equal(messages.at(-1).role, 'user');
           assertStepPhase(stepPhase, policy, row.steps, draftTokens);
           assert.equal(enablePreviewVariants, policy.enablePreviewVariants);
+          if (java) assert.equal(enableDelegateReviewArg, delegateReview, 'step 必须传递 enableDelegateReview');
         }
-        const res = live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants) : {
-          message: { role:'assistant', toolCalls:[{ id:'end', name:'finish', args:{ summary:'offline' } }] },
-          finishReason:'tool_calls',
-        };
+        const res = java
+          ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants, enableDelegateReviewArg)
+          : live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants) : {
+            message: { role:'assistant', toolCalls:[{ id:'end', name:'finish', args:{ summary:'offline' } }] },
+            finishReason:'tool_calls',
+          };
         if (mode === 'explore' && res.usage && row.pendingReasoning != null) {
           res.usage.reasoningTokens = row.pendingReasoning;
         }
@@ -351,10 +594,11 @@ async function runCase(runOne, { c, model, arm, condition }) {
         return res;
       },
     };
-    const trackCommits = flags.safety || (live && !ablation && mode === 'explore');
-    const { state, deck, snapshot, initialSnapshot, decisions, commits, committedStates } = await runOne({
+    const trackCommits = java || flags.safety || (live && !ablation && mode === 'explore');
+    const { state, deck, snapshot, initialSnapshot, decisions, commits, committedStates, domCodeLines } = await runOne({
       ...(flags.safety && {initialDeck:draft}), trackCommits,
       id:c.id, article:c.article, mode, api, timeoutMs:600000, codeFidelity, ...policy,
+      ...(java ? { enableDelegateReview: delegateReview } : {}),
       enableDynamicBudget:policy.enableDynamicBudget, enablePreviewVariants:policy.enablePreviewVariants,
     });
     Object.assign(row, { commits, ...(trackCommits && {committedStates}), ...(flags.safety && {goal:c.goal}),
@@ -368,18 +612,41 @@ async function runCase(runOne, { c, model, arm, condition }) {
       revisionUsageIncomplete:!!state.telemetry?.revisionUsageIncomplete,
       changed:digest(draft.blocks) !== digest(deck.blocks), rolledBack:state.telemetry?.rolledBackToBest,
       summary:state.telemetry?.finishSummary });
+    if (java) {
+      row.layoutPages = snapshot.pages.map(p => ({
+        fill: Number(p.fill.toFixed(3)),
+        blocks: p.blocks.map(b => `${b.id}:${b.kind}`),
+      }));
+      row.domCodeLines = domCodeLines;
+    }
+    if (java) assertJavaRow(c, row, delegateReview);
   } catch(e) {
     row.error = cleanError(e);
   }
   result.rows.push(row);
   save();
-  console.log(result.rows.length, condition ?? model, arm, c.id, row.error ?? row.exit, 'fact', row.final?.checks.keyFact,
+  console.log(result.rows.length, condition ?? model, arm, c.id, java ? `review=${delegateReview ? 'on' : 'off'}` : '',
+    row.error ?? row.exit, 'fact', row.final?.checks.keyFact,
     'fit', row.final?.hardPass, 'tools', row.steps.flatMap(s => s.tools.map(t => t.name)).join(','), result.calls.length);
+  if (java && row.final?.checks) {
+    const checks = row.final.checks;
+    console.log('  java-score', c.id, `review=${delegateReview ? 'on' : 'off'}`, JSON.stringify({
+      keyKnowledgeCoverage: checks.knowledgeCoverage,
+      sourceRefAccuracy: checks.sourceRefAccuracy,
+      honestMissingAnnotation: checks.honestMissingAnnotation,
+      layoutHealth: checks.layoutHealth,
+      layoutHealthy: checks.layoutHealthy,
+      groundingOk: checks.groundingOk,
+      overall: checks.overall,
+    }));
+  }
 }
 
 await withExploreBrowser(async runOne => {
   let queue = ablation ? ablationQueue(cases, models[0]) :
-    arms.flatMap(arm => cases.flatMap(c => models.map(model => ({ c, model, arm }))));
+    arms.flatMap(arm => cases.flatMap(c => models.flatMap(model => delegateModes.map(dr => ({
+      c, model, arm, ...(java ? { delegateReview: dr } : {}),
+    })))));
   if (ablation) {
     result.order = queue.map(({ c, arm, condition }) => [c.id, arm, condition]);
     if (flags.resume) {
@@ -410,5 +677,12 @@ await withExploreBrowser(async runOne => {
 result.finished = new Date().toISOString();
 save();
 console.log('Rows',result.rows.length,'Calls',result.calls.length,'Errors',result.rows.filter(r => r.error).length);
-if (result.rows.some(r => r.error) || result.rows.length !== arms.length * cases.length * models.length * (ablation ? 4 : 1)) process.exitCode = 1;
+const expectedRows = arms.length * cases.length * models.length * (ablation ? 4 : 1) * (java ? delegateModes.length : 1);
+if (result.rows.some(r => r.error) || result.rows.length !== expectedRows) process.exitCode = 1;
 else if (ablation && !live) checkRehearsal(result.rows);
+else if (java) {
+  assert.equal(result.calls.length, 0, 'Java 离线演练不得调用任何真实模型 API');
+  console.log('PASS Java offline rehearsal:', result.rows.length, 'runs,',
+    cases.length, 'fixtures,', result.rows.filter(r => r.delegateReview).length, 'review-on,',
+    result.rows.filter(r => !r.delegateReview).length, 'review-off, 0 model requests');
+}

@@ -324,6 +324,28 @@ const previewVariants: OpenAI.Chat.ChatCompletionTool = {
   },
 };
 
+/** 独立技术审查：只读、无写工具，Schema 保持扁平（禁用 if/then/oneOf/anyOf）。 */
+export const DELEGATE_REVIEW_TOOL: OpenAI.Chat.ChatCompletionTool = {
+  type: 'function',
+  function: {
+    name: 'delegate_review',
+    description:
+      '请求隔离式独立技术审查 Sub-Agent 核对当前可见画布与真实源码。返回结构化建议（verdict/summary/issues），仅作核验参考，不是硬阻断；每次运行最多 2 次，commit_only 不可调用。',
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      required: [],
+      properties: {
+        focus: {
+          type: 'string',
+          maxLength: 300,
+          description: '可选：希望审查重点核对的技术风险或知识点，如事务自调用、锁释放边界、缺失实现标注。',
+        },
+      },
+    },
+  },
+};
+
 // 每种策略使用独立的 checkpoint 声明，避免并发请求互相改写工具。
 export const EXPLORE_TOOLS_WITHOUT_VARIANTS = [...exploreBase, checkpointTool(false)];
 export const EXPLORE_TOOLS = [...exploreBase, checkpointTool(true), previewVariants];

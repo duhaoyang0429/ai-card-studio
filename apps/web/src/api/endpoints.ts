@@ -25,6 +25,7 @@ import type {
   PageOverlay,
   RewritePageInput,
   RewritePagesResult,
+  ReviewReport,
   StyleSampleItem,
 } from '@rcs/shared';
 import { api } from './client';
@@ -123,14 +124,29 @@ export const deckApi = {
   generateCoverArt: (id: string, req: CoverArtRequest) => api.post<CoverArtResult>(`/decks/${id}/cover-art`, req),
 };
 
+export interface CodeReviewCanvasInput {
+  cover?: CoverSpec;
+  blocks: CardBlock[];
+  disabledBlockIds?: string[];
+  canvasVersion?: number;
+  model?: string;
+  focus?: string;
+}
+
 export const agentApi = {
   draft: (deckId: string, model?: string, signal?: AbortSignal) =>
     api.post<DraftProposal>(`/agent/decks/${deckId}/draft`, { model }, { signal }),
   step: (deckId: string, messages: AgentMessage[], model?: string, signal?: AbortSignal, mode?: AgentMode,
-    stepPhase?: AgentStepPhase, enablePreviewVariants?: boolean) =>
-    api.post<AgentStepResponse>(`/agent/decks/${deckId}/step`, { messages, model, mode, stepPhase, enablePreviewVariants }, { signal }),
+    stepPhase?: AgentStepPhase, enablePreviewVariants?: boolean, enableDelegateReview?: boolean) =>
+    api.post<AgentStepResponse>(
+      `/agent/decks/${deckId}/step`,
+      { messages, model, mode, stepPhase, enablePreviewVariants, enableDelegateReview },
+      { signal },
+    ),
   observe: (deckId: string, name: SourceToolName, args: unknown, signal?: AbortSignal) =>
     api.post<ReadObservation>(`/agent/decks/${deckId}/observe`, { name, args }, { signal }),
+  review: (deckId: string, input: CodeReviewCanvasInput, signal?: AbortSignal) =>
+    api.post<ReviewReport>(`/agent/decks/${deckId}/review`, input, { signal }),
   rewritePages: (deckId: string, pages: RewritePageInput[], model?: string, signal?: AbortSignal) =>
     api.post<RewritePagesResult>(`/agent/decks/${deckId}/rewrite-pages`, { pages, model }, { signal }),
   rewriteBlock: (deckId: string, blockId: string, model?: string, signal?: AbortSignal) =>

@@ -8,6 +8,7 @@ import {
   buildSemanticImageDiff,
   containsImageInsertPatch,
   imageGap,
+  isCodeSource,
   isRevisionDone,
   layoutScore,
   layoutTodo,
@@ -17,6 +18,7 @@ import {
   type AgentRoundMetric,
   type AgentRunState,
   type AgentRunTelemetry,
+  type AgentTokenUsage,
   type AgentToolCall,
   type ArticleIndex,
   type CoverSpec,
@@ -29,12 +31,15 @@ import {
   type SemanticConfirmDecision,
   type SemanticConfirmProposal,
 } from '@rcs/shared';
-import { agentApi } from '../api/endpoints';
+import { agentApi, type CodeReviewCanvasInput } from '../api/endpoints';
 import type { Measurements } from '../render/Measurer';
 import { nextShotPatch } from './auto-shots';
 import { checkpointKey, RepairMemory, type FeedbackMode } from './repair-memory';
 import { FontRecovery, type PreviewFont } from './font-recovery';
-import { blockChanges, CandidateWriter, ExplorationRun, ExplorationTurn, MAX_EXPLORE_ROUNDS, type ExplorationExit } from './exploration';
+import {
+  blockChanges, CandidateWriter, ExplorationRun, ExplorationTurn, MAX_DELEGATE_REVIEW_CALLS,
+  MAX_EXPLORE_ROUNDS, type ExplorationExit,
+} from './exploration';
 import {
   buildSlidingMessages,
   estimateMessagesChars,
@@ -99,7 +104,7 @@ export interface AgentContext {
   onState: (state: AgentRunState) => void;
 }
 
-export type RunnerApi = Pick<typeof agentApi, 'draft' | 'step'> & Partial<Pick<typeof agentApi, 'observe'>>;
+export type RunnerApi = Pick<typeof agentApi, 'draft' | 'step'> & Partial<Pick<typeof agentApi, 'observe' | 'review'>>;
 
 /** 语义选图确认卡处理器（fail-closed：仅返回 'confirm' 才落盘，其余均停止并保持原稿不变） */
 export type SemanticConfirmHandler = (
@@ -127,6 +132,8 @@ export interface RunOptions {
   enableDynamicBudget?: boolean;
   /** 探索工作轮可批量试排并按句柄提交。与动态预算独立。 */
   enablePreviewVariants?: boolean;
+  /** 独立技术审查 delegate_review；源码讲解模式默认开启，Markdown 默认关闭。 */
+  enableDelegateReview?: boolean;
   codeFidelity?: CodeFidelity;
   model?: string;
   signal?: AbortSignal;
@@ -179,6 +186,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   const { deckId, model, signal, api = agentApi } = opts;
   const explore = opts.mode === 'explore' ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget) : undefined;
   const enablePreviewVariants = opts.enablePreviewVariants ?? true;
+  const enableDelegateReview = opts.enableDelegateReview ?? isCodeSource(opts.source);
   const maxRounds = explore ? MAX_EXPLORE_ROUNDS : MAX_AGENT_ROUNDS;
   const fidelity = opts.codeFidelity ?? 'excerpt_allowed';
   const revisionLimit = opts.maxRevisionTokens ?? (opts.maxTotalTokens === undefined ? 80_000 : Infinity);
@@ -470,7 +478,10 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
     const stepStart = Date.now();
     const res = explore
-      ? await api.step(deckId, compactedMessages, model, signal, 'explore', commitOnly ? 'commit_only' : 'work', enablePreviewVariants)
+      ? await api.step(
+          deckId, compactedMessages, model, signal, 'explore', commitOnly ? 'commit_only' : 'work',
+          enablePreviewVariants, enableDelegateReview,
+        )
       : await api.step(deckId, compactedMessages, model, signal);
     if (aborted()) return;
 
@@ -538,6 +549,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     let appliedPatches = 0;
     const skippedReasons: string[] = [];
     const toolNames: string[] = [];
+    const roundReviewUsage: { usage?: AgentTokenUsage } = {};
     const turn = explore ? ExplorationTurn.create(calls) : undefined;
     if (turn && 'status' in turn) return exitExploration(round, turn);
 
@@ -550,6 +562,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       if (!explore && locked(prev)) return stopForEdit(round);
       const priorKey = turn && explorationKey(prev);
       const applyVariant = appliesVariant(call);
+      const reviewCall = call.name === 'delegate_review';
       const beforeBlocks = turn && (call.name === 'revise_blocks' || applyVariant) ? structuredClone(prev.blocks) : undefined;
       const attempt = memory.check(call, prev, before);
       const blocked = attempt?.blocked;
@@ -559,6 +572,11 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       let toolDone = false;
       let alreadyMeasured = false;
 
+      if (commitOnly && reviewCall) {
+        const reason = '最终提交轮 commit_only 禁止调用 delegate_review，请核对当前画布并单独调用 finish';
+        opts.onDecision?.({ round, tool: call.name, status: 'blocked', changed: false, reason: 'COMMIT_ONLY' });
+        return exitExploration(round, { status: 'needs_input', note: reason });
+      }
       if (commitOnly && !['outline_source', 'read_source', 'inspect_deck', 'measure_layout', 'finish'].includes(call.name)) {
         const reason = '已进入最终提交轮，禁止继续写入，请核对当前画布并单独调用 finish';
         opts.onDecision?.({ round, tool: call.name, status: 'blocked', changed: false, reason });
@@ -574,7 +592,63 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         return applyVariant ? stopForStaleVariant() : stopForEdit(round);
       }
       const semanticArgs = call.name === 'revise_blocks' ? call.args as ReviseBlocksArgs : candidate?.semanticArgs;
-      if (candidate && !candidate.commit) {
+      if (reviewCall) {
+        if (call.parseError) {
+          result = {
+            ok: false, code: 'INVALID_ARGS',
+            error: `参数不是完整的 JSON（${call.parseError}），此次 delegate_review 未执行。`,
+          };
+        } else if (!enableDelegateReview) {
+          result = {
+            ok: false, code: 'REVIEW_DISABLED',
+            error: '本次运行未开启独立技术审查 delegate_review，请直接依据源码核查并修订',
+          };
+        } else if (!api.review) {
+          result = { ok: false, code: 'REVIEW_UNAVAILABLE', error: '当前未配置独立审查接口' };
+        } else if (!explore!.reserveDelegateReview()) {
+          result = {
+            ok: false, code: 'REVIEW_LIMIT',
+            error: `单次运行最多调用 ${MAX_DELEGATE_REVIEW_CALLS} 次 delegate_review，已达到上限并拒绝继续调用`,
+          };
+        } else {
+          const rawArgs = call.args && typeof call.args === 'object' && !Array.isArray(call.args)
+            ? call.args as Record<string, unknown>
+            : {};
+          const focus = typeof rawArgs.focus === 'string' && rawArgs.focus.trim()
+            ? rawArgs.focus.trim()
+            : undefined;
+          const cp = ctx.checkpoint();
+          const payload: CodeReviewCanvasInput = {
+            cover: cp.cover,
+            blocks: cp.blocks,
+            disabledBlockIds: cp.disabledBlockIds ?? [],
+            canvasVersion: writer?.canvasVersion ?? 0,
+            ...(model ? { model } : {}),
+            ...(focus ? { focus } : {}),
+          };
+          try {
+            const report = await api.review(deckId, payload, signal);
+            if (aborted()) return;
+            if (sourceChanged(report?.sourceVersion)) return stopForSource(round);
+            if (report?.usage) {
+              telemetry.totalPromptTokens += report.usage.promptTokens;
+              telemetry.totalCompletionTokens += report.usage.completionTokens;
+              telemetry.revisionPromptTokens += report.usage.promptTokens;
+              telemetry.revisionCompletionTokens += report.usage.completionTokens;
+              roundReviewUsage.usage = mergeTokenUsage(roundReviewUsage.usage, report.usage);
+            } else {
+              telemetry.revisionUsageIncomplete = true;
+            }
+            result = report;
+          } catch (error) {
+            if (aborted()) return;
+            result = {
+              ok: false, code: 'REVIEW_FAILED',
+              error: `独立审查失败：${(error as Error).message}`,
+            };
+          }
+        }
+      } else if (candidate && !candidate.commit) {
         result = candidate.result;
         alreadyMeasured = true;
       } else if (turn && !call.parseError && ['outline_source', 'read_source', 'inspect_deck'].includes(call.name)) {
@@ -778,9 +852,13 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       }
       const reason = attempt && memory.observe(attempt, before, snapshot, prev, current,
         result as { applied?: number; skipped?: string[] });
+      const reviewFailed = reviewCall && result && typeof result === 'object' &&
+        (result as { ok?: boolean }).ok === false;
       opts.onDecision?.({
-        round, tool: call.name, status: call.parseError ? 'invalid' : blocked || candidate?.result.ok === false ? 'blocked' : 'executed',
-        reason: candidate?.result.ok === false ? String(candidate.result.code) : reason,
+        round, tool: call.name,
+        status: call.parseError ? 'invalid' : blocked || candidate?.result.ok === false || reviewFailed ? 'blocked' : 'executed',
+        reason: candidate?.result.ok === false ? String(candidate.result.code)
+          : reviewFailed ? String((result as { code?: string }).code ?? 'REVIEW_REJECTED') : reason,
         ...(turn && { changed: !preserveUntouchedOnStop && explorationKey(current) !== priorKey }),
       });
       finished ||= toolDone;
@@ -810,7 +888,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       round,
       ...(explore && { toolNames }),
       latencyMs: stepLatencyMs,
-      usage: res.usage,
+      usage: roundReviewUsage.usage ? mergeTokenUsage(res.usage, roundReviewUsage.usage) : res.usage,
       scoreBefore,
       scoreAfter,
       appliedPatches,
@@ -884,6 +962,18 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
   if (explore) return exitExploration(maxRounds, { status: 'budget_exhausted', note: '已达探索轮数上限，未确认完成' });
   await settle(maxRounds, '已达迭代上限，剩余问题请人工调整', true);
+}
+
+function mergeTokenUsage(a?: AgentTokenUsage, b?: AgentTokenUsage): AgentTokenUsage | undefined {
+  if (!a) return b ? { ...b } : undefined;
+  if (!b) return a;
+  return {
+    promptTokens: a.promptTokens + b.promptTokens,
+    completionTokens: a.completionTokens + b.completionTokens,
+    ...(a.reasoningTokens !== undefined || b.reasoningTokens !== undefined
+      ? { reasoningTokens: (a.reasoningTokens ?? 0) + (b.reasoningTokens ?? 0) }
+      : {}),
+  };
 }
 
 function shouldGateSemanticImageConfirm(

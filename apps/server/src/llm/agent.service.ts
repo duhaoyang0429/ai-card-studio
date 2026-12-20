@@ -11,6 +11,7 @@ import {
   sourceUnits,
   computeSourceVersion,
   upgradeCover,
+  isCodeSource,
   type AgentMessage,
   type AgentMode,
   type AgentStepPhase,
@@ -27,11 +28,11 @@ import { DecksService } from '../decks/decks.service';
 import { FlywheelService } from '../flywheel/flywheel.service';
 import { PromptsService } from '../prompts/prompts.service';
 import { LlmService } from './llm.service';
-import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, EXPLORE_TOOLS, EXPLORE_TOOLS_WITHOUT_VARIANTS } from './tools';
-import { renderArticleContext } from './article-context';
+import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, DELEGATE_REVIEW_TOOL, EXPLORE_TOOLS, EXPLORE_TOOLS_WITHOUT_VARIANTS } from './tools';
+import { renderArticleContext, renderCodeStepContext } from './article-context';
 import { observeSource } from './source-observation';
 import { DraftBlocks, mergeChapters, type RawBlock } from './draft-blocks';
-import { CONTENT_TYPES, DRAFT_OUTPUT_SPEC, gapBrief, normalizeDraft, type RawDraft } from './draft-spec';
+import { CODE_DRAFT_OUTPUT_SPEC, CONTENT_TYPES, DRAFT_OUTPUT_SPEC, gapBrief, normalizeDraft, type RawDraft } from './draft-spec';
 
 @Injectable()
 export class AgentService {
@@ -65,6 +66,7 @@ export class AgentService {
     const startedAt = Date.now();
     const { article } = await this.load(deckId, userId);
     const sourceVersion = computeSourceVersion(article);
+    const codeSource = isCodeSource(article) && article.sourceMeta !== undefined;
     this.logger.log(`开始生成初稿 deck=${deckId} 字数=${article.markdown.length}`);
 
     // Context Data 读闭环：检索相似历史精修样本与改稿偏好，经过阈值过滤与 Token 预算截断后注入
@@ -94,7 +96,7 @@ export class AgentService {
 
     const userSections = [renderArticleContext(article)];
     if (flywheelPrompt) userSections.push(flywheelPrompt);
-    userSections.push(DRAFT_OUTPUT_SPEC);
+    userSections.push(codeSource ? CODE_DRAFT_OUTPUT_SPEC : DRAFT_OUTPUT_SPEC);
 
     const conversation: AgentMessage[] = [
       { role: 'system', content: await this.systemPrompt('draft') },
@@ -260,6 +262,7 @@ export class AgentService {
     mode: AgentMode = 'legacy',
     stepPhase: AgentStepPhase = 'work',
     enablePreviewVariants = true,
+    enableDelegateReview = false,
   ): Promise<AgentStepResponse> {
     const explore = mode === 'explore';
     if (stepPhase === 'commit_only' && !explore) {
@@ -268,15 +271,31 @@ export class AgentService {
     const { article } = await this.load(deckId, userId);
     if (explore) validateToolGroups(messages);
     const rules = await this.systemPrompt('revise');
+    const codeSource = isCodeSource(article) && article.sourceMeta !== undefined;
     const variants = explore && stepPhase === 'work' && enablePreviewVariants;
-    const tools = !explore ? AGENT_TOOLS
+    // commit_only 强制移除审查工具，即使调用方打开了开关。
+    const delegateReview = explore && stepPhase === 'work' && enableDelegateReview;
+    const baseTools = !explore ? AGENT_TOOLS
       : stepPhase === 'commit_only' ? COMMIT_ONLY_TOOLS
       : variants ? EXPLORE_TOOLS : EXPLORE_TOOLS_WITHOUT_VARIANTS;
+    const tools = delegateReview ? [...baseTools, DELEGATE_REVIEW_TOOL] : baseTools;
 
     const response = await this.llm.chat(
       [
-        { role: 'system', content: explore ? explorationPrompt(rules, stepPhase, variants) : rules },
-        { role: 'user', content: explore ? `原文标题：${article.title.slice(0, 160)}` : renderArticleContext(article) },
+        {
+          role: 'system',
+          content: explore
+            ? explorationPrompt(rules, stepPhase, variants, { code: codeSource, delegateReview })
+            : rules,
+        },
+        {
+          role: 'user',
+          content: explore
+            ? codeSource && article.sourceMeta
+              ? renderCodeStepContext(article.sourceMeta)
+              : `原文标题：${article.title.slice(0, 160)}`
+            : renderArticleContext(article),
+        },
         ...messages,
       ],
       { model, tools, temperature: 0.4 },
@@ -329,13 +348,26 @@ export class AgentService {
   }
 }
 
-function explorationPrompt(rules: string, stepPhase: AgentStepPhase, variants: boolean): string {
+function explorationPrompt(
+  rules: string,
+  stepPhase: AgentStepPhase,
+  variants: boolean,
+  options: { code?: boolean; delegateReview?: boolean } = {},
+): string {
+  const { code = false, delegateReview = false } = options;
   // 继续沿用用户配置的修版、文风、封面与平台规则，移除旧默认提示里的提前停机指令。
   return [
     rules.replace('只改有问题的页，改完调用 measure_layout。指标达标或这一轮已经改不动，立刻 finish。不要空转。', ''),
     '',
     '## 探索模式（查证与结束时机优先遵守本节）',
-    '原文未随请求提供。outline_source 查章节编号，read_source 按章取证。',
+    ...(code ? [
+      '本次为 Java 单文件源码讲解模式。原文未随请求提供。请先用 outline_source 查看文件名、总行数、创作要求、imports 与 AST 符号大纲，再用 read_source 按 symbolId、startLine+endLine 或 query 读取真实 1-based 行号源码，禁止猜测未读取的内容。',
+      '每个可见 code 块都必须携带 sourceRef（file 必须等于文件名，startLine/endLine 为 1-based 绝对行号）并可附落在范围内的 highlightLines；revise_blocks 可只传 sourceRef 由系统按真实源码水合，手传 code 必须与真实切片逐行一致，禁止改写或补造源码。',
+      '严格区分源码中已实现的逻辑与源码未提供的外部调用方、配置、依赖或实现（如 Lua/Redis/外部服务/容器配置）：缺失实现必须明确标注「源码未提供/取决于外部实现/无法从本文件确认」，禁止编造源码中不存在的逻辑。',
+      '代码过长影响版面时用 split_code 按原样无损拆分，不要删减代码或省略关键知识点。',
+    ] : [
+      '原文未随请求提供。outline_source 查章节编号，read_source 按章取证。',
+    ]),
     'inspect_deck 可传 pageIndex 查单页或 pageIndexes 批量查多页，两者互斥。页码用快照 index。已提供完整内容的块无需再查。',
     '这些工具返回 data.text，若 data.hasMore 为真，可保持其余参数不变并把 offset 设为 data.nextOffset 续读。',
     '[必须修复·硬阻断] 正文为空、溢出裁切、超平台张数上限或代码保真校验失败时不能完成。',
@@ -352,6 +384,9 @@ function explorationPrompt(rules: string, stepPhase: AgentStepPhase, variants: b
     ...(variants ? [
       '处理偏空页或分页问题时，可用 preview_variants(includeSplitMerge=true) 对比方案，也可提供自定义候选。试排不改稿。',
       '只选 lockOk 和 codeOk 均为真的候选，调用 checkpoint(action="apply_variant", variantId=候选编号) 应用，无需重抄补丁。画布或原文变化后旧编号失效。',
+    ] : []),
+    ...(delegateReview ? [
+      '可用 delegate_review 请求独立技术审查（仅工作轮，每次运行最多 2 次）：只传当前画布与可选 focus，审查返回结构化建议，不是硬阻断；请自行核验 issues 后决定是否修订。commit_only 不可调用。',
     ] : []),
     '准备结束时必须单独调用 finish，根据实际成稿总结修改、检查结果和未确认事项。确定性检查不能证明语义正确。',
   ].join('\n');

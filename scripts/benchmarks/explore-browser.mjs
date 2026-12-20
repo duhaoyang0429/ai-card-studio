@@ -100,9 +100,10 @@ function browserMain() {
         semanticConfirm: async () => 'reject',
         api: {
           draft: () => send('draft', {}),
-          step: (_id, messages, _model, _signal, requestedMode, stepPhase, enablePreviewVariants) =>
-            send('step', { messages, mode: requestedMode, stepPhase, enablePreviewVariants }),
+          step: (_id, messages, _model, _signal, requestedMode, stepPhase, enablePreviewVariants, enableDelegateReview) =>
+            send('step', { messages, mode: requestedMode, stepPhase, enablePreviewVariants, enableDelegateReview }),
           observe: (_id, name, args) => send('observe', { name, args }),
+          review: (_id, input) => send('review', input),
         },
       });
       // Measure again after rollback or settings changes, independently from the
@@ -163,7 +164,8 @@ async function buildClient(dir) {
 }
 
 /** runOne accepts { id, article, mode, api, maxTotalTokens?, maxRevisionTokens?,
- * reserveFinalCommitRound?, enableDynamicBudget?, enablePreviewVariants?, injectProblemBlocks?, codeFidelity?, timeoutMs? }.
+ * reserveFinalCommitRound?, enableDynamicBudget?, enablePreviewVariants?, enableDelegateReview?,
+ * injectProblemBlocks?, codeFidelity?, timeoutMs? }.
  * Simultaneous runOne calls share one local browser process, never a deck or a model session. */
 export async function withExploreBrowser(run) {
   const browser = process.env.BENCH_CHROME ?? [
@@ -227,9 +229,11 @@ export async function withExploreBrowser(run) {
         let result;
         if (op === 'draft') result = await api.draft(id, undefined, signal);
         else if (op === 'step') result = await api.step(id, body.messages, undefined, signal,
-          body.mode, body.stepPhase, body.enablePreviewVariants);
+          body.mode, body.stepPhase, body.enablePreviewVariants, body.enableDelegateReview);
         else if (op === 'observe' && ['read_source', 'outline_source'].includes(body.name)) {
           result = await api.observe(id, body.name, body.args, signal);
+        } else if (op === 'review' && api.review) {
+          result = await api.review(id, body, signal);
         } else if (op === 'result' || op === 'failure') {
           reply(200, '{}');
           job.finish(op === 'failure' ? Error(body.message) : null, body);
@@ -268,7 +272,8 @@ export async function withExploreBrowser(run) {
     clearTimeout(bootTimer);
 
     function runOne({ id, article, mode, api, maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound,
-      enableDynamicBudget, enablePreviewVariants, injectProblemBlocks, codeFidelity, initialDeck, trackCommits, timeoutMs = 240000 }) {
+      enableDynamicBudget, enablePreviewVariants, enableDelegateReview, injectProblemBlocks, codeFidelity,
+      initialDeck, trackCommits, timeoutMs = 240000 }) {
       if (stream.destroyed) throw Error('Browser disconnected');
       if (article.images?.length) throw Error('Only synthetic articles without images are supported');
       const token = randomUUID();
@@ -284,7 +289,7 @@ export async function withExploreBrowser(run) {
         jobs.set(token, { id, api, signal: controller.signal, finish });
         try {
           const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, enableDynamicBudget,
-            enablePreviewVariants, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
+            enablePreviewVariants, enableDelegateReview, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
           stream.write('data: ' + JSON.stringify({ token, id, article, mode, options }) + '\n\n');
         } catch (error) { finish(error); }
       });

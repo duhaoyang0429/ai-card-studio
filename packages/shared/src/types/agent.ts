@@ -129,6 +129,7 @@ export interface BlockPatch {
 
 export type AgentToolName =
   | SourceToolName
+  | 'delegate_review'
   | 'inspect_deck'
   | 'preview_variants'
   | 'checkpoint'
@@ -138,6 +139,32 @@ export type AgentToolName =
   | 'revise_cover'
   | 'adjust_settings'
   | 'finish';
+
+export type ReviewVerdict = 'pass' | 'needs_fix';
+export type ReviewSeverity = 'critical' | 'major' | 'minor';
+
+/** 独立技术审查返回的一条结构化建议。仅作建议，不是 Finish Gate 硬错误。 */
+export interface ReviewIssue {
+  severity: ReviewSeverity;
+  category: string;
+  pageIndex?: number;
+  blockId?: string;
+  /** 1-based 源码绝对行号，定位结论依据 */
+  sourceLines?: number[];
+  claim: string;
+  evidence: string;
+  suggestion: string;
+}
+
+/** 隔离式独立技术审查结果。 */
+export interface ReviewReport {
+  verdict: ReviewVerdict;
+  summary: string;
+  issues: ReviewIssue[];
+  checkedAtCanvasVersion: number;
+  sourceVersion: string;
+  usage?: AgentTokenUsage;
+}
 
 export interface AgentToolCall {
   id: string;
@@ -310,6 +337,8 @@ export interface AgentStepRequest {
   mode?: AgentMode;
   stepPhase?: AgentStepPhase;
   enablePreviewVariants?: boolean;
+  /** 源码讲解模式默认开启的独立技术审查能力 */
+  enableDelegateReview?: boolean;
   deckId: string;
   messages: AgentMessage[];
   model?: string;

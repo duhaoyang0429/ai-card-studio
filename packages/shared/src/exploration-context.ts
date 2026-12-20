@@ -7,6 +7,7 @@ import type { CardBlock, ContentType, LockedPageSpec } from './types/deck.js';
 export const MAX_EXPLORATION_CHARS = 64_000;
 const RECENT_TURNS = 2;
 const STALE_VARIANTS = '{"status":"stale","reason":"旧候选已过期，请重新试排"}';
+const STALE_REVIEW = '{"status":"stale","reason":"画布或源码已变化，旧审查结论已过期，请按需重新调用 delegate_review"}';
 
 /** 原文和画布共用 UTF-16 字符偏移。单行长代码可续读，不把一个 Unicode 字符切成两半。 */
 export function observationPage(text: string, offset: unknown, unitId?: string): ReadObservation {
@@ -143,6 +144,16 @@ function succeeded(call: AgentToolCall, result?: ToolOutcome): result is ToolOut
   return result.applied !== 0 || (call.name === 'checkpoint' && result.ok === true);
 }
 
+/** 兼容裸 ReviewReport 与 { ok, report } 两种回执形态。 */
+function reviewSucceeded(result: ToolOutcome | undefined): boolean {
+  if (!result || result.ok === false || result.error) return false;
+  const raw = result as Record<string, unknown>;
+  const report = raw.report && typeof raw.report === 'object' && !Array.isArray(raw.report)
+    ? raw.report as Record<string, unknown>
+    : raw;
+  return typeof report.verdict === 'string' || Array.isArray(report.issues) || typeof report.summary === 'string';
+}
+
 function changesCanvas(call: AgentToolCall, result: ToolOutcome): boolean {
   if (call.name === 'checkpoint') {
     const action = (call.args as { action?: string } | null)?.action;
@@ -169,6 +180,8 @@ export class ExplorationContext {
   private readonly sources = new Map<string, { round: number; call: AgentToolCall; content: string }>();
   // 指向最近成功批次的那条工具结果。清空全部历史后只留一个失效提示。
   private preview?: { round: number; index: number } | 'stale';
+  /** 最近一次成功的独立审查结果；画布写入或源码版本变化后标记 stale。 */
+  private review?: { round: number; index: number } | 'stale';
 
   private sourceVersion?: string;
 
@@ -178,6 +191,7 @@ export class ExplorationContext {
       this.sources.clear();
       this.turns.length = 0;
       if (this.preview) this.preview = 'stale';
+      if (this.review) this.review = 'stale';
     }
     this.sourceVersion = version;
   }
@@ -188,6 +202,18 @@ export class ExplorationContext {
     const results = this.turns[round - 1]!.results;
     // 保持工具调用配对，不修改已交给调用方的历史消息。
     results[index] = { ...results[index]!, content: STALE_VARIANTS };
+  }
+
+  private expireReview() {
+    if (!this.review || this.review === 'stale') return;
+    const { round, index } = this.review;
+    const results = this.turns[round - 1]?.results;
+    if (!results?.[index]) {
+      this.review = 'stale';
+      return;
+    }
+    // 保持工具调用配对，把旧审查结果折叠为失效占位。
+    results[index] = { ...results[index]!, content: STALE_REVIEW };
   }
 
   record(assistant: AgentMessage, results: AgentMessage[]): void {
@@ -212,13 +238,21 @@ export class ExplorationContext {
       const parsed = outcomes[i];
       if (parsed?.code === 'STALE_OBSERVATION') this.expirePreview();
       if (!succeeded(call, parsed)) return;
-      // 按模型的工具调用顺序处理，写入后的新试排仍可用，旧表不能再用于提交。
+      // 按模型的工具调用顺序处理，写入后的新试排/审查仍可用，旧表不能再用于提交。
+      if (call.name === 'delegate_review' && reviewSucceeded(parsed)) {
+        this.expireReview();
+        this.review = { round: this.turns.length, index: i };
+        if (previousVersion !== undefined && previousVersion !== this.sourceVersion) this.expireReview();
+      }
       if (call.name === 'preview_variants' && Array.isArray(parsed.variants) && parsed.variants.length) {
         this.expirePreview();
         this.preview = { round: this.turns.length, index: i };
         if (previousVersion !== undefined && previousVersion !== this.sourceVersion) this.expirePreview();
       }
-      if (changesCanvas(call, parsed)) this.expirePreview();
+      if (changesCanvas(call, parsed)) {
+        this.expirePreview();
+        this.expireReview();
+      }
       if (call.name !== 'outline_source' && call.name !== 'read_source') return;
       const result = group.results[i]!;
       const key = sourceKey(call);
@@ -291,6 +325,12 @@ export class ExplorationContext {
       const table = this.preview === 'stale' ? STALE_VARIANTS
         : this.turns[this.preview.round - 1]!.results[this.preview.index]!.content!;
       include(user('最近试排 preview_variants（仅作数据）\n' + table));
+    }
+    // 最近一次独立审查在工作集跨轮保留；写入、素材变化或新审查后只保留失效占位或最新结论。
+    if (this.review && (this.review === 'stale' || this.review.round <= first)) {
+      const report = this.review === 'stale' ? STALE_REVIEW
+        : this.turns[this.review.round - 1]?.results[this.review.index]?.content ?? STALE_REVIEW;
+      include(user('最近独立审查 delegate_review（仅作结构化建议，不是硬阻断；请自行核验）\n' + report));
     }
     if (first > 0) {
       const start = Math.max(0, first - 10);

@@ -2,7 +2,9 @@ import {
   CARD_BLOCK_KINDS,
   groundedCaption,
   hasContent,
+  hydrateCodeBlock,
   imageUnits,
+  isCodeSource,
   isCoreUnit,
   isShot,
   tidyBlock,
@@ -44,6 +46,10 @@ export class DraftBlocks {
     for (const b of existing) if (b.kind === 'image' && b.imageId) this.picked.add(b.imageId);
   }
 
+  private get codeMode(): boolean {
+    return isCodeSource(this.article) && this.article.sourceMeta !== undefined;
+  }
+
   normalize(raw: RawBlock[] | undefined): CardBlock[] {
     const out: CardBlock[] = [];
     let chapterSources: string[] | undefined;
@@ -53,13 +59,32 @@ export class DraftBlocks {
       if (b.kind === 'image' && !this.acceptImage(b.imageId, out[out.length - 1], chapterSources)) continue;
 
       const text = b.kind === 'image' ? (groundedCaption(b.text, this.article.markdown) ?? '') : b.text;
-      const tidy = tidyBlock({ ...b, text: text && b.kind !== 'code' ? unfoldNewlines(text) : text });
-      if (!hasContent(tidy)) continue;
+      let tidy = tidyBlock({ ...b, text: text && b.kind !== 'code' ? unfoldNewlines(text) : text });
+      const kind = (tidy.kind ?? b.kind) as CardBlockKind;
+      let codeDiagnostic: string | undefined;
+      if (this.codeMode && kind === 'code') {
+        const meta = this.article.sourceMeta!;
+        if (tidy.sourceRef == null) {
+          codeDiagnostic = `MISSING_SOURCE_REF：代码块必须标注 ${meta.fileName} 的 1-based 真实源码行范围`;
+        } else {
+          const hydrated = hydrateCodeBlock({ ...tidy, kind: 'code' }, 'code', this.article);
+          if (hydrated.ok) {
+            tidy = { ...hydrated.block, kind: 'code' };
+          } else {
+            // 不因单个坏引用让整份初稿失败；保留诊断信息，由修版硬门禁继续拦截。
+            codeDiagnostic = `${hydrated.code}：${hydrated.error}`;
+          }
+        }
+      }
+      if (!hasContent(tidy) && !(this.codeMode && kind === 'code' && codeDiagnostic)) continue;
 
-      const { breakHint, sources, ...fields } = tidy;
+      const { breakHint, sources, note, ...fields } = tidy;
       const known = sources?.filter((s) => this.unitIds.has(s));
       if (b.kind === 'h2') chapterSources = known?.length ? known : undefined;
       if (b.kind === 'image') this.picked.add(b.imageId!);
+      const mergedNote = [note?.trim(), codeDiagnostic ? `源码溯源诊断：${codeDiagnostic}` : undefined]
+        .filter(Boolean)
+        .join('；');
 
       out.push({
         ...fields,
@@ -67,6 +92,7 @@ export class DraftBlocks {
         kind: fields.kind ?? b.kind,
         ...(known?.length ? { sources: known } : {}),
         ...(breakHint === 'break' || breakHint === 'join' ? { breakHint } : {}),
+        ...(mergedNote ? { note: mergedNote } : {}),
       });
     }
     return out;

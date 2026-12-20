@@ -415,3 +415,135 @@ it('同轮存在两版素材时丢弃整个冲突消息组，不能重新引入�
   expect(result.filter(m => m.role === 'tool' || m.role === 'assistant')).toHaveLength(0);
   expect(JSON.stringify(result)).not.toContain('旧版证据');
 });
+
+describe('delegate_review 独立审查工作集', () => {
+  const review = (id: string, summary = '审查结论-' + id, issues: unknown[] = []) => tool(id, {
+    verdict: issues.length ? 'needs_fix' : 'pass', summary, issues,
+    checkedAtCanvasVersion: 3, sourceVersion: 'v1', usage: { promptTokens: 100, completionTokens: 20 },
+  });
+  const fold = (ctx: ExplorationContext) => {
+    for (const id of ['f1', 'f2']) ctx.record(assistant(call(id, 'measure_layout')), [tool(id, { ok: true })]);
+  };
+  const text = (ctx: ExplorationContext) => ctx.build(input).map(m => m.content).join('\n');
+
+  it('保留最近一次有效审查跨轮折叠，新审查替换旧审查且失败不覆盖', () => {
+    const ctx = new ExplorationContext();
+    const oldIssue = [{ severity:'major', category:'fact', blockId:'b', claim:'旧问题', evidence:'旧证据', suggestion:'旧建议' }];
+    ctx.record(assistant(call('r1', 'delegate_review')), [review('r1', '旧审查结论', oldIssue)]);
+    fold(ctx);
+    expect(text(ctx)).toContain('旧审查结论');
+    expect(text(ctx)).toContain('旧问题');
+
+    ctx.record(assistant(call('r2', 'delegate_review')), [tool('r2', { ok: false, error: '审查失败' })]);
+    expect(text(ctx)).toContain('旧审查结论');
+    expect(text(ctx)).not.toContain('旧审查结论已过期');
+
+    const newIssue = [{ severity:'major', category:'fact', blockId:'b', claim:'新问题', evidence:'新证据', suggestion:'新建议' }];
+    ctx.record(assistant(call('r3', 'delegate_review')), [review('r3', '新审查结论', newIssue)]);
+    fold(ctx);
+    const memory = text(ctx);
+    expect(memory).toContain('新审查结论');
+    expect(memory.match(/新审查结论/g)).toHaveLength(1);
+    expect(memory).not.toContain('旧审查结论');
+    expect(memory).not.toContain('旧问题');
+  });
+
+  it('也兼容 { ok, report } 回执形态并保留配对', () => {
+    const ctx = new ExplorationContext();
+    const group = assistant(call('r', 'delegate_review'));
+    const result = tool('r', { ok: true, report: { verdict: 'pass', summary: '包装回执' } });
+    ctx.record(group, [result]);
+    fold(ctx);
+    expect(ctx.build(input).filter(m => m.role === 'assistant' || m.role === 'tool')).toHaveLength(4);
+    expect(text(ctx)).toContain('包装回执');
+  });
+
+  it.each([
+    ['revise_blocks', { applied: 1 }],
+    ['revise_cover', { ok: true }],
+    ['adjust_settings', { ok: true }],
+    ['split_code', { applied: 1 }],
+    ['checkpoint', { ok: true, action: 'restore' }],
+    ['checkpoint', { ok: true, action: 'apply_variant' }],
+  ] as const)('有效画布写入 %s 立即把旧审查折叠为 stale 占位', (name, result) => {
+    for (const mode of ['recent', 'folded'] as const) {
+      const ctx = new ExplorationContext();
+      ctx.record(assistant(call('r', 'delegate_review')), [review('r', '待失效审查')]);
+      if (mode === 'folded') fold(ctx);
+      const writeGroup = assistant(call('w', name, name === 'checkpoint' ? { action: result.action } : {}));
+      const writeResult = tool('w', result);
+      ctx.record(writeGroup, [writeResult]);
+      const messages = ctx.build(input);
+      const reviewTurn = messages.some(m => m.content?.includes('待失效审查'));
+      expect(reviewTurn).toBe(false);
+      expect(JSON.stringify(messages)).toContain('旧审查结论已过期');
+      // 写入组的调用与结果始终配对存在
+      expect(messages.some(m => m.role === 'assistant' && m.toolCalls?.[0]?.id === 'w')).toBe(true);
+      expect(messages.some(m => m.role === 'tool' && m.toolCallId === 'w')).toBe(true);
+    }
+  });
+
+  it.each([
+    ['revise_blocks', { applied: 0, skipped: ['未命中'] }],
+    ['split_code', { applied: 0, skipped: ['切点无效'] }],
+    ['revise_cover', { ok: false, error: '失败' }],
+    ['adjust_settings', { ok: true, changed: false }],
+    ['checkpoint', { ok: true, action: 'save' }],
+    ['checkpoint', { ok: false, action: 'restore' }],
+    ['checkpoint', { ok: false, action: 'apply_variant' }],
+  ] as const)('跳过或失败的操作 %s 不影响审查有效性', (name, result) => {
+    const ctx = new ExplorationContext();
+    ctx.record(assistant(call('r', 'delegate_review')), [review('r', '仍有效审查')]);
+    ctx.record(assistant(call('w', name)), [tool('w', result)]);
+    fold(ctx);
+    const memory = text(ctx);
+    expect(memory).toContain('仍有效审查');
+    expect(memory).not.toContain('旧审查结论已过期');
+  });
+
+  it('sourceVersion 变化清空旧消息并只保留 stale 占位，新审查替换占位', () => {
+    const ctx = new ExplorationContext();
+    ctx.build({ ...input, sourceVersion: 'v1' });
+    ctx.record(assistant(call('r', 'delegate_review')), [review('r', '旧版本审查')]);
+    const changed = ctx.build({ ...input, sourceVersion: 'v2' });
+    expect(changed.every(m => m.role === 'user')).toBe(true);
+    expect(JSON.stringify(changed)).not.toContain('旧版本审查');
+    expect(JSON.stringify(changed)).toContain('旧审查结论已过期');
+    ctx.record(assistant(call('n', 'delegate_review')), [review('n', '新版本审查')]);
+    const fresh = text(ctx);
+    expect(fresh).toContain('新版本审查');
+    expect(fresh).not.toContain('旧审查结论已过期');
+  });
+
+  it('同轮读取到新版本源码也会使旧审查失效', () => {
+    const ctx = new ExplorationContext();
+    ctx.build({ ...input, sourceVersion: 'v1' });
+    ctx.record(assistant(call('r', 'delegate_review')), [review('r', '旧源码审查')]);
+    ctx.record(assistant(call('s', 'read_source')), [
+      tool('s', { ok: true, data: { sourceVersion: 'v2', text: '新版源码证据' } }),
+    ]);
+    const result = ctx.build({ ...input, sourceVersion: 'v2' });
+    expect(JSON.stringify(result)).not.toContain('旧源码审查');
+    expect(JSON.stringify(result)).toContain('旧审查结论已过期');
+    expect(JSON.stringify(result)).toContain('新版源码证据');
+  });
+
+  it('同轮乱序回执按调用顺序决定新旧：写入后的审查有效，写入前的审查失效', () => {
+    const ctx = new ExplorationContext();
+    const group = assistant(
+      call('r1', 'delegate_review'),
+      call('w', 'revise_blocks'),
+      call('r2', 'delegate_review'),
+    );
+    ctx.record(group, [
+      review('r2', '写入后的新审查'),
+      tool('w', { applied: 1 }),
+      review('r1', '写入前的旧审查'),
+    ]);
+    const messages = ctx.build(input);
+    expect(JSON.stringify(messages)).toContain('写入后的新审查');
+    expect(JSON.stringify(messages)).not.toContain('写入前的旧审查');
+    expect(messages.filter(m => m.role === 'tool').map(m => m.toolCallId)).toEqual(['r1', 'w', 'r2']);
+    expect(messages.find(m => m.toolCallId === 'r1')!.content).toContain('stale');
+  });
+});

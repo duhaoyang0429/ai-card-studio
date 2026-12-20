@@ -1,8 +1,9 @@
-import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, InternalServerErrorException, Optional, Param, Post, UseGuards } from '@nestjs/common';
 import { Type } from 'class-transformer';
 import { Allow, IsArray, IsBoolean, IsIn, IsInt, Min, IsObject, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
-import type { AgentMessage, AgentMode, AgentStepPhase, BlockPatch, SourceToolName } from '@rcs/shared';
+import type { AgentMessage, AgentMode, AgentStepPhase, BlockPatch, CardBlock, CoverSpec, SourceToolName } from '@rcs/shared';
 import { AgentService } from './agent.service';
+import { CodeReviewService } from './code-review.service';
 import { ExternalDraftService } from './external-draft.service';
 import type { RawBlock } from './draft-blocks';
 import type { RawDraft } from './draft-spec';
@@ -35,6 +36,37 @@ export class StepDto {
   @ValidateIf((_dto, value) => value !== undefined)
   @IsBoolean()
   enablePreviewVariants?: boolean;
+
+  @ValidateIf((_dto, value) => value !== undefined)
+  @IsBoolean()
+  enableDelegateReview?: boolean;
+}
+
+export class ReviewDto {
+  @IsOptional()
+  @IsObject()
+  cover?: CoverSpec;
+
+  @IsArray()
+  blocks!: CardBlock[];
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  disabledBlockIds?: string[];
+
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  canvasVersion?: number;
+
+  @IsOptional()
+  @IsString()
+  model?: string;
+
+  @IsOptional()
+  @IsString()
+  focus?: string;
 }
 
 class ObserveDto {
@@ -105,6 +137,7 @@ export class AgentController {
   constructor(
     private readonly agent: AgentService,
     private readonly external: ExternalDraftService,
+    @Optional() private readonly codeReview?: CodeReviewService,
   ) {}
 
   @Post('decks/:deckId/draft')
@@ -114,7 +147,29 @@ export class AgentController {
 
   @Post('decks/:deckId/step')
   step(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: StepDto) {
-    return this.agent.step(deckId, user.id, dto.messages, dto.model, dto.mode, dto.stepPhase, dto.enablePreviewVariants);
+    return this.agent.step(
+      deckId,
+      user.id,
+      dto.messages,
+      dto.model,
+      dto.mode,
+      dto.stepPhase,
+      dto.enablePreviewVariants,
+      dto.enableDelegateReview,
+    );
+  }
+
+  @Post('decks/:deckId/review')
+  review(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: ReviewDto) {
+    if (!this.codeReview) throw new InternalServerErrorException('独立审查服务未配置');
+    return this.codeReview.review(deckId, user.id, {
+      cover: dto.cover,
+      blocks: dto.blocks,
+      disabledBlockIds: dto.disabledBlockIds,
+      canvasVersion: dto.canvasVersion,
+      model: dto.model,
+      focus: dto.focus,
+    });
   }
 
   @Post('decks/:deckId/observe')

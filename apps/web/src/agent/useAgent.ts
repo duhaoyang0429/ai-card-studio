@@ -67,7 +67,8 @@ export interface TrialMeasureRequest {
 }
 
 export interface UseAgentOptions extends Pick<RunOptions, 'maxTotalTokens' | 'maxRevisionTokens' |
-  'injectProblemBlocks' | 'reserveFinalCommitRound' | 'enableDynamicBudget' | 'enablePreviewVariants' | 'codeFidelity'> {
+  'injectProblemBlocks' | 'reserveFinalCommitRound' | 'enableDynamicBudget' | 'enablePreviewVariants' |
+  'enableDelegateReview' | 'codeFidelity'> {
   /** 启用独立离屏试排通道（需由调用方渲染 agent.trial 对应的 Measurer） */
   isolatedTrial?: boolean;
   userEditSeq?: () => number;
@@ -618,6 +619,7 @@ export function useAgent(
         reserveFinalCommitRound: optionsRef.current?.reserveFinalCommitRound,
         enableDynamicBudget: optionsRef.current?.enableDynamicBudget,
         enablePreviewVariants: optionsRef.current?.enablePreviewVariants,
+        enableDelegateReview: optionsRef.current?.enableDelegateReview,
         injectProblemBlocks: optionsRef.current?.injectProblemBlocks,
         codeFidelity: optionsRef.current?.codeFidelity,
         model,
