@@ -60,6 +60,7 @@ const PANEL_TITLES: Record<InspectorTab, { title: string; sub: string }> = {
 
 export function Inspector({
   tab,
+  locks,
   deck,
   updateDeck,
   disabled,
@@ -69,6 +70,7 @@ export function Inspector({
   layoutBlocks,
 }: {
   tab: InspectorTab;
+  locks?: ReactNode;
   deck: Deck;
   updateDeck: (updater: (prev: Deck) => Deck) => void;
   disabled: boolean;
@@ -92,7 +94,7 @@ export function Inspector({
         ) : tab === 'stuff' ? (
           <StuffTab images={images} disabled={disabled} actions={actions} />
         ) : (
-          <PageTab deck={deck} disabled={disabled} page={page} images={images} actions={actions} layoutBlocks={layoutBlocks} />
+          <PageTab locks={locks} deck={deck} disabled={disabled} page={page} images={images} actions={actions} layoutBlocks={layoutBlocks} />
         )}
       </div>
     </aside>
@@ -100,6 +102,7 @@ export function Inspector({
 }
 
 function PageTab({
+  locks,
   deck,
   disabled,
   page,
@@ -107,6 +110,7 @@ function PageTab({
   actions,
   layoutBlocks,
 }: {
+  locks?: ReactNode;
   deck: Deck;
   disabled: boolean;
   page: PageContext;
@@ -133,6 +137,8 @@ function PageTab({
           </p>
         )}
       </section>
+
+      {locks}
 
       {page.isCover && actions.coverArt ? (
         <CoverArtPanel cover={deck.cover} images={images} disabled={disabled} art={actions.coverArt} onUpload={actions.onUpload} />
@@ -172,6 +178,7 @@ function PageTab({
                     <b>{KIND_LABELS[b.kind]}</b>
                     <span>{previewOf(b) || '（空）'}</span>
                   </span>
+                  {deck.lockedBlockIds?.includes(b.id) && <Icon name="lock" size={13} />}
                   {b.breakHint ? <em>{b.breakHint === 'break' ? '另起' : '并入'}</em> : null}
                 </button>
               </li>

@@ -2031,6 +2031,36 @@
 
 /* ---------- 本页面板 ---------- */
 
+.ai-locks h3, .lock-list button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-locks .pane-count { margin-left: auto; }
+.ai-locks .act[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--w-panel);
+}
+.ai-locks .act[aria-pressed="true"] .icon { color: inherit; }
+.ai-locks .act[aria-pressed="true"]:hover:not(:disabled) { background: var(--text-2); }
+.lock-list, .lock-alert { margin: 10px 0 0; font-size: 12px; color: var(--text-2); }
+.lock-list summary { cursor: pointer; }
+.lock-list button, .lock-alert button {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 12px;
+}
+.lock-list button { width: 100%; justify-content: space-between; border-bottom: 1px solid var(--w-line); }
+.lock-list button span { color: var(--w-dim); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.lock-alert button { text-decoration: underline; }
+.lock-alert { color: #a24913; line-height: 1.6; }
+.rail-no .icon { vertical-align: -1px; margin-right: 3px; }
+
 .page-card {
   padding: 14px;
   border-radius: 12px;

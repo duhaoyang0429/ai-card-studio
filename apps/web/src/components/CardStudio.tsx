@@ -21,7 +21,7 @@ import {
 } from '@rcs/shared';
 import { articleApi, agentApi, flywheelApi } from '../api/endpoints';
 import type { UseAgentResult } from '../agent/useAgent';
-import type { DeckHistory, SaveState, UpdateDeck } from '../editor/useDeckEditor';
+import type { DeckHistory, UpdateDeck } from '../editor/useDeckEditor';
 import { useCoverArt } from '../editor/useCoverArt';
 import type { DeckLayout } from '../layout/useDeckLayout';
 import { plainText } from '../render/inline';
@@ -35,12 +35,14 @@ import { Spinner } from '../ui/Logo';
 import { ExportBar } from './ExportBar';
 import { AgentModeToggle } from './AgentModeToggle';
 import { AgentLock, AgentStatus, SemanticConfirmCard } from './studio/AgentStatus';
+import { staleLocks } from '../editor/locks';
+import { LockControls } from './studio/LockControls';
 import { BlockMenu } from './studio/BlockMenu';
 import { DeckOverview } from './studio/DeckOverview';
 import { PageTag, pageLabel } from './studio/PageTag';
 import { PageRail } from './studio/PageRail';
 import { PreviewDialog } from './studio/PreviewDialog';
-import { SaveStatus } from './studio/SaveStatus';
+import { SaveStatus, type SaveStatusProps } from './studio/SaveStatus';
 import { Inspector, type InspectorTab, type PageContext } from './studio/Inspector';
 import { RegenDialog } from './studio/RegenDialog';
 
@@ -75,7 +77,7 @@ export function CardStudio({
   layout: DeckLayout;
   updateDeck: UpdateDeck;
   history: DeckHistory;
-  save: { state: SaveState; retry: () => void };
+  save: SaveStatusProps;
   agent: UseAgentResult;
   onRetryImages: () => Promise<void>;
   onArticleChange: (article: SourceArticle) => void;
@@ -376,7 +378,10 @@ export function CardStudio({
     setOverlayId(next.id);
   };
 
+  const protectedDraft = !!(deck.lockedBlockIds?.length || deck.lockedPages?.length);
+  const rewriteBlocked = (id: string) => !!(deck.lockedPages?.length || deck.lockedBlockIds?.includes(id));
   const rewriteBlock = async (id: string) => {
+    if (rewriteBlocked(id) || save.conflict) return;
     setBusy(true);
     try {
       const next = await agentApi.rewriteBlock(deck.id, id);
@@ -394,6 +399,7 @@ export function CardStudio({
   };
 
   const rewritePages = async (indexes: number[]) => {
+    if (protectedDraft || save.conflict) return;
     setBusy(true);
     setRegenOpen(false);
     try {
@@ -472,6 +478,21 @@ export function CardStudio({
   };
 
   const regenerate = async () => {
+    if (save.conflict) return;
+    if (protectedDraft) {
+      if (!layout.settled || staleLocks(deck, layout.pages).count) {
+        setTab('page');
+        toast.error('请先在「本页」中检查锁定状态，排版稳定后再试');
+        return;
+      }
+      const ok = await confirmDialog({
+        title: '保留锁定内容并修版？',
+        body: '本次将用探索模式检查现稿，只调整允许修改的部分。不会重新生成初稿。',
+        confirmText: '开始修版',
+      });
+      if (ok) agent.start();
+      return;
+    }
     if (!deck.blocks.length) {
       agent.start();
       return;
@@ -503,8 +524,7 @@ export function CardStudio({
             </span>
           </div>
           <div className="st-meta">
-            <SaveStatus state={save.state} retry={save.retry} />
-            <i className="st-dot" />
+            {save.state !== 'conflict' && <><SaveStatus {...save} /><i className="st-dot" /></>}
             <span>{ready ? `共 ${layout.report.totalCards} 张` : deck.blocks.length ? '排版中' : '未生成'}</span>
             {ready && layout.report.thinPages.length ? (
               <span className="tag is-warn">{layout.report.thinPages.length} 页偏空</span>
@@ -521,7 +541,7 @@ export function CardStudio({
           </div>
         </div>
 
-        <AgentStatus agent={agent} />
+        {save.state === 'conflict' ? <SaveStatus {...save} /> : <AgentStatus agent={agent} />}
 
         <div className="st-acts">
           <div className="st-hist">
@@ -532,7 +552,7 @@ export function CardStudio({
               <Icon name="redo" />
             </button>
           </div>
-          <AgentModeToggle compact disabled={agent.running || busy} />
+          <AgentModeToggle compact protectedDraft={protectedDraft} disabled={agent.running || busy} />
           {agent.running || busy ? (
             <button className="sb" onClick={agent.running ? agent.stop : undefined} disabled={busy && !agent.running}>
               {busy && !agent.running ? <Spinner size={14} /> : <Icon name="stop" />}
@@ -541,11 +561,12 @@ export function CardStudio({
           ) : (
             <button
               className={`sb is-ai${!deck.blocks.length ? ' is-primary' : ''}`}
+              disabled={!!save.conflict}
               onClick={() => void regenerate()}
-              title={deck.blocks.length ? '让 AI 重新写这一份稿子' : undefined}
+              title={protectedDraft ? '在现稿上修订，保留锁定内容' : deck.blocks.length ? '让 AI 重新写这一份稿子' : undefined}
             >
               <Icon name="generate" />
-              {deck.blocks.length ? '重新生成' : '生成初稿'}
+              {protectedDraft ? '保护修版' : deck.blocks.length ? '重新生成' : '生成初稿'}
             </button>
           )}
           <button type="button" className="sb" disabled={!ready} onClick={() => setPreviewOpen(true)} title="按小红书手机界面预览">
@@ -555,7 +576,7 @@ export function CardStudio({
           <button
             type="button"
             className="sb"
-            disabled={!ready || agent.running || busy || finalizing}
+            disabled={!ready || agent.running || busy || finalizing || !!save.conflict}
             onClick={() => void finalizeSample()}
             title="计算 AI 初稿与当前人工精修终稿的 Edit Diff，沉淀为历史风格偏好样本"
           >
@@ -600,6 +621,8 @@ export function CardStudio({
           updateDeck={updateDeck}
           disabled={agent.running || busy}
           page={pageContext}
+          locks={<LockControls deck={deck} layout={layout} index={index} selectedId={selectedId}
+            disabled={agent.running || busy || !!save.conflict} updateDeck={updateDeck} />}
           images={article.images.filter((img) => img.url)}
           layoutBlocks={layout.blockMap}
           actions={{
@@ -781,12 +804,13 @@ export function CardStudio({
           note={layout.blockMap.get(selectedId)?.note}
           disabled={false}
           onNote={(note) => patchBlock(selectedId, { note: note || undefined })}
+          rewriteBlocked={rewriteBlocked(selectedId) || !!save.conflict}
           onRewrite={() => void rewriteBlock(selectedId)}
           onRemove={() => removeBlock(selectedId)}
         />
       ) : null}
 
-      {regenOpen ? (
+      {regenOpen && !protectedDraft ? (
         <RegenDialog
           dirty={dirty}
           pages={Array.from({ length: total }, (_, i) => ({

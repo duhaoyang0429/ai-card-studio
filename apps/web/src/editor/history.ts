@@ -3,7 +3,7 @@ import type { Deck } from '@rcs/shared';
 /** 能撤销的那几项。id、时间戳跟着当前稿走，不进历史 */
 export type DeckSnapshot = Pick<
   Deck,
-  'contentType' | 'blocks' | 'cover' | 'settings' | 'disabledBlockIds' | 'overlays' | 'aiSnapshot' | 'status'
+  'contentType' | 'blocks' | 'cover' | 'settings' | 'disabledBlockIds' | 'overlays' | 'lockedBlockIds' | 'lockedPages' | 'aiSnapshot' | 'status'
 >;
 
 export const MAX_HISTORY = 80;
@@ -18,6 +18,8 @@ export function snapshotOf(deck: Deck): DeckSnapshot {
     settings: deck.settings,
     disabledBlockIds: deck.disabledBlockIds,
     overlays: deck.overlays,
+    lockedBlockIds: deck.lockedBlockIds,
+    lockedPages: deck.lockedPages,
     aiSnapshot: deck.aiSnapshot,
     status: deck.status,
   };
@@ -35,6 +37,8 @@ export function sameSnapshot(a: DeckSnapshot, b: DeckSnapshot): boolean {
     a.cover === b.cover &&
     a.settings === b.settings &&
     a.disabledBlockIds === b.disabledBlockIds &&
+    a.lockedBlockIds === b.lockedBlockIds &&
+    a.lockedPages === b.lockedPages &&
     a.overlays === b.overlays &&
     a.aiSnapshot === b.aiSnapshot
   );
@@ -45,6 +49,8 @@ export function isMetaOnly(prev: DeckSnapshot, next: DeckSnapshot): boolean {
   return (
     prev.blocks === next.blocks &&
     prev.disabledBlockIds === next.disabledBlockIds &&
+    prev.lockedBlockIds === next.lockedBlockIds &&
+    prev.lockedPages === next.lockedPages &&
     prev.contentType === next.contentType &&
     prev.status === next.status
   );

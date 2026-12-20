@@ -89,6 +89,9 @@ export const articleApi = {
 };
 
 export interface DeckPatch {
+  expectedVersion: number;
+  lockedBlockIds?: Deck['lockedBlockIds'];
+  lockedPages?: Deck['lockedPages'];
   contentType?: ContentType;
   blocks?: CardBlock[];
   cover?: CoverSpec;

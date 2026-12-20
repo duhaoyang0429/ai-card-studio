@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
 import {
   MAX_AGENT_ROUNDS,
+  metricsKeyOfSettings as metricsKeyOf,
+  type LayoutPage,
   adoptAiCover,
   adoptAiEdits,
   applyDraft,
@@ -69,6 +71,7 @@ export interface UseAgentOptions extends Pick<RunOptions, 'maxTotalTokens' | 'ma
   'injectProblemBlocks' | 'reserveFinalCommitRound' | 'codeFidelity'> {
   /** 启用独立离屏试排通道（需由调用方渲染 agent.trial 对应的 Measurer） */
   isolatedTrial?: boolean;
+  userEditSeq?: () => number;
   /** 仅用于测试注入，默认走真实后端 agentApi */
   api?: RunnerApi;
   /** 仅用于测试覆盖测量超时毫秒数 */
@@ -102,13 +105,15 @@ interface MeasureWaiter {
   cleanupAbort: () => void;
 }
 
+type TrialResult = { snapshot: LayoutSnapshot; pages: LayoutPage[] };
+
 interface ActiveTrial {
   id: number;
   runId: number;
   blocks: CardBlock[];
   timer: ReturnType<typeof setTimeout>;
   cleanupAbort: () => void;
-  resolve: (s: LayoutSnapshot | null) => void;
+  resolve: (s: TrialResult | null) => void;
   reject: (err: Error) => void;
 }
 
@@ -126,8 +131,8 @@ interface ConfirmWaiter {
   cleanupAbort: () => void;
 }
 
-function metricsKeyOf(settings: DeckSettings): string {
-  return `${settings.fontSize}|${settings.imageScale}|${settings.themeId}|${settings.marker}`;
+function hasLocks(deck: Deck) {
+  return !!(deck.lockedBlockIds?.length || deck.lockedPages?.length);
 }
 
 function abortError(message = '已取消'): Error {
@@ -187,7 +192,7 @@ export function useAgent(
     if (error) w.reject(error);
   }, []);
 
-  const clearActiveTrial = useCallback((outcome?: { error?: Error; value?: LayoutSnapshot | null }) => {
+  const clearActiveTrial = useCallback((outcome?: { error?: Error; value?: TrialResult | null }) => {
     const t = activeTrialRef.current;
     if (!t) return;
     activeTrialRef.current = null;
@@ -213,7 +218,7 @@ export function useAgent(
       if (!t || t.runId !== runId) return;
       tentativeRef.current = null;
       const cur = liveDeckRef.current;
-      if (!cur || checkpointKey({ blocks: cur.blocks, cover: cur.cover, settings: cur.settings }) !== t.afterKey) {
+      if (!cur || checkpointKey(cur) !== t.afterKey) {
         return;
       }
       liveDeckRef.current = { ...cur, blocks: t.beforeDeck.blocks, cover: t.beforeDeck.cover,
@@ -223,7 +228,7 @@ export function useAgent(
       }
       updateDeck(
         (prev) => {
-          if (checkpointKey({ blocks: prev.blocks, cover: prev.cover, settings: prev.settings }) !== t.afterKey) {
+          if (checkpointKey(prev) !== t.afterKey) {
             return prev;
           }
           return {
@@ -295,77 +300,109 @@ export function useAgent(
         });
       };
 
-      const previewPatches: PreviewPatches | undefined = optionsRef.current?.isolatedTrial
-        ? (cp, args, signal) => {
-            if (!isCurrent() || signal?.aborted) return Promise.resolve(null);
-            const cur = liveDeckRef.current;
-            if (!cur) return Promise.resolve(null);
-            const res = applyPatches(cp.blocks, args.patches ?? [], sourceRef.current);
-            if (!res.applied) return Promise.resolve(null);
-            const disabled = new Set(cur.disabledBlockIds);
-            const activeBlocks = res.blocks.filter((b) => !disabled.has(b.id));
-            if (!activeBlocks.length) return Promise.resolve(null);
+      const previewCandidate: NonNullable<AgentContext['previewCandidate']> = (cp, signal) => {
+        if (!isCurrent() || signal?.aborted) return Promise.resolve(null);
+        const cur = liveDeckRef.current;
+        if (!cur) return Promise.resolve(null);
+        const disabled = new Set(cp.disabledBlockIds);
+        const activeBlocks = cp.blocks.filter((b) => !disabled.has(b.id));
+        if (!activeBlocks.length) return Promise.resolve(null);
 
-            const trialId = ++trialSeqRef.current;
-            return new Promise<LayoutSnapshot | null>((resolve, reject) => {
-              clearActiveTrial({ value: null });
-              const onAbort = () => {
-                if (activeTrialRef.current?.id !== trialId) return;
+        const trialId = ++trialSeqRef.current;
+        return new Promise<TrialResult | null>((resolve, reject) => {
+          clearActiveTrial({ value: null });
+          const onAbort = () => {
+            if (activeTrialRef.current?.id !== trialId) return;
+            clearActiveTrial({ value: null });
+          };
+          const timer = setTimeout(() => {
+            if (activeTrialRef.current?.id !== trialId) return;
+            clearActiveTrial({ error: new Error('排版测量超时，尚未确认本次试排的效果，请稍后重试') });
+          }, timeoutMs);
+          const entry: ActiveTrial = {
+            id: trialId,
+            runId,
+            blocks: activeBlocks,
+            timer,
+            cleanupAbort: () => {
+              controller.signal.removeEventListener('abort', onAbort);
+              signal?.removeEventListener('abort', onAbort);
+            },
+            resolve,
+            reject,
+          };
+          activeTrialRef.current = entry;
+          controller.signal.addEventListener('abort', onAbort, { once: true });
+          signal?.addEventListener('abort', onAbort, { once: true });
+          setTrial({
+            id: trialId,
+            blocks: activeBlocks,
+            settings: cp.settings,
+            onMeasure: (m, measuredBlocks) => {
+              if (activeTrialRef.current?.id !== trialId || measuredBlocks !== activeBlocks) return;
+              if (!isCurrent()) {
                 clearActiveTrial({ value: null });
-              };
-              const timer = setTimeout(() => {
-                if (activeTrialRef.current?.id !== trialId) return;
-                clearActiveTrial({ error: new Error('排版测量超时，尚未确认本次试排的效果，请稍后重试') });
-              }, timeoutMs);
-              const entry: ActiveTrial = {
-                id: trialId,
-                runId,
-                blocks: activeBlocks,
-                timer,
-                cleanupAbort: () => {
-                  controller.signal.removeEventListener('abort', onAbort);
-                  signal?.removeEventListener('abort', onAbort);
-                },
-                resolve,
-                reject,
-              };
-              activeTrialRef.current = entry;
-              controller.signal.addEventListener('abort', onAbort, { once: true });
-              signal?.addEventListener('abort', onAbort, { once: true });
-              setTrial({
-                id: trialId,
-                blocks: activeBlocks,
-                settings: cp.settings,
-                onMeasure: (m, measuredBlocks) => {
-                  if (activeTrialRef.current?.id !== trialId || measuredBlocks !== activeBlocks) return;
-                  if (!isCurrent()) {
-                    clearActiveTrial({ value: null });
-                    return;
-                  }
-                  const pages = paginate(activeBlocks, m);
-                  const usage = imageUsage(activeBlocks, sourceRef.current);
-                  const snap = buildSnapshot(pages, activeBlocks, cur.contentType, cp.settings, usage);
-                  clearActiveTrial({ value: snap });
-                },
-              });
-            });
+                return;
+              }
+              const pages = paginate(activeBlocks, m);
+              const usage = imageUsage(activeBlocks, sourceRef.current);
+              const snap = buildSnapshot(pages, activeBlocks, cur.contentType, cp.settings, usage);
+              clearActiveTrial({ value: { snapshot:snap, pages } });
+            },
+          });
+        });
+      };
+      const previewPatches: PreviewPatches | undefined = optionsRef.current?.isolatedTrial
+        ? async (cp, args, signal) => {
+            const res = applyPatches(cp.blocks, args.patches ?? [], sourceRef.current);
+            if (!res.applied) return null;
+            return (await previewCandidate({ ...cp, blocks:res.blocks }, signal))?.snapshot ?? null;
           }
         : undefined;
 
       const ctx: AgentContext = {
+        userEditSeq: () => optionsRef.current?.userEditSeq?.() ?? 0,
+        sourceVersion: () => sourceRef.current.sourceVersion,
+        currentPages: () => layoutRef.current.settled ? layoutRef.current.pages : [],
+        previewCandidate: optionsRef.current?.isolatedTrial ? previewCandidate : async () => null,
+        commitCandidate: (base, next) => {
+          if (!isCurrent()) return false;
+          const { blocks, settings, cover, aiSnapshot } = next;
+          let committed = false;
+          // Batch A 的编辑会话同步提交。保留当前版本、锁、隐藏块与用户装饰。
+          updateDeck(prev => {
+            if (!isCurrent() || explorationKey(prev) !== explorationKey(base)) return prev;
+            const updated = { ...prev, blocks, settings, cover, aiSnapshot };
+            liveDeckRef.current = updated;
+            if (blocks !== prev.blocks || metricsKeyOf(settings) !== metricsKeyOf(prev.settings)) {
+              staleDeckRef.current = renderedDeckRef.current;
+            }
+            committed = true;
+            return updated;
+          }, { history:false });
+          return committed;
+        },
         applyDraft: (proposal: DraftProposal) => {
           if (!isCurrent()) return;
           const base = liveDeckRef.current!;
+          if (hasLocks(base)) return;
           const next = applyDraft(base, proposal);
           liveDeckRef.current = next;
           staleDeckRef.current = renderedDeckRef.current;
           tentativeRef.current = null;
-          updateDeck((prev) => (prev === base ? next : applyDraft(prev, proposal)));
+          updateDeck(prev => {
+            if (hasLocks(prev) || explorationKey(prev) !== explorationKey(base)) {
+              liveDeckRef.current = prev;
+              return prev;
+            }
+            return prev === base ? next : applyDraft(prev, proposal);
+          });
         },
         checkpoint: () => {
           const cur = liveDeckRef.current!;
           const cp: DeckCheckpoint = { blocks: cur.blocks, cover: cur.cover, settings: cur.settings,
-            disabledBlockIds: cur.disabledBlockIds, overlays: cur.overlays };
+            disabledBlockIds: cur.disabledBlockIds, overlays: cur.overlays, aiSnapshot:cur.aiSnapshot,
+            lockedBlockIds:cur.lockedBlockIds, lockedPages:cur.lockedPages, contentType:cur.contentType };
           checkpointSnapshotsRef.current.set(cp, cur.aiSnapshot);
           return cp;
         },
@@ -374,22 +411,11 @@ export function useAgent(
           if (!isCurrent() && !isAbortRollback) return;
           const base = liveDeckRef.current;
           if (!base) return;
-          if (opts?.splitBase) {
-            const expected = opts.splitBase;
-            const expectedKey = explorationKey(expected);
-            const unchanged = (d: Deck) => explorationKey(d) === expectedKey;
-            if (!unchanged(base)) return;
-            const adopt = (d: Deck) => ({ ...d, blocks: cp.blocks,
-              aiSnapshot: adoptAiEdits(d.aiSnapshot, d.blocks, cp.blocks) });
-            liveDeckRef.current = adopt(base);
-            staleDeckRef.current = renderedDeckRef.current;
-            updateDeck(prev => unchanged(prev) ? adopt(prev) : prev, { history: false, persist: true });
-            return;
-          }
+          if (hasLocks(base)) return;
           const expectedTentative = tentativeRef.current?.runId === runId ? tentativeRef.current : null;
           if (isAbortRollback) {
             if (!expectedTentative) return;
-            const curKey = checkpointKey({ blocks: base.blocks, cover: base.cover, settings: base.settings });
+            const curKey = checkpointKey(base);
             if (curKey !== expectedTentative.afterKey) return;
           }
           tentativeRef.current = null;
@@ -405,8 +431,9 @@ export function useAgent(
           if (layoutChanged) staleDeckRef.current = renderedDeckRef.current;
           updateDeck(
             (prev) => {
+              if (hasLocks(prev)) return prev;
               if (expectedTentative && isAbortRollback) {
-                const prevKey = checkpointKey({ blocks: prev.blocks, cover: prev.cover, settings: prev.settings });
+                const prevKey = checkpointKey(prev);
                 if (prevKey !== expectedTentative.afterKey) return prev;
               }
               return { ...prev, ...restored };
@@ -417,6 +444,7 @@ export function useAgent(
         applyPatches: (args: ReviseBlocksArgs, opts) => {
           if (!isCurrent()) return { applied: 0, skipped: [] };
           const base = liveDeckRef.current!;
+          if (hasLocks(base)) return { applied:0, skipped:['已有锁定，停止旧模式写入'] };
           const res = applyPatches(base.blocks, args.patches ?? [], sourceRef.current);
           if (!res.applied) return { applied: res.applied, skipped: res.skipped };
           const tentative = opts?.tentative === true;
@@ -431,14 +459,15 @@ export function useAgent(
             tentativeRef.current = {
               runId,
               beforeDeck: base,
-              beforeKey: checkpointKey({ blocks: base.blocks, cover: base.cover, settings: base.settings }),
-              afterKey: checkpointKey({ blocks: next.blocks, cover: next.cover, settings: next.settings }),
+              beforeKey: checkpointKey(base),
+              afterKey: checkpointKey(next),
             };
           } else {
             tentativeRef.current = null;
           }
           updateDeck(
             (prev) => {
+              if (hasLocks(prev)) return prev;
               if (prev === base) return next;
               if (tentative) return prev;
               const appliedPrev = applyPatches(prev.blocks, args.patches ?? [], sourceRef.current);
@@ -459,7 +488,7 @@ export function useAgent(
           tentativeRef.current = null;
           const base = liveDeckRef.current;
           if (!base) return;
-          const curKey = checkpointKey({ blocks: base.blocks, cover: base.cover, settings: base.settings });
+          const curKey = checkpointKey(base);
           if (curKey !== t.afterKey) return;
           const next: Deck = {
             ...base,
@@ -468,7 +497,7 @@ export function useAgent(
           liveDeckRef.current = next;
           updateDeck(
             (prev) => {
-              const prevKey = checkpointKey({ blocks: prev.blocks, cover: prev.cover, settings: prev.settings });
+              const prevKey = checkpointKey(prev);
               if (prevKey !== t.afterKey) return prev;
               return {
                 ...prev,
@@ -481,6 +510,7 @@ export function useAgent(
         applyCover: (cover: Partial<CoverSpec>) => {
           if (!isCurrent()) return;
           const base = liveDeckRef.current!;
+          if (hasLocks(base)) return;
           const nextCover = { ...base.cover, ...cover };
           const next: Deck = {
             ...base,
@@ -490,6 +520,7 @@ export function useAgent(
           liveDeckRef.current = next;
           updateDeck(
             (prev) => {
+              if (hasLocks(prev)) return prev;
               const merged = { ...prev.cover, ...cover };
               return { ...prev, cover: merged, aiSnapshot: adoptAiCover(prev.aiSnapshot, merged, prev.blocks) };
             },
@@ -499,12 +530,13 @@ export function useAgent(
         applySettings: (settings: Partial<DeckSettings>) => {
           if (!isCurrent()) return;
           const base = liveDeckRef.current!;
+          if (hasLocks(base)) return;
           const clamped = clampSettings({ ...base.settings, ...settings });
           const layoutChanged = metricsKeyOf(clamped) !== metricsKeyOf(base.settings);
           const next: Deck = { ...base, settings: clamped };
           liveDeckRef.current = next;
           if (layoutChanged) staleDeckRef.current = renderedDeckRef.current;
-          updateDeck((prev) => ({ ...prev, settings: clampSettings({ ...prev.settings, ...settings }) }), {
+          updateDeck((prev) => hasLocks(prev) ? prev : ({ ...prev, settings: clampSettings({ ...prev.settings, ...settings }) }), {
             history: false,
           });
         },
@@ -542,7 +574,7 @@ export function useAgent(
 
       runAgent(ctx, {
         deckId: initialDeck.id,
-        mode: useAgentMode.getState().mode,
+        mode: hasLocks(initialDeck) ? 'explore' : useAgentMode.getState().mode,
         maxTotalTokens: optionsRef.current?.maxTotalTokens,
         maxRevisionTokens: optionsRef.current?.maxRevisionTokens,
         reserveFinalCommitRound: optionsRef.current?.reserveFinalCommitRound,

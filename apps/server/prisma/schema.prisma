@@ -36,6 +36,9 @@ model Article {
 }
 
 model Deck {
+  version          Int      @default(1)
+  lockedBlockIds   Json     @default("[]")
+  lockedPages      Json     @default("[]")
   id               String   @id
   articleId        String
   contentType      String

@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import {
   defaultCover,
   defaultDeckSettings,
@@ -12,6 +12,8 @@ import {
   type ContentType,
   type CoverSpec,
   type Deck,
+  type DeckConflictDetails,
+  type LockedPageSpec,
   type DeckSettings,
   type DeckStatus,
   type PageOverlay,
@@ -22,6 +24,9 @@ import { ArticlesService } from '../articles/articles.service';
 import { newId } from '../common/id';
 
 export interface DeckPatch {
+  expectedVersion?: number;
+  lockedBlockIds?: string[];
+  lockedPages?: LockedPageSpec[];
   contentType?: ContentType;
   blocks?: CardBlock[];
   cover?: CoverSpec;
@@ -30,6 +35,29 @@ export interface DeckPatch {
   overlays?: PageOverlay[];
   aiSnapshot?: AiSnapshot | null;
   status?: DeckStatus;
+}
+
+export function requireVersion(value: unknown): asserts value is number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0 || value > 2147483647) {
+    throw new BadRequestException('expectedVersion 必须是正整数');
+  }
+}
+
+export function versionConflict(expectedVersion: number, currentVersion: number) {
+  const details: DeckConflictDetails = { code: 'DECK_VERSION_CONFLICT', expectedVersion, currentVersion };
+  return new ConflictException({ message: '稿件已被修改，请重新读取最新稿', ...details });
+}
+
+const nonempty = (v: unknown): v is string => typeof v === 'string' && !!v.trim();
+const uniqueIds = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.every(nonempty) && new Set(v).size === v.length;
+
+function validPage(p: LockedPageSpec) {
+  if (!p || !nonempty(p.id) || !Number.isSafeInteger(p.pageIndex) || p.pageIndex < 0 ||
+      !uniqueIds(p.blockIds) || !p.blockIds.length || !nonempty(p.metricsKey)) return false;
+  const scales = p.imageScales;
+  return scales === undefined || (scales !== null && typeof scales === 'object' && !Array.isArray(scales) &&
+    Object.entries(scales).every(([id, scale]) => p.blockIds.includes(id) && Number.isFinite(scale) && scale > 0));
 }
 
 @Injectable()
@@ -118,10 +146,21 @@ export class DecksService {
 
   /** 前端是编排状态的唯一来源，整份覆盖比字段级合并更不容易出现状态分裂 */
   async update(id: string, userId: string, patch: DeckPatch): Promise<Deck> {
-    await this.get(id, userId);
-    const row = await this.prisma.deck.update({
-      where: { id },
-      data: {
+    const { expectedVersion, lockedBlockIds, lockedPages } = patch;
+    if (expectedVersion !== undefined) requireVersion(expectedVersion);
+    if (lockedBlockIds !== undefined && !uniqueIds(lockedBlockIds)) {
+      throw new BadRequestException('lockedBlockIds 必须是无重复的非空字符串列表');
+    }
+    if (lockedPages !== undefined && (!Array.isArray(lockedPages) || !lockedPages.every(validPage) ||
+        !uniqueIds(lockedPages.map(page => page.id)))) {
+      throw new BadRequestException('lockedPages 格式无效或页面 ID 重复');
+    }
+    const where = { id, article: { userId } };
+    return this.prisma.$transaction(async tx => {
+      const data = {
+        version: { increment: 1 },
+        ...(lockedBlockIds !== undefined && { lockedBlockIds }),
+        ...(lockedPages !== undefined && { lockedPages: lockedPages as object[] }),
         ...(patch.contentType !== undefined && { contentType: patch.contentType }),
         ...(patch.blocks !== undefined && { blocks: patch.blocks as unknown as object }),
         ...(patch.cover !== undefined && { cover: patch.cover as unknown as object }),
@@ -132,9 +171,20 @@ export class DecksService {
         ...(patch.overlays !== undefined && { overlays: patch.overlays as unknown as object }),
         ...(patch.aiSnapshot !== undefined && { aiSnapshot: patch.aiSnapshot as unknown as object }),
         ...(patch.status !== undefined && { status: patch.status }),
-      },
+      };
+      const { count } = await tx.deck.updateMany({
+        where: { ...where, ...(expectedVersion !== undefined && { version: expectedVersion }) },
+        data,
+      });
+      // 持有更新行锁直到读回自己的版本，避免把其他写入的版本交给前端。
+      const row = await tx.deck.findFirst({ where });
+      if (!row) throw new NotFoundException('卡片稿不存在');
+      if (!count) {
+        if (expectedVersion === undefined) throw new NotFoundException('卡片稿不存在');
+        throw versionConflict(expectedVersion, row.version);
+      }
+      return toDeck(row);
     });
-    return toDeck(row);
   }
 
   async remove(id: string, userId: string): Promise<void> {
@@ -177,6 +227,9 @@ export interface LibraryRow {
 }
 
 type DeckRow = {
+  version?: number;
+  lockedBlockIds?: unknown;
+  lockedPages?: unknown;
   id: string;
   articleId: string;
   contentType: string;
@@ -195,6 +248,9 @@ function toDeck(row: DeckRow): Deck {
   const settings = upgradeSettings(row.settings);
   return {
     id: row.id,
+    version: row.version ?? 1,
+    lockedBlockIds: (row.lockedBlockIds ?? []) as string[],
+    lockedPages: (row.lockedPages ?? []) as LockedPageSpec[],
     articleId: row.articleId,
     contentType: row.contentType as ContentType,
     blocks: upgradeBlocks(row.blocks),

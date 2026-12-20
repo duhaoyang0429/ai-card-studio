@@ -1,22 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Deck } from '@rcs/shared';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import type { Deck, DeckConflictDetails } from '@rcs/shared';
+import { ApiError } from '../api/client';
 import { deckApi } from '../api/endpoints';
 import {
-  COALESCE_MS,
-  MAX_HISTORY,
-  applySnapshot,
-  isMetaOnly,
-  sameSnapshot,
-  snapshotOf,
-  type DeckSnapshot,
+  COALESCE_MS, MAX_HISTORY, applySnapshot, isMetaOnly, sameSnapshot, snapshotOf, type DeckSnapshot,
 } from './history';
 
-/** 人工改动不必每次敲键都打一次接口 */
 const SAVE_DEBOUNCE = 800;
 
 export interface UpdateDeckOptions {
   history?: boolean;
-  /** 临时试排可设为 false，避免未确认内容写入自动保存；默认 true */
+  /** 临时试排不要进入保存队列。 */
   persist?: boolean;
 }
 
@@ -29,137 +23,187 @@ export interface DeckHistory {
   redo: () => void;
 }
 
-/** pending：改了还没到落盘时间；saving：请求在路上 */
-export type SaveState = 'saved' | 'pending' | 'saving' | 'error';
-
-export interface DeckEditor extends DeckHistory {
-  deck: Deck;
-  saveState: SaveState;
-  retrySave: () => void;
-  updateDeck: UpdateDeck;
+export type SaveState = 'saved' | 'pending' | 'saving' | 'error' | 'conflict';
+export interface SaveConflict {
+  reason: 'http_409' | 'external_revision';
+  expectedVersion?: number;
+  currentVersion?: number;
 }
 
-/**
- * 编辑台的稿子状态：改动、落盘、撤销重做都走这里。
- * Agent 一轮里的中间态用 history: false，整次生成只占历史里的一步。
- */
-export function useDeckEditor(initial: Deck): DeckEditor {
-  const [deck, setDeck] = useState(initial);
-  const [saveState, setSaveState] = useState<SaveState>('saved');
-  const [canUndo, setCanUndo] = useState(false);
-  const [canRedo, setCanRedo] = useState(false);
+interface EditorState {
+  deck: Deck;
+  saveState: SaveState;
+  conflict?: SaveConflict;
+  userEditSeq: number;
+  canUndo: boolean;
+  canRedo: boolean;
+}
 
-  const past = useRef<DeckSnapshot[]>([]);
-  const future = useRef<DeckSnapshot[]>([]);
-  const lastPush = useRef<{ at: number; meta: boolean } | null>(null);
-  const saveTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const deckRef = useRef(deck);
-  deckRef.current = deck;
+type Agent = { running: boolean; stop: () => void };
 
-  // 换了一篇稿，旧的撤销栈不能跟着用
+/** 每个 Workspace 独占一个编辑会话。操作在事件到达时同步入队，避免 React 重放 updater 的副作用。 */
+export function createDeckEditor(initial: Deck, onReload: (latest: Deck) => void, getAgent: () => Agent | null) {
+  const serverVersionRef = { current: initial.version ?? 1 };
+  let state: EditorState = {
+    deck: { ...initial, version: serverVersionRef.current,
+      lockedBlockIds: initial.lockedBlockIds ?? [], lockedPages: initial.lockedPages ?? [] },
+    saveState: 'saved', userEditSeq: 0, canUndo: false, canRedo: false,
+  };
+  const past: DeckSnapshot[] = [], future: DeckSnapshot[] = [];
+  let lastMetaAt: number | undefined;
+  const listeners = new Set<() => void>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let queued: Deck | undefined;
+  let sending = false;
+  let active = true;
+  let reloadSeq = 0;
+
+  function publish(change: Partial<EditorState>) {
+    state = { ...state, ...change };
+    listeners.forEach(fn => fn());
+  }
+
+  function conflict(info: SaveConflict) {
+    clearTimeout(timer);
+    queued = undefined;
+    reloadSeq++;
+    publish({ saveState: 'conflict', conflict: info });
+    const agent = getAgent();
+    if (agent?.running) agent.stop();
+  }
+
+  async function flush() {
+    if (!active || sending || !queued || state.conflict) return;
+    const draft = queued;
+    queued = undefined;
+    sending = true;
+    const expectedVersion = serverVersionRef.current;
+    publish({ saveState: 'saving' });
+    try {
+      const saved = await deckApi.update(draft.id, {
+        ...snapshotOf(draft), aiSnapshot: draft.aiSnapshot ?? null, expectedVersion,
+      });
+      if (!active || state.conflict) return;
+      if (saved.version !== expectedVersion + 1) throw new Error('保存返回版本异常');
+      serverVersionRef.current = saved.version;
+      // 仅接收服务端版本，不用早先发出的稿件覆盖此时的编辑内容。
+      publish({ deck: { ...state.deck, version: saved.version }, saveState: queued ? 'pending' : 'saved' });
+    } catch (err) {
+      if (!active || state.conflict) return;
+      if (err instanceof ApiError && err.status === 409) {
+        const details = err.details as Partial<DeckConflictDetails> | null;
+        conflict({ reason: 'http_409', expectedVersion: details?.expectedVersion ?? expectedVersion,
+          currentVersion: details?.currentVersion });
+      } else {
+        queued ??= draft;
+        publish({ saveState: 'error' });
+      }
+    } finally {
+      sending = false;
+      if (active && queued && state.saveState === 'pending') void flush();
+    }
+  }
+
+  function commit(deck: Deck, user: boolean, persist: boolean) {
+    let saveState = state.saveState;
+    if (persist && !state.conflict) {
+      queued = deck;
+      saveState = 'pending';
+      clearTimeout(timer);
+      if (!sending) timer = setTimeout(flush, SAVE_DEBOUNCE);
+    }
+    publish({ deck, saveState, userEditSeq: state.userEditSeq + Number(user),
+      canUndo: !!past.length, canRedo: !!future.length });
+  }
+
+  function edit(user: boolean): UpdateDeck {
+    return (updater, opts) => {
+      if (!active || (!user && state.conflict)) return;
+      const prev = state.deck;
+      const next = updater(prev);
+      if (next === prev || sameSnapshot(prev, next)) return;
+      if (opts?.history !== false) {
+        const meta = isMetaOnly(prev, next);
+        if (!meta || lastMetaAt === undefined || Date.now() - lastMetaAt >= COALESCE_MS || !past.length) {
+          past.push(snapshotOf(prev));
+          if (past.length > MAX_HISTORY) past.shift();
+        }
+        lastMetaAt = meta ? Date.now() : undefined;
+        future.length = 0;
+      }
+      commit(next, user, opts?.persist !== false);
+    };
+  }
+
+  function move(from: DeckSnapshot[], to: DeckSnapshot[]) {
+    const snap = from.pop();
+    if (!snap) return;
+    to.push(snapshotOf(state.deck));
+    lastMetaAt = undefined;
+    commit(applySnapshot(state.deck, snap), true, true);
+  }
+
+  // 重载请求发出后仍可能发生编辑或启动 Agent，响应到达时必须再次检查。
+  async function reloadLatest() {
+    const seq = ++reloadSeq;
+    const before = state;
+    try {
+      const latest = await deckApi.get(initial.id);
+      if (!active || seq !== reloadSeq) return;
+      if (state !== before || getAgent()?.running || latest.version < serverVersionRef.current) {
+        conflict({ reason: 'external_revision', expectedVersion: serverVersionRef.current, currentVersion: latest.version });
+        return;
+      }
+      onReload(latest);
+    } catch (error) {
+      if (!active || seq !== reloadSeq) return;
+      if (!state.conflict) conflict({ reason: 'external_revision', expectedVersion: serverVersionRef.current });
+      throw error;
+    }
+  }
+
+  function externalRevision(currentVersion?: number) {
+    if (!active || state.conflict) return;
+    if (currentVersion !== undefined && currentVersion <= serverVersionRef.current) return;
+    if (getAgent()?.running || state.saveState !== 'saved') {
+      conflict({ reason: 'external_revision', expectedVersion: serverVersionRef.current, currentVersion });
+      return;
+    }
+    return reloadLatest();
+  }
+
+  return {
+    subscribe(fn: () => void) {
+      listeners.add(fn);
+      return () => { listeners.delete(fn); };
+    },
+    snapshot: () => state,
+    mount() {
+      active = true;
+      return () => { active = false; reloadSeq++; clearTimeout(timer); };
+    },
+    updateDeck: edit(true),
+    updateAgentDeck: edit(false),
+    undo: () => move(past, future),
+    redo: () => move(future, past),
+    retrySave: () => { if (state.saveState === 'error') void flush(); },
+    copyLocalDraft: async () => navigator.clipboard.writeText(JSON.stringify(state.deck, null, 2)),
+    reloadLatest,
+    externalRevision,
+  };
+}
+
+export function useDeckEditor(initial: Deck, onReload: (latest: Deck) => void, getAgent: () => Agent | null) {
+  const editor = useMemo(() => createDeckEditor(initial, onReload, getAgent), [initial, onReload, getAgent]);
+  const state = useSyncExternalStore(editor.subscribe, editor.snapshot);
+  useEffect(editor.mount, [editor]);
   useEffect(() => {
-    setDeck(initial);
-    past.current = [];
-    future.current = [];
-    lastPush.current = null;
-    setCanUndo(false);
-    setCanRedo(false);
-  }, [initial.id]);
-
-  const persist = useCallback((next: Deck) => {
-    clearTimeout(saveTimer.current);
-    // persist 会在 setDeck 的 updater 里被调用，状态更新挪出渲染阶段
-    queueMicrotask(() => setSaveState('pending'));
-    saveTimer.current = setTimeout(() => {
-      setSaveState('saving');
-      void deckApi
-        .update(next.id, {
-          contentType: next.contentType,
-          blocks: next.blocks,
-          cover: next.cover,
-          settings: next.settings,
-          disabledBlockIds: next.disabledBlockIds,
-          overlays: next.overlays,
-          aiSnapshot: next.aiSnapshot ?? null,
-          status: next.status,
-        })
-        // 落盘期间又改了的话，状态已经被新的一轮置成 pending，不能被这一轮的结果盖掉
-        .then(() => setSaveState((s) => (s === 'saving' ? 'saved' : s)))
-        .catch(() => setSaveState((s) => (s === 'saving' ? 'error' : s)));
-    }, SAVE_DEBOUNCE);
-  }, []);
-
-  const retrySave = useCallback(() => persist(deckRef.current), [persist]);
-
-  // 还有没落盘的改动时关页面，浏览器给一次挽留
-  useEffect(() => {
-    if (saveState === 'saved') return;
+    if (state.saveState === 'saved') return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [saveState]);
-
-  const commit = useCallback(
-    (prev: Deck, next: Deck, record: boolean, shouldPersist: boolean) => {
-      if (next === prev || sameSnapshot(prev, next)) return prev;
-
-      if (record) {
-        const meta = isMetaOnly(prev, next);
-        const coalesce =
-          meta && lastPush.current?.meta && Date.now() - lastPush.current.at < COALESCE_MS && past.current.length > 0;
-        if (!coalesce) {
-          past.current = [...past.current, snapshotOf(prev)].slice(-MAX_HISTORY);
-        }
-        future.current = [];
-        lastPush.current = { at: Date.now(), meta };
-        setCanUndo(true);
-        setCanRedo(false);
-      }
-
-      if (shouldPersist) persist(next);
-      return next;
-    },
-    [persist],
-  );
-
-  const updateDeck = useCallback<UpdateDeck>(
-    (updater, opts) => {
-      setDeck((prev) => commit(prev, updater(prev), opts?.history !== false, opts?.persist !== false));
-    },
-    [commit],
-  );
-
-  const undo = useCallback(() => {
-    const snap = past.current[past.current.length - 1];
-    if (!snap) return;
-    past.current = past.current.slice(0, -1);
-    future.current = [...future.current, snapshotOf(deckRef.current)];
-    lastPush.current = null;
-    setCanUndo(past.current.length > 0);
-    setCanRedo(true);
-    setDeck((prev) => {
-      const next = applySnapshot(prev, snap);
-      persist(next);
-      return next;
-    });
-  }, [persist]);
-
-  const redo = useCallback(() => {
-    const snap = future.current[future.current.length - 1];
-    if (!snap) return;
-    future.current = future.current.slice(0, -1);
-    past.current = [...past.current, snapshotOf(deckRef.current)];
-    lastPush.current = null;
-    setCanUndo(true);
-    setCanRedo(future.current.length > 0);
-    setDeck((prev) => {
-      const next = applySnapshot(prev, snap);
-      persist(next);
-      return next;
-    });
-  }, [persist]);
-
-  useEffect(() => () => clearTimeout(saveTimer.current), []);
-
-  return { deck, saveState, retrySave, updateDeck, canUndo, canRedo, undo, redo };
+  }, [state.saveState]);
+  return { ...editor, ...state };
 }
+
+export type DeckEditor = ReturnType<typeof useDeckEditor>;

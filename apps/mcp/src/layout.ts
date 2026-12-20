@@ -17,11 +17,19 @@ export async function waitForLayout(api: StudioApi, deckId: string): Promise<Ext
 }
 
 /** 交稿、改稿后直接附上实测排版。体检结果放进同一次返回，模型就没法跳过检查直接收工 */
-export async function checkLayout(api: StudioApi, deckId: string): Promise<string> {
-  return describeLayout(await waitForLayout(api, deckId));
+export async function checkLayout(api: StudioApi, deckId: string, savedVersion?: number): Promise<string> {
+  const layout = await waitForLayout(api, deckId);
+  if (savedVersion !== undefined && savedVersion !== layout.deckVersion) {
+    return '等待测高期间稿件又发生了修改，请重新调用 get_deck 和 get_layout，核对后再改。';
+  }
+  return describeLayout(layout);
 }
 
 export function describeLayout(layout: ExternalLayout): string {
+  return `deckVersion: ${layout.deckVersion}\n${layoutText(layout)}`;
+}
+
+function layoutText(layout: ExternalLayout): string {
   if (layout.status === 'missing') {
     return `编辑台还没打开过这份稿，量不到真实排版。请用户在浏览器打开 ${layout.editorUrl} 并让这个标签页留在前台，然后再调用 get_layout。`;
   }
@@ -62,7 +70,7 @@ export function describeLayout(layout: ExternalLayout): string {
 }
 
 export function describeRevise(r: ExternalReviseResult): string {
-  const lines = [`已生效 ${r.applied} 个补丁。`];
+  const lines = [`deckVersion: ${r.deckVersion}`, `已生效 ${r.applied} 个补丁。`];
   if (r.skipped.length) lines.push('', '没生效或被修正的：', ...r.skipped.map((s) => `- ${s}`));
   if (!r.applied) lines.push('', '这次没有任何改动落库，按上面的原因调整补丁后再提交。');
   return lines.join('\n');

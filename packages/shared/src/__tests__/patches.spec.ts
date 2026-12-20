@@ -356,3 +356,24 @@ describe('applyPatches', () => {
     expect(res.skipped).toHaveLength(3);
   });
 });
+
+it('CodeProtection 保存和恢复都深拷贝行、成员及长度，恢复后可选择不同切点', () => {
+  const raw = 'start\r\n\n  middle\nend';
+  const before = [codeBlock(raw)];
+  const guard = new CodeProtection(before, indexed(raw), 'verbatim_full');
+  const cp = guard.snapshot();
+  const first = splitCode(before, { blockId:'code', afterLines:[1,2] });
+  guard.recordSplit(before, first.blocks, 'code');
+  expect(cp.groups[0]!.memberBlockIds).toEqual(['code']);
+  expect(cp.lengths.size).toBe(1);
+  guard.restore(cp);
+  cp.lengths.clear();
+  cp.groups[0]!.original.lines[0] = 'changed';
+  cp.groups[0]!.memberBlockIds.push('fake');
+  expect(guard.snapshot().lengths.get('code')).toBe(4);
+  expect(guard.describe()).not.toContain('fake');
+  const second = splitCode(before, { blockId:'code', afterLines:[3] });
+  guard.recordSplit(before, second.blocks, 'code');
+  expect(guard.violations(second.blocks)).toEqual([]);
+  expect(second.blocks.map(b => b.code).join('')).toBe(raw);
+});

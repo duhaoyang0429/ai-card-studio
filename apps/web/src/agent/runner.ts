@@ -1,7 +1,9 @@
 import {
   MAX_AGENT_ROUNDS,
   CodeProtection,
-  splitCode,
+  checkLockedBlocks,
+  checkPageLocks,
+  type LayoutPage,
   type CodeFidelity,
   buildSemanticImageDiff,
   containsImageInsertPatch,
@@ -31,7 +33,7 @@ import { agentApi } from '../api/endpoints';
 import { nextShotPatch } from './auto-shots';
 import { checkpointKey, RepairMemory, type FeedbackMode } from './repair-memory';
 import { FontRecovery, type PreviewFont } from './font-recovery';
-import { blockChanges, ExplorationRun, ExplorationTurn, MAX_EXPLORE_ROUNDS, type ExplorationExit } from './exploration';
+import { blockChanges, CandidateWriter, ExplorationRun, ExplorationTurn, MAX_EXPLORE_ROUNDS, type ExplorationExit } from './exploration';
 import {
   buildSlidingMessages,
   estimateMessagesChars,
@@ -54,7 +56,7 @@ function readFinishSummary(args: unknown): string | undefined {
  * Agent 与卡片稿之间的全部接触面。
  * 循环本身不碰 React，所有状态改动都通过这几个回调交出去。
  */
-export type DeckCheckpoint = Pick<Deck, 'blocks' | 'cover' | 'settings'> & Partial<Pick<Deck, 'disabledBlockIds' | 'overlays'>>;
+export type DeckCheckpoint = Pick<Deck, 'blocks' | 'cover' | 'settings'> & Partial<Pick<Deck, 'disabledBlockIds' | 'overlays' | 'lockedBlockIds' | 'lockedPages' | 'aiSnapshot' | 'contentType'>>;
 
 /** 用户隐藏或装饰卡片也会改变本轮编辑依据。 */
 export function explorationKey(deck: DeckCheckpoint) {
@@ -69,10 +71,17 @@ export type PreviewPatches = (
 ) => Promise<LayoutSnapshot | null>;
 
 export interface AgentContext {
+  userEditSeq?: () => number;
+  sourceVersion?: () => string | undefined;
+  currentPages?: () => LayoutPage[];
+  previewCandidate?: (next: DeckCheckpoint, signal?: AbortSignal) =>
+    Promise<{ pages: LayoutPage[]; snapshot: LayoutSnapshot } | null>;
+  /** 比较并提交已试排的同一份候选，不能在变化后的底稿上重新计算补丁。 */
+  commitCandidate?: (base: DeckCheckpoint, next: DeckCheckpoint) => boolean;
   applyDraft: (proposal: DraftProposal) => void;
   /** 修版可能越改越差，循环结束时要能退回得分最好的那一版 */
   checkpoint: () => DeckCheckpoint;
-  restore: (cp: DeckCheckpoint, opts?: { persist?: boolean; splitBase?: DeckCheckpoint }) => void;
+  restore: (cp: DeckCheckpoint, opts?: { persist?: boolean }) => void;
   applyPatches: (args: ReviseBlocksArgs, opts?: { tentative?: boolean }) => { applied: number; skipped: string[] };
   /** 仅在无隔离试排、退回原地暂写模式时用于确认暂写生效（落盘并更新 AI 快照） */
   commitTentative?: () => void;
@@ -202,22 +211,45 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   };
 
   // 外部编辑发生后，旧快照和旧摘要都不再代表当前稿。
-  const stopForEdit = (round: number) => ctx.onState({
+  const locked = (d = ctx.checkpoint()) => !!(d.lockedBlockIds?.length || d.lockedPages?.length);
+  const edits = () => ctx.userEditSeq?.() ?? 0;
+  const sourceVersion = ctx.sourceVersion?.() ?? opts.source?.sourceVersion;
+  const sourceChanged = (reported?: string) => {
+    const current = ctx.sourceVersion ? ctx.sourceVersion() : opts.source?.sourceVersion;
+    return current !== sourceVersion || (reported !== undefined && sourceVersion !== undefined && reported !== sourceVersion);
+  };
+  const stopForEdit = (round: number, note = '稿件已更新，未应用过期的探索结果') => ctx.onState({
     phase: 'done', exitStatus: 'needs_input', round, maxRounds,
-    note: '稿件已更新，未应用过期的探索结果', telemetry: snapshotTelemetry(),
+    note, telemetry: snapshotTelemetry(),
   });
 
   ctx.onState({
     phase: 'drafting',
     round: 0,
     maxRounds,
-    note: '正在通读全文并生成初稿',
+    note: locked() ? '正在核对现稿和锁定范围' : '正在通读全文并生成初稿',
     telemetry: snapshotTelemetry(),
   });
 
-  const draftKey = explore && explorationKey(ctx.checkpoint());
+  const original = ctx.checkpoint();
+  const resume = locked(original);
+  if (resume && !explore) return stopForEdit(0, '旧模式不能重生成带锁稿件，请先解锁或使用探索模式');
+  const draftKey = explorationKey(original);
+  const draftEdits = edits();
   const draftStart = Date.now();
-  const proposal = await api.draft(deckId, model, signal);
+  // 带锁稿不能整稿覆盖，探索模式从现稿继续，仅开放通过候选校验的局部修订。
+  let proposal: DraftProposal;
+  try {
+    proposal = resume ? {
+      blocks:original.blocks, cover:original.cover, contentType:original.contentType ?? 'opinion',
+      targetCards:original.settings.targetCards, rationale:'保留带锁现稿',
+    } : await api.draft(deckId, model, signal);
+  } catch (error) {
+    if ((error as { details?: { code?: string } })?.details?.code === 'STALE_SOURCE') {
+      return stopForEdit(0, '素材已更新，旧初稿未应用');
+    }
+    throw error;
+  }
   if (aborted()) return;
 
   telemetry.draftLatencyMs = proposal.metrics?.latencyMs ?? Date.now() - draftStart;
@@ -230,8 +262,9 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     telemetry.totalCompletionTokens += proposal.metrics.usage.completionTokens;
   }
 
-  if (explore && explorationKey(ctx.checkpoint()) !== draftKey) return stopForEdit(0);
-  ctx.applyDraft(proposal);
+  if (sourceChanged(proposal.sourceVersion)) return stopForEdit(0, '素材已更新，旧初稿未应用');
+  if (edits() !== draftEdits || explorationKey(ctx.checkpoint()) !== draftKey) return stopForEdit(0);
+  if (!resume) ctx.applyDraft(proposal);
   const code = explore && new CodeProtection(ctx.checkpoint().blocks, opts.source, fidelity);
 
   ctx.onState({
@@ -241,10 +274,27 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     note: '正在测量真实排版',
     telemetry: snapshotTelemetry(),
   });
-  const initialKey = explore && explorationKey(ctx.checkpoint());
+  const initialKey = explorationKey(ctx.checkpoint());
   const initialMeasured = await ctx.measure();
   if (aborted()) return;
-  if (explore && explorationKey(ctx.checkpoint()) !== initialKey) return stopForEdit(0);
+  if (explorationKey(ctx.checkpoint()) !== initialKey || edits() !== draftEdits) return stopForEdit(0);
+  // 后加锁应保护锁定那一刻的正文，不能把之前合法的改稿误报为破坏锁。
+  const lockBaseline = new Map<string, Deck['blocks'][number]>();
+  const trackLocks = (deck: DeckCheckpoint) => {
+    const ids = new Set([...(deck.lockedBlockIds ?? []), ...(deck.lockedPages ?? []).flatMap(p => p.blockIds)]);
+    for (const id of lockBaseline.keys()) if (!ids.has(id)) lockBaseline.delete(id);
+    for (const b of deck.blocks) {
+      if (ids.has(b.id) && !lockBaseline.has(b.id)) lockBaseline.set(b.id, structuredClone(b));
+    }
+  };
+  if (explore) trackLocks(ctx.checkpoint());
+  const writer = code ? new CandidateWriter(ctx, code, opts.source, sourceVersion, signal) : undefined;
+  const stopForSource = (round: number) => {
+    explore?.invalidateSource(undefined);
+    writer?.clear();
+    return stopForEdit(round, '素材版本已变化，已清除旧证据与检查点，请重新读取原文');
+  };
+  if (sourceChanged()) return stopForSource(0);
   let snapshot = explore ? initialMeasured : await fillWithShots(ctx, initialMeasured, aborted, signal, opts.previewPatches);
   if (aborted()) return;
 
@@ -302,6 +352,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
   const settle = async (round: number, note: string, stalled = false, preserveUntouched = false) => {
     if (aborted()) return;
+    if (locked()) return stopForEdit(round, '检测到新锁定，旧模式已停止');
     if (!preserveUntouched) {
       if (layoutScore(snapshot.report) > best.score) {
         ctx.restore(best.checkpoint);
@@ -316,6 +367,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         snapshot = await fillWithShots(ctx, snapshot, aborted, signal, opts.previewPatches);
         if (aborted()) return;
       }
+      if (locked()) return stopForEdit(round);
       if (stalled && recovery && !done()) {
         snapshot = await recovery.recover(ctx, snapshot, signal);
         if (aborted()) return;
@@ -352,7 +404,11 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
     const scoreBefore = Number(layoutScore(snapshot.report).toFixed(2));
     const beforeRequest = ctx.checkpoint();
+    if (sourceChanged()) return stopForSource(round);
+    if (!explore && locked(beforeRequest)) return stopForEdit(round);
+    if (explore) trackLocks(beforeRequest);
     const requestKey = explore && explorationKey(beforeRequest);
+    const requestEdits = edits();
     let compactedMessages: AgentMessage[];
     if (explore && code) {
       try {
@@ -361,6 +417,9 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
           targetCards: beforeRequest.settings.targetCards ?? proposal.targetCards,
           snapshot,
           blocks: beforeRequest.blocks,
+          source: opts.source, sourceVersion,
+          lockedBlockIds: beforeRequest.lockedBlockIds, lockedPages: beforeRequest.lockedPages,
+          constraints: writer?.description(),
           injectProblemBlocks: opts.injectProblemBlocks,
           todo: explore.todo(snapshot, beforeRequest, round, remaining, reserve, code, fidelity),
         });
@@ -414,7 +473,13 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
     const calls = res.message.toolCalls ?? [];
     naiveMessages.push(res.message);
-    if (explore && explorationKey(ctx.checkpoint()) !== requestKey) return stopForEdit(round);
+    if (sourceChanged(res.sourceVersion)) return stopForSource(round);
+    if (!explore && locked()) return stopForEdit(round);
+    const restoring = calls.length === 1 && calls[0]?.name === 'checkpoint' &&
+      (calls[0].args as { action?: string })?.action === 'restore';
+    if (explore && (edits() !== requestEdits || explorationKey(ctx.checkpoint()) !== requestKey) && !(restoring && ctx.userEditSeq)) {
+      return stopForEdit(round);
+    }
     const truncated = explore && res.finishReason === 'length';
     if (truncated || !calls.length) {
       const roundMetric: AgentRoundMetric = {
@@ -456,6 +521,8 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       toolNames.push(call.name);
       const before = snapshot;
       const prev = ctx.checkpoint();
+      if (sourceChanged()) return stopForSource(round);
+      if (!explore && locked(prev)) return stopForEdit(round);
       const priorKey = turn && explorationKey(prev);
       const beforeBlocks = turn && call.name === 'revise_blocks' ? structuredClone(prev.blocks) : undefined;
       const attempt = memory.check(call, prev, before);
@@ -470,24 +537,23 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         const reason = '已进入最终提交轮，禁止继续写入，请核对当前画布并单独调用 finish';
         opts.onDecision?.({ round, tool: call.name, status: 'blocked', changed: false, reason });
         return exitExploration(round, { status: 'needs_input', note: reason });
-      } else if (turn && code && !call.parseError && call.name === 'split_code') {
-        const target = (call.args as { blockId?: string } | null)?.blockId;
-        const split = splitCode(prev.blocks, call.args);
-        if (!split.applied || !target || prev.disabledBlockIds?.includes(target)) {
-          result = { applied: 0, skipped: split.applied ? ['目标代码已隐藏'] : split.skipped };
-          alreadyMeasured = true;
-        } else {
-          if (explorationKey(ctx.checkpoint()) !== priorKey) return stopForEdit(round);
-          const next = { ...prev, blocks: split.blocks };
-          ctx.restore(next, { splitBase: prev });
-          if (explorationKey(ctx.checkpoint()) !== explorationKey(next)) return stopForEdit(round);
-          code.recordSplit(prev.blocks, split.blocks, target);
-          result = { applied: 1, skipped: [], blockIds: split.blocks
-            .slice(prev.blocks.findIndex(b => b.id === target))
-            .slice(0, split.blocks.length - prev.blocks.length + 1).map(b => b.id) };
-        }
+      }
+      const writing = ['revise_blocks','split_code','revise_cover','adjust_settings','checkpoint'].includes(call.name);
+      // 探索写入必须走候选通道。未提供离屏测量或原子提交时，禁止降级到旧执行器。
+      const candidate = writer && writing && !blocked && !call.parseError
+        ? await writer.prepare(call, prev) : undefined;
+      if (aborted()) return;
+      if (sourceChanged()) return stopForSource(round);
+      if (turn && (explorationKey(ctx.checkpoint()) !== priorKey || (edits() !== requestEdits && !restoring))) {
+        return stopForEdit(round);
+      }
+      if (candidate && !candidate.commit) {
+        result = candidate.result;
+        alreadyMeasured = true;
       } else if (turn && !call.parseError && ['outline_source', 'read_source', 'inspect_deck'].includes(call.name)) {
-        result = await turn.observe(call, api, deckId, snapshot, prev, signal);
+        const observed = await turn.observe(call, api, deckId, snapshot, prev, signal, opts.source);
+        if (sourceChanged(observed.ok ? observed.data.sourceVersion : undefined)) return stopForSource(round);
+        result = observed;
         if (aborted()) return;
         if (explorationKey(ctx.checkpoint()) !== priorKey) return stopForEdit(round);
       } else if (turn && !call.parseError && call.name === 'finish' && (calls.length !== 1 || !readFinishSummary(call.args))) {
@@ -531,7 +597,8 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
           };
           alreadyMeasured = true;
         } else {
-          if (opts.previewPatches) {
+          if (candidate?.preview) proposal.previewReport = candidate.preview.report;
+          else if (opts.previewPatches) {
             const preview = await opts.previewPatches(structuredClone(beforeCp), args, signal);
             if (aborted()) return;
             if (explore && version(ctx.checkpoint()) !== beforeKey) return stopForEdit(round);
@@ -569,7 +636,9 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
             alreadyMeasured = true;
             semanticStopNote = '用户已拒绝语义选图提议，稿件保持原状';
             preserveUntouchedOnStop = true;
-          } else if (version(ctx.checkpoint()) !== beforeKey) {
+          } else if (sourceChanged()) {
+            return stopForSource(round);
+          } else if (version(ctx.checkpoint()) !== beforeKey || edits() !== requestEdits) {
             opts.onSemanticProposal?.({ proposal, outcome: 'stale_user_edit' });
             result = {
               applied: 0,
@@ -579,6 +648,10 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
             alreadyMeasured = true;
             semanticStopNote = '确认前检测到用户手动修改，已保护手改内容并停止';
             preserveUntouchedOnStop = true;
+          } else if (candidate?.commit) {
+            if (!candidate.commit()) return stopForEdit(round);
+            result = candidate.result;
+            opts.onSemanticProposal?.({ proposal, outcome:'confirmed' });
           } else {
             const patchOutcome = ctx.applyPatches(args, { tentative: true });
             if (!patchOutcome.applied) {
@@ -631,6 +704,9 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
             }
           }
         }
+      } else if (candidate?.commit) {
+        if (!candidate.commit()) return stopForEdit(round);
+        result = candidate.result;
       } else {
         const exec = await executeTool(call, ctx, () => snapshot);
         result = exec.result;
@@ -652,12 +728,13 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         !blocked &&
         !call.parseError &&
         !alreadyMeasured &&
-        (call.name === 'measure_layout' || call.name === 'revise_blocks' || call.name === 'split_code' || call.name === 'adjust_settings')
+        (candidate?.commit || call.name === 'measure_layout' || call.name === 'revise_blocks' || call.name === 'split_code' || call.name === 'adjust_settings')
       ) {
         const measureKey = explore && explorationKey(ctx.checkpoint());
         snapshot = await ctx.measure();
         if (aborted()) return;
-        if (explore && explorationKey(ctx.checkpoint()) !== measureKey) return stopForEdit(round);
+        if (sourceChanged()) return stopForSource(round);
+        if (explore && (explorationKey(ctx.checkpoint()) !== measureKey || edits() !== requestEdits)) return stopForEdit(round);
         recovery?.record(ctx.checkpoint());
       }
       const current = ctx.checkpoint();
@@ -669,7 +746,8 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
       const reason = attempt && memory.observe(attempt, before, snapshot, prev, current,
         result as { applied?: number; skipped?: string[] });
       opts.onDecision?.({
-        round, tool: call.name, status: call.parseError ? 'invalid' : blocked ? 'blocked' : 'executed', reason,
+        round, tool: call.name, status: call.parseError ? 'invalid' : blocked || candidate?.result.ok === false ? 'blocked' : 'executed',
+        reason: candidate?.result.ok === false ? String(candidate.result.code) : reason,
         ...(turn && { changed: !preserveUntouchedOnStop && explorationKey(current) !== priorKey }),
       });
       finished ||= toolDone;
@@ -717,7 +795,14 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
         snapshot = await ctx.measure();
         if (aborted()) return;
         if (explorationKey(ctx.checkpoint()) !== requestKey) return stopForEdit(round);
-        const exit = explore.finish(snapshot, turn, code, ctx.checkpoint(), round === maxRounds);
+        if (sourceChanged()) return stopForSource(round);
+        if (edits() !== requestEdits) return stopForEdit(round);
+        const final = ctx.checkpoint();
+        const baseline = [...lockBaseline.values()];
+        const content = checkLockedBlocks(baseline, final.blocks, final.lockedBlockIds);
+        const pages = checkPageLocks(baseline, final.blocks, ctx.currentPages?.() ?? [], final.settings, final.lockedPages);
+        const failure = !content.ok ? content.code : !pages.ok ? pages.reason : undefined;
+        const exit = explore.finish(snapshot, turn, code, final, round === maxRounds, failure);
         if (exit) return exitExploration(round, exit);
         finishSummary = undefined;
       }
@@ -802,6 +887,7 @@ async function fillWithShots(
 
     const patchArgs: ReviseBlocksArgs = { patches: [next.patch], reason: '偏空页补截图' };
     const before = ctx.checkpoint();
+    if (before.lockedBlockIds?.length || before.lockedPages?.length) break;
     const beforeKey = checkpointKey(before);
 
     if (previewPatches) {

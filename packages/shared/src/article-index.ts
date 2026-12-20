@@ -3,12 +3,15 @@ import type { SourceArticle, SourceImage } from './types/source.js';
 
 /** 排版体检和修版补丁都要对照的原文信息，打开一篇文章时算一次 */
 export interface ArticleIndex {
+  /** 旧离线夹具可缺省，buildArticleIndex 总会填入。 */
+  sourceVersion?: string;
   images: Map<string, SourceImage>;
   markdown: string;
   /** 截图 id → 它在原文里所属的节（SourceUnit.id） */
   imageUnits: Map<string, string>;
   /** 老的离线夹具可能没有索引，此时只校验初始稿件。 */
   codeBlocks?: Map<string, IndexedCode>;
+  codeUnits?: Map<string, string>;
 }
 
 export interface IndexedCode {
@@ -22,15 +25,45 @@ export function codeLines(code: string): string[] {
   return code.match(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g) ?? [];
 }
 
-export function buildArticleIndex(article: SourceArticle): ArticleIndex & { codeBlocks: Map<string, IndexedCode> } {
+export function buildArticleIndex(article: SourceArticle): ArticleIndex & { sourceVersion: string; codeBlocks: Map<string, IndexedCode> } {
+  const units = sourceUnits(article.blocks);
+  const byBlock = new Map(units.flatMap(u => u.blockIds.map(id => [id, u.id] as const)));
   const codeBlocks = new Map<string, IndexedCode>();
   for (const { kind, id, code, lang } of article.blocks) {
     if (kind === 'code' && code) codeBlocks.set(id, { id, lang, lines: codeLines(code) });
   }
   return {
-    codeBlocks,
+    sourceVersion: computeSourceVersion(article),
+    codeBlocks, codeUnits:byBlock,
     images: new Map(article.images.map((img) => [img.id, img])),
     markdown: article.markdown,
-    imageUnits: imageUnits(sourceUnits(article.blocks)),
+    imageUnits: imageUnits(units),
   };
+}
+
+/** 只对素材内容做版本指纹，不包含访问时间。对象键顺序不影响结果，块顺序影响结果。 */
+export function computeSourceVersion({ id, title, markdown, blocks, images }: SourceArticle): string {
+  const text = JSON.stringify([id, title, markdown, blocks, images], (_, v) =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  for (let i = 0; i < text.length; i++) {
+    a = Math.imul(a ^ text.charCodeAt(i), 0x01000193);
+    b = Math.imul(b ^ text.charCodeAt(i), 0x85ebca6b);
+  }
+  return [a, b].map(n => (n >>> 0).toString(16).padStart(8, '0')).join('');
+}
+
+/** 提示只指向唯一可定位的原文章节，绝不把省略标记当成代码错误。 */
+export function truncatedFromSourceUnit(code: string | undefined, source?: ArticleIndex): string | undefined {
+  if (!source?.codeBlocks || !code || !/(?:…|\.\.\.)$/.test(code)) return;
+  const prefix = code.replace(/(?:…|\.\.\.)$/, '');
+  if (!prefix.trim()) return;
+  const matches = new Set<string | undefined>();
+  for (const block of source.codeBlocks.values()) {
+    const original = block.lines.join('');
+    if (original === code) return;
+    if (original.length > prefix.length && original.startsWith(prefix)) matches.add(source.codeUnits?.get(block.id));
+  }
+  return matches.size === 1 ? [...matches][0] : undefined;
 }

@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { Type } from 'class-transformer';
-import { Allow, IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
+import { Allow, IsArray, IsBoolean, IsIn, IsInt, Min, IsObject, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
 import type { AgentMessage, AgentMode, AgentStepPhase, BlockPatch, SourceToolName } from '@rcs/shared';
 import { AgentService } from './agent.service';
 import { ExternalDraftService } from './external-draft.service';
@@ -42,17 +42,23 @@ class ObserveDto {
   args: unknown;
 }
 
-class ImportDraftDto {
+class VersionedWriteDto {
+  @IsInt()
+  @Min(1)
+  expectedVersion!: number;
+}
+
+class ImportDraftDto extends VersionedWriteDto {
   @IsObject()
   draft: RawDraft;
 }
 
-class SupplementDto {
+class SupplementDto extends VersionedWriteDto {
   @IsArray()
   blocks: RawBlock[];
 }
 
-class ReviseDto {
+class ReviseDto extends VersionedWriteDto {
   @IsArray()
   patches: BlockPatch[];
 }
@@ -119,12 +125,12 @@ export class AgentController {
 
   @Post('decks/:deckId/import')
   importDraft(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: ImportDraftDto) {
-    return this.external.importDraft(deckId, user.id, dto.draft);
+    return this.external.importDraft(deckId, user.id, dto.draft, dto.expectedVersion);
   }
 
   @Post('decks/:deckId/supplement')
   supplement(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: SupplementDto) {
-    return this.external.supplement(deckId, user.id, dto.blocks);
+    return this.external.supplement(deckId, user.id, dto.blocks, dto.expectedVersion);
   }
 
   @Get('decks/:deckId/layout')
@@ -134,7 +140,7 @@ export class AgentController {
 
   @Post('decks/:deckId/revise')
   revise(@CurrentUser() user: AuthUser, @Param('deckId') deckId: string, @Body() dto: ReviseDto) {
-    return this.external.revise(deckId, user.id, dto.patches);
+    return this.external.revise(deckId, user.id, dto.patches, dto.expectedVersion);
   }
 
   @Post('decks/:deckId/rewrite-pages')

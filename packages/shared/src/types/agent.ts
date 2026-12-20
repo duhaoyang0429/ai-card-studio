@@ -12,6 +12,7 @@ export type AgentExitStatus = 'completed' | 'needs_input' | 'budget_exhausted' |
 export type SourceToolName = 'outline_source' | 'read_source';
 
 export interface ObservationPage {
+  sourceVersion?: string;
   text: string;
   offset: number;
   hasMore: boolean;
@@ -45,6 +46,7 @@ export interface DraftMetrics {
 
 /** 热启动的产出：一次调用拿到可直接渲染的完整初稿 */
 export interface DraftProposal {
+  sourceVersion?: string;
   contentType: ContentType;
   targetCards: number;
   /** 为什么判成这个类型、为什么定这个张数，展示给用户看 */
@@ -66,6 +68,7 @@ export interface DraftProposal {
  * 外部 Agent 自己按这些写出初稿 JSON 再交回来，不经过工具配置的大模型
  */
 export interface DraftBrief {
+  deckVersion: number;
   deckId: string;
   articleId: string;
   title: string;
@@ -81,6 +84,7 @@ export interface DraftBrief {
 
 /** 外部初稿或补章落库后的对账结果 */
 export interface DraftImportResult {
+  deckVersion: number;
   deckId: string;
   /** 编辑台地址，打开就能看到排好的卡片 */
   editorUrl: string;
@@ -113,6 +117,7 @@ export interface BlockPatch {
 export type AgentToolName =
   | SourceToolName
   | 'inspect_deck'
+  | 'checkpoint'
   | 'split_code'
   | 'measure_layout'
   | 'revise_blocks'
@@ -165,6 +170,7 @@ export interface LayoutUpload {
  * fresh 量的就是库里当前这版；stale 编辑台还没量到最新改动；missing 编辑台还没打开过这份稿
  */
 export interface ExternalLayout {
+  deckVersion: number;
   deckId: string;
   editorUrl: string;
   status: 'fresh' | 'stale' | 'missing';
@@ -178,6 +184,7 @@ export interface ExternalLayout {
 }
 
 export interface ExternalReviseResult {
+  deckVersion: number;
   deckId: string;
   editorUrl: string;
   applied: number;
@@ -185,8 +192,15 @@ export interface ExternalReviseResult {
   skipped: string[];
 }
 
+export interface DeckConflictDetails {
+  code: 'DECK_VERSION_CONFLICT';
+  expectedVersion: number;
+  currentVersion: number;
+}
+
 /** 编辑台轮询用：外部 Agent 最近一次改稿的时间戳，变了就重新加载。服务重启后为空 */
 export interface DeckSync {
+  deckVersion?: number;
   externalRevision: number | null;
 }
 
@@ -247,6 +261,7 @@ export interface AgentStepRequest {
 }
 
 export interface AgentStepResponse {
+  sourceVersion?: string;
   message: AgentMessage;
   finishReason: 'stop' | 'tool_calls' | 'length';
   usage?: AgentTokenUsage;

@@ -234,6 +234,20 @@ export const EXPLORE_TOOLS: OpenAI.Chat.ChatCompletionTool[] = [
       },
     },
   },
+  {
+    type: 'function',
+    function: {
+      name: 'checkpoint',
+      description: '保存当前画布或恢复本次运行的检查点。恢复须传 checkpointId。初始稿 cp_initial 常驻，另保留最近 4 个保存点。',
+      parameters: {
+        type: 'object', additionalProperties: false, required: ['action'],
+        properties: {
+          action: { type: 'string', enum: ['save', 'restore'] },
+          checkpointId: { type: 'string' }, label: { type: 'string', maxLength: 40 },
+        },
+      },
+    },
+  },
 ];
 
 // 最后一轮只开放已知的只读工具和提交，新增工具不会意外获得写入权限。

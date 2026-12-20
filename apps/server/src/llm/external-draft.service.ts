@@ -6,6 +6,8 @@ import {
   applyPatches,
   buildArticleIndex,
   copyIssues,
+  checkContentLocks,
+  checkLockedBlocks,
   isRevisionDone,
   layoutKey,
   layoutTodo,
@@ -21,7 +23,7 @@ import {
 } from '@rcs/shared';
 import { ArticlesService } from '../articles/articles.service';
 import { DeckLayoutStore } from '../decks/deck-layout.store';
-import { DecksService } from '../decks/decks.service';
+import { DecksService, requireVersion, versionConflict } from '../decks/decks.service';
 import { FlywheelService } from '../flywheel/flywheel.service';
 import { AgentService } from './agent.service';
 import { renderArticleContext } from './article-context';
@@ -50,7 +52,7 @@ export class ExternalDraftService {
   }
 
   async brief(deckId: string, userId: string): Promise<DraftBrief> {
-    const { article } = await this.load(deckId, userId);
+    const { deck, article } = await this.load(deckId, userId);
     let flywheelContext = '';
     try {
       const retrieved = await this.flywheel.retrieveForArticle(userId, article, { excludeDeckId: deckId });
@@ -60,6 +62,7 @@ export class ExternalDraftService {
     }
     return {
       deckId,
+      deckVersion: deck.version,
       articleId: article.id,
       title: article.title,
       rules: await this.agent.systemPrompt('draft'),
@@ -70,14 +73,16 @@ export class ExternalDraftService {
   }
 
   /** 整份初稿覆盖原稿。人工关掉的块一并清空，和编辑台里重新生成初稿的行为一致 */
-  async importDraft(deckId: string, userId: string, raw: RawDraft): Promise<DraftImportResult> {
-    const { deck, article } = await this.load(deckId, userId);
+  async importDraft(deckId: string, userId: string, raw: RawDraft, expectedVersion: number): Promise<DraftImportResult> {
+    const { deck, article } = await this.loadForWrite(deckId, userId, expectedVersion);
+    if (deck.lockedBlockIds?.length) this.rejectContent(deck.lockedBlockIds);
     const drafter = new DraftBlocks(article, sourceUnits(article.blocks));
     const { contentType, blocks, cover, settings, disabledBlockIds, overlays, aiSnapshot, status } = applyDraft(
       deck,
       normalizeDraft(raw, article, drafter),
     );
     const saved = await this.decks.update(deckId, userId, {
+      expectedVersion,
       contentType,
       blocks,
       cover,
@@ -92,15 +97,17 @@ export class ExternalDraftService {
   }
 
   /** 只补漏掉的章节，按原文顺序插回已有的稿子里，不动已经写好的页 */
-  async supplement(deckId: string, userId: string, raw: RawBlock[]): Promise<DraftImportResult> {
-    const { deck, article } = await this.load(deckId, userId);
+  async supplement(deckId: string, userId: string, raw: RawBlock[], expectedVersion: number): Promise<DraftImportResult> {
+    const { deck, article } = await this.loadForWrite(deckId, userId, expectedVersion);
     const units = sourceUnits(article.blocks);
     const drafter = new DraftBlocks(article, units, deck.blocks);
     const extra = drafter.normalize(raw);
     if (!extra.length) throw new BadRequestException('补写的块全部无效：检查 kind、imageId 和各组件的必填字段');
 
     const blocks = mergeChapters(deck.blocks, extra, units);
+    this.validateBlocks(deck, blocks);
     const saved = await this.decks.update(deckId, userId, {
+      expectedVersion,
       blocks,
       aiSnapshot: adoptAiEdits(deck.aiSnapshot, deck.blocks, blocks),
       status: 'ready',
@@ -112,7 +119,7 @@ export class ExternalDraftService {
   /** 编辑台量出来的真实排版。快照对不上库里当前这版就不给，旧分页只会让模型改错页 */
   async layout(deckId: string, userId: string): Promise<ExternalLayout> {
     const deck = await this.decks.get(deckId, userId);
-    const base = { deckId, editorUrl: this.editorUrl(deckId) };
+    const base = { deckId, deckVersion: deck.version, editorUrl: this.editorUrl(deckId) };
     const upload = this.layouts.layout(deckId);
     if (!upload) return { ...base, status: 'missing' };
     if (upload.key !== layoutKey(deck)) return { ...base, status: 'stale' };
@@ -130,17 +137,45 @@ export class ExternalDraftService {
   }
 
   /** 按块 id 打补丁，校验规则和编辑台里内置 AI 修版完全相同 */
-  async revise(deckId: string, userId: string, patches: BlockPatch[]): Promise<ExternalReviseResult> {
-    const { deck, article } = await this.load(deckId, userId);
+  async revise(deckId: string, userId: string, patches: BlockPatch[], expectedVersion: number): Promise<ExternalReviseResult> {
+    const { deck, article } = await this.loadForWrite(deckId, userId, expectedVersion);
+    const guard = checkContentLocks(deck.blocks, patches, deck.lockedBlockIds);
+    if (!guard.ok) this.rejectContent(guard.blockIds);
     const { blocks, applied, skipped } = applyPatches(deck.blocks, patches, buildArticleIndex(article));
+    let deckVersion = deck.version;
     if (applied) {
-      await this.decks.update(deckId, userId, {
+      this.validateBlocks(deck, blocks);
+      const saved = await this.decks.update(deckId, userId, {
+        expectedVersion,
         blocks,
         aiSnapshot: adoptAiEdits(deck.aiSnapshot, deck.blocks, blocks),
       });
+      deckVersion = saved.version;
       this.layouts.markExternalChange(deckId);
     }
-    return { deckId, editorUrl: this.editorUrl(deckId), applied, skipped };
+    return { deckId, deckVersion, editorUrl: this.editorUrl(deckId), applied, skipped };
+  }
+
+  private rejectContent(blockIds: string[]): never {
+    throw new BadRequestException({ code: 'LOCKED_CONTENT_VIOLATION', blockIds,
+      message: 'LOCKED_CONTENT_VIOLATION：请先解锁要修改的内容' });
+  }
+
+  private validateBlocks(deck: Deck, blocks: CardBlock[]) {
+    const guard = checkLockedBlocks(deck.blocks, blocks, deck.lockedBlockIds);
+    if (!guard.ok) this.rejectContent(guard.blockIds);
+  }
+
+  private async loadForWrite(deckId: string, userId: string, expectedVersion: number) {
+    requireVersion(expectedVersion);
+    const input = await this.load(deckId, userId);
+    // 即使补丁全部跳过，也要明确告知调用方它读到的稿件已失效。实际写入仍由数据库 CAS 仲裁。
+    if (input.deck.version !== expectedVersion) throw versionConflict(expectedVersion, input.deck.version);
+    if (input.deck.lockedPages?.length) {
+      throw new BadRequestException({ code: 'DECK_HAS_LOCKED_PAGES',
+        message: 'DECK_HAS_LOCKED_PAGES：服务端无法试排锁定页，请在编辑台操作' });
+    }
+    return input;
   }
 
   private async load(deckId: string, userId: string) {
@@ -157,6 +192,7 @@ export class ExternalDraftService {
     const missing = drafter.uncovered(deck.blocks);
     return {
       deckId: deck.id,
+      deckVersion: deck.version,
       editorUrl: this.editorUrl(deck.id),
       contentType: deck.contentType,
       themeId: deck.settings.themeId,

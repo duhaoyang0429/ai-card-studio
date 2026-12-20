@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { defaultDeckSettings, observationPage, type AgentMessage, type AgentRunState, type AgentToolCall,
+import { buildArticleIndex, metricsKeyOfSettings, type LayoutPage, defaultDeckSettings, observationPage, type AgentMessage, type AgentRunState, type AgentToolCall,
   type DraftProposal, type LayoutSnapshot } from '@rcs/shared';
-import { runAgent, type AgentContext, type RunOptions, type RunnerApi } from '../runner';
+import { runAgent, type AgentContext, type DeckCheckpoint, type RunOptions, type RunnerApi } from '../runner';
 import { blockChanges, ExplorationTurn } from '../exploration';
 
 function tool(name: AgentToolCall['name'], args: unknown = {}): AgentToolCall {
@@ -25,6 +25,14 @@ function setup(script: AgentToolCall[][]) {
   const ctx: AgentContext = {
     applyDraft() { conditions.drafts++; },
     checkpoint: () => structuredClone(deck),
+    previewCandidate: async next => ({
+      pages:[rawPage(next.blocks.map(b => b.id))], snapshot:await ctx.measure(),
+    }),
+    commitCandidate(_, next) {
+      Object.assign(deck,next);
+      conditions.edits++;
+      return true;
+    },
     restore() { conditions.restores++; },
     applyPatches({ patches }) {
       Object.assign(deck.blocks[0]!, patches[0]!.block);
@@ -77,7 +85,7 @@ describe('P0 编辑窗口与提交约束', () => {
     expect(h.states.at(-1)).toMatchObject({ round: 10, exitStatus: 'completed' });
   });
 
-  it.each(['revise_blocks','revise_cover','adjust_settings','split_code'] as const)('第十轮伪造 %s 不可写', async name => {
+  it.each(['revise_blocks','revise_cover','adjust_settings','split_code','checkpoint'] as const)('第十轮伪造 %s 不可写', async name => {
     const h = setup([...writes(), [tool(name, edit.args), finish]]);
     await h.run();
     expect(h.conditions.edits).toBe(9);
@@ -217,7 +225,10 @@ describe('P0 编辑窗口与提交约束', () => {
     };
     await h.run({ source:{ images:new Map([[image.id,image]]), imageUnits:new Map(), markdown:'' },
       semanticConfirm:async () => { if (when === '确认前') hide(); return 'confirm'; } });
-    expect(writes).toBe(when === '确认前' ? 0 : 1);
+    // 旧模式在测高时已有一次临时写入，候选试排现在要求正式稿连临时写入也没有。
+    expect(writes).toBe(0);
+    expect(h.conditions.edits).toBe(0);
+    expect(measured).toBe(2);
     expect(committed).toBe(false);
     expect(h.deck.blocks).toHaveLength(1);
     expect(h.ctx.checkpoint().disabledBlockIds).toEqual(['p']);
@@ -413,5 +424,201 @@ describe('探索修版的模型往返', () => {
       expect(h.states.at(-1)?.exitStatus).toBe(recover ? 'completed' : 'failed');
       expect(h.states.at(-1)?.telemetry?.rounds).toHaveLength(2);
     }
+  });
+});
+
+function rawPage(blockIds:string[], index=0): LayoutPage {
+  return { index, blockIds, section:'', continued:false, fill:0.8, overflow:false };
+}
+
+function guarded(script:AgentToolCall[][]) {
+  const h = setup(script);
+  const deck:DeckCheckpoint = h.deck;
+  h.ctx.userEditSeq = () => 0;
+  h.ctx.currentPages = () => [rawPage(deck.blocks.map(b => b.id))];
+  const reply = (round:number) => JSON.parse(h.prompts[round]!.at(-2)!.content!);
+  const lock = (blockIds:string[]) => {
+    deck.lockedPages = [{id:'first', pageIndex:0, blockIds, metricsKey:metricsKeyOfSettings(deck.settings)}];
+  };
+  return { ...h, deck, reply, lock };
+}
+
+const save = tool('checkpoint',{action:'save',label:'原稿'});
+const restore = tool('checkpoint',{action:'restore',checkpointId:'cp_1'});
+
+describe('M1.3 统一写入校验', () => {
+  it.each(['join','fontSize'])('锁页禁止间接改动 %s，拒绝后仍可正常交付原稿', async kind => {
+    const join = tool('revise_blocks',{patches:[{op:'setBreak',blockId:'h2',hint:'join'}]});
+    const font = tool('adjust_settings',{fontSize:18});
+    const h = guarded([[kind === 'join' ? join : font],[finish]]);
+    (font.args as {fontSize:number}).fontSize = h.deck.settings.fontSize + 1;
+    h.deck.blocks = [{id:'h1',kind:'h2',text:'一'},{id:'p1',kind:'p',text:'内容'},{id:'h2',kind:'h2',text:'二'}];
+    h.lock(['h1','p1']);
+    h.ctx.currentPages = () => [rawPage(['h1','p1']),rawPage(['h2'],1)];
+    const measure = h.ctx.measure;
+    h.ctx.measure = async () => ({...await measure(), pages:h.ctx.currentPages!().map(p => ({
+      ...p, blocks:h.deck.blocks.filter(b => p.blockIds.includes(b.id)).map(b => ({id:b.id,kind:b.kind,text:b.text!})),
+    }))});
+    const before = structuredClone(h.deck);
+    await h.run();
+    expect(h.reply(1)).toMatchObject({code:'LOCKED_PAGE_VIOLATION',pageIndex:0,expectedBlockIds:['h1','p1']});
+    expect(h.conditions).toMatchObject({edits:0,drafts:0,restores:0});
+    expect(h.deck).toEqual(before);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('直接修改锁块在试排前拦截，inspect_deck 可见锁清单', async () => {
+    const h = guarded([[edit],[tool('inspect_deck')],[finish]]);
+    h.deck.lockedBlockIds = ['p'];
+    h.ctx.previewCandidate = async () => { throw new Error('不应试排'); };
+    await h.run();
+    expect(h.reply(1)).toMatchObject({code:'LOCKED_CONTENT_VIOLATION',blockIds:['p']});
+    expect(JSON.parse(h.reply(2).data.text)).toMatchObject({lockedBlockIds:['p'],lockedPages:[]});
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it.each(['edit','lock','timeout','cancel','unavailable'])('试排中 %s 不得落稿', async kind => {
+    const h = guarded([[edit],[finish]]);
+    const control = new AbortController();
+    let seq = 0;
+    h.ctx.userEditSeq = () => seq;
+    const preview = h.ctx.previewCandidate!;
+    h.ctx.previewCandidate = async (...args) => {
+      if (kind === 'timeout') throw new Error('timeout');
+      if (kind === 'cancel') control.abort();
+      if (kind === 'unavailable') return null;
+      if (kind === 'edit') { seq++; h.deck.blocks[0]!.text = '保留手改'; }
+      if (kind === 'lock') h.lock(['p']);
+      return preview(...args);
+    };
+    await h.run({signal:control.signal});
+    expect(h.conditions).toMatchObject({edits:0,restores:0});
+    expect(h.deck.blocks[0]!.text).toBe(kind === 'edit' ? '保留手改' : '任何错误都重试。');
+    if (kind === 'timeout') expect(h.reply(1).code).toBe('PREVIEW_FAILED');
+    if (kind === 'unavailable') expect(h.reply(1).code).toBe('PREVIEW_UNAVAILABLE');
+    if (kind === 'lock') expect(h.deck.lockedPages).toHaveLength(1);
+    if (kind === 'edit' || kind === 'lock') expect(h.states.at(-1)?.exitStatus).toBe('needs_input');
+  });
+
+  it.each(['previewCandidate','commitCandidate'] as const)('无锁稿件缺少 %s 也禁止绕过试排', async key => {
+    const h = guarded([[edit],[finish]]);
+    delete h.ctx[key];
+    await h.run();
+    expect(h.reply(1).code).toBe('PREVIEW_UNAVAILABLE');
+    expect(h.conditions).toMatchObject({edits:0,restores:0});
+    expect(h.deck.blocks[0]!.text).toBe('任何错误都重试。');
+  });
+
+  it('超大检查点差异压缩后保留恢复标识与版本', () => {
+    const turn = ExplorationTurn.create([restore]) as ExplorationTurn;
+    const changes = blockChanges([{id:'p',kind:'p',text:'原'.repeat(20_000)}],[]);
+    turn.add(restore,{ok:true,action:'restore',checkpointId:'cp_1',canvasVersion:2,changes});
+    expect(JSON.parse(turn.replies[0]!.content!)).toMatchObject({
+      ok:true,action:'restore',checkpointId:'cp_1',canvasVersion:2,truncated:true,
+    });
+  });
+
+  it('结束时重新校验真实分页，缺失锁页不能交付', async () => {
+    const h = guarded([[finish],[finish],[finish]]);
+    h.lock(['p']);
+    h.ctx.currentPages = () => [];
+    await h.run();
+    expect(JSON.stringify(h.prompts[1])).toContain('LOCK_VIOLATION');
+    expect(h.states.at(-1)?.exitStatus).not.toBe('completed');
+  });
+});
+
+describe('M1.3 检查点与素材失效', () => {
+  it('保存、切分、恢复、不同切点再拆分，换行和代码谱系均无损', async () => {
+    const split = (line:number) => tool('split_code',{blockId:'p',afterLines:[line]});
+    const h = guarded([[save],[split(1)],[restore],[split(3)],[finish]]);
+    const code = 'a\r\n\nb\nc';
+    h.deck.blocks = [{id:'p',kind:'code',lang:'ts',code}];
+    await h.run();
+    expect(h.reply(1)).toMatchObject({checkpointId:'cp_1',canvasVersion:0});
+    expect(h.reply(3)).toMatchObject({checkpointId:'cp_1',action:'restore',canvasVersion:2});
+    expect(h.conditions.edits).toBe(3);
+    expect(h.deck.blocks.map(b => b.code)).toEqual(['a\r\n\nb\n','c']);
+    expect(h.deck.blocks.map(b => b.code).join('')).toBe(code);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('最多五份，优先淘汰最旧的手动检查点，初始态仍可恢复', async () => {
+    const h = guarded([[save],[save],[save],[save],[save],[restore],
+      [tool('checkpoint',{action:'restore',checkpointId:'cp_initial'})],[finish]]);
+    await h.run();
+    expect(h.reply(6).code).toBe('UNKNOWN_CHECKPOINT');
+    expect(h.reply(7)).toMatchObject({checkpointId:'cp_initial',canvasVersion:1});
+    expect(h.conditions.edits).toBe(1);
+  });
+
+  it('保存后用户手改不能被旧检查点覆盖', async () => {
+    const h = guarded([[save],[restore],[finish]]);
+    let seq = 0;
+    h.ctx.userEditSeq = () => seq;
+    const step = h.api.step;
+    h.api.step = async (...args) => {
+      if (h.prompts.length === 1) { seq++; h.deck.blocks[0]!.text = '手改'; }
+      return step(...args);
+    };
+    await h.run();
+    expect(h.reply(2).code).toBe('STALE_USER_EDIT');
+    expect(h.deck.blocks[0]!.text).toBe('手改');
+    expect(h.conditions.edits).toBe(0);
+  });
+
+  it('恢复时按当前新加的页面锁复核，不能用历史锁清单覆盖', async () => {
+    const h = guarded([[save],[edit],[restore],[finish]]);
+    const step = h.api.step;
+    h.api.step = async (...args) => {
+      if (h.prompts.length === 2) h.lock(['p']);
+      return step(...args);
+    };
+    await h.run();
+    expect(h.reply(3).code).toBe('LOCKED_PAGE_VIOLATION');
+    expect(h.deck.lockedPages?.[0]?.blockIds).toEqual(['p']);
+    expect(h.deck.blocks[0]!.text).toBe('只在超时后重试。');
+    expect(h.conditions.edits).toBe(1);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it.each(['模型','观察','试排','初稿'])('%s 期间素材变化阻断旧操作', async stage => {
+    const h = guarded([[save],[tool('read_source',{unitId:'s0'})],[edit]]);
+    let version = 'v1';
+    h.ctx.sourceVersion = () => version;
+    const draft = h.api.draft;
+    const step = h.api.step;
+    const preview = h.ctx.previewCandidate!;
+    if (stage === '初稿') h.api.draft = async (...args) => { version = 'v2'; return draft(...args); };
+    if (stage === '模型') h.api.step = async (...args) => ({
+      ...await step(...args), sourceVersion:h.prompts.length === 3 ? 'v2' : 'v1',
+    });
+    if (stage === '观察') h.api.observe = async () => ({
+      ok:true,data:{sourceVersion:'v2',text:'新版原文',unitId:'s0',offset:0,hasMore:false},
+    });
+    if (stage === '试排') h.ctx.previewCandidate = async (...args) => {version = 'v2'; return preview(...args);};
+    await h.run();
+    expect(h.states.at(-1)).toMatchObject({exitStatus:'needs_input',note:expect.stringContaining('素材')});
+    expect(h.conditions.edits).toBe(0);
+    if (stage === '初稿') expect(h.conditions.drafts).toBe(0);
+  });
+
+  it.each(['…','...'])('初稿代码截断 %s 在问题块和检查页中提示原文，允许节选', async marker => {
+    const prefix = 'TR-109,cedar,slate-04,compa';
+    const source = buildArticleIndex({id:'a',title:'csv',markdown:'',images:[],createdAt:'',updatedAt:'',
+      blocks:[{kind:'code',id:'csv',code:prefix+'ct,15',lang:'csv'}]});
+    const h = guarded([[tool('inspect_deck',{pageIndex:0})],[finish]]);
+    h.deck.blocks = [{id:'p',kind:'code',code:prefix+marker,lang:'csv'}];
+    const measure = h.ctx.measure;
+    h.ctx.measure = async () => {
+      const snap = await measure();
+      snap.report.thinPages = [0];
+      return snap;
+    };
+    await h.run({source,codeFidelity:'excerpt_allowed'});
+    expect(h.prompts[0]!.at(-1)!.content).toContain('truncatedFromSourceUnit');
+    expect(JSON.parse(h.reply(1).data.text).blocks[0]).toMatchObject({truncatedFromSourceUnit:'s0',code:prefix+marker});
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+    expect(h.deck.blocks[0]!).not.toHaveProperty('truncatedFromSourceUnit');
   });
 });

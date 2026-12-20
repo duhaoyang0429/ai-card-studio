@@ -73,6 +73,8 @@ description: 用小红书图文工作台把 Markdown 长图文改写成一组小
 
 **4. 打开编辑台**：测高只能在浏览器里做。用 `cursor-ide-browser` 的 `browser_navigate` 打开返回里的 `editorUrl`（形如 `<WEB_URL>/decks/<deckId>`）。遇到登录页就用上面的账号密码填表登录，账号密码不知道时再问用户。
 
+**写入前核对版本**。调用 `submit_draft`、`supplement_chapters`、`revise_blocks` 时，将制作这次修改所依据的 `deckVersion` 原样传入 `expectedVersion`。每次写入成功后使用响应里的新版本。遇到 409 时，重新读取当前稿件并核对用户改动，再决定如何修改。不要只换版本号重发旧稿。遇到 `DECK_HAS_LOCKED_PAGES` 时请用户在编辑台执行保护修版。遇到 `LOCKED_CONTENT_VIOLATION` 时保留受保护的块，调整修改范围。
+
 **5. 修排版**：用 `get_layout` 读实测结果，再用 `revise_blocks` 按块 id 只改有问题的页。它的返回会附上改完后的实测排版，照着继续改，直到没有装不下和过空的页。如果连续两轮都改不动，就停下来，把情况告诉用户。
 
 **6. 交付与数据飞轮沉淀**：把 `editorUrl` 交给用户，提醒他在编辑台里精修和导出。用户完成人工精修并满意定稿后，可在编辑台点击「定稿沉淀」，或直接调用 `finalize_deck_sample` 计算 `aiSnapshot` 与终稿的 Edit Diff 偏好并写入飞轮库，反哺后续同主题文章的首次生成质量。

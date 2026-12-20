@@ -6,6 +6,7 @@ export function BlockMenu({
   note,
   disabled,
   onNote,
+  rewriteBlocked,
   onRewrite,
   onRemove,
 }: {
@@ -13,6 +14,7 @@ export function BlockMenu({
   note?: string;
   disabled: boolean;
   onNote: (note: string) => void;
+  rewriteBlocked?: boolean;
   onRewrite: () => void;
   onRemove: () => void;
 }) {
@@ -63,7 +65,7 @@ export function BlockMenu({
           onBlur={() => onNote(draft.trim())}
         />
       ) : null}
-      <button type="button" disabled={disabled} onClick={onRewrite}>
+      <button type="button" disabled={disabled || rewriteBlocked} title={rewriteBlocked ? '请先解决保存冲突或使用保护修版' : undefined} onClick={onRewrite}>
         <Icon name="generate" />
         单独重新生成
       </button>

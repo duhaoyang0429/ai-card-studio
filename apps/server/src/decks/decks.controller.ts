@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { IsObject, IsString } from 'class-validator';
 import type { DeckSync, LayoutSnapshot } from '@rcs/shared';
-import { DecksService, DeckPatch } from './decks.service';
+import { DecksService, DeckPatch, requireVersion } from './decks.service';
 import { DeckLayoutStore } from './deck-layout.store';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
@@ -40,6 +40,7 @@ export class DecksController {
 
   @Patch(':id')
   update(@CurrentUser() user: AuthUser, @Param('id') id: string, @Body() patch: DeckPatch) {
+    requireVersion(patch?.expectedVersion);
     return this.decks.update(id, user.id, patch);
   }
 
@@ -59,7 +60,9 @@ export class DecksController {
 
   @Get(':id/sync')
   async sync(@CurrentUser() user: AuthUser, @Param('id') id: string): Promise<DeckSync> {
-    await this.decks.get(id, user.id);
-    return { externalRevision: this.layouts.externalRevision(id) };
+    // 先取通知序号，避免版本读取途中发生的外部修改被旧版本号提前消费。
+    const externalRevision = this.layouts.externalRevision(id);
+    const deck = await this.decks.get(id, user.id);
+    return { deckVersion: deck.version, externalRevision };
   }
 }

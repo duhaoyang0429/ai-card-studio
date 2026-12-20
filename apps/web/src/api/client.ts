@@ -4,6 +4,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly details?: unknown,
   ) {
     super(message);
   }
@@ -51,7 +52,7 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
 
   if (!res.ok || body.code !== 0) {
     if (res.status === 401) setToken(null);
-    throw new ApiError(body.message || '请求失败', res.status);
+    throw new ApiError(body.message || '请求失败', res.status, body.data);
   }
   return body.data;
 }

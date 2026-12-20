@@ -1,190 +1,208 @@
-# AI Card Studio · M1-P0 攻坚计划（v2 · 基于 GPT-6.3 同稿实测重排）
+# AI Card Studio · M1 工程验收与 M1.3 安全提交记录
 
-**状态｜P0-1 至 P0-4 已实施，离线验收和 GPT-6.3 同稿实测已完成**　　2026 年 12 月 19 日
+**状态｜M1 工程与本轮评测完成，暂不全量切换探索模式**
 
-用户已明确授权离线全绿后执行付费测试。保留原验收目标，结果见 [P0 实测复盘](evals/benchmarks/exploration/2026-12-19T10-25-14-794Z/P0实测复盘.md)。本次未实施 P1，未切换产品默认模式。
+[最终验收报告](evals/benchmarks/exploration/M1封板/验收报告.md) · [交互式逐稿对照](evals/benchmarks/exploration/M1封板/逐稿对照.html) · [可复核汇总](evals/benchmarks/exploration/M1封板/汇总.json)
 
-审查后补入 [浏览器评测桥接](scripts/benchmarks/explore-browser.mjs)，确保阶段、预算和保真策略实际传到浏览器与服务端。历史基线能核实的是首次**尝试**写入，新版本另记首次**有效**写入。两者分列。最终离线 231 项测试与 4 项真实 DOM 回归通过。当前环境只有 `ds_run_and_triage` 的描述文件，直接使用仓库固定版本 pnpm 10.11.0 执行等价检查。
+Batch A、Batch B 均已完成，原阶段未调用付费模型。Batch B 已在隔离 PostgreSQL 测试库验收并发 CAS、完整 HTTP 409、锁持久化和旧表升级，随后清理测试库。
+
+后续收尾已补齐编辑台锁定、解锁和失效锁管理，带锁稿从现稿开始保护修版，独立 MCP 分发包已同步。308 项单测、6 项 Edge DOM 回归、生产编辑台交互回归、独立 MCP stdio 测试及构建通过。编辑台交互和 MCP 分发包测试使用本地模拟 HTTP 服务。
+
+经单独授权，最终评测完成 48 条主对照和 4 条指定任务，累计 237 次模型请求。按需探索综合通过 DeepSeek 4/8、GPT 7/8，冻结生成稿分别为 0/4 和 3/4。保留无锁稿原偏好，优先处理 Token 预算与提交轮协调、输出截断后的缩小修改范围。尚未启动 M2。
+
+下文保留原 M1.3 分批设计、路径范围与验收标准，供回溯。
 
 ---
 
-## 1. 核心目标与待验证命题
+## 1. 阶段目标与要堵死的 5 类真漏洞
 
-**核心研究问题**：在底层模型已经是高能力强模型（如 `gpt-6.3-astra`）的情况下，我们提供的观测、工具原语、上下文管理与确定性反馈机制，还能带来多少真实的任务完成率与交付可靠性增益？
+M1.1 / M1.2 + P0 已通过 GPT-6.3 主对照（生成稿提交 `3/8 → 8/8`）及 32 条消融验证。**M1.3** 目标是补齐端到端并发一致性、双层锁定与安全试错恢复，同时堵死评审暴露的 5 个真实丢稿/绕过漏洞：
 
-基于 [GPT-6.3 同稿对照实测](evals/benchmarks/exploration/GPT6.3同稿对照.md) 与 [DeepSeek 实测结论](evals/benchmarks/exploration/实测结论.md)，我们将原本偏重弱模型兜底的优先级，重排为**连强 GPT 都会真实撞墙的四项最高杠杆改造**：
-
-| 真实实测证据（GPT-6.3 / DeepSeek Pro 同稿） | 本轮要验证的 Harness 假设 |
+| 真实漏洞 / 反例 | M1.3 v2 根治方案 |
 | --- | --- |
-| GPT-6.3 全文生成稿仍需等到第 5 轮、按需组拖到第 6～7 轮才首次写入；站点稿 2 次因 80K 累计预算（含初稿）耗尽而失败 | 直接提供问题页完整块 + 批量查页 + 修版预算独立核算，能否把首次写入前移至第 1～2 轮并显著降低修版 Token 消耗？ |
-| GPT-6.3 在 3/8 次生成稿中于第 10 轮改完且版面达标，却因「10 轮硬上限 + 必须单独调用 `finish`」失去提交机会，最终正常完成仅 3/8 | 在严格保持总计 10 轮上限不变的前提下，显式划分「编辑窗口 + 保留提交轮」，能否把已改好稿件的正常提交率拉升且不牺牲门禁严谨性？ |
-| Pro 改坏 Python 返回值（字典→元组），GPT 虽可手动无损拆 50 行代码，但当前 Finish Gate 无法区分「合理节选」与「篡改代码逻辑」；`revise_blocks` 不回传真实落稿 Diff | 提供 `split_code` 按行原样切片 + 双契约代码保真校验（允许节选 vs 全文保留）+ 真实落稿 Diff 回传，能否在强弱模型上都建立确定性内容底线？ |
-| 评分脚本漏读 `ComponentBlock` 的 `entry.label` 且正则句式过窄，导致 GPT 正确成稿被误判 2 次 | 修复评分脚本并新旧双口径并列报告，确保评测信号真实可信。 |
+| 1. **MCP TOCTOU 假乐观锁**：若提交时服务端现读 `deck.version`，仍会覆盖 MCP 思考期间用户的手改 | `get_deck / brief / layout` 透出 `deckVersion`，MCP 写入接口必须携带最初读取时的 `expectedVersion` |
+| 2. **外部更新静默抹掉本地未保存输入**：[EditorPage.tsx](apps/web/src/pages/EditorPage.tsx#L25) 收到 `useExternalRevision` 通知后无条件重挂 `<Workspace>` | 将外部更新处理下沉至 `Workspace` 内，按 `saved / pending|saving|error / agent.running / conflict` 四态分支，绝不丢弃本地未保存输入并支持冲突态复制/保留本地备份 |
+| 3. **页面锁存在多条绕过路径**：邻页 `h2=join` 穿透锁页、`applyDraft()` 覆盖初稿、外部 MCP 写入、旧模式写入、离屏试排期间并发修改或超时降级 | 建立统一「生成候选稿 → 内容锁 → 离屏试排 → 页面锁（校验原始 `LayoutPage[]`）→ 复核 `canvasVersion / userEditSeq` → 原子提交」主干道；离屏超时/取消严格 fail-closed 绝不降级直写；外部写入对带页面锁稿件显式拒绝 |
+| 4. **`checkpoint(restore)` 遗漏 `CodeProtection` 内部状态**：[patches.ts](packages/shared/src/patches.ts#L203) 的 `recordSplit()` 会持续修改分组映射 | 检查点同时保存画布快照、`aiSnapshot`、`CodeProtection` 分组与行数快照、`userEditSeq` 与 `sourceVersion`；恢复时保留当前锁定状态，不可借恢复解除用户后加的锁 |
+| 5. **`AllExceptionsFilter` 吞掉 409 详情 + `sourceVersion` 闭环缺失**：[all-exceptions.filter.ts](apps/server/src/common/all-exceptions.filter.ts#L24) 丢弃冲突载荷，共享契约用 `ReadObservation` 且前后未共享哈希 | 保留结构化 `409` 冲突详情贯穿 `AllExceptionsFilter → ApiError → useDeckEditor`；前后端复用同一确定性 `computeSourceVersion()`，写入 `ReadObservation`，素材变化立即失效旧证据、已读清单与检查点 |
 
 ---
 
-## 2. 四项 P0 改造 + 一项轻量 P1 兼容
+## 2. 共享契约与字段定义
 
-### P0-1　消除「查页税」与预算耦合（最优先）
+### 2.1 数据库模型（[schema.prisma](apps/server/prisma/schema.prisma)）
+`model Deck` 增量新增三列（带安全默认值，存量数据零迁移破坏）：
+- `version Int @default(1)`
+- `lockedBlockIds Json @default("[]")`（运行时校验为去重 `string[]`）
+- `lockedPages Json @default("[]")`（运行时校验为合法 `LockedPageSpec[]`）
 
-- **问题页完整块直出**：[exploration-context.ts](packages/shared/src/exploration-context.ts) 复用 [extractProblemBlocks](packages/shared/src/context-compactor.ts)，在每轮最新 `state` 消息中按页给出问题类型、页号、块 ID 与完整块 JSON（优先级：溢出页 > 偏空页 > 文案问题页）；健康页仍保持紧凑摘要。
-  - 保留 `MAX_EXPLORATION_CHARS = 64_000` 上限与 `ToolTurnGroup` 原子配对；超限时按整块降级并显式注明未展开的 `blockId` 与 `inspect_deck` 重读提示；
-  - 对大代码块额外附带 `lineCount` 与合法切分范围，禁止把截断片段标为全文。
-- **批量查页支持**：[tools.ts](apps/server/src/llm/tools.ts) 与 [exploration.ts](apps/web/src/agent/exploration.ts) 为 `inspect_deck` 增加可选 `pageIndexes?: number[]`（向后兼容原 `pageIndex?: number`），允许模型单次查看多页减少轮次浪费；仍受单轮 `18,000` 字符读取配额与 `offset / nextOffset` 分页保护。
-- **硬错误与软建议口径统一**：[exploration.ts](apps/web/src/agent/exploration.ts) 与 [agent.service.ts](apps/server/src/llm/agent.service.ts) 在 `todo` 中显式分区：
-  - `[必须修复·硬阻断]`：正文为空、内容溢出/裁切、超平台张数上限、代码保真失败；
-  - `[可选优化·不阻断提交]`：偏空页、建议张数、配图与文案优化（允许说明遗留问题后提交，独立业务评分仍照常扣分）。
-- **修版预算独立核算**：[runner.ts](apps/web/src/agent/runner.ts) 与 [agent.ts](packages/shared/src/types/agent.ts) 在 `AgentRunTelemetry` 中分别记录 `draftUsage`、修版累计 `revisionPromptTokens / revisionCompletionTokens` 与总用量；探索模式新增 `maxRevisionTokens`（默认 `80_000`，仅计修版，不再被初稿吞掉额度），保留显式传入 `maxTotalTokens` 的原有语义以便单变量对照。
-
-### P0-2　解除「10 轮上限 ↔ 单独 `finish`」死结（保留提交窗口）
-
-- **严格同轮数下的两阶段窗口**（总轮数维持 `MAX_EXPLORE_ROUNDS = 10`，保证与改前严格公平对比，通过配置开关 `reserveFinalCommitRound?: boolean` 控制，探索模式默认 `true`）：
-  - **第 1～9 轮（编辑与查证窗口）**：正常开放全部探索与编辑工具；第 9 轮在 `todo` 中明示「本轮为最后一次改稿机会，第 10 轮仅用于核验并提交 `finish`」。
-  - **第 10 轮（保留提交轮 / `commit_only`）**：
-    - [agent.service.ts](apps/server/src/llm/agent.service.ts) 根据请求中的阶段标记（`stepPhase?: 'work' | 'commit_only'`，可选兼容旧调用方）收窄工具集——**移除所有写入类工具**（`revise_blocks` / `revise_cover` / `adjust_settings` / `split_code`），仅保留只读核验工具与 `finish`；
-    - 浏览器端同步做二次防御：若模型仍尝试调用写入工具，直接返回明确错误（`已进入最终提交轮，禁止继续写入，请核对当前画布并单独调用 finish`）；
-    - 若模型在第 10 轮调用 `finish` 且通过 Finish Gate，正常返回 `completed`；若未通过硬校验或未调用 `finish`，保留成稿并返回 `needs_input` / `budget_exhausted`，**绝不自动判成功**。
-
-### P0-3　双契约代码保真 + `split_code` 原样切片 + 真实落稿 Diff
-
-- **源码代码块索引与运行内追踪**：
-  - [article-index.ts](packages/shared/src/article-index.ts) 补充 `codeBlocks` 原文索引（记录源块 ID、语言与按原换行符拆分的原始行数组）；
-  - 探索模式启动时，对当前稿中能唯一匹配原文的 `code` 块在运行内存内建立受保护代码组映射（`groupId → { sourceCodeId, originalLines, mode, memberBlockIds }`），**不改动数据库 Schema**；来源不明或初稿已为节选的块标记为未绑定完整原文，仅保护本轮相对初始输入不被静默篡改。
-- **新增 `split_code(blockId, afterLines)` 工具**（仅探索模式开放）：
-  - 入参：`blockId: string`，`afterLines: number[]`（1-based 严格递增，`1 <= line < totalLines`）；
-  - 浏览器直接从当前 `code` 块原样切片生成新块（保留缩进、空行、CRLF/LF 换行符与 `lang`），校验目标存在性、手改版本与切点合法性，整批生效或整批拒绝；
-  - 切分后更新受保护代码组的 `memberBlockIds` 映射并自动重新测高分页，支持对切片继续二次切分。
-- **双契约代码保真校验（接入 Finish Gate）**：
-  - 支持任务级策略 `codeFidelity?: 'excerpt_allowed' | 'verbatim_full'`（默认 `excerpt_allowed`；完整代码讲解与固定溢出题可显式指定 `verbatim_full`）：
-    - `verbatim_full`：按最终可见块顺序拼回每个受保护代码组的全部代码行，与基准原文逐字比对，发现丢失、重复、乱序、禁用隐藏或内容改写时由 Finish Gate 拒收并返回首个差异行（保留空行作为运行时严格口径，历史评测另输出忽略空行的可比口径）；
-    - `excerpt_allowed`：允许节选，但每个保留下来的代码片段必须是原始代码的**连续原样行子序列**（禁止像 Pro 那样修改返回值/条件表达式），且发生节选时需保留省略标注；若出现逻辑改写直接由 Finish Gate 拒收。
-- **`revise_blocks` 真实落稿 Diff 回传**：
-  - 保留原有 `applied / skipped` 字段不变；
-  - 在 [patches.ts](packages/shared/src/patches.ts) / [runner.ts](apps/web/src/agent/runner.ts) 真实画布应用前、后读取生效块（以清洗、去重与确认后的最终状态为准，绝不把模型请求参数或未提交暂写当作成功结果），追加可选字段 `changes: Array<{ op, blockId, newBlockId?, before?, after? }>`；
-  - 全部跳过或内容无实际变化时明确回报无变化；用户拒绝/取消/版本冲突不回报成功；`changes` 计入单轮 `18,000` 字符额度，超限时优先保留变更块 ID、变化前后精简片段及重查提示。
-
-### P0-4　修复评测脚本盲区（双口径透明输出）
-
-- [explore-cases.mjs](scripts/benchmarks/explore-cases.mjs)：
-  - 修复 `prose(deck)` 遗漏 `e.label` 的 Bug（与 [ComponentBlock.tsx](apps/web/src/render/ComponentBlock.tsx) 实际渲染字段 100% 对齐：`text / label / items / entries.{label,title,text,value} / rows`）；
-  - 放宽缓存边界与重印积分中过窄的单一句式正则（覆盖「把当前秒数加上 45 秒」「后续读取不会延长有效期」等等价正确表述），禁止把合理换句式判错；
-  - 评测输出同时记录 **`legacyKeyFact`（原规则口径）** 与 **`keyFact`（修复口径）**，确保前后批次严格可核对。
-
-### P1 轻量兼容（顺手补齐，不扩主线复杂度）
-
-- [llm.service.ts](apps/server/src/llm/llm.service.ts) 与 [agent.ts](packages/shared/src/types/agent.ts)：
-  - 透传可选 `reasoningTokens`（同时兼容 OpenAI `usage.completion_tokens_details.reasoning_tokens` 与 DeepSeek 字段，不记录思考正文，不重复累加至 `completionTokens`）；
-  - 兼容 GPT 推理模型请求参数（支持按环境变量或模型前缀选用 `max_completion_tokens` 与省略 `temperature`，避免切回 GPT 时需要改代码）；
-  - 保留 DeepSeek 思考耗尽截断时的单次临时关思考重试兜底（不统一调高 `MAX_OUTPUT_TOKENS`，不改本地 `.env`）。
+### 2.2 共享类型（`@rcs/shared`）
+1. **[deck.ts](packages/shared/src/types/deck.ts)**：
+   ```ts
+   export interface LockedPageSpec {
+     id: string;
+     /** 锁定时展示页码（0-based 正文页）；允许锁定页随前页增删整体顺移，校验以页内块序列与布局签名为准 */
+     pageIndex: number;
+     /** 锁定页有序块 ID 列表（非空） */
+     blockIds: string[];
+     /** 锁定时渲染度量键（fontSize|imageScale|themeId|marker） */
+     metricsKey: string;
+     /** 锁定时页内图片缩放比例（容差 1e-3） */
+     imageScales?: Record<string, number>;
+   }
+   ```
+   - `Deck` 新增：`version: number`（读兼容旧夹具缺省为 `1`）、`lockedBlockIds: string[]`（缺省 `[]`）、`lockedPages: LockedPageSpec[]`（缺省 `[]`）。
+2. **[agent.ts](packages/shared/src/types/agent.ts)**：
+   - `DraftBrief`、`ExternalLayout`、`DraftImportResult`、`ExternalReviseResult` 新增 `deckVersion: number`；
+   - `DeckConflictDetails`：`{ code: 'DECK_VERSION_CONFLICT'; expectedVersion: number; currentVersion: number }`；
+   - `ReadObservation` 成功分支的 `data` 新增可选 `sourceVersion?: string`；
+   - `AgentToolName` 新增 `'checkpoint'`。
+3. **运行期计数语义**：
+   - `canvasVersion`：运行期单调递增（任何有效写入或 `checkpoint(restore)` 均递增）；
+   - `userEditSeq`：用户编辑、撤销、重做、增删锁定均递增（省略无独立用途的 `agentMutationSeq`）。
 
 ---
 
-## 3. 兼容策略与允许修改的路径白名单
+## 3. 分批实施设计（Batch A → Batch B）
 
-### 兼容红线
-1. **旧模式零破坏**：默认 `mode = 'legacy'`、原有 5 工具、`Best-of-N` 回退、`fillWithShots`、初稿热启动、手改保护、语义确认卡及既有全部离线测试必须 100% 保持通过。
-2. **本轮不做**：不改 Prisma 数据库 Schema（数据库 CAS 与双层锁定留给下一阶段 M1.3）、不重写分页算法、不接 Tree-sitter/视觉截图/独立审查 Subagent。
-3. **能力可开关**：`injectProblemBlocks`、`reserveFinalCommitRound`、`codeFidelity`、`maxRevisionTokens` 均作为可选参数注入，便于消融实验单变量拆解。
+### Batch A（M1.3-1 · P0）：数据库 CAS、MCP 版本透传、409 全链路与前端防丢稿
 
-### 允许修改的文件路径白名单（Codex 实施范围）
-- **共享层（`@rcs/shared`）**：
-  - `packages/shared/src/types/agent.ts`
-  - `packages/shared/src/article-index.ts`
-  - `packages/shared/src/patches.ts`
-  - `packages/shared/src/exploration-context.ts`
-  - `packages/shared/src/index.ts`
-  - `packages/shared/src/__tests__/exploration-context.spec.ts`
-  - `packages/shared/src/__tests__/patches.spec.ts`
-- **服务端（`apps/server`）**：
-  - `apps/server/src/llm/tools.ts`
-  - `apps/server/src/llm/llm.service.ts`
-  - `apps/server/src/llm/agent.controller.ts`
-  - `apps/server/src/llm/agent.service.ts`
-  - `apps/server/src/llm/__tests__/explore.spec.ts`
-  - `apps/server/src/llm/__tests__/finish-contract.spec.ts`
-- **前端 Agent 层（`apps/web`）**：
-  - `apps/web/src/api/endpoints.ts`
-  - `apps/web/src/agent/exploration.ts`
-  - `apps/web/src/agent/runner.ts`
-  - `apps/web/src/agent/useAgent.ts`
-  - `apps/web/src/agent/__tests__/explore-runner.spec.ts`
-  - `apps/web/src/agent/__tests__/runner.spec.ts`
-- **评测脚本（`scripts/benchmarks`）**：
-  - `scripts/benchmarks/explore-cases.mjs`
-  - `scripts/benchmarks/explore-live.mjs`
-  - `scripts/benchmarks/explore-paired.mjs`
-  - `scripts/benchmarks/explore-report.mjs`
-  - `scripts/benchmarks/__tests__/*`（如需新增评测脚本单测）
+1. **服务端原子 CAS 与 409 结构化响应**：
+   - [all-exceptions.filter.ts](apps/server/src/common/all-exceptions.filter.ts)：当 `HttpException` 响应体含结构化 `details`（如 `code: 'DECK_VERSION_CONFLICT', expectedVersion, currentVersion`）时，在返回体 `data` 中透出（兼容原有 `{ code, data, message }` 壳结构，不破坏非冲突错误响应）。
+   - [decks.service.ts](apps/server/src/decks/decks.service.ts) 与 [decks.controller.ts](apps/server/src/decks/decks.controller.ts)：
+     - `DeckPatch` 新增 `expectedVersion?: number`、`lockedBlockIds?: string[]`、`lockedPages?: LockedPageSpec[]`（补齐运行时结构校验，非法锁定结构返回 400）；
+     - 每次更新原子 `version: { increment: 1 }`；
+     - `PATCH /decks/:id` 当提供 `expectedVersion` 时走 `prisma.deck.updateMany({ where: { id, version: expectedVersion, article: { userId } }, data: { ..., version: { increment: 1 } } })`，`count === 0` 时区分 `404` 与 `409 ConflictException({ message, code: 'DECK_VERSION_CONFLICT', expectedVersion, currentVersion })`；
+     - **保护边界明确**：浏览器 `useDeckEditor` 与所有外部 MCP 写入接口（`import / supplement / revise`）**强制携带 `expectedVersion`**；外部写入端点 DTO（[agent.controller.ts](apps/server/src/llm/agent.controller.ts)）显式校验 `expectedVersion` 为正整数，仅保留内部纯单测/无版本旧脚本对 `DecksService.update()` 的可选兼容。
+2. **MCP 全链路版本透传**：
+   - [external-draft.service.ts](apps/server/src/llm/external-draft.service.ts)：`brief()`、`layout()` 返回 `deckVersion: deck.version`；`importDraft()`、`supplement()`、`revise()` 接收调用方最初读取时的 `expectedVersion` 并直接传给 `decks.update()`（**禁止在提交瞬间现读覆盖**），成功后返回新 `deckVersion`。
+   - [apps/mcp/src/api.ts](apps/mcp/src/api.ts)、[index.ts](apps/mcp/src/index.ts)、[layout.ts](apps/mcp/src/layout.ts)：`get_deck / get_draft_brief / get_layout` 输出 `deckVersion`，`import_draft / supplement_draft / revise_deck` 工具参数透传 `expectedVersion`（遇到 409 返回明确冲突提示，要求外部 Agent 重新读取）。
+3. **前端串行保存、409 解析与外部更新四态冲突保护**：
+   - [client.ts](apps/web/src/api/client.ts)：`ApiError` 新增 `readonly details?: unknown`（保留 `body.data`），前端可精确识别 `DECK_VERSION_CONFLICT`、`expectedVersion` 与 `currentVersion`。
+   - [useDeckEditor.ts](apps/web/src/editor/useDeckEditor.ts) & [history.ts](apps/web/src/editor/history.ts)：
+     - `DeckSnapshot` 纳入 `lockedBlockIds` 与 `lockedPages`；
+     - 维护 `serverVersionRef` 与单飞串行保存队列（任意时刻最多 1 个 `PATCH` 在途，在途新改动标 `dirty` 待前序落盘返回新 `version` 后顺次发出）；
+     - 扩展 `SaveState = 'saved' | 'pending' | 'saving' | 'error' | 'conflict'`，记录 `conflict?: { expectedVersion?: number; currentVersion?: number; reason: 'http_409' | 'external_revision' }`，并提供 `copyLocalDraft()`（一键复制当前本地未保存 JSON/文本备份）与 `reloadLatest()`；
+     - 维护并透出 `userEditSeq`（用户改稿、撤销、重做、增删锁均递增）。
+   - [EditorPage.tsx](apps/web/src/pages/EditorPage.tsx)、[useExternalRevision.ts](apps/web/src/editor/useExternalRevision.ts)、[CardStudio.tsx](apps/web/src/components/CardStudio.tsx)、[SaveStatus.tsx](apps/web/src/components/studio/SaveStatus.tsx)：
+     - 将 `useExternalRevision` 联动到 `Workspace` 内部的 `saveState` 与 `agent.running`：
+       - `saved`（且 Agent 未运行）→ 自动重载最新稿；
+       - `pending / saving / error` → **保留本地稿**，切入 `conflict` 状态，不自动重挂；
+       - `agent.running` → 中止本轮 Agent 执行，保留当前现场并切入 `conflict`；
+       - `conflict` → 保持冲突态等待用户选择「复制本地备份」或「重载最新稿」。
 
 ---
 
-## 4. 验收命令与受控对照方案
+### Batch B（M1.3-2 / M1.3-3 / M1.3-4 · P0/P1）：双层锁定、显式 `checkpoint` + 代码保护恢复、`sourceVersion` 闭环与截断诊断
 
-### 第一步：离线工程验收（Codex 实施后必跑，零付费调用）
-按顺序通过 `ds_run_and_triage` 执行以下全部检查，退出码均为 0 且无新增异常警告：
-1. `shared`（`pnpm --filter @rcs/shared build`）
-2. `typecheck`（`pnpm typecheck`）
-3. `test`（`pnpm test` —— 覆盖 P0-1 问题块直出/超限降级/批量查页、P0-2 第 10 轮 `commit_only` 收窄与拒写、P0-3 `split_code` 切片/CRLF/二次切分/双契约保真拒收/落稿 Diff 回传、P0-4 卡片 `label` 与等价表述评分、以及全部既有测试）
-4. `build`（`pnpm build`）
-5. 本地脚本化离线回归：使用 Edge 真实 DOM 测高 + 脚本化假模型复现「148.8% 代码溢出用 `split_code` 无损通过」「改坏代码逻辑被 Finish Gate 拦回」「第 9 轮改完、第 10 轮 `commit_only` 正常提交」「遗漏 17 积分从落稿 Diff 中可见」。
+1. **双层锁定与统一候选稿校验（M1.3-2 · P0）**：
+   - 新增 `packages/shared/src/locks.ts`（并从 `packages/shared/src/index.ts` 导出）：
+     - `metricsKeyOfSettings(settings)`（前后端与 [useDeckLayout.ts](apps/web/src/layout/useDeckLayout.ts) 统一复用）；
+     - `checkContentLocks(beforeBlocks, patches, lockedBlockIds, lockedPages)`：静态拦截针对锁定块或锁定页成员块的 `replace / remove / setBreak / split_code`；
+     - `checkPageLocks(beforeBlocks, afterBlocks, afterPages: LayoutPage[], afterSettings, lockedPages)`：**直接校验原始 `LayoutPage[]`**（保留 `imageScales`），核验 `metricsKey` 一致、锁页成员块内容逐字一致、存在一页其有序 `blockIds` 完全匹配（允许整页随前页顺移）且 `imageScales` 偏差 ≤ `0.001`。
+   - **覆盖全部写入入口，无绕过路径**：
+     - 浏览器探索模式所有写工具（`revise_blocks / split_code / adjust_settings / revise_cover / checkpoint(restore)`）走统一流水线：`生成候选稿 → 内容锁校验 → 离屏试排产出 LayoutPage[] → 页面锁校验 → 复核 canvasVersion & userEditSeq → 原子提交`；
+     - **离屏超时或取消严格 fail-closed**：绝不降级为直接写入正式稿；
+     - **`applyDraft()` 锁保护**：带内容锁或页面锁的稿件在重生成初稿时不得绕过锁（带锁稿件显式拒绝覆盖或要求先解锁）；
+     - **旧模式（`legacy`）锁保护**：若稿件存在内容锁或页面锁，旧模式修版同样执行写入前锁定拦截（不破坏无锁稿件的既有全部旧测试）；
+     - **外部 MCP 写入锁保护**（[external-draft.service.ts](apps/server/src/llm/external-draft.service.ts)）：服务端 `importDraft / supplement / revise` 校验内容锁；对于带 `lockedPages` 且服务端无法执行 DOM 离屏试排的稿件，直接拒绝修改并返回明确错误（`DECK_HAS_LOCKED_PAGES`）；
+     - **写入前校验担责安全，Finish Gate 担责最终复核**：`ExplorationRun.finish()` 追加 `LOCK_VIOLATION` 硬校验。
+   - **上下文置顶**：[exploration-context.ts](packages/shared/src/exploration-context.ts) 将 `lockedBlockIds` 与 `lockedPages` 写入 `Pinned Constraints`，`inspect_deck` 返回当前锁定清单。
 
-### 第二步：付费真测对照（按用户授权在离线全绿后执行）
-只读复用已冻结的 **4 份生成稿 + 4 道固定题**（逐份校验 `draftHash`，不覆盖历史数据），优先以 **GPT-6.3（`gpt-6.3-astra`）为主模型**，按需补跑 **DeepSeek Pro** 做跨模型对照：
+2. **显式 `checkpoint` 工具 + `CodeProtection` 完整状态恢复（M1.3-3 · P1）**：
+   - [patches.ts](packages/shared/src/patches.ts) 为 `CodeProtection` 新增 `snapshot(): CodeProtectionSnapshot` 与 `restore(snap: CodeProtectionSnapshot): void`（完整深拷贝 `groups` 与 `lengths`）。
+   - [tools.ts](apps/server/src/llm/tools.ts) 在 `EXPLORE_TOOLS` 新增 `checkpoint({ action: 'save' | 'restore', checkpointId?, label? })`；第 10 轮 `commit_only` 阶段自动移除。
+   - 检查点结构：`{ id, label, canvasVersion, userEditSeq, sourceVersion, blocks, cover, settings, aiSnapshot, codeProtection }`（每次运行含自动 `cp_initial` 最多 5 个）。
+   - `restore` 硬校验：① 检查点存在；② `currentUserEditSeq === cp.userEditSeq`（绝不覆盖用户后续手改）；③ `currentSourceVersion === cp.sourceVersion`（素材未变）；④ 经由统一候选稿流水线通过当前 `lockedBlockIds` 与 `lockedPages` 校验（恢复时**保留当前锁定状态**，不可借恢复解除用户后加的锁）；⑤ 成功恢复后递增 `canvasVersion`、恢复 `CodeProtection` 快照、重新实测排版，并在 `ExplorationContext` 将旧 `inspect_deck / measure_layout` 标为 `stale`。
 
-| 组别 | 环境配置 | 核心验证问题 |
-| --- | --- | --- |
-| **A（改前基线）** | 已有历史冻结基线（改前探索模式，8 次生成稿 + 8 次固定稿） | GPT-6.3 在改前环境下的真实表现基线（生成稿 3/8 完成、首次写入第 5～7 轮） |
-| **B（P0 完整 Harness · 按需）** | 启用 P0-1 ~ P0-4，按需查原文 | 在同等 10 轮上限下，P0 改造能否让 GPT-6.3 显著提早动手、降低 Token、拉高生成稿正常完成率？ |
-| **C（P0 完整 Harness · 全文）** | 启用 P0-1 ~ P0-4，直接提供完整原文（无原文读取工具） | 当 GPT-6.3 已拿到完整原文时，问题块直出 + 保留提交轮 + `split_code` + 代码保真门禁 + 落稿 Diff 带来多少净增益？ |
-
-### 提议的验收门槛（开工前锁定）
-1. **GPT-6.3 冻结生成稿（8 次 = 4 按需 + 4 全文）**：
-   - 正常完成率（`completed`）从基线 **3/8 提升至 ≥ 6/8**，其中不再出现「第 10 轮改好却因无提交轮失败」的情况；
-   - 首次有效写入轮次中位数从 **第 5 轮前移至 ≤ 第 2 轮**；
-   - 站点路由稿在独立修版预算 + 消除查页税下，不再因无谓查页耗尽预算。
-2. **4 道固定题（含 `verbatim_full` 窗口聚合代码）**：
-   - 窗口聚合代码（`verbatim_full` 契约）通过 `split_code` 或原样拆分达到 **完整原行拼回 + 零溢出 + 正常提交**；
-   - 夜间重印积分、站点路由、缓存边界均满足成品事实核对、完整排版达标且摘要与正文不冲突。
-3. **透明审计**：全部超时、429、拒收、退化均保留在分母中，同时报告 `legacyKeyFact` 与 `keyFact` 双口径，不做小样本过度外推。
+3. **`sourceVersion` 全链路闭环与截断代码块诊断（M1.3-4 · P1）**：
+   - [article-index.ts](packages/shared/src/article-index.ts) 导出前后端共用的纯确定性哈希 `computeSourceVersion(article)`（不依赖 Node 专有加密模块，前后端输出完全一致），挂载到 `ArticleIndex.sourceVersion`。
+   - [source-observation.ts](apps/server/src/llm/source-observation.ts) 每次 `outline_source / read_source` 在 `ReadObservation.data` 中返回 `sourceVersion`。
+   - [exploration-context.ts](packages/shared/src/exploration-context.ts) 与 [runner.ts](apps/web/src/agent/runner.ts) / [exploration.ts](apps/web/src/agent/exploration.ts)：检测到 `sourceVersion` 变化时，自动失效旧来源证据工作集、已读清单与旧检查点；若模型请求途中素材版本变化，禁止基于旧素材提交修改并返回 `needs_input`。
+   - **初稿截断代码块只读提示**：若画布某 `code` 块未绑定完整原文且以 `… / ...` 结尾并匹配某原文代码块前缀，在 `inspect_deck` 与问题块元信息附加只读字段 `truncatedFromSourceUnit`（不改变 `excerpt_allowed` 硬门禁）。
 
 ---
 
-## 附录　历史试点原文
+## 4. 允许修改的完整文件路径白名单
 
-<details>
-<summary>展开旧版收尾摘要计划。其批准、文件范围和流程仅适用于该试点。</summary>
+### Batch A 白名单（M1.3-1）
+- `apps/server/prisma/schema.prisma`
+- `packages/shared/src/types/deck.ts`
+- `packages/shared/src/types/agent.ts`
+- `packages/shared/src/index.ts`
+- `apps/server/src/common/all-exceptions.filter.ts`
+- `apps/server/src/decks/decks.service.ts`
+- `apps/server/src/decks/decks.controller.ts`
+- `apps/server/src/decks/__tests__/decks-cas.spec.ts`（新增）
+- `apps/server/src/llm/agent.controller.ts`
+- `apps/server/src/llm/external-draft.service.ts`
+- `apps/server/src/llm/__tests__/external-cas.spec.ts`（新增）
+- `apps/mcp/src/api.ts`
+- `apps/mcp/src/index.ts`
+- `apps/mcp/src/layout.ts`
+- `apps/web/src/api/client.ts`
+- `apps/web/src/api/endpoints.ts`
+- `apps/web/src/editor/history.ts`
+- `apps/web/src/editor/useDeckEditor.ts`
+- `apps/web/src/editor/useExternalRevision.ts`
+- `apps/web/src/editor/__tests__/useDeckEditor.spec.ts`（新增）
+- `apps/web/src/components/studio/SaveStatus.tsx`
+- `apps/web/src/components/CardStudio.tsx`
+- `apps/web/src/pages/EditorPage.tsx`
 
-````markdown
-# /ship 试点 · 在运行诊断中展示模型收尾摘要
+### Batch B 白名单（M1.3-2 / M1.3-3 / M1.3-4）
+- `packages/shared/src/article-index.ts`
+- `packages/shared/src/locks.ts`（新增）
+- `packages/shared/src/patches.ts`
+- `packages/shared/src/exploration-context.ts`
+- `packages/shared/src/index.ts`
+- `packages/shared/src/__tests__/locks.spec.ts`（新增）
+- `packages/shared/src/__tests__/patches.spec.ts`
+- `packages/shared/src/__tests__/exploration-context.spec.ts`
+- `apps/server/src/llm/tools.ts`
+- `apps/server/src/llm/agent.service.ts`
+- `apps/server/src/llm/source-observation.ts`
+- `apps/server/src/llm/external-draft.service.ts`（补齐锁拦截分支）
+- `apps/server/src/llm/__tests__/explore.spec.ts`
+- `apps/web/src/layout/useDeckLayout.ts`
+- `apps/web/src/agent/repair-memory.ts`
+- `apps/web/src/agent/exploration.ts`
+- `apps/web/src/agent/runner.ts`
+- `apps/web/src/agent/useAgent.ts`
+- `apps/web/src/agent/__tests__/explore-runner.spec.ts`
+- `apps/web/src/agent/__tests__/runner.spec.ts`
+- `scripts/benchmarks/explore-browser.mjs`
+- `scripts/benchmarks/__tests__/explore-dom.mjs`
+- 以及上述模块对应的既有测试夹具更新（仅补齐新增默认字段，不削弱旧断言）。
 
-**用户已批准。** 试点验证一条已有工具调用从服务端契约到浏览器展示的路径，保留工作区原有改动。官方独立 API 密钥的鉴权和计费链路另行实测验收。
+---
 
-## 用户可见结果
+## 5. 必过反例清单与验收命令
 
-修版结束后，展开编辑器顶栏的「运行诊断与时延统计」。若模型提供了有效摘要，面板在统计卡片下方显示「模型收尾摘要」。顶栏状态、排版达标判定和回退提示继续由 Runner 决定。
+### 必须全部覆盖的 10 个核心反例测试
+1. **双客户端并发基于版本 15 提交**：恰好 1 个成功升至 `16`，另 1 个收到 `409 Conflict`（含 `expectedVersion: 15, currentVersion: 16`），数据库保持 `16`。
+2. **409 贯穿完整 HTTP 链路**：经过 `AllExceptionsFilter` → `client.ts` `ApiError.details`，前端准确拿到 `code / expectedVersion / currentVersion`。
+3. **MCP 读取后用户先保存**：MCP 携旧 `expectedVersion=15` 提交被 `409` 拒绝，绝不覆盖用户第 `16` 版。
+4. **防抖期间收到外部更新**：`pending / saving / error` 状态下本地未保存输入完整保留并切入 `conflict`；`agent.running` 时中止执行并保留现场。
+5. **真实分页锁页穿透反例**：锁定第 1 页 `[h1, p1]`，仅把第 2 页 `h2` 设为 `join` 或改全稿 `fontSize`，经真实 `paginate()` 离屏校验被 `LOCKED_PAGE_VIOLATION` 拦住，正式稿零写入；而整页随前页增删顺移且页内组成与布局不变时允许通过。
+6. **离屏试排并发修改与超时/取消**：试排途中用户手改或加锁，候选稿作废且正式稿零写入；离屏测量超时/取消时严格 fail-closed，绝不降级直写。
+7. **带锁稿件重生成初稿与外部写入**：`applyDraft()` 不得绕过锁；外部 MCP 修改带页面锁稿件被服务端拒绝。
+8. **`checkpoint(save) → split_code → checkpoint(restore) → 再次 split_code → finish`**：`CodeProtection` 状态完整恢复，拼回原文 100% 一致；且恢复不覆盖用户后续手改（`STALE_USER_EDIT`）也不解除后加的锁。
+9. **素材版本变化闭环**：原文读取后 `sourceVersion` 变化，旧证据、已读清单与检查点自动失效；请求途中素材变更禁止基于旧素材写入。
+10. **初稿截断代码块诊断**：`TR-109,cedar,slate-04,compa…` 标出 `truncatedFromSourceUnit`，不错误阻断 `excerpt_allowed` 提交。
 
-## 数据契约
+### 标准验收命令（每批结束后均通过 `ds_run_and_triage`，`offline: true`，零付费调用）
+1. `db:generate`（Prisma Client 生成）
+2. `shared`（构建 `@rcs/shared`）
+3. `typecheck`（全仓类型检查）
+4. `test`（既有 240 项 + M1.3 全量新增单测 0 失败）
+5. `build`（前后端与 MCP 生产构建）
+6. **Batch B 额外必跑**：真实 Edge DOM 回归 `node scripts/benchmarks/__tests__/explore-dom.mjs`（验证真实渲染引擎下的锁页反例与 `checkpoint` 恢复）。
+7. **可选本地 PostgreSQL 并发 CAS 实库验证**（若本机 PostgreSQL 服务已启动，在独立测试库执行双连接并发 `updateMany` 与存量行默认列升级核验；仍保持零付费模型调用）。
 
-| 环节 | 约定 |
-| --- | --- |
-| 服务端 | 沿用 `AGENT_TOOLS` 中 `finish` 的必填字符串参数 `summary` 和共享类型 `FinishArgs`。保留现有 `/step` 响应与工具结果。 |
-| 浏览器 | `AgentToolCall.args` 为 `unknown`。仅从本轮实际执行成功的 `finish` 中读取字符串，多个有效摘要取最后一个。去掉首尾空白，连续空白合为一个空格。超过 200 个 Unicode 码点时取前 199 个并追加 `…`。 |
-| 运行诊断 | 在 `AgentRunTelemetry` 增加可选字段 `finishSummary?: string`。仅在本次正常收尾的 `phase === 'done'` 快照中写入，兼容旧快照。即便同轮已达标，也保留有效摘要。 |
-| 异常与回退 | 参数解析失败、字段缺失、类型不符或空白时忽略摘要，保留原有工具处理逻辑。手动停止、保护用户编辑而终止、未调用 `finish` 或 `rolledBackToBest` 为真时省略字段，隐藏整段。每次运行重新开始采集。 |
-| 展示与隐私 | 用 React 纯文本节点渲染并允许长串换行，不解析 HTML 或 Markdown。摘要仅供当前运行查看，不新增日志、持久化、模型请求或外发。 |
+---
 
-## 允许修改的文件
+## 附录　历史阶段存档索引
 
-- `packages/shared/src/types/agent.ts` 新增可选诊断字段。
-- `apps/web/src/agent/runner.ts` 在工具执行后提取摘要，在 `settle` 完成回退判定后附到最终快照。
-- `apps/web/src/components/studio/AgentTelemetry.tsx` 展示摘要，按需在 `apps/web/src/studio.css` 补充局部换行样式。
-- `apps/server/src/llm/__tests__/finish-contract.spec.ts` 验证工具声明，`apps/web/src/agent/__tests__/runner.spec.ts` 用模拟响应验证上述分支。保留已有测试和未提交修改。
-
-## 验收
-
-1. 通过 `ds_run_and_triage` 依次执行 `pnpm --filter @rcs/shared build`、`pnpm typecheck`、`pnpm test`、`pnpm build`。确认契约与 Runner 用例实际运行，成功且无新增警告时诊断层 API 调用数为 0。
-2. 用本地模拟响应检查面板。正常摘要应可读，含标签的文本按原文显示，长串不撑破面板。触发回退或重新运行且无摘要时，面板不显示旧摘要。无需在线评测。
-3. Gemini 对照执行前基线检查本次差异、验收结果、用时与用量。若同一问题连续两轮失败，停止重试并汇总两轮诊断。
-````
-
-</details>
+- **M1-P0 攻坚与 32 条消融闭环（已完成并归档）**：实现提交 `f719195`，GPT-6.3 主对照见 [P0实测复盘.md](evals/benchmarks/exploration/2026-12-19T10-25-14-794Z/P0实测复盘.md)（生成稿 `3/8 → 8/8`、固定稿 `6/8 → 8/8`），32 条消融报告见 [逐稿对照.html](evals/benchmarks/exploration/2026-12-19T11-20-35-513Z/逐稿对照.html)（提交 `f248847`）。
+- **历史 `/ship` 收尾摘要试点**：见 `git show f719195:PLAN.md`。

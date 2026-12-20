@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, Logger } from '@nestjs/common';
 import {
   DECOR_EMOJIS,
   DECOR_ICONS,
@@ -9,6 +9,7 @@ import {
   XHS,
   normalizeOverlays,
   sourceUnits,
+  computeSourceVersion,
   upgradeCover,
   type AgentMessage,
   type AgentMode,
@@ -50,8 +51,20 @@ export class AgentService {
    * 漏掉的核心节再追问一次补写，按原文顺序插回去
    */
   async draft(deckId: string, userId: string, model?: string): Promise<DraftProposal> {
+    const proposal = await this.generateDraft(deckId, userId, model);
+    const { article } = await this.load(deckId, userId);
+    const currentVersion = computeSourceVersion(article);
+    if (proposal.sourceVersion !== currentVersion) {
+      throw new ConflictException({ message:'生成期间素材已更新，请重新加载原文',
+        details:{ code:'STALE_SOURCE', expectedVersion:proposal.sourceVersion, currentVersion } });
+    }
+    return proposal;
+  }
+
+  private async generateDraft(deckId: string, userId: string, model?: string): Promise<DraftProposal> {
     const startedAt = Date.now();
     const { article } = await this.load(deckId, userId);
+    const sourceVersion = computeSourceVersion(article);
     this.logger.log(`开始生成初稿 deck=${deckId} 字数=${article.markdown.length}`);
 
     // Context Data 读闭环：检索相似历史精修样本与改稿偏好，经过阈值过滤与 Token 预算截断后注入
@@ -96,7 +109,7 @@ export class AgentService {
     const raw = this.llm.parseJson<RawDraft>(res.message.content);
 
     const drafter = new DraftBlocks(article, sourceUnits(article.blocks));
-    const proposal = normalizeDraft(raw, article, drafter);
+    const proposal = { ...normalizeDraft(raw, article, drafter), sourceVersion };
 
     const missing = drafter.uncovered(proposal.blocks);
     if (!missing.length) {
@@ -139,6 +152,9 @@ export class AgentService {
     if (!coverPage && !content.length) throw new BadRequestException('没有要重新生成的页');
 
     const replacedIds = content.flatMap((p) => p.blockIds);
+    if (deck.lockedPages?.length || replacedIds.some(id => deck.lockedBlockIds?.includes(id))) {
+      throw new BadRequestException('请在编辑台使用保护修版，避免覆盖锁定内容');
+    }
     const existing = deck.blocks.filter((b) => !replacedIds.includes(b.id));
     const drafter = new DraftBlocks(article, sourceUnits(article.blocks), existing);
 
@@ -196,6 +212,9 @@ export class AgentService {
 
   async rewriteBlock(deckId: string, userId: string, blockId: string, model?: string): Promise<CardBlock> {
     const { deck, article } = await this.load(deckId, userId);
+    if (deck.lockedPages?.length || deck.lockedBlockIds?.includes(blockId)) {
+      throw new BadRequestException('请在编辑台使用保护修版，避免覆盖锁定内容');
+    }
     const block = deck.blocks.find((b) => b.id === blockId);
     if (!block) throw new BadRequestException('找不到这一块');
 
@@ -250,7 +269,7 @@ export class AgentService {
     const rules = await this.systemPrompt('revise');
     const tools = !explore ? AGENT_TOOLS : stepPhase === 'commit_only' ? COMMIT_ONLY_TOOLS : EXPLORE_TOOLS;
 
-    return this.llm.chat(
+    const response = await this.llm.chat(
       [
         { role: 'system', content: explore ? explorationPrompt(rules, stepPhase) : rules },
         { role: 'user', content: explore ? `原文标题：${article.title.slice(0, 160)}` : renderArticleContext(article) },
@@ -258,6 +277,9 @@ export class AgentService {
       ],
       { model, tools, temperature: 0.4 },
     );
+    if (!explore) return response;
+    const latest = await this.articles.get(article.id, userId);
+    return { ...response, sourceVersion: computeSourceVersion(latest) };
   }
 
   private async load(deckId: string, userId: string) {
@@ -320,6 +342,7 @@ function explorationPrompt(rules: string, stepPhase: AgentStepPhase): string {
       '当前为最终提交轮 commit_only，禁止任何写入。依据已有证据和最新画布核验，通过时立即单独调用 finish。没有下一轮，继续查证会让任务停在未提交状态。',
     ] : [
       '优先核实影响结论的数值、名称、条件和例外。证据足够就立即修改已定位的问题，不要等逐页读完再动手。保留无关内容及封面，避免反复润色。',
+      '可用 checkpoint 保存试改前的版本或恢复 cp_initial。遵守锁定约束，遇到冲突不要重试同一操作。truncatedFromSourceUnit 表示疑似截断，请核对对应章节。',
       '代码块过长时优先用 split_code 指定切点。写入后自动复测，依据实际 changes 和最新画布核对成稿。收到拒绝时按反馈处理。',
     ]),
     '准备结束时必须单独调用 finish，根据实际成稿总结修改、检查结果和未确认事项。确定性检查不能证明语义正确。',

@@ -255,3 +255,46 @@ describe('ExplorationContext', () => {
     expect(() => ctx.build(input)).toThrow(RangeError);
   });
 });
+
+describe('锁定与证据生命周期', () => {
+  it('反复压缩后锁定约束仍在首条消息，新素材清理旧工作集与近期原文', () => {
+    const ctx = new ExplorationContext();
+    const locks = { lockedBlockIds:['keep'], lockedPages:[{ id:'page', pageIndex:0, blockIds:['b'], metricsKey:'key' }] };
+    ctx.build({ ...input, ...locks, sourceVersion:'v1' });
+    for (let i=0; i<8; i++) {
+      const id = 's' + i;
+      ctx.record(assistant(call(id,'read_source',{unitId:id})), [
+        tool(id, { ok:true, data:{ sourceVersion:'v1', text:'old-evidence-' + '证'.repeat(5600) } }),
+      ]);
+    }
+    const before = ctx.build({ ...input, ...locks, sourceVersion:'v1' });
+    expect(before[0]!.content).toContain(JSON.stringify(locks));
+    expect(JSON.stringify(before)).toContain('old-evidence-');
+    const after = ctx.build({ ...input, ...locks, sourceVersion:'v2' });
+    expect(after[0]!.content).toContain(JSON.stringify(locks));
+    expect(JSON.stringify(after)).not.toContain('old-evidence-');
+  });
+  it('只有恢复成功才使旧画布观察过期', () => {
+    for (const [action,ok] of [['save',true],['restore',false],['restore',true]] as const) {
+      const ctx = new ExplorationContext();
+      ctx.record(assistant(call('i','inspect_deck'),call('m','measure_layout')),[
+        tool('i',{ok:true}), tool('m',{ok:true}),
+      ]);
+      ctx.record(assistant(call('c','checkpoint',{action})),[tool('c',{ok})]);
+      const old = ctx.build(input).filter(m => m.role === 'tool' && m.toolCallId !== 'c');
+      expect(old).toHaveLength(2);
+      expect(old.every(m => m.content!.includes('stale'))).toBe(ok && action === 'restore');
+    }
+  });
+});
+
+it('同轮存在两版素材时丢弃整个冲突消息组，不能重新引入旧版证据', () => {
+  const ctx = new ExplorationContext();
+  ctx.record(assistant(call('a','read_source'),call('b','read_source')),[
+    tool('a',{ok:true,data:{sourceVersion:'v1',text:'旧版证据'}}),
+    tool('b',{ok:true,data:{sourceVersion:'v2',text:'新版证据'}}),
+  ]);
+  const result = ctx.build({...input,sourceVersion:'v2'});
+  expect(result.filter(m => m.role === 'tool' || m.role === 'assistant')).toHaveLength(0);
+  expect(JSON.stringify(result)).not.toContain('旧版证据');
+});

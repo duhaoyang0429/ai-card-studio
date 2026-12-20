@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { buildArticleIndex, type Deck, type SourceArticle } from '@rcs/shared';
 import { articleApi, deckApi } from '../api/endpoints';
@@ -12,6 +12,7 @@ import { CardStudio } from '../components/CardStudio';
 import { Empty } from '../ui/Empty';
 import { Icon } from '../ui/icons';
 import { Spinner } from '../ui/Logo';
+import { toast } from '../ui/feedback';
 
 export function EditorPage() {
   const { deckId = '' } = useParams();
@@ -22,15 +23,10 @@ export function EditorPage() {
   /** 外部改稿后整块编辑区重挂：撤销栈、测高缓存都属于旧稿，不能接着用 */
   const [reloads, setReloads] = useState(0);
 
-  useExternalRevision(deckId, () => {
-    void deckApi
-      .get(deckId)
-      .then((d) => {
-        setDeck(d);
-        setReloads((n) => n + 1);
-      })
-      .catch((err: Error) => setError(err.message));
-  });
+  const onReload = useCallback((latest: Deck) => {
+    setDeck(latest);
+    setReloads(n => n + 1);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -58,9 +54,10 @@ export function EditorPage() {
       key={`${deck.id}:${reloads}`}
       initial={deck}
       article={article}
-      autostart={autostart}
-        onRetryImages={async () => setArticle(await articleApi.retryImages(article.id))}
-        onArticleChange={setArticle}
+      autostart={autostart && reloads === 0}
+      onReload={onReload}
+      onRetryImages={async () => setArticle(await articleApi.retryImages(article.id))}
+      onArticleChange={setArticle}
     />
   );
 }
@@ -86,28 +83,42 @@ function EditorFallback({ error }: { error?: string }) {
 
 function Workspace({
   initial,
+  onReload,
   article,
   autostart,
   onRetryImages,
   onArticleChange,
 }: {
   initial: Deck;
+  onReload: (latest: Deck) => void;
   article: SourceArticle;
   autostart: boolean;
   onRetryImages: () => Promise<void>;
   onArticleChange: (article: SourceArticle) => void;
 }) {
-  const editor = useDeckEditor(initial);
+  const agentRef = useRef<ReturnType<typeof useAgent> | null>(null);
+  const getAgent = useCallback(() => agentRef.current, []);
+  const editor = useDeckEditor(initial, onReload, getAgent);
   const index = useMemo(() => buildArticleIndex(article), [article]);
   const { images } = index;
   const layout = useDeckLayout(editor.deck, index);
-  const agent = useAgent(editor.deck, editor.updateDeck, layout, index, { isolatedTrial: true });
+  const agent = useAgent(editor.deck, editor.updateAgentDeck, layout, index, {
+    isolatedTrial: true, userEditSeq: () => editor.snapshot().userEditSeq,
+  });
+  agentRef.current = agent;
+  useExternalRevision(initial.id, version => {
+    void editor.externalRevision(version)?.catch(() => toast.error('重新加载失败，本地稿件已保留'));
+  });
   useLayoutUpload(editor.deck, layout);
 
   useEffect(() => {
-    if (!autostart || editor.deck.blocks.length > 0) return;
+    if (editor.conflict && agent.running) agent.stop();
+  }, [agent.stop, agent.running, editor.conflict]);
+
+  useEffect(() => {
+    if (!autostart || editor.conflict || editor.deck.blocks.length > 0) return;
     agent.start();
-  }, [autostart, agent.start, editor.deck.blocks.length]);
+  }, [autostart, agent.start, editor.conflict, editor.deck.blocks.length]);
 
   const history: DeckHistory = useMemo(
     () => ({
@@ -128,7 +139,8 @@ function Workspace({
         layout={layout}
         updateDeck={editor.updateDeck}
         history={history}
-        save={{ state: editor.saveState, retry: editor.retrySave }}
+        save={{ state: editor.saveState, retry: editor.retrySave, conflict: editor.conflict,
+          copyLocalDraft: editor.copyLocalDraft, reloadLatest: editor.reloadLatest }}
         agent={agent}
         onRetryImages={onRetryImages}
         onArticleChange={onArticleChange}

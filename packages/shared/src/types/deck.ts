@@ -172,8 +172,20 @@ export interface DeckSettings {
 
 export type DeckStatus = 'draft' | 'generating' | 'ready';
 
+export interface LockedPageSpec {
+  id: string;
+  /** 锁定时的正文页码，从 0 开始。 */
+  pageIndex: number;
+  blockIds: string[];
+  metricsKey: string;
+  imageScales?: Record<string, number>;
+}
+
 /** 一篇原文的一份卡片稿。Agent 交稿后即退场，后续改动全部来自人工 */
 export interface Deck {
+  version: number;
+  lockedBlockIds: string[];
+  lockedPages: LockedPageSpec[];
   id: string;
   articleId: string;
   contentType: ContentType;

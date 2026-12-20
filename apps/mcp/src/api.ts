@@ -36,12 +36,12 @@ export class StudioApi {
   createDeck = (articleId: string) => this.request<Deck>('POST', '/decks', { articleId });
   getDeck = (deckId: string) => this.request<Deck>('GET', `/decks/${deckId}`);
   brief = (deckId: string) => this.request<DraftBrief>('GET', `/agent/decks/${deckId}/brief`);
-  importDraft = (deckId: string, draft: unknown) => this.request<DraftImportResult>('POST', `/agent/decks/${deckId}/import`, { draft });
-  supplement = (deckId: string, blocks: unknown[]) =>
-    this.request<DraftImportResult>('POST', `/agent/decks/${deckId}/supplement`, { blocks });
+  importDraft = (deckId: string, draft: unknown, expectedVersion: number) => this.request<DraftImportResult>('POST', `/agent/decks/${deckId}/import`, { draft, expectedVersion });
+  supplement = (deckId: string, blocks: unknown[], expectedVersion: number) =>
+    this.request<DraftImportResult>('POST', `/agent/decks/${deckId}/supplement`, { blocks, expectedVersion });
   layout = (deckId: string) => this.request<ExternalLayout>('GET', `/agent/decks/${deckId}/layout`);
-  revise = (deckId: string, patches: BlockPatch[]) =>
-    this.request<ExternalReviseResult>('POST', `/agent/decks/${deckId}/revise`, { patches });
+  revise = (deckId: string, patches: BlockPatch[], expectedVersion: number) =>
+    this.request<ExternalReviseResult>('POST', `/agent/decks/${deckId}/revise`, { patches, expectedVersion });
   searchStyleSamples = (query: string, limit = 3) =>
     this.request<FlywheelRetrievalResult>(
       'GET',
@@ -85,6 +85,10 @@ export class StudioApi {
 
     const payload = (await res.json().catch(() => null)) as Envelope<T> | null;
     if (res.status === 401 && token) throw new UnauthorizedError();
+    if (res.status === 409) {
+      const info = payload?.data as { expectedVersion?: number; currentVersion?: number } | undefined;
+      throw new Error(`409 稿件版本冲突（读取版本 ${info?.expectedVersion ?? '?'}，当前版本 ${info?.currentVersion ?? '?'}）。请重新调用 get_deck 或 get_layout，核对最新内容后再生成修改。不要直接替换版本号重试旧补丁。`);
+    }
     if (!res.ok || !payload || payload.code !== 0) {
       throw new Error(`工作台返回 ${res.status}：${payload?.message ?? '无法解析的响应'}`);
     }

@@ -424,3 +424,30 @@ describe('isolated font previews after a stall', () => {
     expect(copy.preview).not.toHaveBeenCalled();
   });
 });
+
+describe('整稿覆盖保护', () => {
+  it('legacy 遇到带锁稿件在初稿前停下，不能触发整稿恢复', async () => {
+    const h = createHarness([makeSnapshot({})]);
+    const checkpoint = h.ctx.checkpoint;
+    h.ctx.checkpoint = () => ({...checkpoint(), lockedBlockIds:['b1']});
+    const api = { draft:vi.fn(), step:vi.fn() };
+    await runAgent(h.ctx, { deckId:'d', api });
+    expect(api.draft).not.toHaveBeenCalled();
+    expect(api.step).not.toHaveBeenCalled();
+    expect(h.restored).toHaveLength(0);
+    expect(h.states.at(-1)?.exitStatus).toBe('needs_input');
+  });
+
+  it.each(['explore','legacy'] as const)('%s 初稿在途新增锁，不得 applyDraft', async mode => {
+    const h = createHarness([makeSnapshot({})]);
+    const checkpoint = h.ctx.checkpoint;
+    const lockedBlockIds: string[] = [];
+    h.ctx.checkpoint = () => ({...checkpoint(), lockedBlockIds:[...lockedBlockIds]});
+    const api = { draft:async () => { lockedBlockIds.push('b1'); return makeProposal([]); }, step:vi.fn() };
+    const apply = vi.spyOn(h.ctx, 'applyDraft');
+    await runAgent(h.ctx, { deckId:'d', api, mode });
+    expect(apply).not.toHaveBeenCalled();
+    expect(h.restored).toHaveLength(0);
+    expect(h.states.at(-1)?.exitStatus).toBe('needs_input');
+  });
+});

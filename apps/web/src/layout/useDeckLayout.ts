@@ -1,3 +1,4 @@
+import { metricsKeyOfSettings } from '@rcs/shared';
 import { useCallback, useMemo, useState } from 'react';
 import type { ArticleIndex, CardBlock, Deck, LayoutPage, LayoutReport, LayoutSnapshot } from '@rcs/shared';
 import { EMPTY_MEASUREMENTS, type Measurements } from '../render/Measurer';
@@ -23,18 +24,13 @@ interface MeasureCache extends Measurements {
 }
 
 /** 改了字号或配图宽度，之前量的高度就全部作废 */
-function metricsKeyOf(deck: Deck): string {
-  const s = deck.settings;
-  return `${s.fontSize}|${s.imageScale}|${s.themeId}|${s.marker}`;
-}
-
 /**
  * 排版的单一入口：测高结果进来，分页和体检结果出去。
  * 编辑器预览、Agent 的 measure_layout、导出三条路径都读这里的输出，
  * 所以不存在「预览一个样、导出另一个样」的可能。
  */
 export function useDeckLayout(deck: Deck, source: ArticleIndex): DeckLayout {
-  const metricsKey = metricsKeyOf(deck);
+  const metricsKey = metricsKeyOfSettings(deck.settings);
   const [cache, setCache] = useState<MeasureCache>({ key: metricsKey, blocks: null, ...EMPTY_MEASUREMENTS });
 
   // 拖字号、配图时测高会空一拍。那一拍如果把旧高度丢掉，画布会卸掉重装，看起来就是抖。

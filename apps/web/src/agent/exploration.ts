@@ -1,10 +1,15 @@
 import {
+  adoptAiCover, adoptAiEdits, applyPatches, clampSettings, splitCode,
+  checkContentLocks, checkLockedBlocks, checkPageLocks,
+  type CodeProtectionSnapshot, type ReviseBlocksArgs, type ReviseCoverArgs, type AdjustSettingsArgs,
+  truncatedFromSourceUnit, type ArticleIndex,
   ExplorationContext, observationPage, layoutTodo, hasContent,
   type CardBlock, type CodeFidelity, type CodeProtection,
   type AgentMessage, type AgentToolCall, type AgentExitStatus,
   type LayoutSnapshot, type ReadObservation,
 } from '@rcs/shared';
-import type { DeckCheckpoint, RunnerApi } from './runner';
+import { checkpointKey } from './repair-memory';
+import type { AgentContext, DeckCheckpoint, RunnerApi } from './runner';
 
 export const MAX_EXPLORE_ROUNDS = 10;
 const MAX_RESULTS_CHARS = 18_000;
@@ -16,10 +21,14 @@ export interface ExplorationExit {
 }
 
 /** 读取已测量的页面，只从当前可见块取原文，避免把摘要当成正文。 */
-function inspectDeck(raw: unknown, snapshot: LayoutSnapshot, deck: DeckCheckpoint): ReadObservation {
+function inspectDeck(raw: unknown, snapshot: LayoutSnapshot, deck: DeckCheckpoint, source?: ArticleIndex): ReadObservation {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: '参数必须为对象' };
   const { pageIndex, pageIndexes, offset = 0 } = raw as Record<string, unknown>;
+  const locks = { lockedBlockIds: deck.lockedBlockIds ?? [], lockedPages: deck.lockedPages ?? [] };
+  const hints = Object.fromEntries(deck.blocks.filter(b => b.kind === 'code')
+    .map(b => [b.id, truncatedFromSourceUnit(b.code, source)]).filter(([, unit]) => unit));
   let value: unknown = {
+    ...locks, truncatedFromSourceUnit: hints,
     cover: deck.cover, settings: deck.settings, report: snapshot.report, unusedImages: snapshot.unusedImages,
     pages: snapshot.pages.map(p => ({ index: p.index, ids: p.blocks.map(b => b.id) })),
   };
@@ -35,9 +44,12 @@ function inspectDeck(raw: unknown, snapshot: LayoutSnapshot, deck: DeckCheckpoin
     const byId = new Map(deck.blocks.map(b => [b.id, b]));
     const pages = indexes.map(i => {
       const page = lookup.get(i)!;
-      return { ...page, blocks: page.blocks.map(b => byId.get(b.id) ?? b) };
+      return { ...page, ...locks, blocks: page.blocks.map(b => {
+        const block = byId.get(b.id) ?? b;
+        return hints[b.id] ? { ...block, truncatedFromSourceUnit: hints[b.id] } : block;
+      }) };
     });
-    value = pageIndexes === undefined ? pages[0] : { pages };
+    value = pageIndexes === undefined ? pages[0] : { ...locks, pages };
   }
   return observationPage(JSON.stringify(value), offset);
 }
@@ -72,10 +84,12 @@ export function blockChanges(before: CardBlock[], after: CardBlock[]): Change[] 
 }
 
 /** 优先保留改动位置，不能把局部预览冒充完整内容。 */
-function compactDiff(result: { changes: Change[]; applied: number; skipped: string[] }, limit: number) {
-  const { changes, applied, skipped } = result;
+function compactDiff(result: { changes: Change[]; applied?: number; skipped?: string[];
+  checkpointId?: string; action?: string; canvasVersion?: number; ok?: boolean }, limit: number) {
+  const { changes, applied, skipped = [], checkpointId, action, canvasVersion, ok } = result;
+  const meta = { applied, checkpointId, action, canvasVersion, ok };
   const parts: unknown[] = [];
-  const encode = () => JSON.stringify({ applied, skipped: skipped.slice(0, 2).map(s => s.slice(0, 120)),
+  const encode = () => JSON.stringify({ ...meta, skipped: skipped.slice(0, 2).map(s => s.slice(0, 120)),
     skippedCount: skipped.length, changes: parts, truncated: true, omitted: changes.length - parts.length,
     hint: '仅显示差异片段，请用 inspect_deck 重查完整块' });
   for (const { op, blockId, newBlockId, before, after } of changes) {
@@ -91,7 +105,7 @@ function compactDiff(result: { changes: Change[]; applied: number; skipped: stri
     }
   }
   const compact = encode();
-  return compact.length <= limit ? compact : JSON.stringify({ applied, truncated: true, hint: '结果超限，请用 inspect_deck 复核' });
+  return compact.length <= limit ? compact : JSON.stringify({ ...meta, truncated: true, hint: '结果超限，请用 inspect_deck 复核' });
 }
 
 function hardErrors(snapshot: LayoutSnapshot, code: CodeProtection, deck: DeckCheckpoint) {
@@ -130,9 +144,9 @@ export class ExplorationTurn {
   }
 
   async observe(call: AgentToolCall, api: RunnerApi, deckId: string, snapshot: LayoutSnapshot, deck: DeckCheckpoint,
-    signal?: AbortSignal): Promise<ReadObservation> {
+    signal?: AbortSignal, source?: ArticleIndex): Promise<ReadObservation> {
     if (this.available < 1000) return { ok: false, error: '本轮读取额度不足，请下一轮重试' };
-    if (call.name === 'inspect_deck') return inspectDeck(call.args, snapshot, deck);
+    if (call.name === 'inspect_deck') return inspectDeck(call.args, snapshot, deck, source);
     if ((call.name === 'read_source' || call.name === 'outline_source') && api.observe) {
       return api.observe(deckId, call.name, call.args, signal);
     }
@@ -172,6 +186,13 @@ export class ExplorationRun {
   private rejects = 0;
   private truncatedAt = 0;
 
+  invalidateSource(version?: string) {
+    this.context.setSourceVersion(version);
+    this.reads.clear();
+    this.pages.clear();
+    this.seen.clear();
+  }
+
   retryTruncated(round: number): boolean {
     if (this.truncatedAt || round >= MAX_EXPLORE_ROUNDS) return false;
     this.truncatedAt = round;
@@ -201,8 +222,9 @@ export class ExplorationRun {
   }
 
   finish(snapshot: LayoutSnapshot, turn: ExplorationTurn, code: CodeProtection, deck: DeckCheckpoint,
-         finalRound: boolean): ExplorationExit | undefined {
+         finalRound: boolean, lockFailure?: string): ExplorationExit | undefined {
     const violations = hardErrors(snapshot, code, deck);
+    if (lockFailure) violations.push('LOCK_VIOLATION ' + lockFailure);
     if (!violations.length) return { status: 'completed', note: '探索修版已结束，排版未溢出' };
     if (++this.rejects >= 2 || finalRound) {
       return { status: 'needs_input', note: '仍有未解决的硬错误，请检查 ' + violations.join('、') };
@@ -238,5 +260,139 @@ export class ExplorationRun {
     this.repeats = progress ? 0 : this.repeats + 1;
     if (this.repeats >= 2) return { status: 'needs_input', note: '连续重复操作没有新结果，已暂停，请检查当前稿件' };
     return undefined;
+  }
+}
+
+interface SavedCanvas extends DeckCheckpoint {
+  id: string;
+  label: string;
+  canvasVersion: number;
+  userEditSeq: number;
+  sourceVersion?: string;
+  codeProtection: CodeProtectionSnapshot;
+}
+
+interface Candidate {
+  result: Record<string, unknown>;
+  preview?: LayoutSnapshot;
+  /** 试排和确认都是异步边界。真正写入前同步复核最初的底稿。 */
+  commit?: () => boolean;
+}
+
+function writeError(code: string, reason: string, details: object = {}): Candidate {
+  return { result: { ok:false, applied:0, skipped:[reason], code, error:reason, ...details } };
+}
+
+/** 每次运行独占候选稿与检查点。所有试排只消费克隆，不改变正式稿和代码谱系。 */
+export class CandidateWriter {
+  private readonly saved = new Map<string, SavedCanvas>();
+  private serial = 0;
+  private version = 0;
+
+  constructor(private readonly ctx: AgentContext, private readonly code: CodeProtection,
+              private readonly source: ArticleIndex | undefined, private readonly sourceVersion: string | undefined,
+              private readonly signal?: AbortSignal) {
+    this.save('cp_initial', '初始稿', ctx.checkpoint());
+  }
+
+  clear() { this.saved.clear(); }
+
+  description() {
+    return 'canvasVersion=' + this.version + '，可恢复检查点 ' +
+      JSON.stringify([...this.saved.values()].map(({ id, label, canvasVersion }) => ({ id, label, canvasVersion })));
+  }
+
+  private save(id: string, label: string, cp: DeckCheckpoint) {
+    if (this.saved.size >= 5) this.saved.delete([...this.saved.keys()][1]!);
+    const { blocks, cover, settings, aiSnapshot } = cp;
+    this.saved.set(id, {
+      ...structuredClone({ blocks, cover, settings, aiSnapshot }), id, label, canvasVersion:this.version,
+      userEditSeq:this.ctx.userEditSeq?.() ?? 0, sourceVersion:this.sourceVersion, codeProtection:this.code.snapshot(),
+    });
+  }
+
+  async prepare(call: AgentToolCall, base: DeckCheckpoint): Promise<Candidate> {
+    const { ctx, signal } = this;
+    const { lockedPages = [], lockedBlockIds = [] } = base;
+    const args = (call.args ?? {}) as { action?: string; checkpointId?: string; label?: string; blockId?: string };
+    const seq = ctx.userEditSeq?.() ?? 0;
+    const revision = this.version;
+    let saved: SavedCanvas | undefined;
+    if (call.name === 'checkpoint') {
+      if (args.action === 'save') {
+        const label = args.label === undefined ? '' : args.label;
+        if (typeof label !== 'string' || [...label].length > 40) return writeError('INVALID_LABEL', '标签最多 40 字');
+        const id = 'cp_' + ++this.serial;
+        this.save(id, label, base);
+        return { result:{ ok:true, checkpointId:id, label, canvasVersion:revision } };
+      }
+      if (args.action !== 'restore' || !args.checkpointId || !(saved = this.saved.get(args.checkpointId))) {
+        return writeError('UNKNOWN_CHECKPOINT', '请选择本次运行中仍存在的检查点');
+      }
+      if (saved.userEditSeq !== seq) return writeError('STALE_USER_EDIT', '保存后发生用户手改，拒绝恢复');
+      if (saved.sourceVersion !== (ctx.sourceVersion ? ctx.sourceVersion() : this.source?.sourceVersion)) {
+        return writeError('STALE_SOURCE', '素材版本已变化');
+      }
+    }
+    const intents = call.name === 'revise_blocks' ? (call.args as ReviseBlocksArgs).patches :
+      call.name === 'split_code' ? [{ op:'split_code', blockId:args.blockId ?? '' }] : [];
+    const guard = checkContentLocks(base.blocks, intents, lockedBlockIds, lockedPages);
+    if (!guard.ok) return writeError(guard.code, '禁止直接修改锁定内容', guard);
+
+    const next = { ...base };
+    let result: Record<string, unknown> = { ok:true };
+    if (saved) {
+      const { blocks, cover, settings, aiSnapshot } = saved;
+      Object.assign(next, structuredClone({ blocks, cover, settings, aiSnapshot }));
+      result = { ok:true, checkpointId:saved.id, action:'restore', changes:blockChanges(base.blocks, next.blocks),
+        coverChanged:JSON.stringify(base.cover) !== JSON.stringify(cover),
+        settingsChanged:JSON.stringify(base.settings) !== JSON.stringify(settings) };
+    } else if (call.name === 'revise_blocks' || call.name === 'split_code') {
+      const split = call.name === 'split_code';
+      const edit = split ? splitCode(base.blocks, args) : applyPatches(base.blocks, (call.args as ReviseBlocksArgs).patches,
+        this.source ?? { markdown:'', imageUnits:new Map(), images:new Map() });
+      if (!edit.applied) return { result:{ applied:0, skipped:edit.skipped } };
+      if (split && base.disabledBlockIds?.includes(args.blockId!)) return writeError('HIDDEN_BLOCK', '目标代码已隐藏');
+      next.blocks = edit.blocks;
+      next.aiSnapshot = adoptAiEdits(base.aiSnapshot, base.blocks, next.blocks);
+      result = { applied:edit.applied, skipped:edit.skipped };
+      if (split) {
+        const start = base.blocks.findIndex(b => b.id === args.blockId);
+        result.blockIds = next.blocks.slice(start, start + next.blocks.length - base.blocks.length + 1).map(b => b.id);
+      }
+    } else if (call.name === 'adjust_settings') {
+      const { reason: _reason, ...patch } = call.args as AdjustSettingsArgs;
+      next.settings = clampSettings({ ...base.settings, ...patch });
+    } else if (call.name === 'revise_cover') {
+      next.cover = { ...base.cover, ...(call.args as ReviseCoverArgs)?.cover };
+      next.aiSnapshot = adoptAiCover(base.aiSnapshot, next.cover, base.blocks);
+    } else return writeError('UNKNOWN_WRITE', '不支持的候选稿操作');
+
+    const content = checkLockedBlocks(base.blocks, next.blocks, lockedBlockIds);
+    if (!content.ok) return writeError(content.code, '候选稿会破坏锁定内容', content);
+    const key = (cp: DeckCheckpoint) => checkpointKey(cp) + JSON.stringify([cp.disabledBlockIds, cp.overlays, cp.aiSnapshot]);
+    const expected = key(base);
+    const current = () => !signal?.aborted && revision === this.version && (ctx.userEditSeq?.() ?? 0) === seq &&
+      (ctx.sourceVersion ? ctx.sourceVersion() : this.source?.sourceVersion) === this.sourceVersion &&
+      key(ctx.checkpoint()) === expected;
+    let preview: LayoutSnapshot | undefined;
+    if (!ctx.previewCandidate || !ctx.commitCandidate) return writeError('PREVIEW_UNAVAILABLE', '缺少试排或原子提交接口，未写入');
+    try {
+      const trial = await ctx.previewCandidate(structuredClone(next), signal);
+      if (!trial?.snapshot || !trial.pages.length) return writeError('PREVIEW_UNAVAILABLE', '没有可验证的离屏分页，未写入');
+      const check = checkPageLocks(base.blocks, next.blocks, trial.pages, next.settings, lockedPages);
+      if (!check.ok) return writeError(check.code, check.reason, check);
+      preview = trial.snapshot;
+    } catch {
+      return writeError('PREVIEW_FAILED', '离屏试排失败或超时，未写入');
+    }
+
+    return { result, preview, commit: () => {
+      if (!current() || !ctx.commitCandidate?.(base, next)) return false;
+      if (saved) this.code.restore(saved.codeProtection);
+      if (call.name === 'split_code') this.code.recordSplit(base.blocks, next.blocks, args.blockId!);
+      result.canvasVersion = ++this.version;
+      return true;
+    } };
   }
 }

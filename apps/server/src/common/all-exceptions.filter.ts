@@ -9,9 +9,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const res = host.switchToHttp().getResponse<Response>();
     const status = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
 
+    let data: unknown = null;
     let message = '服务器内部错误';
     if (exception instanceof HttpException) {
       const payload = exception.getResponse();
+      if (status === HttpStatus.CONFLICT && typeof payload === 'object') {
+        const { details, code, expectedVersion, currentVersion } = payload as Record<string, unknown>;
+        if (code === 'DECK_VERSION_CONFLICT') data = { code, expectedVersion, currentVersion };
+        else if (details && typeof details === 'object') data = details;
+      }
       message =
         typeof payload === 'string'
           ? payload
@@ -21,6 +27,6 @@ export class AllExceptionsFilter implements ExceptionFilter {
       this.logger.error(exception.message, exception.stack);
     }
 
-    res.status(status).json({ code: status, data: null, message });
+    res.status(status).json({ code: status, data, message });
   }
 }

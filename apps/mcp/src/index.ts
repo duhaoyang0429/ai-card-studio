@@ -81,6 +81,7 @@ server.registerTool(
     const brief = await api.brief(id);
     const sections = [
       `deckId: ${brief.deckId}（交稿时用）`,
+      `deckVersion: ${brief.deckVersion}（交稿时作为 expectedVersion）`,
       `文章：${brief.title}`,
       '',
       '# 写作规则',
@@ -105,10 +106,11 @@ server.registerTool(
     description: '提交整份卡片初稿，覆盖这份卡片稿原有的内容。服务端会清洗块、丢掉不合规的截图，并对账有没有漏掉原文的核心章节',
     inputSchema: {
       deckId: z.string(),
+      expectedVersion: z.number().int().positive().describe('生成本次改动依据的 deckVersion，发生冲突后重新读取并核对内容'),
       draft: z.record(z.string(), z.unknown()).describe('按 get_draft_brief 给出的格式写的初稿 JSON 对象'),
     },
   },
-  run(async ({ deckId, draft }) => describeResult(await api.importDraft(deckId, draft))),
+  run(async ({ deckId, draft, expectedVersion }) => describeResult(await api.importDraft(deckId, draft, expectedVersion))),
 );
 
 server.registerTool(
@@ -117,10 +119,11 @@ server.registerTool(
     description: '只为漏掉的核心章节补写卡片块，按原文顺序插回已有的稿子，不改动已经写好的页',
     inputSchema: {
       deckId: z.string(),
+      expectedVersion: z.number().int().positive().describe('生成本次改动依据的 deckVersion，发生冲突后重新读取并核对内容'),
       blocks: z.array(z.record(z.string(), z.unknown())).describe('和初稿 blocks 结构相同的块，每个 h2 都要写 sources'),
     },
   },
-  run(async ({ deckId, blocks }) => describeResult(await api.supplement(deckId, blocks))),
+  run(async ({ deckId, blocks, expectedVersion }) => describeResult(await api.supplement(deckId, blocks, expectedVersion))),
 );
 
 server.registerTool(
@@ -149,6 +152,7 @@ server.registerTool(
       '按块 id 增量修改卡片稿，只动指定的块，其余页原样保留。块 id 从 get_layout 里取。校验规则和编辑台内置 AI 修版相同：不能删章节标题、不能把截图挪出它所属的章节、不能重复插入已有内容',
     inputSchema: {
       deckId: z.string(),
+      expectedVersion: z.number().int().positive().describe('生成本次改动依据的 deckVersion，发生冲突后重新读取并核对内容'),
       patches: z
         .array(
           z.object({
@@ -166,10 +170,10 @@ server.registerTool(
         .min(1),
     },
   },
-  run(async ({ deckId, patches }) => {
-    const result = await api.revise(deckId, patches as BlockPatch[]);
+  run(async ({ deckId, patches, expectedVersion }) => {
+    const result = await api.revise(deckId, patches as BlockPatch[], expectedVersion);
     const summary = describeRevise(result);
-    return result.applied ? `${summary}\n\n${await checkLayout(api, deckId)}` : summary;
+    return result.applied ? `${summary}\n\n${await checkLayout(api, deckId, result.deckVersion)}` : summary;
   }),
 );
 
@@ -253,13 +257,14 @@ function titleFromFile(path: string): string | undefined {
 /** 漏节时先补章节，补齐之前量排版没有意义；补齐了就等编辑台量完，把体检结果一起交回 */
 async function describeResult(r: DraftImportResult): Promise<string> {
   const lines = [
+    `deckVersion: ${r.deckVersion}`,
     `已保存：${r.chapterCount} 章、${r.blockCount} 块、${r.imageCount} 张截图（${r.contentType} / ${r.themeId}）`,
-    `编辑台：${r.editorUrl}（已经开着的会自动重新加载）`,
+    `编辑台：${r.editorUrl}（有未保存内容时将在编辑台提示冲突）`,
   ];
   if (r.gapBrief) {
     lines.push('', r.gapBrief, '', `用 supplement_chapters 提交这几节的 blocks，deckId 是 ${r.deckId}。`);
   } else {
-    lines.push('原文的核心章节都已覆盖。', '', await checkLayout(api, r.deckId));
+    lines.push('原文的核心章节都已覆盖。', '', await checkLayout(api, r.deckId, r.deckVersion));
   }
   return lines.join('\n');
 }
@@ -269,6 +274,7 @@ function toDraft(deck: Deck) {
   const off = new Set(deck.disabledBlockIds);
   const { themeId, accentId, topic, series, targetCards } = deck.settings;
   return {
+    deckVersion: deck.version,
     contentType: deck.contentType,
     targetCards,
     themeId,

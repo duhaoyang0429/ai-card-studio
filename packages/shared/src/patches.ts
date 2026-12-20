@@ -160,6 +160,21 @@ export function splitCode(blocks: CardBlock[], args: unknown): PatchResult {
   return { blocks: [...blocks.slice(0, index), ...parts, ...blocks.slice(index + 1)], applied: 1, skipped: [] };
 }
 
+export interface CodeProtectionSnapshot {
+  groups: CodeGroup[];
+  lengths: Map<string, number>;
+}
+
+function cloneProtection({groups, lengths}: CodeProtectionSnapshot): CodeProtectionSnapshot {
+  const copy = (code: IndexedCode) => ({ ...code, lines:[...code.lines] });
+  return {
+    groups: groups.map(g => ({
+      ...g, original:copy(g.original), reference:g.reference && copy(g.reference), memberBlockIds:[...g.memberBlockIds],
+    })),
+    lengths:new Map(lengths),
+  };
+}
+
 interface CodeGroup {
   original: IndexedCode;
   memberBlockIds: string[];
@@ -220,6 +235,17 @@ export class CodeProtection {
         sourceCodeId: bound?.id, reference: bound ?? (refs.length === 1 ? refs[0] : undefined) });
       this.lengths.set(id, lines.length);
     }
+  }
+
+  snapshot(): CodeProtectionSnapshot {
+    return cloneProtection({ groups: this.groups, lengths: this.lengths });
+  }
+
+  restore(snap: CodeProtectionSnapshot): void {
+    const { groups, lengths } = cloneProtection(snap);
+    this.groups.splice(0, this.groups.length, ...groups);
+    this.lengths.clear();
+    for (const [id, length] of lengths) this.lengths.set(id, length);
   }
 
   recordSplit(before: CardBlock[], after: CardBlock[], blockId: string): void {

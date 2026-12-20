@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { BadRequestException, NotFoundException, ValidationPipe } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
-import { MAX_EXPLORATION_CHARS } from '@rcs/shared';
+import { computeSourceVersion, MAX_EXPLORATION_CHARS } from '@rcs/shared';
 import type { AgentMessage, SourceArticle, SourceBlock, SourceToolName } from '@rcs/shared';
 import { DEFAULT_PROMPTS } from '../../prompts/default-prompts';
 import { AgentController, StepDto } from '../agent.controller';
@@ -84,10 +84,11 @@ function harness() {
   const getDeck = vi.fn().mockResolvedValue({ articleId: source.id });
   const get = (key: string) => DEFAULT_PROMPTS.find(p => p.key === key)!.content;
   const flywheel = { retrieveForArticle: async () => ({ mode: 'none', matches: [], injectedChars: 0, promptContext: '' }) };
-  const args = [{ chat }, { get }, { get: getArticle }, { get: getDeck }, flywheel] as unknown as ConstructorParameters<typeof AgentService>;
+  const parseJson = vi.fn();
+  const args = [{ chat, parseJson }, { get }, { get: getArticle }, { get: getDeck }, flywheel] as unknown as ConstructorParameters<typeof AgentService>;
   const service = new AgentService(...args);
   const controller = new AgentController(service, {} as ConstructorParameters<typeof AgentController>[1]);
-  return { chat, getArticle, getDeck, service, controller };
+  return { chat, parseJson, getArticle, getDeck, service, controller };
 }
 
 const user = { id: 'user-1', username: 'tester', role: 'user' };
@@ -159,7 +160,7 @@ describe('explore /step and /observe (mock stores + LLM)', () => {
     expect(messages.slice(2)).toEqual(group);
     expect(opts.tools).toBe(EXPLORE_TOOLS);
     expect(opts.tools.map((t: typeof EXPLORE_TOOLS[number]) => t.function.name)).toEqual([
-      ...AGENT_TOOLS.map(t => t.function.name), 'outline_source', 'read_source', 'inspect_deck', 'split_code',
+      ...AGENT_TOOLS.map(t => t.function.name), 'outline_source', 'read_source', 'inspect_deck', 'split_code', 'checkpoint',
     ]);
   });
 
@@ -260,4 +261,43 @@ describe('explore /step and /observe (mock stores + LLM)', () => {
     }
     expect(chat).not.toHaveBeenCalled();
   });
+});
+
+describe('探索素材版本', () => {
+  it('目录与正文返回同一素材指纹，更新时间不影响版本', () => {
+    const sourceVersion = computeSourceVersion(source);
+    for (const name of ['outline_source', 'read_source'] as const) {
+      const args = name === 'read_source' ? { unitId:'s0' } : {};
+      expect(observeSource(source, name, args)).toMatchObject({ ok:true, data:{sourceVersion} });
+    }
+    expect(computeSourceVersion({ ...source, updatedAt:'later' })).toBe(sourceVersion);
+    expect(computeSourceVersion({ ...source, blocks:source.blocks.slice(1) })).not.toBe(sourceVersion);
+  });
+
+  it('服务端生成初稿期间原文改变，拒绝交付旧初稿', async () => {
+    const { service, parseJson, getArticle } = harness();
+    parseJson.mockReturnValue({blocks:[{kind:'p',text:'重试条件'}]});
+    getArticle.mockResolvedValueOnce(source).mockResolvedValueOnce({...source, title:'已改变'});
+    await expect(service.draft('deck-1',user.id)).rejects.toMatchObject({
+      status:409,response:{details:{code:'STALE_SOURCE',expectedVersion:computeSourceVersion(source)}},
+    });
+  });
+
+  it('模型返回后复读素材，报告请求途中出现的新版本', async () => {
+    const { controller, getArticle } = harness();
+    const newer = { ...source, title:'更新后的标题' };
+    getArticle.mockResolvedValueOnce(source).mockResolvedValueOnce(newer);
+    const result = await controller.step(user, 'deck-1', { mode:'explore', messages:[] });
+    expect(result.sourceVersion).toBe(computeSourceVersion(newer));
+    expect(result.sourceVersion).not.toBe(computeSourceVersion(source));
+  });
+});
+
+it.each(['page','block'])('快捷改写入口在模型调用前检查 %s 锁', async kind => {
+  const {service,getDeck,chat}=harness();
+  getDeck.mockResolvedValue({articleId:source.id,blocks:source.blocks,
+    lockedPages:kind==='page'?[{blockIds:['a']}]:[],lockedBlockIds:kind==='block'?['b']:[]});
+  await expect(service.rewriteBlock('deck-1',user.id,'b')).rejects.toThrow('保护修版');
+  await expect(service.rewritePages('deck-1',user.id,[{index:1,isCover:false,blockIds:['b']}])).rejects.toThrow('保护修版');
+  expect(chat).not.toHaveBeenCalled();
 });

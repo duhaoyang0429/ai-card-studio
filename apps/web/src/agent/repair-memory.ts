@@ -24,7 +24,7 @@ function canonical(value: unknown): string {
 export type FeedbackMode = 'full' | 'specific-only' | 'none';
 
 export function checkpointKey(cp: DeckCheckpoint): string {
-  return canonical([cp.blocks, cp.cover, cp.settings]);
+  return canonical([cp.blocks, cp.cover, cp.settings, cp.lockedBlockIds ?? [], cp.lockedPages ?? []]);
 }
 
 function layout(snapshot: LayoutSnapshot) {
