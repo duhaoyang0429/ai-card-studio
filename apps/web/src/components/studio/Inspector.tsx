@@ -13,14 +13,18 @@ import {
   type SourceImage,
 } from '@rcs/shared';
 import { DECOR_EMOJIS, DECOR_ICONS, isCoverArt, isUploadImage } from '@rcs/shared';
+import type { UseAgentResult } from '../../agent/useAgent';
 import type { CoverArt } from '../../editor/useCoverArt';
+import type { DeckHistory } from '../../editor/useDeckEditor';
 import { plainText } from '../../render/inline';
 import { Icon, type IconName } from '../../ui/icons';
 import { SettingsPanel } from '../SettingsPanel';
 import { AgentLockNote } from './AgentStatus';
+import { AssistantPanel } from './AssistantPanel';
 import { CoverArtPanel } from './CoverArtPanel';
+import type { SaveStatusProps } from './SaveStatus';
 
-export type InspectorTab = 'style' | 'page' | 'stuff';
+export type InspectorTab = 'style' | 'page' | 'stuff' | 'assistant';
 
 export interface PageContext {
   /** 当前第几张，0 是封面 */
@@ -56,11 +60,13 @@ const PANEL_TITLES: Record<InspectorTab, { title: string; sub: string }> = {
   page: { title: '本页', sub: '版面状态、内容块和分页' },
   style: { title: '样式', sub: '整份稿子共用的主题和版式' },
   stuff: { title: '素材', sub: '贴纸、图标和自己上传的图' },
+  assistant: { title: 'AI 助手', sub: '对话式局部改稿与独立技术审查' },
 };
 
 export function Inspector({
   tab,
   locks,
+  article,
   deck,
   updateDeck,
   disabled,
@@ -68,9 +74,14 @@ export function Inspector({
   images,
   actions,
   layoutBlocks,
+  agent,
+  history,
+  save,
+  onJumpToTarget,
 }: {
   tab: InspectorTab;
   locks?: ReactNode;
+  article: SourceArticle;
   deck: Deck;
   updateDeck: (updater: (prev: Deck) => Deck) => void;
   disabled: boolean;
@@ -78,6 +89,10 @@ export function Inspector({
   images: SourceImage[];
   actions: InspectorActions;
   layoutBlocks: Map<string, CardBlock>;
+  agent: UseAgentResult;
+  history: DeckHistory;
+  save: SaveStatusProps;
+  onJumpToTarget: (target: { pageIndex?: number; blockId?: string }) => void;
 }) {
   const head = PANEL_TITLES[tab];
   return (
@@ -88,11 +103,20 @@ export function Inspector({
       </header>
 
       <div className="st-panel-body">
-        {disabled ? <AgentLockNote /> : null}
+        {disabled && tab !== 'assistant' ? <AgentLockNote /> : null}
         {tab === 'style' ? (
           <SettingsPanel deck={deck} updateDeck={updateDeck} disabled={disabled} />
         ) : tab === 'stuff' ? (
           <StuffTab images={images} disabled={disabled} actions={actions} />
+        ) : tab === 'assistant' ? (
+          <AssistantPanel
+            article={article}
+            deck={deck}
+            agent={agent}
+            history={history}
+            save={save}
+            onJumpToTarget={onJumpToTarget}
+          />
         ) : (
           <PageTab locks={locks} deck={deck} disabled={disabled} page={page} images={images} actions={actions} layoutBlocks={layoutBlocks} />
         )}

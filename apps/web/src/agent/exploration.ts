@@ -208,9 +208,18 @@ export class ExplorationRun {
   private triedPreview = false;
   private pendingReview?: ReviewReport;
   private truncated?: { round: number; reasoningExhausted: boolean };
+  /** 任一轮有效画布写入后置真；用户指令尚未落实前禁止 suggestFinish 早收提示 */
+  private written = false;
+  private readonly userDirective?: string;
 
   constructor(private readonly reserve = true, private readonly dynamic = true,
-              private readonly enablePreviewVariants = true) {}
+              private readonly enablePreviewVariants = true, userDirective?: string) {
+    this.userDirective = userDirective?.trim() || undefined;
+  }
+
+  get hasWritten(): boolean {
+    return this.written;
+  }
 
   /** 每次成功占用一个 delegate_review 名额；返回 false 表示已达到 2 次上限。 */
   reserveDelegateReview(): boolean {
@@ -284,7 +293,10 @@ export class ExplorationRun {
     const soft = layoutTodo({ ...snapshot, report: { ...snapshot.report,
       overflowPages: [], exceedsPlatformLimit: false, ...((previewShotHint || pendingHint) ? { thinPages: [] } : {}) } }, deck.blocks);
     // 按需探索模式尚未调用过任何原文/源码读工具时，禁止早收提示，消除首轮跳步 finish。
-    const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report) && this.reads.size > 0;
+    // 用户下达改稿指令但尚未实际写入时同样禁止早收，避免模型跳过指令直接 finish。
+    const directivePending = !!this.userDirective && !this.written;
+    const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report) &&
+      this.reads.size > 0 && !directivePending;
     let timing = suggestFinish ? '' : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
     if (commitOnly) {
       timing = this.dynamic
@@ -308,8 +320,12 @@ export class ExplorationRun {
     const previewHint = previewShotHint
       ? `当前无硬错误，但 index 为 ${thinPages.join('、')} 的页偏空。建议调用 preview_variants({includeSplitMerge:true, reason:"优化偏空页"})。优先考虑 layoutHealthy、lockOk、codeOk 均为 true 的候选，确认内容合理后再应用。没有合适候选可以保留原稿。`
       : undefined;
+    const directiveHint = this.userDirective
+      ? `[用户指令·必须完成] ${this.userDirective}${this.written ? '' : '（尚未按指令改稿，请先落实修改，不要直接 finish）'}`
+      : undefined;
     const firstLine = commitOnly ? commitHint : (pendingHint ?? previewHint);
     return [
+      directiveHint,
       firstLine,
       suggestFinish && '当前硬校验与版面指标已全部达标；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算。',
       `第 ${round}/${MAX_EXPLORE_ROUNDS} 轮，按已报告用量还剩 ${remaining} Token。${timing}`,
@@ -339,6 +355,7 @@ export class ExplorationRun {
   record(message: AgentMessage, turn: ExplorationTurn, changed: boolean): ExplorationExit | undefined {
     this.context.record(message, turn.replies);
     if (changed) {
+      this.written = true;
       this.seen.clear();
       this.pages.clear();
       this.pendingReview = undefined;

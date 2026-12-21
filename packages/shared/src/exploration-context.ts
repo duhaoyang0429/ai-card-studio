@@ -31,7 +31,7 @@ interface ContextInput {
   contentType: ContentType;
   targetCards: number;
   todo: string;
-  constraints?: string;
+  constraints?: string; userDirective?: string;
   source?: ArticleIndex;
   sourceVersion?: string;
   lockedBlockIds?: string[];
@@ -331,11 +331,11 @@ export class ExplorationContext {
   }
 
   build(input: ContextInput): AgentMessage[] {
-    const version = input.sourceVersion ?? input.source?.sourceVersion;
+    const version = input.sourceVersion ?? input.source?.sourceVersion; const directive = input.userDirective?.trim();
     if (version !== undefined) this.setSourceVersion(version);
     const pinned = user([
       `创作任务：${input.contentType}，目标 ${input.targetCards} 张。`,
-      input.constraints,
+      input.constraints, directive && `用户指令（必须完成，不可忽略）：${directive}`,
       version && 'sourceVersion=' + version,
       '锁定约束（不可修改）' + JSON.stringify({
         lockedBlockIds:input.lockedBlockIds ?? [], lockedPages:input.lockedPages ?? [],

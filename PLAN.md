@@ -1,130 +1,130 @@
-# AI Card Studio · M3.2 TypeScript 单文件源码支持计划
+# AI Card Studio · M4 编辑台 AI 创作助手与独立技术审查面板计划
 
 **状态｜待用户确认，尚未开工**　　2026 年 12 月 21 日
 
-本次仅起草计划。收到用户明确确认后，单批实施并先跑全量离线验收（零付费调用）；验收通过并归档后，可按需对本项目真实源码（[runner.ts](apps/web/src/agent/runner.ts) / [exploration-context.ts](packages/shared/src/exploration-context.ts)）运行一次端到端讲解演示。
+本次仅起草计划。收到用户明确确认后，单批实施并先跑全量离线验收（含真实 Edge 浏览器界面回归，零付费模型调用）。
 
 ---
 
-## 1. 阶段定位与范围边界
+## 1. 阶段定位与产品目标
 
-**目标**：将 M3.1 已验证跑通的单文件 Java 源码讲解引擎扩展为**可插拔多语言源码引擎（Java + TypeScript / TSX）**，验证 AST 符号抽象、渐进式按需读码、`sourceRef` 原样水合与确定性源码溯源校验的跨语言通用性，并跑通**「用 AI Card Studio 讲解本项目自身 `runner.ts`」**的自举验收场景。
+M1–M3 已经打通底层 Agent Harness、三层 CAS/双层锁、以及 Java + TypeScript 多语言源码引擎与隔离式审查 Sub-Agent（`CodeReviewService`）。M4 是**产品形态收官阶段**，补齐最后两块面向真实用户的交互拼图：
+1. **把隔离审查 Sub-Agent 真正接进产品主流程**：在编辑台右侧新增「**独立技术审查**」可视化工作流（源码模式专属）——用户点击运行 → 展示带源码行号依据的结构化 `ReviewIssue` → 一键定位到画布对应块/页 → 勾选认可条目 → 一键交给主 Agent 在独立预算下先修技术事实再重排，从产品架构上彻底解耦 M3.1.2 发现的「80K 尾轮事实 vs 排版冲突」；
+2. **对话式局部改稿助手（文章 & 源码通用）**：支持用户用自然语言指挥 Agent 局部改稿（如“第 3 页加个例子，保留锁定页”“把偏空页优化一下”），支持实时展示可折叠的工具执行轨迹、随时停止、以及**整轮 AI 改动一键撤销**。
 
-**工程红线（极简、零新依赖、零库迁移）**：
-- **零新依赖**：复用 `apps/server` 已安装的 `web-tree-sitter` 与 `tree-sitter-wasms/out/{tree-sitter-typescript.wasm,tree-sitter-tsx.wasm}`（已核实两个 `.wasm` 文件均已在本地 `node_modules` 就绪），**严禁用正则冒充 TS AST**；
-- **零数据库变更**：`Article.sourceKind` 与 `Article.sourceMeta` 已在 M3.1 同步至 PostgreSQL，本次无需改动 `schema.prisma`；
-- **对 Java、Markdown 与既有 444 项单测 100% 向下兼容**：不破坏 `initJavaAst`/`parseJavaSource`、`CODE_REVIEW_SYSTEM_PROMPT`、`fromJava` 与历史评测脚本。
+**产品极简原则**：
+- 默认界面简洁直观，不暴露内部工程术语；工具执行轨迹默认折叠、按需展开（方便开发者与面试演示查看）；
+- **零数据库变更、零服务端新路由**（100% 复用既有 `POST /agent/decks/:deckId/step`、`observe`、`review` 与三层 CAS / 双层锁定基础设施）。
 
 ---
 
-## 2. 契约扩展与模块设计
+## 2. 契约设计与核心机制
 
-### 2.1 共享契约扩展（[source.ts](packages/shared/src/types/source.ts)）
+### 2.1 `RunOptions` 与永驻任务约束（[runner.ts](apps/web/src/agent/runner.ts)、[exploration.ts](apps/web/src/agent/exploration.ts)、[exploration-context.ts](packages/shared/src/exploration-context.ts)）
 
-```ts
-export type CodeLanguage = 'java' | 'typescript';
+1. **`RunOptions` 新增 3 个可选字段**：
+   ```ts
+   /** 用户自然语言改稿指令（对话式助手 / 审查选中条目修订），作为永驻任务约束保留 */
+   userDirective?: string;
+   /** 已有稿件的局部改稿跳过 api.draft()，直接进入 explore 修订循环 */
+   skipDraft?: boolean;
+   /** 从独立审查面板发起修订时注入的已勾选 ReviewReport */
+   initialReviewReport?: ReviewReport;
+   ```
+2. **永驻任务约束（防 64K 压缩丢失 & 防跳过指令早收）**：
+   - 当 `userDirective?.trim()` 非空时：
+     - `runAgent` 在 `explore` 模式下将该指令拼入 `ExplorationContext` 的 `pinned` 任务约束（永不被 64K 历史压缩淘汰），并在 `ExplorationRun.todo()` 顶部明确提示当前必须完成的用户要求；
+     - `ExplorationRun` 记录 `hasWritten`（任意有效画布写入后置 `true`）：**存在 `userDirective` 且 `!this.hasWritten` 时，禁止发出 `suggestFinish` 早收提示**，避免模型看到当前版面健康就直接 `finish` 而忽略用户的改稿指令；
+     - 当 `skipDraft === true` 时，即使初始草稿非空也绝不触发 `api.draft()`，直接测量当前画布并进入 `explore` 修订循环。
+3. **审查意见一键转修**：
+   - 当传入 `initialReviewReport` 时，在 Round 1 前将其写入 `explore.context.recordCheckpointReview(initialReviewReport)` 并调用 `explore.setPendingReview(initialReviewReport)`，使主 Agent 第 1 轮即可见到 `[优先核验·独立审查]`，且拥有完整的 10 轮 / 80K 独立预算完成「事实修订 → 排版收束」。
 
-export type CodeSymbolKind =
-  | 'package'
-  | 'class'
-  | 'interface'
-  | 'enum'
-  | 'record'
-  | 'constructor'
-  | 'method'
-  | 'field'
-  | 'type'
-  | 'function'
-  | 'const';
-```
+### 2.2 `useAgent` 对话指令入口与整轮一键撤销（[useAgent.ts](apps/web/src/agent/useAgent.ts)）
 
-- `CodeSymbol.kind` 扩展支持 TS 常见的 `'type'`（`type_alias_declaration`）、`'function'`（函数声明与顶层箭头/函数表达式）、`'const'`（导出常量）；
-- `.ts` 与 `.tsx` 均归入 `language: 'typescript'`，解析层根据 `fileName` 是否以 `.tsx` 结尾自动选择 `tree-sitter-tsx.wasm` 或 `tree-sitter-typescript.wasm`；
-- `code-grounding.ts` 与 `patches.ts` 天然读取 `meta.language`（自动填充 `lang: 'typescript'`），确保 `sourceRef` 原样水合、`split_code` 切分与 `verifyCodeGrounding` 跨语言无缝复用。
+1. **`UseAgentResult` 扩展**：
+   ```ts
+   export interface AgentDecisionEntry {
+     round: number;
+     tool: string;
+     status: 'executed' | 'blocked';
+     changed: boolean;
+     reason?: string;
+   }
+   ```
+   - 新增 `instruct: (directive: string, opts?: { model?: string; reviewReport?: ReviewReport }) => void`；
+   - 新增 `decisions: AgentDecisionEntry[]`（记录当前/最近一次运行的工具决策轨迹，新运行开始时清空）；
+   - 新增 `lastRunChanged: boolean`（标识最近一次 `instruct()` 是否实际修改了画布，供面板提示是否可一键撤销）。
+2. **单快照整轮撤销（兼容既有 `Undo/Redo` 且不误触发并发冲突）**：
+   - `instruct()` 强制以 `mode: 'explore'`、`skipDraft: true` 启动 `runAgent`；
+   - 仅在本次 `instruct()` 运行的**第一次实际落盘画布改动时**，向 `updateDeck(..., { history: true })` 写入 **1 条**撤销快照（同轮后续多次补丁仍传 `{ history: false }`）；
+   - 因为 `updateAgentDeck` 走 `edit(false)`，此举**不递增 `userEditSeq`**（绝不误判为用户手改导致自身中断），同时用户按一次 `Ctrl/Cmd+Z` 或点面板「撤销上次 AI 改动」即可把整轮多步修改一次还原。
 
-### 2.2 服务端 TypeScript / TSX WASM AST 与统一分发层
+### 2.3 编辑台右侧「AI 助手」页签与交互面板
 
-1. **新增 `apps/server/src/articles/ts-ast.ts`**：
-   - 使用 `web-tree-sitter` 加载 `tree-sitter-typescript.wasm`（`.ts`）与 `tree-sitter-tsx.wasm`（`.tsx`），进程级单例缓存；
-   - 实现 `initTypeScriptAst()` 与 `parseTypeScriptSource(code: string, fileName: string, instruction?: string): CodeSourceMeta`：
-     - `imports`：提取 `import_statement`（上限 40 条，与 Java 口径一致）；
-     - `symbols`：提取顶层与类内符号，带精确 1-based `startLine..endLine`、紧凑 `signature`（不含函数/类体）、`parentId`、`annotations`（装饰器 `@Injectable()` 等）与语法级 `calls`（从 `call_expression` 提取标识符或成员方法名，去重，明确为语法调用名而非跨文件类型解析）：
-       - `class_declaration` / `abstract_class_declaration` → `'class'`
-       - `interface_declaration` → `'interface'`
-       - `type_alias_declaration` → `'type'`
-       - `enum_declaration` → `'enum'`
-       - `function_declaration`（含 `export` / `async`）→ `'function'`
-       - 顶层 `lexical_declaration` / `variable_declaration`：若初始化为 `arrow_function` / `function_expression` 则记为 `'function'`；若为 `export const` 常量则记为 `'const'`（避免把函数体内局部变量塞进大纲）；
-       - 类成员 `method_definition`（`constructor` 或 `method`）、`public_field_definition`（`field`）；
-     - **容错**：含局部语法错误的 TS/TSX 片段不抛异常，`hasSyntaxError: true` 并尽量返回已解析符号。
-2. **新增 `apps/server/src/articles/code-ast.ts`**：
-   - 封装 `initCodeAst(language)`、`parseCodeSource(language, code, fileName, instruction?)`、`inferCodeLanguage(fileName, explicit?)` 与 `normalizeCodeFileName(name, language)`，统一分发至 `java-ast.ts` / `ts-ast.ts`。
-3. **更新 `CreateArticleDto` 与 `ArticlesService.create()`**：
-   - `CreateArticleDto.language` 允许 `@IsIn(['java', 'typescript'])`；
-   - 当 `sourceKind === 'code'` 时，若未显式传 `language`，按 `fileName` 后缀推断（`\.tsx?$` → `'typescript'`，其余默认 `'java'` 兼容 M3.1）；
-   - 生成兼容 `blocks: [{ id: 'sb0', kind: 'h2', text: fileName }, { id: 'sb1', kind: 'code', lang: language, code: rawSource }]`。
-
-### 2.3 语言感知的提示词与独立审查
-
-- [draft-spec.ts](apps/server/src/llm/draft-spec.ts)、[agent.service.ts](apps/server/src/llm/agent.service.ts)、[tools.ts](apps/server/src/llm/tools.ts)：将“Java 单文件源码讲解”泛化为按 `sourceMeta.language` 动态输出 `Java` 或 `TypeScript`（保持工具 JSON Schema 完全扁平，无 `if/then/oneOf/anyOf`）；
-- [code-review.service.ts](apps/server/src/llm/code-review.service.ts)：新增 `buildCodeReviewSystemPrompt(language: CodeLanguage)`，保留既有 `export const CODE_REVIEW_SYSTEM_PROMPT = buildCodeReviewSystemPrompt('java')`（确保 `code-review.spec.ts` 原断言零破坏），同时 TypeScript 审查使用 `TypeScript 技术评审员` 提示词。
-
-### 2.4 前端统一「源码讲解」入口（Java + TypeScript）
-
-- [create.ts](apps/web/src/store/create.ts) & [endpoints.ts](apps/web/src/api/endpoints.ts)：
-  - 扩展支持 `.java` / `.ts` / `.tsx` 文件读取（`readCodeFile(file)` 自动识别语言），新增 `fromCode(code, fileName, language, instruction)` 并保留 `fromJava` 兼容别名；
-- [CreateDialog.tsx](apps/web/src/components/CreateDialog.tsx)：
-  - 将「源码讲解（Java）」页签升级为「**源码讲解**」，支持选择语言（`Java` / `TypeScript`）、拖入或选择 `.java` / `.ts` / `.tsx` 文件（自动切换对应语言与默认文件名）以及填写自然语言创作要求。
+1. **Dock 集成**（[CardStudio.tsx](apps/web/src/components/CardStudio.tsx)、[Inspector.tsx](apps/web/src/components/studio/Inspector.tsx)）：
+   - `InspectorTab` 扩展为 `'style' | 'page' | 'stuff' | 'assistant'`；
+   - 在右侧 Dock 栏新增 `{ tab: 'assistant', icon: 'generate', label: 'AI 助手' }`；
+   - `CardStudio` 透传 `article`、`agent`、`history`、`save`、以及画布定位回调 `onJumpToTarget({ pageIndex?: number; blockId?: string })`（按 `blockId` 在 `layout.pages` 中反查真实页码并 `goTo(pageIdx + 1, 'smooth', true)` + `setSelectedId(blockId)`；无 `blockId` 但有 `pageIndex` 时直接跳至对应正文页）。
+2. **新增 `apps/web/src/components/studio/AssistantPanel.tsx` 与样式（[studio.css](apps/web/src/studio.css)）**：
+   - **顶部安全状态条**：显示当前锁定保护数量（如 `已锁定 2 块 · 1 页，AI 自动保护`）以及「撤销上次改动」按钮（调用 `history.undo()`，仅 `!agent.running && history.canUndo` 时可点）；若处于 `save.conflict`，禁用发起新审查与新指令并提示先解决保存冲突。
+   - **模块 A · 独立技术审查（仅 `isCodeSource(article)` 展示）**：
+     - 可选审查重点输入框（`focus`）+ 「运行独立技术审查」按钮（调用 `agentApi.review`，加载态显示进度并支持取消）；
+     - 展示 `ReviewReport`：`verdict` 标签（`审查通过` / `发现 N 处待核验`）、`summary`、透明 Token 消耗（`usage`）、以及过期提醒（当当前 `explorationKey(deck)` 与发起审查时不一致，提示「稿件已变更，建议重新审查」）；
+     - 逐条展示 `ReviewIssue`：勾选框（默认勾选 `critical` / `major`）、严重度徽章、源码行号标签（如 `L20–L24`）、「定位」按钮（高亮并滚动到对应块/页）、`claim` / `evidence` / `suggestion`；
+     - 「按选中意见让 AI 修订（已选 K 条）」按钮：组装只含已勾选 `issues` 的 `ReviewReport` 与清晰 `userDirective`，调用 `agent.instruct(...)`。
+   - **模块 B · 对话式局部改稿（文章 & 源码通用）**：
+     - 展示本次会话的指令记录（用户输入 + AI 状态/最终 `finishSummary` 或 `note` + **默认折叠的「执行轨迹（N 步）」**详情，展开显示 `round / tool / status / changed / reason`）；
+     - 2～3 个上下文感知的快捷指令胶囊（如“优化当前页表达”“解决偏空页并保护已锁定页”“核对本页源码引用”）；
+     - 多行输入框（支持 `Ctrl/Cmd + Enter` 发送）+ 「发送指令」/ 运行中「停止」按钮。
 
 ---
 
 ## 3. 允许修改的文件路径白名单
 
-- `packages/shared/src/types/source.ts`
-- `apps/server/src/articles/ts-ast.ts`（新增）
-- `apps/server/src/articles/code-ast.ts`（新增）
-- `apps/server/src/articles/__tests__/ts-ast.spec.ts`（新增）
-- `apps/server/src/articles/dto/create-article.dto.ts`
-- `apps/server/src/articles/articles.service.ts`
-- `apps/server/src/llm/tools.ts`
-- `apps/server/src/llm/draft-spec.ts`
-- `apps/server/src/llm/agent.service.ts`
-- `apps/server/src/llm/code-review.service.ts`
-- `apps/server/src/llm/__tests__/code-review.spec.ts`
-- `apps/server/src/llm/__tests__/explore.spec.ts`
-- `apps/web/src/api/endpoints.ts`
-- `apps/web/src/store/create.ts`
-- `apps/web/src/components/CreateDialog.tsx`
-- `scripts/benchmarks/__tests__/explore-dom.mjs`
+- `packages/shared/src/exploration-context.ts`
+- `packages/shared/src/__tests__/exploration-context.spec.ts`
+- `apps/web/src/agent/exploration.ts`
+- `apps/web/src/agent/runner.ts`
+- `apps/web/src/agent/useAgent.ts`
+- `apps/web/src/agent/__tests__/explore-runner.spec.ts`
+- `apps/web/src/agent/__tests__/use-agent.spec.ts`（新增，或复用既有 `useAgent` 单测文件）
+- `apps/web/src/components/studio/AssistantPanel.tsx`（新增）
+- `apps/web/src/components/studio/Inspector.tsx`
+- `apps/web/src/components/CardStudio.tsx`
+- `apps/web/src/studio.css`
+- `scripts/benchmarks/__tests__/studio-assistant.mjs`（新增，真实 Edge 浏览器本地 mock 接口端到端回归）
 
 ---
 
 ## 4. 验收标准与命令（全程离线，零付费调用）
 
-必须新增并跑通以下测试与反例：
-1. **真实项目源码自举 AST 解析（`ts-ast.spec.ts`）**：
-   - 使用真实 WASM 解析本项目真实文件：[runner.ts](apps/web/src/agent/runner.ts)（>1,300 行）、[exploration-context.ts](packages/shared/src/exploration-context.ts)、以及真实 TSX 文件 [BlockView.tsx](apps/web/src/render/BlockView.tsx)；
-   - 断言 `hasSyntaxError === false`，准确提取 `runAgent`、`ExplorationContext`（含类方法与 `calls`）、`BlockView`、导出常量/类型/接口的精确 1-based 起止行号；
-   - 覆盖装饰器（`@Injectable`）、局部语法错误容错（`hasSyntaxError === true` 不抛错）、CRLF 行尾与空文件。
-2. **服务端按需读码、水合与审查跨语言验证（`explore.spec.ts`、`code-review.spec.ts`）**：
-   - `observeSource` 对 TS 源码（以真实 `exploration-context.ts` 或 TS 样例）正确返回 AST `outline_source` 及 `symbolId` / `startLine..endLine` / `query` 精确行号片段；
-   - `AgentService.step()` 与 `CodeReviewService.review()` 对 `language='typescript'` 注入 TypeScript 提示词且隔离不泄漏主历史，同时保持 `language='java'` 所有旧单测全绿。
-3. **真实 Edge DOM 自举渲染回归（`explore-dom.mjs`）**：
-   - 用真实 `runner.ts` 或 `exploration-context.ts` 片段构造 TypeScript 源码讲解场景，跑通 `revise_blocks` 仅传 `sourceRef` 自动水合（自动补齐 `lang: 'typescript'`）→ `split_code` 拆分并分流 `highlightLines` → `verifyCodeGrounding` 通过 → 真实 Edge DOM 渲染验证 `.b-code-line` 行数与绝对行号零幽灵空行。
+必须新增并跑通以下测试与端到端回归：
+1. **指令永驻与防早收单测（`exploration-context.spec.ts`、`explore-runner.spec.ts`）**：
+   - 64K 极限上下文压测下，`pinned` 中的 `userDirective` 完整保留不丢失；
+   - `skipDraft: true` 跳过 `api.draft()` 直接进入 `explore` 循环；
+   - 存在 `userDirective` 且尚未改稿时，即使当前版面健康也**不发出 `suggestFinish`**；
+   - 传入 `initialReviewReport` 时，第 1 轮 `todo` 顶部出现 `[优先核验·独立审查]`，改稿后自动清空且工作集审查折叠为 `stale`。
+2. **`useAgent.instruct` 整轮撤销与轨迹单测（`use-agent.spec.ts`）**：
+   - 验证 `instruct()` 强制走 `explore` + `skipDraft: true`，实时收集 `decisions`；
+   - 连续执行 2 次 `revise_blocks` 后，撤销栈只新增 **1 条**快照，调用 1 次 `undo()` 完整回到指令前画布，且运行期间 `userEditSeq` 不被错误递增。
+3. **真实 Edge 生产构建界面回归（`scripts/benchmarks/__tests__/studio-assistant.mjs`，走本地 mock 服务端，0 付费模型调用）**：
+   - 打开源码稿件编辑台 → 切到右侧「AI 助手」页签 → 点击「运行独立技术审查」展示 2 条模拟 `issues`（含行号与严重度）→ 点击「定位」验证画布跳至对应页并选中目标块 → 仅勾选第 1 条点击「按选中意见让 AI 修订」→ 验证请求携带勾选意见、锁定块未被改写、工具轨迹可展开查看 → 点击「撤销上次改动」验证画布完整回滚。
 
-标准离线验收命令（`ds_run_and_triage`，`offline: true`）：
+标准离线命令（`ds_run_and_triage`，`offline: true`）：
 1. `shared`
 2. `typecheck`
-3. `test`（既有 444 项 + M3.2 新增单测全绿，0 失败）
+3. `test`（既有 457 项 + M4 新增单测全绿，0 失败）
 4. `build`
-5. `node scripts/benchmarks/__tests__/explore-dom.mjs`
+5. `node scripts/benchmarks/__tests__/studio-assistant.mjs`
+6. `node scripts/benchmarks/__tests__/explore-dom.mjs`
 
 ---
 
 ## 附录　已完成里程碑索引
 
-- **M3.1.2 三模型审查门禁配对实测**：提交 `31574f8`（444 项单测、三模型 24 条 100% 正常提交、验证知识点正交互效应 `+0pp → +5pp → +10pp` 并保持自动门禁默认关闭，见 [M3.1.2三模型审查门禁对照/验收报告.md](evals/benchmarks/exploration/M3.1.2三模型审查门禁对照/验收报告.md)）。
-- **M3.1.1 检查点双触发审查门禁**：实现 `a4f90e1`、单变量配对复测 `73d75ae`（见 [M3.1.1审查门禁对照/验收报告.md](evals/benchmarks/exploration/M3.1.1审查门禁对照/验收报告.md)）。
-- **M3.1 Java 单文件源码讲解模式**：Batch 1 `1243dba`、Batch 2 `30af92c`（PostgreSQL 实库升级同步）、16 条双开关实测 `2b2504a`（见 [M3.1源码讲解实测/验收报告.md](evals/benchmarks/exploration/M3.1源码讲解实测/验收报告.md)）。
-- **M2-P0 低成本多方案试排**：实现 `510bb6b`、32 条双模型效率对照与止损 `a38eda6`。
+- **M3.2 TypeScript 单文件源码支持**：提交 `6f2100f`（457 项单测、真实 WASM 解析本项目 `runner.ts`/`exploration-context.ts`/`BlockView.tsx`、Edge DOM 10/10 回归通过）。
+- **M3.1.2 三模型审查门禁配对实测**：提交 `31574f8`（三模型 24 条 100% 正常提交、验证强模型知识点正交互效应 `+0pp → +5pp → +10pp`）。
+- **M3.1.1 检查点双触发审查门禁**：实现 `a4f90e1`、复测 `73d75ae`。
+- **M3.1 Java 单文件源码讲解模式**：Batch 1 `1243dba`、Batch 2 `30af92c`（PostgreSQL 实库升级同步）、16 条实测 `2b2504a`。
+- **M2-P0 低成本多方案试排**：实现 `510bb6b`、效率对照与止损 `a38eda6`。
 - **M1 Agent Harness 地基与安全锁**：实现 `5ab2b9d`、封板验收 `3622a47`。

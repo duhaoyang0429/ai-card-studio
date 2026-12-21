@@ -1788,3 +1788,83 @@ describe('M3.1 源码讲解确定性溯源', () => {
     });
   });
 });
+
+describe('M4 对话式指令与审查意见转修', () => {
+  const convergence = '当前硬校验与版面指标已全部达标';
+  const directive = '把第 2 页的描述改成仅在超时后重试';
+
+  it('skipDraft 跳过 api.draft 与 applyDraft，直接对现稿进入 explore 修订循环', async () => {
+    const h = setup([[edit], [finish]]);
+    const draftSpy = vi.fn(h.api.draft);
+    h.api.draft = draftSpy;
+    await h.run({ skipDraft: true, userDirective: directive });
+    expect(draftSpy).not.toHaveBeenCalled();
+    expect(h.conditions.drafts).toBe(0);
+    expect(h.prompts).toHaveLength(2);
+    expect(h.prompts[0]![0]!.content).toContain('用户指令（必须完成，不可忽略）');
+    expect(h.prompts[0]![0]!.content).toContain(directive);
+    const todo = h.prompts[0]!.at(-1)!.content!.split('待办：').at(-1)!;
+    expect(todo.split('\n')[0]).toContain('[用户指令·必须完成]');
+    expect(todo.split('\n')[0]).toContain(directive);
+    expect(h.conditions.edits).toBe(1);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('存在 userDirective 且尚未改稿时即使版面健康也不发 suggestFinish，改稿后恢复', async () => {
+    const h = setup([[tool('read_source', { unitId: 's0' })], [edit], [finish]]);
+    await h.run({ userDirective: directive });
+    expect(h.prompts[0]!.at(-1)!.content).toContain('[用户指令·必须完成]');
+    expect(h.prompts[0]!.at(-1)!.content).not.toContain(convergence);
+    const round2 = h.prompts[1]!.at(-1)!.content!;
+    expect(round2).toContain('已取回原文片段');
+    expect(round2).not.toContain(convergence);
+    expect(round2.split('待办：').at(-1)!.split('\n')[0]).toContain('[用户指令·必须完成]');
+    expect(round2.split('待办：').at(-1)!.split('\n')[0]).toContain('尚未按指令改稿');
+    expect(h.prompts[2]!.at(-1)!.content).toContain(convergence);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('无 userDirective 时健康画布读后仍正常发出 suggestFinish（回归保护）', async () => {
+    const h = setup([[tool('read_source', { unitId: 's0' })], [edit], [finish]]);
+    await h.run();
+    expect(h.prompts[1]!.at(-1)!.content).toContain(convergence);
+  });
+
+  it('initialReviewReport 在第 1 轮 todo 顶部注入优先核验，改稿后清空且审查折叠为 stale', async () => {
+    const report: ReviewReport = {
+      verdict: 'needs_fix',
+      summary: '旧审查结论-M4',
+      issues: [{
+        severity: 'major', category: 'technical_fact', blockId: 'p', sourceLines: [2, 3],
+        claim: '画布描述不完整', evidence: '源码第 2-3 行', suggestion: '补充重试条件',
+      }],
+      checkedAtCanvasVersion: 0,
+      sourceVersion: 'v1',
+      usage: { promptTokens: 700, completionTokens: 300 },
+    };
+    const h = setup([[edit], [finish]]);
+    await h.run({ initialReviewReport: report });
+    const first = h.prompts[0]!.at(-1)!.content!;
+    expect(first.split('待办：').at(-1)!.split('\n')[0]).toContain('[优先核验·独立审查]');
+    expect(first).toContain('画布描述不完整');
+    expect(JSON.stringify(h.prompts[0])).toContain('旧审查结论-M4');
+    const second = JSON.stringify(h.prompts[1]);
+    expect(second).toContain('旧审查结论已过期');
+    expect(second).not.toContain('旧审查结论-M4');
+    expect(h.prompts[1]!.at(-1)!.content!.split('待办：').at(-1)!.split('\n')[0]).not.toContain('[优先核验·独立审查]');
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+
+  it('传 initialReviewReport 且 done 时仍先执行改稿指令而非早收', async () => {
+    const report: ReviewReport = {
+      verdict: 'pass', summary: '无问题', issues: [],
+      checkedAtCanvasVersion: 0, sourceVersion: 'v1',
+    };
+    const h = setup([[tool('read_source', { unitId: 's0' })], [edit], [finish]]);
+    await h.run({ initialReviewReport: report, userDirective: directive });
+    expect(h.prompts[0]!.at(-1)!.content).not.toContain(convergence);
+    expect(h.prompts[1]!.at(-1)!.content).not.toContain(convergence);
+    expect(h.conditions.edits).toBe(1);
+    expect(h.states.at(-1)?.exitStatus).toBe('completed');
+  });
+});

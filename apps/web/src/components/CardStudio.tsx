@@ -57,6 +57,7 @@ const DOCK: Array<{ tab: InspectorTab; icon: IconName; label: string }> = [
   { tab: 'page', icon: 'page', label: '本页' },
   { tab: 'style', icon: 'style', label: '样式' },
   { tab: 'stuff', icon: 'shapes', label: '素材' },
+  { tab: 'assistant', icon: 'generate', label: 'AI 助手' },
 ];
 
 export function CardStudio({
@@ -85,6 +86,7 @@ export function CardStudio({
   const stageRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const followRef = useRef<string | null>(null);
+  const skipTabRef = useRef<string | null>(null);
   const syncingRef = useRef(false);
   const [fit, setFit] = useState(0.48);
   const [zoom, setZoom] = useState<number | null>(null);
@@ -205,10 +207,29 @@ export function CardStudio({
     followRef.current = null;
   }, [layout.pages]);
 
-  // 选中一块内容时自动切到「本页」，省掉一次手动点击
+  // 选中一块内容时自动切到「本页」，省掉一次手动点击；从 AI 助手定位时不打断当前面板
   useEffect(() => {
-    if (selectedId) setTab('page');
+    if (!selectedId) return;
+    if (skipTabRef.current === selectedId) {
+      skipTabRef.current = null;
+      return;
+    }
+    skipTabRef.current = null;
+    setTab('page');
   }, [selectedId]);
+
+  const jumpToTarget = ({ pageIndex, blockId }: { pageIndex?: number; blockId?: string }) => {
+    if (blockId) {
+      const pageIdx = layout.pages.findIndex((p) => p.blockIds.includes(blockId));
+      if (pageIdx >= 0) {
+        skipTabRef.current = blockId;
+        goTo(pageIdx + 1, 'smooth', true);
+        setSelectedId(blockId);
+        return;
+      }
+    }
+    if (pageIndex !== undefined) goTo(pageIndex + 1, 'smooth', true);
+  };
 
   const slots = useMemo(
     () => (layout.measured ? buildSlots(deck, layout.pages, layout.blockMap, images) : []),
@@ -617,10 +638,15 @@ export function CardStudio({
 
         <Inspector
           tab={tab}
+          article={article}
           deck={deck}
           updateDeck={updateDeck}
           disabled={agent.running || busy}
           page={pageContext}
+          agent={agent}
+          history={history}
+          save={save}
+          onJumpToTarget={jumpToTarget}
           locks={<LockControls deck={deck} layout={layout} index={index} selectedId={selectedId}
             disabled={agent.running || busy || !!save.conflict} updateDeck={updateDeck} />}
           images={article.images.filter((img) => img.url)}

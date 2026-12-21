@@ -19,6 +19,7 @@ import {
   type DeckSettings,
   type DraftProposal,
   type LayoutSnapshot,
+  type ReviewReport,
   type ReviseBlocksArgs,
   type SemanticConfirmDecision,
   type SemanticConfirmProposal,
@@ -82,11 +83,25 @@ export interface UseAgentOptions extends Pick<RunOptions, 'maxTotalTokens' | 'ma
   enableSemanticConfirm?: boolean;
 }
 
+export interface AgentDecisionEntry {
+  round: number;
+  tool: string;
+  status: 'executed' | 'blocked';
+  changed: boolean;
+  reason?: string;
+}
+
 export interface UseAgentResult {
   state: AgentRunState;
   running: boolean;
   start: (model?: string) => void;
+  /** 对话式局部改稿：强制 explore + skipDraft，整轮多步改动画成 1 条撤销快照 */
+  instruct: (directive: string, opts?: { model?: string; reviewReport?: ReviewReport }) => void;
   stop: () => void;
+  /** 当前/最近一次运行的工具执行轨迹（新运行开始时清空） */
+  decisions: AgentDecisionEntry[];
+  /** 最近一次 instruct() 是否实际修改了画布 */
+  lastRunChanged: boolean;
   /** 隔离试排队首的测量请求，不触碰正式稿、自动保存与历史 */
   trial: TrialMeasureRequest | null;
   /** 语义选图待确认卡（phase === 'awaiting_confirm' 时非空，确认前零副作用） */
@@ -223,6 +238,8 @@ export function useAgent(
 ): UseAgentResult {
   const [state, setState] = useState<AgentRunState>(IDLE);
   const [trial, setTrial] = useState<TrialMeasureRequest | null>(null);
+  const [decisions, setDecisions] = useState<AgentDecisionEntry[]>([]);
+  const [lastRunChanged, setLastRunChanged] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const runSeqRef = useRef(0);
   const activeRunRef = useRef(0);
@@ -324,11 +341,13 @@ export function useAgent(
     w.resolve(layout.snapshot());
   }, [deck, layout.settled, layout.snapshot]);
 
-  const start = useCallback(
-    (model?: string) => {
+  const launch = useCallback(
+    (run: { model?: string; instruct?: { directive: string; reviewReport?: ReviewReport } } = {}) => {
       const initialDeck = liveDeckRef.current;
       if (!initialDeck) return;
       if (abortRef.current && !abortRef.current.signal.aborted) return;
+      const instruct = run.instruct;
+      const instructing = !!instruct;
 
       const runId = ++runSeqRef.current;
       activeRunRef.current = runId;
@@ -336,6 +355,16 @@ export function useAgent(
       abortRef.current = controller;
       const timeoutMs = optionsRef.current?.measureTimeoutMs ?? MEASURE_TIMEOUT;
       const isCurrent = () => activeRunRef.current === runId && !controller.signal.aborted;
+      setDecisions([]);
+      setLastRunChanged(false);
+      // 仅 instruct 运行在第一次实际落盘写入时记录 1 条撤销快照，后续写入不再追加。
+      let historyRecorded = !instructing;
+      const markRunChanged = () => {
+        if (instructing) {
+          historyRecorded = true;
+          setLastRunChanged(true);
+        }
+      };
 
       const measure = (): Promise<LayoutSnapshot> => {
         if (!isCurrent()) return Promise.reject(abortError());
@@ -408,6 +437,7 @@ export function useAgent(
           if (!isCurrent()) return false;
           const { blocks, settings, cover, aiSnapshot } = next;
           let committed = false;
+          const useHistory = !historyRecorded && explorationKey(base) !== explorationKey(next);
           // Batch A 的编辑会话同步提交。保留当前版本、锁、隐藏块与用户装饰。
           updateDeck(prev => {
             if (!isCurrent() || explorationKey(prev) !== explorationKey(base)) return prev;
@@ -418,7 +448,8 @@ export function useAgent(
             }
             committed = true;
             return updated;
-          }, { history:false });
+          }, useHistory ? { history: true } : { history: false });
+          if (committed && useHistory) markRunChanged();
           return committed;
         },
         applyDraft: (proposal: DraftProposal) => {
@@ -504,6 +535,7 @@ export function useAgent(
           } else {
             tentativeRef.current = null;
           }
+          const useHistory = !tentative && !historyRecorded && explorationKey(base) !== explorationKey(next);
           updateDeck(
             (prev) => {
               if (hasLocks(prev)) return prev;
@@ -516,8 +548,9 @@ export function useAgent(
                 aiSnapshot: adoptAiEdits(prev.aiSnapshot, prev.blocks, appliedPrev.blocks),
               };
             },
-            { history: false, persist: !tentative },
+            useHistory ? { history: true, persist: true } : { history: false, persist: !tentative },
           );
+          if (useHistory) markRunChanged();
           return { applied: res.applied, skipped: res.skipped };
         },
         commitTentative: () => {
@@ -557,14 +590,16 @@ export function useAgent(
             aiSnapshot: adoptAiCover(base.aiSnapshot, nextCover, base.blocks),
           };
           liveDeckRef.current = next;
+          const useHistory = !historyRecorded && explorationKey(base) !== explorationKey(next);
           updateDeck(
             (prev) => {
               if (hasLocks(prev)) return prev;
               const merged = { ...prev.cover, ...cover };
               return { ...prev, cover: merged, aiSnapshot: adoptAiCover(prev.aiSnapshot, merged, prev.blocks) };
             },
-            { history: false },
+            useHistory ? { history: true } : { history: false },
           );
+          if (useHistory) markRunChanged();
         },
         applySettings: (settings: Partial<DeckSettings>) => {
           if (!isCurrent()) return;
@@ -575,9 +610,11 @@ export function useAgent(
           const next: Deck = { ...base, settings: clamped };
           liveDeckRef.current = next;
           if (layoutChanged) staleDeckRef.current = renderedDeckRef.current;
+          const useHistory = !historyRecorded && explorationKey(base) !== explorationKey(next);
           updateDeck((prev) => hasLocks(prev) ? prev : ({ ...prev, settings: clampSettings({ ...prev.settings, ...settings }) }), {
-            history: false,
+            ...(useHistory ? { history: true } : { history: false }),
           });
+          if (useHistory) markRunChanged();
         },
         measure,
         onState: (nextState) => {
@@ -613,7 +650,9 @@ export function useAgent(
 
       runAgent(ctx, {
         deckId: initialDeck.id,
-        mode: hasLocks(initialDeck) ? 'explore' : useAgentMode.getState().mode,
+        mode: instructing ? 'explore' : hasLocks(initialDeck) ? 'explore' : useAgentMode.getState().mode,
+        ...(instructing && { skipDraft: true, userDirective: instruct!.directive }),
+        ...(instruct?.reviewReport && { initialReviewReport: instruct.reviewReport }),
         maxTotalTokens: optionsRef.current?.maxTotalTokens,
         maxRevisionTokens: optionsRef.current?.maxRevisionTokens,
         reserveFinalCommitRound: optionsRef.current?.reserveFinalCommitRound,
@@ -622,13 +661,23 @@ export function useAgent(
         enableDelegateReview: optionsRef.current?.enableDelegateReview,
         injectProblemBlocks: optionsRef.current?.injectProblemBlocks,
         codeFidelity: optionsRef.current?.codeFidelity,
-        model,
+        model: run.model,
         signal: controller.signal,
         api: optionsRef.current?.api,
         previewFont: optionsRef.current?.previewFont,
         previewPatches,
         source: sourceRef.current,
         semanticConfirm,
+        onDecision: (event) => {
+          if (!isCurrent()) return;
+          setDecisions(prev => [...prev, {
+            round: event.round,
+            tool: event.tool,
+            status: event.status === 'executed' ? 'executed' : 'blocked',
+            changed: event.changed ?? false,
+            ...(event.reason ? { reason: event.reason } : {}),
+          }]);
+        },
       })
         .catch((err: Error) => {
           if (activeRunRef.current !== runId) return;
@@ -645,6 +694,13 @@ export function useAgent(
     },
     [updateDeck, clearMeasureWaiter, resolveConfirmWaiter],
   );
+
+  const start = useCallback((model?: string) => launch({ model }), [launch]);
+  const instruct = useCallback((directive: string, opts?: { model?: string; reviewReport?: ReviewReport }) => {
+    const trimmed = directive.trim();
+    if (!trimmed) return;
+    launch({ model: opts?.model, instruct: { directive: trimmed, reviewReport: opts?.reviewReport } });
+  }, [launch]);
 
   const confirmProposal = useCallback(() => {
     const curRun = activeRunRef.current;
@@ -686,7 +742,10 @@ export function useAgent(
     state,
     running: state.phase !== 'idle' && state.phase !== 'done' && state.phase !== 'failed',
     start,
+    instruct,
     stop,
+    decisions,
+    lastRunChanged,
     trial,
     pendingConfirmation: state.phase === 'awaiting_confirm' ? (state.pendingConfirmation ?? null) : null,
     confirmProposal,

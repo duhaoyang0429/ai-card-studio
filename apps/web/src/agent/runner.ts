@@ -216,7 +216,7 @@ export interface RunOptions {
     status: 'executed' | 'blocked' | 'invalid';
     changed?: boolean;
     reason?: string;
-  }) => void;
+  }) => void; userDirective?: string; skipDraft?: boolean; initialReviewReport?: ReviewReport;
 }
 
 /**
@@ -229,9 +229,9 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   const enablePreviewVariants = opts.enablePreviewVariants ?? true;
   const enableDelegateReview = opts.enableDelegateReview ?? isCodeSource(opts.source);
   const enableAutoReviewGate = opts.enableAutoReviewGate ?? false;
-  const explore = opts.mode === 'explore'
-    ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget, enablePreviewVariants)
-    : undefined;
+  const skipDraft = opts.skipDraft === true, userDirective = opts.userDirective?.trim() || undefined;
+  const explore = opts.mode === 'explore' || skipDraft ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget, enablePreviewVariants, userDirective) : undefined;
+  if (explore && opts.initialReviewReport) { explore.context.recordCheckpointReview(opts.initialReviewReport); explore.setPendingReview(opts.initialReviewReport); }
   const maxRounds = explore ? MAX_EXPLORE_ROUNDS : MAX_AGENT_ROUNDS;
   const fidelity = opts.codeFidelity ?? 'excerpt_allowed';
   const revisionLimit = opts.maxRevisionTokens ?? (opts.maxTotalTokens === undefined ? 80_000 : Infinity);
@@ -353,13 +353,13 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   const draftKey = explorationKey(original);
   const draftEdits = edits();
   const draftStart = Date.now();
-  // 带锁稿不能整稿覆盖，探索模式从现稿继续，仅开放通过候选校验的局部修订。
+  // 带锁稿或局部改稿指令不能整稿覆盖，探索模式从现稿继续，仅开放通过候选校验的局部修订。
   let proposal: DraftProposal;
   try {
-    proposal = resume ? {
-      blocks:original.blocks, cover:original.cover, contentType:original.contentType ?? 'opinion',
-      targetCards:original.settings.targetCards, rationale:'保留带锁现稿',
-    } : await api.draft(deckId, model, signal);
+    const keep = { blocks: original.blocks, cover: original.cover, contentType: original.contentType ?? 'opinion',
+      targetCards: original.settings.targetCards };
+    proposal = skipDraft ? { ...keep, rationale: '跳过初稿，直接修订现稿' }
+      : resume ? { ...keep, rationale: '保留带锁现稿' } : await api.draft(deckId, model, signal);
   } catch (error) {
     if ((error as { details?: { code?: string } })?.details?.code === 'STALE_SOURCE') {
       return stopForEdit(0, '素材已更新，旧初稿未应用');
@@ -380,7 +380,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
 
   if (sourceChanged(proposal.sourceVersion)) return stopForEdit(0, '素材已更新，旧初稿未应用');
   if (edits() !== draftEdits || explorationKey(ctx.checkpoint()) !== draftKey) return stopForEdit(0);
-  if (!resume) ctx.applyDraft(proposal);
+  if (!resume && !skipDraft) ctx.applyDraft(proposal);
   const code = explore && new CodeProtection(ctx.checkpoint().blocks, opts.source, fidelity);
 
   ctx.onState({
@@ -632,7 +632,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
           blocks: beforeRequest.blocks,
           source: opts.source, sourceVersion,
           lockedBlockIds: beforeRequest.lockedBlockIds, lockedPages: beforeRequest.lockedPages,
-          constraints: writer?.description(),
+          constraints: writer?.description(), userDirective,
           injectProblemBlocks: opts.injectProblemBlocks,
           todo: explore.todo(snapshot, beforeRequest, budget, code, fidelity, opts.source) +
             (autoReviewFallbackNote ? '\n' + autoReviewFallbackNote : ''),

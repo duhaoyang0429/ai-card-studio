@@ -613,6 +613,29 @@ describe('M3.1.1 自动审查记忆与 64K 保底', () => {
     expect(JSON.stringify(changed)).toContain('旧审查结论已过期');
   });
 
+  it('64K 极限预算下永驻用户指令保留在首条 pinned，压缩淘汰工具历史与旧源码证据', () => {
+    const ctx = new ExplorationContext();
+    const directive = '把第 2 页的报错说明改成「仅在超时后重试」，并保留已锁定标题。';
+    for (let i = 0; i < 10; i++) {
+      const id = 'h' + i;
+      ctx.record(assistant(call(id, 'read_source', { unitId: id })), [
+        tool(id, { ok: true, data: { text: '历史源码片段-' + id + '-' + '证'.repeat(10_000) } }),
+      ]);
+    }
+    ctx.record(assistant(call('w', 'revise_blocks')), [tool('w', { applied: 1 })]);
+    const out = ctx.build({
+      ...input, userDirective: directive, constraints: '保留锁定内容', sourceVersion: 'v1',
+      snapshot: { ...snapshot, pages: [{ ...snapshot.pages[0]!, advice: '大'.repeat(80_000) }] },
+    });
+    const serialized = JSON.stringify(out);
+    expect(serialized.length).toBeLessThanOrEqual(MAX_EXPLORATION_CHARS);
+    expect(out[0]).toMatchObject({ role: 'user' });
+    expect(out[0]!.content).toContain(directive);
+    expect(out[0]!.content).toContain('用户指令（必须完成，不可忽略）');
+    expect(out[0]!.content).toContain('保留锁定内容');
+    expect(serialized).not.toContain('历史源码片段-h0');
+  });
+
   it('64K 极限预算下优先保留审查结论，完整 JSON 超限时降级为精简 issues 摘要', () => {
     const ctx = new ExplorationContext();
     ctx.recordCheckpointReview({
