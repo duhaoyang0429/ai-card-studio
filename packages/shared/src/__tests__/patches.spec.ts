@@ -120,6 +120,29 @@ describe('split_code', () => {
     }
     expect(splitCode([codeBlock('x\n')], { blockId: 'code', afterLines: [1] }).applied).toBe(0);
   });
+
+  it('切点落在末尾空行时，拆出的代码块仍通过源码溯源校验', () => {
+    const raw = 'one\ntwo\n\nthree\nfour';
+    const source = buildArticleIndex({
+      id: 'a', title: 'Demo.java', markdown: raw, images: [], createdAt: '', updatedAt: '',
+      sourceKind: 'code',
+      sourceMeta: { language: 'java', fileName: 'Demo.java', lineCount: 5, hasSyntaxError: false, imports: [], symbols: [] },
+      blocks: [{ id: 'sb1', kind: 'code', lang: 'java', code: raw }],
+    });
+    const before: CardBlock[] = [{
+      id: 'code', kind: 'code', lang: 'java', code: raw,
+      sourceRef: { file: 'Demo.java', startLine: 1, endLine: 5 },
+    }];
+    const result = splitCode(before, { blockId: 'code', afterLines: [3] });
+    expect(result.applied).toBe(1);
+    const parts = result.blocks as CardBlock[];
+    expect(parts.map((b) => b.code)).toEqual(['one\ntwo\n\n', 'three\nfour']);
+    expect(parts.map((b) => b.sourceRef)).toEqual([
+      { file: 'Demo.java', startLine: 1, endLine: 3 },
+      { file: 'Demo.java', startLine: 4, endLine: 5 },
+    ]);
+    expect(verifyCodeGrounding(parts, source)).toEqual([]);
+  });
 });
 
 describe('CodeProtection', () => {

@@ -35,9 +35,9 @@ export function sourceRawLines(source: CodeGroundingSource): string[] {
   return plainLines(source.markdown ?? '');
 }
 
-/** 比对源码文本时仅忽略 CRLF/CR 与行尾换行差异。 */
+/** 比对源码文本时仅忽略 CRLF/CR 与行尾换行/空行差异。 */
 export function normalizeCodeText(text: string): string {
-  return text.replace(/\r\n?/g, '\n').replace(/\n$/, '');
+  return text.replace(/\r\n?/g, '\n').replace(/\n+$/, '');
 }
 
 export function checkSourceRef(ref: unknown, meta: CodeSourceMeta): SourceRefCheck {
