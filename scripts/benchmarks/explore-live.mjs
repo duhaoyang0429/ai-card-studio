@@ -19,7 +19,7 @@ import { ablationQueue, auditPayload, checkRehearsal, conditions, createPairedRe
 const { values: flags } = parseArgs({ options: {
   live: { type: 'boolean' }, 'max-calls': { type: 'string' },
   safety: { type: 'boolean' }, ablation: { type: 'boolean' }, resume: { type: 'string' },
-  java: { type: 'boolean' }, 'delegate-review': { type: 'string' }, 'auto-review-gate': { type: 'string' },
+  java: { type: 'boolean' }, 'code-suite': { type: 'boolean' }, 'delegate-review': { type: 'string' }, 'auto-review-gate': { type: 'string' },
   'gpt63-host': { type: 'string' },
   models: { type: 'string', default: 'deepseek-flash,deepseek-v4-pro' },
   thinking: { type: 'string', default: 'configured' },
@@ -33,6 +33,9 @@ const { values: flags } = parseArgs({ options: {
 } });
 const live = !!flags.live;
 const java = !!flags.java;
+const codeSuite = !!flags['code-suite'];
+const codeMode = java || codeSuite;
+assert(!(java && codeSuite), '--java 与 --code-suite 不能同时指定');
 assert(['on', 'off', 'both'].includes(flags['delegate-review'] ?? 'both'), '--delegate-review 只支持 on/off/both');
 assert(flags['auto-review-gate'] === undefined || ['on', 'off', 'both'].includes(flags['auto-review-gate']),
   '--auto-review-gate 只支持 on/off/both');
@@ -59,10 +62,10 @@ assert(Number.isSafeInteger(concurrency) && concurrency > 0 && concurrency <= 8)
 const gptHost = flags['gpt63-host'];
 if (gptHost !== undefined) assert(gptHost.length > 0, 'Specify the GPT endpoint host');
 const models = live ? (gptHost ? [] : flags.models.split(',')) : ['offline'];
-const arms = (flags.arms ?? (java ? (flags['draft-run'] ? 'generated-explore' : 'explore')
+const arms = (flags.arms ?? (codeMode ? (flags['draft-run'] ? 'generated-explore' : 'explore')
   : 'legacy,full,explore,generated-legacy,generated-explore')).split(',');
 for (const arm of arms) assert(['legacy','full','explore','generated-legacy','generated-full','generated-explore'].includes(arm));
-if (java) {
+if (codeMode) {
   const frozenLive = live && flags['draft-run'] !== undefined;
   assert(!flags.ablation && !flags.safety && (!gptHost || frozenLive),
     'Java 模式不支持消融/安全参数；--gpt63-host 仅支持 --java --live --draft-run 冻结初稿配对');
@@ -106,15 +109,20 @@ function safetyCases() {
   });
 }
 if (flags.safety) assert(!flags.ablation && !flags.cases && arms.join() === 'explore' && !flags['draft-run']);
-const cases = java
-  ? (flags.cases ? flags.cases.split(',').map(id => javaCases.find(c => c.id === id)) : javaCases)
+let codeCases = javaCases;
+if (codeSuite) {
+  const { codeSuiteCases } = await import('./code-suite-cases.mjs');
+  codeCases = codeSuiteCases;
+}
+const cases = codeMode
+  ? (flags.cases ? flags.cases.split(',').map(id => codeCases.find(c => c.id === id)) : codeCases)
   : flags.safety ? safetyCases()
     : flags.cases ? flags.cases.split(',').map(id => exploreCases.find(c => c.id === id)) : exploreCases;
 assert(cases.length && cases.every(Boolean));
-const delegateModes = java
+const delegateModes = codeMode
   ? (flags['delegate-review'] === 'on' ? [true] : flags['delegate-review'] === 'off' ? [false] : [true, false])
   : [undefined];
-const autoGateModes = java
+const autoGateModes = codeMode
   ? (flags['auto-review-gate'] === 'on' ? [true] : flags['auto-review-gate'] === 'off' || flags['auto-review-gate'] === undefined ? [false] : [true, false])
   : [false];
 const ablation = !!flags.ablation;
@@ -167,7 +175,9 @@ const started = new Date().toISOString();
 const dir = 'evals/benchmarks/exploration/' + (flags.resume ?? started.replace(/[:.]/g, '-')) + (live ? '' : '-offline');
 const result = { started, live, models, arms, ...(ablation ? { conditions, shareThrough:8 } : { policy:defaultPolicy }),
   thinking:flags.thinking, cases: cases.map(c => c.id), concurrency, maxCalls: maxCalls || 0,
-  ...(java && { java:true, delegateReviewModes:delegateModes.map(Boolean), autoReviewGateModes:autoGateModes.map(Boolean) }),
+  ...(java && { java:true }),
+  ...(codeSuite && { codeSuite:true }),
+  ...(codeMode && { delegateReviewModes:delegateModes.map(Boolean), autoReviewGateModes:autoGateModes.map(Boolean) }),
   ...(flags.safety && {directed:true}), calls: [], drafts: [], rows: [] };
 if (live && gptHost) result.transport = { official: gptHost === 'api.openai.com', api: 'chat.completions',
   max_completion_tokens: 8192, reasoning: 'provider-default', temperature: 'provider-default' };
@@ -272,14 +282,17 @@ function makeJavaLlm(c, row, delegateReview) {
       assert.equal(toolNames.includes('delegate_review'), delegateReview && !commitOnly,
         `${c.id}: delegate_review 工具暴露状态错误（round ${stepNo}）`);
       assert.equal(opts.temperature, 0.4);
-      assert.ok(!/package demo\./.test(context),
+      const leakPattern = c.leakNeedle
+        ? (c.leakNeedle instanceof RegExp ? c.leakNeedle : new RegExp(c.leakNeedle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+        : /package demo\./;
+      assert.ok(!leakPattern.test(context),
         `${c.id}: 源码模式 step 上下文不应包含整段源码`);
       row.stepRequests ??= [];
       row.stepRequests.push({
         round: stepNo,
         tools: toolNames,
         hasDelegateReview: toolNames.includes('delegate_review'),
-        codeContextHasSource: /package demo\./.test(context),
+        codeContextHasSource: leakPattern.test(context),
         sawReviewReport: c.reviewClaim ? serialized.includes(c.reviewClaim) : false,
         sawStaleReview: serialized.includes('旧审查结论已过期'),
         messageCount: messages.length,
@@ -399,7 +412,8 @@ function makeJavaReviewService(c, row, { model, signal } = {}) {
       assert.equal(opts.jsonMode, true);
       assert.equal(opts.temperature, 0.1);
       const [system, user] = messages;
-      assert.ok(system.content.includes('独立的 Java 技术评审员'));
+      const expectedReviewer = c.article.sourceMeta.language === 'typescript' ? 'TypeScript' : 'Java';
+      assert.ok(system.content.includes(`独立的 ${expectedReviewer} 技术评审员`));
       assert.ok(user.content.includes(c.article.sourceMeta.instruction));
       assert.ok(user.content.includes('## AST 符号大纲'));
       assert.ok(user.content.includes('## 真实源码（1-based 行号）'));
@@ -450,7 +464,7 @@ function makeJavaReviewService(c, row, { model, signal } = {}) {
 
 function makeService(c, model, label, signal, row, javaDelegateReview) {
   const serviceConfig = config ?? { LLM_BASE_URL:'http://127.0.0.1:1', LLM_API_KEY:'offline' };
-  if (java) {
+  if (codeMode) {
     const llm = live
       ? new LlmService({ get: (key, def) => serviceConfig[key] ?? def })
       : makeJavaLlm(c, row, javaDelegateReview);
@@ -571,7 +585,7 @@ async function sharedDraft(c, model) {
       const draftCalls = result.calls.filter(call => call.kind === 'draft' && call.draftKey === key);
       result.drafts.push({
         model, id:c.id, draft, hash:digest(draft),
-        ...(java ? {
+        ...(codeMode ? {
           draftSource: 'generated',
           usage: draft.metrics?.usage ?? null,
           gapRetries: draft.metrics?.gapRetries ?? 0,
@@ -720,7 +734,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
     ? 'verbatim_full' : 'excerpt_allowed');
   const row = { model, arm, id:c.id, codeFidelity, steps:[], observations:[] };
   if (ablation) row.condition = condition;
-  if (java) {
+  if (codeMode) {
     row.delegateReview = delegateReview;
     row.autoReviewGate = !!autoReviewGate;
     row.autoReviewScript = !live && flags['auto-review-gate'] !== undefined;
@@ -732,13 +746,13 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
     const draft = (live || frozen.has(c.id)) && arm.startsWith('generated-') ? await sharedDraft(c, model) : c.draft;
     row.draftHash = digest(draft);
     if (arm.startsWith('generated-')) row.draftKey = `${model}/${c.id}`;
-    if (java && arm.startsWith('generated-') && frozen.has(c.id)) {
+    if (codeMode && arm.startsWith('generated-') && frozen.has(c.id)) {
       assert.equal(row.draftHash, frozenHashes.get(c.id), `${c.id}: 冻结初稿 draftHash 不一致`);
       row.draftFrozen = true;
       row.draftSource = 'frozen';
       row.draftRun = flags['draft-run'];
     }
-    if (java && live && arm.startsWith('generated-') && draft.metrics) {
+    if (codeMode && live && arm.startsWith('generated-') && draft.metrics) {
       row.draftMetrics = {
         usage: draft.metrics.usage ?? null,
         gapRetries: draft.metrics.gapRetries ?? 0,
@@ -765,7 +779,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
           length:r.data?.text.length, next:r.data?.nextOffset });
         return r;
       },
-      ...(java ? {
+      ...(codeMode ? {
         review: async (id, input, signal) => {
           assert.ok(delegateReview || autoReviewGate, '关闭 delegate_review 且未开启自动审查时不应发起审查请求');
           assert.ifError(signal?.aborted ? new Error('aborted') : undefined);
@@ -796,11 +810,11 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
         assert.equal(actualMode ?? 'legacy', mode);
         if (mode === 'explore') {
           assert.equal(messages.at(-1).role, 'user');
-          if (!(java && live)) assertStepPhase(stepPhase, policy, row.steps, draftTokens);
+          if (!(codeMode && live)) assertStepPhase(stepPhase, policy, row.steps, draftTokens);
           assert.equal(enablePreviewVariants, policy.enablePreviewVariants);
-          if (java) assert.equal(enableDelegateReviewArg, delegateReview, 'step 必须传递 enableDelegateReview');
+          if (codeMode) assert.equal(enableDelegateReviewArg, delegateReview, 'step 必须传递 enableDelegateReview');
         }
-        const res = java
+        const res = codeMode
           ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants, enableDelegateReviewArg)
           : live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants) : {
             message: { role:'assistant', toolCalls:[{ id:'end', name:'finish', args:{ summary:'offline' } }] },
@@ -821,11 +835,11 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
         return res;
       },
     };
-    const trackCommits = java || flags.safety || (live && !ablation && mode === 'explore');
+    const trackCommits = codeMode || flags.safety || (live && !ablation && mode === 'explore');
     const { state, deck, snapshot, initialSnapshot, decisions, commits, committedStates, domCodeLines } = await runOne({
       ...(flags.safety && {initialDeck:draft}), trackCommits,
       id:c.id, article:c.article, mode, api, timeoutMs:600000, codeFidelity, ...policy,
-      ...(java ? { enableDelegateReview: delegateReview, enableAutoReviewGate: autoReviewGate } : {}),
+      ...(codeMode ? { enableDelegateReview: delegateReview, enableAutoReviewGate: autoReviewGate } : {}),
       enableDynamicBudget:policy.enableDynamicBudget, enablePreviewVariants:policy.enablePreviewVariants,
     });
     Object.assign(row, { commits, ...(trackCommits && {committedStates}), ...(flags.safety && {goal:c.goal}),
@@ -840,7 +854,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
       roundUsages:(state.telemetry?.rounds ?? []).map(r => ({ round: r.round, toolNames: r.toolNames, usage: r.usage })),
       changed:digest(draft.blocks) !== digest(deck.blocks), rolledBack:state.telemetry?.rolledBackToBest,
       summary:state.telemetry?.finishSummary });
-    if (java) {
+    if (codeMode) {
       row.manualReviewCalls = row.steps.flatMap(s => s.tools ?? [])
         .filter(t => t.name === 'delegate_review').length;
       const auto = state.telemetry?.autoReview ?? { triggers: [], skippedReasons: [], unhandledIssues: [] };
@@ -879,18 +893,18 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
         };
       }
     }
-    if (java && !live) assertJavaRow(c, row, delegateReview, autoReviewGate);
+    if (codeMode && !live) assertJavaRow(c, row, delegateReview, autoReviewGate);
   } catch(e) {
     row.error = cleanError(e);
   }
-  if (java && live) row.apiUsage = buildJavaApiUsage(row, c, model, arm);
+  if (codeMode && live) row.apiUsage = buildJavaApiUsage(row, c, model, arm);
   result.rows.push(row);
   save();
   console.log(result.rows.length, condition ?? model, arm, c.id,
-    java ? `review=${delegateReview ? 'on' : 'off'} auto=${autoReviewGate ? 'on' : 'off'}` : '',
+    codeMode ? `review=${delegateReview ? 'on' : 'off'} auto=${autoReviewGate ? 'on' : 'off'}` : '',
     row.error ?? row.exit, 'fact', row.final?.checks.keyFact,
     'fit', row.final?.hardPass, 'tools', row.steps.flatMap(s => s.tools.map(t => t.name)).join(','), result.calls.length);
-  if (java && row.final?.checks) {
+  if (codeMode && row.final?.checks) {
     const checks = row.final.checks;
     console.log('  java-score', c.id, `review=${delegateReview ? 'on' : 'off'}`, `auto=${autoReviewGate ? 'on' : 'off'}`, JSON.stringify({
       keyKnowledgeCoverage: checks.knowledgeCoverage,
@@ -908,7 +922,7 @@ await withExploreBrowser(async runOne => {
   let queue = ablation ? ablationQueue(cases, models[0]) :
     arms.flatMap(arm => cases.flatMap(c => models.flatMap(model =>
       delegateModes.flatMap(dr => autoGateModes.map(ag => ({
-        c, model, arm, ...(java ? { delegateReview: dr, autoReviewGate: ag } : {}),
+        c, model, arm, ...(codeMode ? { delegateReview: dr, autoReviewGate: ag } : {}),
       }))))));
   if (ablation) {
     result.order = queue.map(({ c, arm, condition }) => [c.id, arm, condition]);
@@ -941,13 +955,13 @@ result.finished = new Date().toISOString();
 save();
 console.log('Rows',result.rows.length,'Calls',result.calls.length,'Errors',result.rows.filter(r => r.error).length);
 const expectedRows = arms.length * cases.length * models.length * (ablation ? 4 : 1) *
-  (java ? delegateModes.length * autoGateModes.length : 1);
+  (codeMode ? delegateModes.length * autoGateModes.length : 1);
 if (result.rows.some(r => r.error) || result.rows.length !== expectedRows) process.exitCode = 1;
 else if (ablation && !live) checkRehearsal(result.rows);
-else if (java) {
+else if (codeMode) {
   if (!live) {
     assert.equal(result.calls.length, 0, 'Java 离线演练不得调用任何真实模型 API');
-    console.log('PASS Java offline rehearsal:', result.rows.length, 'runs,',
+    console.log(codeSuite ? 'PASS Code-Suite offline rehearsal:' : 'PASS Java offline rehearsal:', result.rows.length, 'runs,',
       cases.length, 'fixtures,', result.rows.filter(r => r.delegateReview).length, 'review-on,',
       result.rows.filter(r => !r.delegateReview).length, 'review-off,',
       result.rows.filter(r => r.autoReviewGate).length, 'auto-gate-on,',
