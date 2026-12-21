@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import {
   MIN_FILL,
   type BlockEntry,
@@ -21,6 +21,7 @@ import { Icon, type IconName } from '../../ui/icons';
 import { SettingsPanel } from '../SettingsPanel';
 import { AgentLockNote } from './AgentStatus';
 import { AssistantPanel } from './AssistantPanel';
+import { ASSISTANT_FONT_MAX, ASSISTANT_FONT_MIN } from './assistantPrefs';
 import { CoverArtPanel } from './CoverArtPanel';
 import type { SaveStatusProps } from './SaveStatus';
 
@@ -65,6 +66,10 @@ const PANEL_TITLES: Record<InspectorTab, { title: string; sub: string }> = {
 
 export function Inspector({
   tab,
+  style,
+  assistantFontSize,
+  onAssistantFontSizeStep,
+  onAssistantFontSizeReset,
   locks,
   article,
   deck,
@@ -80,6 +85,10 @@ export function Inspector({
   onJumpToTarget,
 }: {
   tab: InspectorTab;
+  style?: CSSProperties;
+  assistantFontSize?: number;
+  onAssistantFontSizeStep?: (delta: number) => void;
+  onAssistantFontSizeReset?: () => void;
   locks?: ReactNode;
   article: SourceArticle;
   deck: Deck;
@@ -95,11 +104,45 @@ export function Inspector({
   onJumpToTarget: (target: { pageIndex?: number; blockId?: string }) => void;
 }) {
   const head = PANEL_TITLES[tab];
+  const isAssistant = tab === 'assistant';
   return (
-    <aside className="st-panel">
-      <header className="st-panel-head">
-        <h2>{head.title}</h2>
-        <span>{head.sub}</span>
+    <aside className={`st-panel${isAssistant ? ' is-assistant' : ''}`} style={style}>
+      <header className={`st-panel-head${isAssistant ? ' is-assistant' : ''}`}>
+        <div className="st-panel-heading">
+          <h2>{head.title}</h2>
+          <span>{head.sub}</span>
+        </div>
+        {isAssistant && assistantFontSize !== undefined && onAssistantFontSizeStep ? (
+          <div className="asst-font-tools" role="group" aria-label="AI 助手字号">
+            <button
+              type="button"
+              className="asst-font-btn"
+              disabled={assistantFontSize <= ASSISTANT_FONT_MIN}
+              onClick={() => onAssistantFontSizeStep(-1)}
+              aria-label="减小 AI 助手字号"
+              title="减小字号"
+            >
+              A−
+            </button>
+            <span
+              className="asst-font-size"
+              title={`当前字号 ${assistantFontSize}px，双击恢复默认`}
+              onDoubleClick={() => onAssistantFontSizeReset?.()}
+            >
+              {assistantFontSize}px
+            </span>
+            <button
+              type="button"
+              className="asst-font-btn"
+              disabled={assistantFontSize >= ASSISTANT_FONT_MAX}
+              onClick={() => onAssistantFontSizeStep(1)}
+              aria-label="增大 AI 助手字号"
+              title="增大字号"
+            >
+              A+
+            </button>
+          </div>
+        ) : null}
       </header>
 
       <div className="st-panel-body">

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
   PAGE_H,
@@ -45,6 +45,19 @@ import { PreviewDialog } from './studio/PreviewDialog';
 import { SaveStatus, type SaveStatusProps } from './studio/SaveStatus';
 import { Inspector, type InspectorTab, type PageContext } from './studio/Inspector';
 import { RegenDialog } from './studio/RegenDialog';
+import {
+  ASSISTANT_FONT_DEFAULT,
+  ASSISTANT_WIDTH_DEFAULT,
+  ASSISTANT_WIDTH_MAX,
+  ASSISTANT_WIDTH_MIN,
+  ASSISTANT_WIDTH_VIEWPORT_RATIO,
+  assistantWidthLimit,
+  clampAssistantFontSize,
+  clampAssistantWidth,
+  readAssistantPrefs,
+  writeAssistantPrefs,
+  type AssistantPrefs,
+} from './studio/assistantPrefs';
 
 const ZOOM_MIN = 0.2;
 const ZOOM_MAX = 1;
@@ -93,6 +106,9 @@ export function CardStudio({
   const [index, setIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<InspectorTab>('page');
+  const [assistantPrefs, setAssistantPrefs] = useState<AssistantPrefs>(() => readAssistantPrefs());
+  const [resizingAssistant, setResizingAssistant] = useState(false);
+  const assistantDragRef = useRef<{ startX: number; startWidth: number; pointerId: number } | null>(null);
   const [regenOpen, setRegenOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [finalizing, setFinalizing] = useState(false);
@@ -125,6 +141,22 @@ export function CardStudio({
     observer.observe(root);
     return () => observer.disconnect();
   }, [ready]);
+
+  useEffect(() => {
+    writeAssistantPrefs(assistantPrefs);
+  }, [assistantPrefs]);
+
+  useEffect(() => {
+    if (!resizingAssistant) return;
+    const previousSelect = document.body.style.userSelect;
+    const previousCursor = document.body.style.cursor;
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'col-resize';
+    return () => {
+      document.body.style.userSelect = previousSelect;
+      document.body.style.cursor = previousCursor;
+    };
+  }, [resizingAssistant]);
 
   /** keepSelection：跟着编辑跳页时保留选中，否则在面板里连续调同一块会每点一下就丢一次选中 */
   const goTo = (i: number, behavior: ScrollBehavior = 'smooth', keepSelection = false) => {
@@ -530,6 +562,64 @@ export function CardStudio({
     if (ok) agent.start();
   };
 
+  const updateAssistantPrefs = (patch: Partial<AssistantPrefs>) => {
+    setAssistantPrefs(prev => {
+      const width = patch.width !== undefined ? clampAssistantWidth(patch.width) : prev.width;
+      const fontSize = patch.fontSize !== undefined ? clampAssistantFontSize(patch.fontSize) : prev.fontSize;
+      return width === prev.width && fontSize === prev.fontSize ? prev : { width, fontSize };
+    });
+  };
+
+  const beginAssistantResize = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    const panel = event.currentTarget.previousElementSibling;
+    const startWidth = panel instanceof HTMLElement ? panel.getBoundingClientRect().width : assistantPrefs.width;
+    assistantDragRef.current = { startX: event.clientX, startWidth, pointerId: event.pointerId };
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // 合成事件或旧浏览器不支持指针捕获时仍可在分隔条上拖动
+    }
+    setResizingAssistant(true);
+  };
+
+  const moveAssistantResize = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = assistantDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    updateAssistantPrefs({ width: drag.startWidth + (event.clientX - drag.startX) });
+  };
+
+  const finishAssistantResize = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = assistantDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    assistantDragRef.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    setResizingAssistant(false);
+  };
+
+  const lostAssistantResizeCapture = () => {
+    if (!assistantDragRef.current) return;
+    assistantDragRef.current = null;
+    setResizingAssistant(false);
+  };
+
+  const keyboardAssistantResize = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    const step = event.shiftKey ? 64 : 24;
+    updateAssistantPrefs({ width: assistantPrefs.width + (event.key === 'ArrowRight' ? step : -step) });
+  };
+
+  const assistantPanelStyle: CSSProperties | undefined = tab === 'assistant'
+    ? ({
+        width: `clamp(${ASSISTANT_WIDTH_MIN}px, ${assistantPrefs.width}px, min(${ASSISTANT_WIDTH_MAX}px, ${Math.round(ASSISTANT_WIDTH_VIEWPORT_RATIO * 100)}vw))`,
+        '--asst-font-size': `${assistantPrefs.fontSize}px`,
+      } as CSSProperties)
+    : undefined;
+
   return (
     <div className="studio">
       <header className="st-bar">
@@ -638,6 +728,13 @@ export function CardStudio({
 
         <Inspector
           tab={tab}
+          style={assistantPanelStyle}
+          assistantFontSize={assistantPrefs.fontSize}
+          onAssistantFontSizeStep={(delta) => setAssistantPrefs(prev => {
+            const fontSize = clampAssistantFontSize(prev.fontSize + delta);
+            return fontSize === prev.fontSize ? prev : { ...prev, fontSize };
+          })}
+          onAssistantFontSizeReset={() => updateAssistantPrefs({ fontSize: ASSISTANT_FONT_DEFAULT })}
           article={article}
           deck={deck}
           updateDeck={updateDeck}
@@ -671,6 +768,27 @@ export function CardStudio({
             coverArt,
           }}
         />
+
+        {tab === 'assistant' ? (
+          <div
+            className={`st-panel-resizer${resizingAssistant ? ' is-dragging' : ''}`}
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="调整 AI 助手面板宽度"
+            aria-valuemin={ASSISTANT_WIDTH_MIN}
+            aria-valuemax={assistantWidthLimit()}
+            aria-valuenow={assistantPrefs.width}
+            tabIndex={0}
+            title="拖动调整 AI 助手宽度，双击恢复默认，方向键微调"
+            onPointerDown={beginAssistantResize}
+            onPointerMove={moveAssistantResize}
+            onPointerUp={finishAssistantResize}
+            onPointerCancel={finishAssistantResize}
+            onLostPointerCapture={lostAssistantResizeCapture}
+            onKeyDown={keyboardAssistantResize}
+            onDoubleClick={() => updateAssistantPrefs({ width: ASSISTANT_WIDTH_DEFAULT })}
+          />
+        ) : null}
 
         <div className={`st-view${agent.running || busy ? ' is-locked' : ''}`}>
           <div className="st-stage">
