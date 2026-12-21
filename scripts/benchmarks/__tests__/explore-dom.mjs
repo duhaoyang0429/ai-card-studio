@@ -1,6 +1,7 @@
 // node scripts/benchmarks/__tests__/explore-dom.mjs
 // Real browser, Runner and DOM measurements. Only the model turns are scripted.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { withExploreBrowser } from '../explore-browser.mjs';
 import { exploreCases } from '../explore-cases.mjs';
@@ -107,7 +108,7 @@ await withExploreBrowser(async run => {
   assert.equal(recovered.deck.blocks.find(b => b.id === credit.id).text, correctText);
   console.log('PASS committed diff exposed missing 17 points, restored in final text');
 
-  const { defaultDeckSettings, defaultCover, metricsKeyOfSettings, isLayoutHealthy } =
+  const { defaultDeckSettings, defaultCover, metricsKeyOfSettings, isLayoutHealthy, verifyCodeGrounding } =
     createRequire(new URL('../../../apps/server/package.json', import.meta.url))('@rcs/shared');
   const settings = defaultDeckSettings();
   const blocks = [
@@ -324,4 +325,119 @@ await withExploreBrowser(async run => {
       Array.from({ length: expectedLineCount }, (_, i) => block.sourceRef.startLine + i));
   }
   console.log('PASS Java sourceRef/highlightLines rendered in Edge DOM, hydrated from real source', javaResult.snapshot.report.fills);
+
+  // M3.2 TypeScript 源码讲解：使用真实 exploration-context.ts 片段验证 sourceRef 水合、split_code 与 Edge DOM 绝对行号。
+  const tsRawFile = readFileSync(new URL('../../../packages/shared/src/exploration-context.ts', import.meta.url), 'utf8')
+    .replace(/\r\n?/g, '\n');
+  const tsLines = tsRawFile.replace(/\n$/, '').split('\n');
+  const lineOf = (needle) => {
+    const index = tsLines.findIndex(line => line.includes(needle));
+    assert.ok(index >= 0, 'missing real source line: ' + needle);
+    return index + 1;
+  };
+  const classLine = lineOf('export class ExplorationContext {');
+  const initialStart = lineOf('  setSourceVersion(version: string | undefined) {');
+  const initialEnd = initialStart + 9;
+  const recordLine = lineOf('  record(assistant: AgentMessage, results: AgentMessage[]): void {');
+  const recordEnd = recordLine + 56;
+  const tsRaw = tsLines.join('\n');
+  const tsCodeBlock = {
+    id: 'code', kind: 'code', lang: 'typescript',
+    code: tsLines.slice(initialStart - 1, initialEnd).join('\n'),
+    sourceRef: {
+      file: 'exploration-context.ts', startLine: initialStart, endLine: initialEnd,
+      symbol: 'ExplorationContext.setSourceVersion',
+    },
+    highlightLines: [initialStart + 3],
+  };
+  const tsBlocks = [
+    { id: 'h', kind: 'h2', text: 'ExplorationContext 状态失效', sources: ['s0'] },
+    { id: 'p', kind: 'p', text: '这里节选 ExplorationContext.record 的核心分支并高亮关键行，其余实现见完整源码。' },
+    tsCodeBlock,
+  ];
+  const tsArticle = {
+    id: 'ts-source-1', title: 'ExplorationContext', markdown: tsRaw, images: [], createdAt: '', updatedAt: '',
+    sourceKind: 'code', sourceMeta: {
+      language: 'typescript', fileName: 'exploration-context.ts',
+      instruction: '讲清楚 ExplorationContext 在版本变化时如何失效旧证据',
+      lineCount: tsLines.length, hasSyntaxError: false,
+      imports: tsLines.slice(0, 5).filter(line => line.startsWith('import ')).map(line => line.trim()),
+      symbols: [
+        {
+          id: 'sym_0', kind: 'class', name: 'ExplorationContext',
+          signature: 'export class ExplorationContext', startLine: classLine, endLine: tsLines.length,
+        },
+        {
+          id: 'sym_1', kind: 'method', name: 'ExplorationContext.setSourceVersion',
+          signature: 'setSourceVersion(version: string | undefined)',
+          startLine: initialStart, endLine: initialEnd, parentId: 'sym_0',
+        },
+        {
+          id: 'sym_2', kind: 'method', name: 'ExplorationContext.record',
+          signature: 'record(assistant: AgentMessage, results: AgentMessage[]): void',
+          startLine: recordLine, endLine: recordEnd, parentId: 'sym_0',
+        },
+      ],
+    },
+    blocks: [
+      { id: 'sb0', kind: 'h2', text: 'exploration-context.ts' },
+      { id: 'sb1', kind: 'code', lang: 'typescript', code: tsRaw },
+    ],
+  };
+  const tsRevise = {
+    name: 'revise_blocks',
+    args: {
+      reason: '聚焦 record 的核心分支',
+      patches: [{
+        op: 'replace', blockId: 'code',
+        block: {
+          kind: 'code',
+          sourceRef: {
+            file: 'exploration-context.ts', startLine: recordLine, endLine: recordLine + 14,
+            symbol: 'ExplorationContext.record',
+          },
+          highlightLines: [recordLine + 2, recordLine + 11],
+        },
+      }],
+    },
+  };
+  const tsSplit = { name: 'split_code', args: { blockId: 'code', afterLines: [7] } };
+  const tsDraft = { cover: defaultCover('状态失效'), contentType: 'opinion', targetCards: 4, blocks: tsBlocks };
+  const tsResult = await scenario({
+    id: 'ts-source-ref', article: tsArticle, draft: tsDraft,
+    checks: r => {
+      const codeBlocks = r.deck.blocks.filter(b => b.kind === 'code');
+      const head = codeBlocks.find(b => b.sourceRef?.startLine === recordLine);
+      const tail = codeBlocks.find(b => b.sourceRef?.startLine === recordLine + 7);
+      return {
+        keyFact: codeBlocks.length === 2 &&
+          codeBlocks.every(b => b.lang === 'typescript') &&
+          head?.code === tsLines.slice(recordLine - 1, recordLine + 6).join('\n') + '\n' &&
+          head?.sourceRef?.file === 'exploration-context.ts' &&
+          head?.sourceRef?.startLine === recordLine && head?.sourceRef?.endLine === recordLine + 6 &&
+          JSON.stringify(head?.highlightLines) === JSON.stringify([recordLine + 2]) &&
+          tail?.code === tsLines.slice(recordLine + 6, recordLine + 14).join('\n') &&
+          tail?.sourceRef?.file === 'exploration-context.ts' &&
+          tail?.sourceRef?.startLine === recordLine + 7 && tail?.sourceRef?.endLine === recordLine + 14 &&
+          JSON.stringify(tail?.highlightLines) === JSON.stringify([recordLine + 11]) &&
+          verifyCodeGrounding(r.deck.blocks, tsArticle).length === 0,
+      };
+    },
+  }, [tsRevise, tsSplit, finish]);
+  assert.deepEqual(tsResult.initialSnapshot.report.overflowPages, []);
+  assert.ok(tsResult.snapshot.report.fills.every(fill => fill > 0));
+  assert.equal(verifyCodeGrounding(tsResult.deck.blocks, tsArticle).length, 0);
+  const renderedTsCodeBlocks = tsResult.deck.blocks.filter(b => b.kind === 'code');
+  assert.equal(renderedTsCodeBlocks.length, 2);
+  assert.ok(renderedTsCodeBlocks.every(b => b.lang === 'typescript'));
+  assert.ok(renderedTsCodeBlocks.some(b => b.code.endsWith('\n')), 'expected a split TS code block ending with newline');
+  for (const block of renderedTsCodeBlocks) {
+    const dom = tsResult.domCodeLines?.find(item => item.blockId === block.id);
+    const expectedLineCount = block.sourceRef.endLine - block.sourceRef.startLine + 1;
+    assert.ok(dom, 'missing rendered .b-code-line rows for ' + block.id);
+    assert.equal(dom.count, expectedLineCount, 'ghost or missing .b-code-line rows for ' + block.id);
+    assert.deepEqual(dom.lineNumbers,
+      Array.from({ length: expectedLineCount }, (_, i) => block.sourceRef.startLine + i));
+  }
+  console.log('PASS TypeScript sourceRef/highlightLines rendered in Edge DOM, hydrated from real source', tsResult.snapshot.report.fills);
 });

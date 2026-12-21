@@ -6,6 +6,7 @@ import {
   verifyCodeGrounding,
   type AgentTokenUsage,
   type CardBlock,
+  type CodeLanguage,
   type CoverSpec,
   type ReviewIssue,
   type ReviewReport,
@@ -26,7 +27,9 @@ export interface CodeReviewInput {
   focus?: string;
 }
 
-export const CODE_REVIEW_SYSTEM_PROMPT = `你是一名谨慎、独立的 Java 技术评审员。你只根据下面提供的真实源码、AST 符号大纲、用户创作要求、当前可见画布 JSON 和服务端确定性源码溯源校验结果做审查，不依赖任何主 Agent 的历史对话、工具轨迹或自述摘要。
+export function buildCodeReviewSystemPrompt(language: CodeLanguage): string {
+  const label = language === 'typescript' ? 'TypeScript' : 'Java';
+  return `你是一名谨慎、独立的 ${label} 技术评审员。你只根据下面提供的真实源码、AST 符号大纲、用户创作要求、当前可见画布 JSON 和服务端确定性源码溯源校验结果做审查，不依赖任何主 Agent 的历史对话、工具轨迹或自述摘要。
 
 审查原则：
 1. 技术结论必须有真实源码行号支撑；逐条核对画布中的机制、边界、失败原因和数字是否与源码一致。
@@ -53,6 +56,9 @@ export const CODE_REVIEW_SYSTEM_PROMPT = `你是一名谨慎、独立的 Java �
   ]
 }
 没有对应页码、块或行号时可省略该字段；issues 的每个元素都应尽量填写 claim、evidence、suggestion。`;
+}
+
+export const CODE_REVIEW_SYSTEM_PROMPT = buildCodeReviewSystemPrompt('java');
 
 @Injectable()
 export class CodeReviewService {
@@ -87,9 +93,10 @@ export class CodeReviewService {
       ? input.canvasVersion as number
       : 0;
     const focus = typeof input.focus === 'string' && input.focus.trim() ? input.focus.trim() : undefined;
+    const languageLabel = meta.language === 'typescript' ? 'TypeScript' : 'Java';
 
     const userContent = [
-      '请独立审查下面这份 Java 源码讲解卡片稿，判断技术事实、源码引用、知识覆盖与缺失实现标注是否可靠。',
+      `请独立审查下面这份 ${languageLabel} 源码讲解卡片稿，判断技术事实、源码引用、知识覆盖与缺失实现标注是否可靠。`,
       '',
       '## 用户创作要求',
       meta.instruction?.trim() || '（未提供）',
@@ -112,7 +119,7 @@ export class CodeReviewService {
 
     const response = await this.llm.chat(
       [
-        { role: 'system', content: CODE_REVIEW_SYSTEM_PROMPT },
+        { role: 'system', content: buildCodeReviewSystemPrompt(meta.language) },
         { role: 'user', content: userContent },
       ],
       { model: input.model?.trim() || undefined, jsonMode: true, temperature: 0.1 },

@@ -21,7 +21,7 @@ export class CreateArticleDto {
   fileName?: string;
 
   @IsOptional()
-  @IsIn(['java'])
+  @IsIn(['java', 'typescript'])
   language?: CodeLanguage;
 
   @IsOptional()

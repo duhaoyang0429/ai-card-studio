@@ -3,7 +3,7 @@ import { BadRequestException, InternalServerErrorException, ValidationPipe } fro
 import { describe, expect, it, vi } from 'vitest';
 import { computeSourceVersion, type CardBlock, type CoverSpec, type SourceArticle } from '@rcs/shared';
 import { ReviewDto } from '../agent.controller';
-import { CodeReviewService, normalizeReviewReport } from '../code-review.service';
+import { buildCodeReviewSystemPrompt, CODE_REVIEW_SYSTEM_PROMPT, CodeReviewService, normalizeReviewReport } from '../code-review.service';
 import { LlmService } from '../llm.service';
 
 vi.mock('openai', () => ({
@@ -300,5 +300,105 @@ describe('CodeReviewService 隔离式独立审查', () => {
     await expect(parse({ canvasVersion: '3' })).rejects.toThrow(BadRequestException);
     await expect(parse({ canvasVersion: -1 })).rejects.toThrow(BadRequestException);
     await expect(parse({ blocks: 'not-array' })).rejects.toThrow(BadRequestException);
+  });
+});
+
+describe('M3.2 TypeScript 独立审查', () => {
+  const tsLines = [
+    "import { helper } from './helper';", // 1
+    'export interface Task { id: string }', // 2
+    'export class Runner {', // 3
+    '  async run(id: string) {', // 4
+    '    return helper(id);', // 5
+    '  }', // 6
+    '}', // 7
+  ];
+  const tsRaw = tsLines.join('\n');
+  const tsSource: SourceArticle = {
+    id: 'article-ts-code',
+    title: 'Runner',
+    markdown: tsRaw,
+    images: [],
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+    sourceKind: 'code',
+    sourceMeta: {
+      language: 'typescript',
+      fileName: 'Runner.ts',
+      instruction: '讲清楚 run 如何调用 helper',
+      lineCount: tsLines.length,
+      hasSyntaxError: false,
+      imports: ["import { helper } from './helper';"],
+      symbols: [
+        { id: 'sym_0', kind: 'interface', name: 'Task', signature: 'export interface Task', startLine: 2, endLine: 2 },
+        { id: 'sym_1', kind: 'class', name: 'Runner', signature: 'export class Runner', startLine: 3, endLine: 7 },
+        {
+          id: 'sym_2', kind: 'method', name: 'Runner.run', signature: 'async run(id: string)',
+          startLine: 4, endLine: 6, parentId: 'sym_1', calls: ['helper'],
+        },
+      ],
+    },
+    blocks: [
+      { id: 'sb0', kind: 'h2', text: 'Runner.ts' },
+      { id: 'sb1', kind: 'code', lang: 'typescript', code: tsRaw },
+    ],
+  };
+  const tsCodeBlock: CardBlock = {
+    id: 'c1',
+    kind: 'code',
+    lang: 'typescript',
+    code: tsRaw,
+    sourceRef: { file: 'Runner.ts', startLine: 1, endLine: 7 },
+    highlightLines: [5],
+  };
+
+  it('buildCodeReviewSystemPrompt 区分 Java 与 TypeScript 且保留 Java 兼容常量', () => {
+    expect(CODE_REVIEW_SYSTEM_PROMPT).toBe(buildCodeReviewSystemPrompt('java'));
+    expect(CODE_REVIEW_SYSTEM_PROMPT).toContain('Java 技术评审员');
+    const tsPrompt = buildCodeReviewSystemPrompt('typescript');
+    expect(tsPrompt).toContain('TypeScript 技术评审员');
+    expect(tsPrompt).not.toContain('Java 技术评审员');
+  });
+
+  it('review 对 language=typescript 注入 TypeScript 提示词、大纲/行号与 grounding 且隔离主历史', async () => {
+    const h = harness(tsSource);
+    h.chat.mockResolvedValueOnce(reply(
+      { verdict: 'pass', summary: 'ok', issues: [] },
+      { promptTokens: 100, completionTokens: 20 },
+    ));
+    const report = await h.service.review('deck-1', user.id, {
+      cover,
+      blocks: [visibleBlock, tsCodeBlock],
+      canvasVersion: 3,
+      focus: '核对 helper 调用',
+      messages: [{ role: 'assistant', content: 'MAIN-HISTORY-SECRET' }],
+    } as never);
+
+    expect(h.chat).toHaveBeenCalledTimes(1);
+    const [messages, options] = h.chat.mock.calls[0]!;
+    expect(messages).toHaveLength(2);
+    expect(messages.map((m) => m.role)).toEqual(['system', 'user']);
+    expect(messages[0]!.content).toContain('TypeScript 技术评审员');
+    expect(messages[0]!.content).not.toContain('Java 技术评审员');
+    const prompt = messages[1]!.content!;
+    expect(prompt).toContain('TypeScript 源码讲解卡片稿');
+    expect(prompt).toContain('Runner.ts（typescript，共 7 行）');
+    expect(prompt).toContain('[sym_2] method Runner.run L4-L6');
+    expect(prompt).toContain('调用：helper');
+    expect(prompt).toContain("1 | import { helper } from './helper';");
+    expect(prompt).toContain('5 |     return helper(id);');
+    expect(prompt).toContain('通过（未发现确定性溯源问题）');
+    expect(prompt).toContain('核对 helper 调用');
+    expect(JSON.stringify(messages)).not.toContain('MAIN-HISTORY-SECRET');
+    expect(options).not.toHaveProperty('tools');
+    expect(options).toMatchObject({ jsonMode: true });
+    expect(report).toMatchObject({
+      verdict: 'pass',
+      summary: 'ok',
+      issues: [],
+      checkedAtCanvasVersion: 3,
+      sourceVersion: computeSourceVersion(tsSource),
+      usage: { promptTokens: 100, completionTokens: 20 },
+    });
   });
 });

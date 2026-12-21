@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { create } from 'zustand';
+import type { CodeLanguage } from '@rcs/shared';
 import { articleApi, deckApi } from '../api/endpoints';
 import { errorText } from '../ui/feedback';
 
@@ -8,7 +9,16 @@ export type CreateMode = 'file' | 'paste' | 'java';
 
 export const MARKDOWN_EXT = /\.(md|markdown|txt)$/i;
 export const JAVA_EXT = /\.java$/i;
+export const CODE_EXT = /\.(java|ts|tsx)$/i;
 export const MIN_LENGTH = 50;
+
+export function detectCodeLanguage(fileName: string): CodeLanguage {
+  return /\.(?:ts|tsx)$/i.test(fileName.trim()) ? 'typescript' : 'java';
+}
+
+export function defaultCodeFileName(language: CodeLanguage): string {
+  return language === 'typescript' ? 'Source.ts' : 'Source.java';
+}
 
 interface CreateState {
   dialog: CreateMode | null;
@@ -39,11 +49,20 @@ export async function readMarkdownFile(file: File): Promise<{ text: string; titl
   return { text, title: title || undefined };
 }
 
-export async function readJavaFile(file: File): Promise<{ text: string; fileName: string }> {
-  if (!JAVA_EXT.test(file.name)) throw new Error('请选择 .java 源码文件');
+export async function readCodeFile(file: File): Promise<{ text: string; fileName: string; language: CodeLanguage }> {
+  if (!CODE_EXT.test(file.name)) throw new Error('请选择 .java、.ts 或 .tsx 源码文件');
   const text = (await file.text()).replace(/^\uFEFF/, '');
   if (!text.trim()) throw new Error('源码文件为空');
-  return { text, fileName: file.name.trim() || 'Source.java' };
+  const language = detectCodeLanguage(file.name);
+  const fileName = file.name.trim() || defaultCodeFileName(language);
+  return { text, fileName, language: detectCodeLanguage(fileName) };
+}
+
+/** 向下兼容别名：仅接受 .java 文件。 */
+export async function readJavaFile(file: File): Promise<{ text: string; fileName: string }> {
+  if (!JAVA_EXT.test(file.name)) throw new Error('请选择 .java 源码文件');
+  const { text, fileName } = await readCodeFile(file);
+  return { text, fileName };
 }
 
 /** 建文章、建稿子、进编辑台并自动开写初稿 */
@@ -84,17 +103,41 @@ export function useCreateArticle() {
     [fromText],
   );
 
-  const fromJava = useCallback(
-    (code: string, fileName = 'Source.java', instruction?: string) =>
-      openDeck(() => articleApi.create(code, undefined, {
+  const fromCode = useCallback(
+    (code: string, fileName?: string, language: CodeLanguage = 'java', instruction?: string) => {
+      const lang: CodeLanguage = language === 'typescript' ? 'typescript' : 'java';
+      const name = fileName?.trim() || defaultCodeFileName(lang);
+      return openDeck(() => articleApi.create(code, undefined, {
         sourceKind: 'code',
-        fileName: fileName.trim() || 'Source.java',
-        language: 'java',
+        fileName: name,
+        language: lang,
         ...(instruction?.trim() ? { instruction: instruction.trim() } : {}),
-      })),
+      }));
+    },
     [openDeck],
   );
 
+  /** 向下兼容别名：按 Java 源码创建。 */
+  const fromJava = useCallback(
+    (code: string, fileName = 'Source.java', instruction?: string) =>
+      fromCode(code, fileName, 'java', instruction),
+    [fromCode],
+  );
+
+  const fromCodeFile = useCallback(
+    async (file: File | undefined, instruction?: string) => {
+      if (!file) return;
+      try {
+        const { text, fileName, language } = await readCodeFile(file);
+        await fromCode(text, fileName, language, instruction);
+      } catch (err) {
+        useCreate.setState({ dialog: useCreate.getState().dialog ?? 'java', error: errorText(err) });
+      }
+    },
+    [fromCode],
+  );
+
+  /** 向下兼容别名：按 Java 文件读取并创建。 */
   const fromJavaFile = useCallback(
     async (file: File | undefined, instruction?: string) => {
       if (!file) return;
@@ -108,5 +151,5 @@ export function useCreateArticle() {
     [fromJava],
   );
 
-  return { fromText, fromFile, fromJava, fromJavaFile };
+  return { fromText, fromFile, fromCode, fromCodeFile, fromJava, fromJavaFile };
 }

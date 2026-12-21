@@ -31,12 +31,25 @@ export interface SourceImage {
 }
 
 export type SourceKind = 'markdown' | 'code';
-export type CodeLanguage = 'java';
+export type CodeLanguage = 'java' | 'typescript';
+
+export type CodeSymbolKind =
+  | 'package'
+  | 'class'
+  | 'interface'
+  | 'enum'
+  | 'record'
+  | 'constructor'
+  | 'method'
+  | 'field'
+  | 'type'
+  | 'function'
+  | 'const';
 
 export interface CodeSymbol {
   /** 稳定符号编号，如 "sym_0" */
   id: string;
-  kind: 'package' | 'class' | 'interface' | 'enum' | 'record' | 'constructor' | 'method' | 'field';
+  kind: CodeSymbolKind;
   /** 如 "OrderService" 或 "OrderService.createOrder" */
   name: string;
   /** 紧凑签名，不含方法体 */

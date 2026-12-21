@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { BadRequestException, NotFoundException, ValidationPipe } from '@nestjs/common';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { computeSourceVersion, MAX_EXPLORATION_CHARS } from '@rcs/shared';
 import type { AgentMessage, SourceArticle, SourceBlock, SourceToolName } from '@rcs/shared';
 import { DEFAULT_PROMPTS } from '../../prompts/default-prompts';
@@ -10,6 +10,7 @@ import { CodeReviewService } from '../code-review.service';
 import { LlmService } from '../llm.service';
 import { observeSource } from '../source-observation';
 import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, DELEGATE_REVIEW_TOOL, EXPLORE_TOOLS } from '../tools';
+import { initCodeAst, parseCodeSource } from '../../articles/code-ast';
 
 const create = vi.hoisted(() => vi.fn());
 vi.mock('openai', () => ({
@@ -719,6 +720,147 @@ describe('M3.1 源码模式按需读码与扁平 schema', () => {
       checkedAtCanvasVersion: 2,
       sourceVersion: computeSourceVersion(codeSource),
       usage: { promptTokens: 210, completionTokens: 30 },
+    });
+  });
+});
+
+describe('M3.2 TypeScript 源码模式', () => {
+  const tsLines = [
+    "import { helper } from './helper';", // 1
+    'export const MAX = 3;', // 2
+    'export interface Task { id: string }', // 3
+    'export class Runner {', // 4
+    '  @Log()', // 5
+    '  async run(id: string) {', // 6
+    '    const v = helper(id);', // 7
+    '    return v;', // 8
+    '  }', // 9
+    '}', // 10
+  ];
+  const tsRaw = tsLines.join('\n');
+  let tsSource!: SourceArticle;
+
+  beforeAll(async () => {
+    await initCodeAst('typescript');
+    const sourceMeta = parseCodeSource('typescript', tsRaw, 'Runner.ts', '讲清楚 run 的调用链');
+    tsSource = {
+      id: 'article-ts',
+      title: 'Runner.ts',
+      markdown: tsRaw,
+      images: [],
+      createdAt: '',
+      updatedAt: '',
+      sourceKind: 'code',
+      sourceMeta,
+      blocks: [
+        { id: 'sb0', kind: 'h2', text: 'Runner.ts' },
+        { id: 'sb1', kind: 'code', lang: 'typescript', code: tsRaw },
+      ],
+    };
+  });
+
+  it('observeSource 对 TypeScript 返回 AST 大纲及 symbolId / startLine..endLine / query 精确行号片段', () => {
+    const meta = tsSource.sourceMeta!;
+    expect(meta.hasSyntaxError).toBe(false);
+    const run = meta.symbols.find((s) => s.name === 'Runner.run')!;
+    expect(run).toMatchObject({
+      kind: 'method', startLine: 5, endLine: 9, annotations: ['@Log()'], calls: ['helper'],
+    });
+
+    const outline = observeSource(tsSource, 'outline_source', {});
+    if (!outline.ok) throw new Error(outline.error);
+    expect(outline.data.sourceVersion).toBe(computeSourceVersion(tsSource));
+    expect(outline.data.text).toContain('Runner.ts（typescript，共 10 行）');
+    expect(outline.data.text).toContain('讲清楚 run 的调用链');
+    expect(outline.data.text).toContain("import { helper } from './helper';");
+    expect(outline.data.text).toContain('[sym_0] const MAX L2-L2');
+    expect(outline.data.text).toContain(`[${run.id}] method Runner.run L5-L9 @Log()`);
+    expect(outline.data.text).toContain('调用：helper');
+
+    const bySymbol = observeSource(tsSource, 'read_source', { symbolId: run.id });
+    if (!bySymbol.ok) throw new Error(bySymbol.error);
+    expect(bySymbol.data.unitId).toBe(run.id);
+    expect(bySymbol.data.text).toContain('5 |   @Log()');
+    expect(bySymbol.data.text).toContain('6 |   async run(id: string) {');
+    expect(bySymbol.data.text).toContain('9 |   }');
+    expect(bySymbol.data.text).not.toContain('10 | }');
+
+    const byRange = observeSource(tsSource, 'read_source', { startLine: 6, endLine: 9 });
+    if (!byRange.ok) throw new Error(byRange.error);
+    expect(byRange.data.text).toContain('6 |   async run(id: string) {');
+    expect(byRange.data.text).toContain('9 |   }');
+    expect(byRange.data.text).not.toContain('5 |   @Log()');
+    expect(byRange.data.text).not.toContain('10 | }');
+
+    const byQuery = observeSource(tsSource, 'read_source', { query: 'helper' });
+    if (!byQuery.ok) throw new Error(byQuery.error);
+    expect(byQuery.data.text).toContain('命中 2 行');
+    expect(byQuery.data.text).toContain("1 | import { helper } from './helper';");
+    expect(byQuery.data.text).toContain('7 |     const v = helper(id);');
+    expect(byQuery.data.unitId).toContain('query:helper');
+  });
+
+  it('AgentService.step 对 language=typescript 注入 TypeScript 提示词与工具描述且不泄漏源码正文', async () => {
+    const { controller, chat, getArticle } = harness();
+    getArticle.mockResolvedValue(tsSource);
+    await controller.step(user, 'deck-1', { mode: 'explore', messages: [], enablePreviewVariants: true });
+    const [messages, opts] = chat.mock.calls.at(-1)!;
+    expect(messages[0]!.content).toContain('TypeScript 单文件源码讲解模式');
+    expect(messages[0]!.content).not.toContain('Java 单文件源码讲解模式');
+    expect(messages[0]!.content).toContain('sourceRef');
+    expect(messages[1]!.content).toContain('Runner.ts（typescript，共 10 行）');
+    expect(messages[1]!.content).toContain('讲清楚 run 的调用链');
+    expect(messages[1]!.content).not.toContain('helper(id)');
+    expect(messages[1]!.content).not.toContain('export class Runner');
+    expect(opts.tools.map((t: typeof EXPLORE_TOOLS[number]) => t.function.name)).toEqual(
+      EXPLORE_TOOLS.map((t) => t.function.name),
+    );
+    const outlineTool = opts.tools.find((t: typeof EXPLORE_TOOLS[number]) => t.function.name === 'outline_source')!;
+    const readTool = opts.tools.find((t: typeof EXPLORE_TOOLS[number]) => t.function.name === 'read_source')!;
+    expect(outlineTool.function.description).toContain('TypeScript');
+    expect(outlineTool.function.description).not.toContain('Java');
+    expect(readTool.function.description).toContain('TypeScript');
+    expect(readTool.function.description).not.toContain('Java');
+    expect(outlineTool.function.parameters).toEqual(
+      EXPLORE_TOOLS.find((t) => t.function.name === 'outline_source')!.function.parameters,
+    );
+    expect(readTool.function.parameters).toEqual(
+      EXPLORE_TOOLS.find((t) => t.function.name === 'read_source')!.function.parameters,
+    );
+  });
+
+  it('源码模式 draft 对 TypeScript 注入 TypeScript 规则与 AST 大纲并按 sourceRef 水合 lang', async () => {
+    const { chat, parseJson, getArticle, service } = harness();
+    getArticle.mockResolvedValue(tsSource);
+    chat.mockResolvedValueOnce({
+      message: { role: 'assistant', content: '{}' },
+      usage: { promptTokens: 100, completionTokens: 50 },
+    });
+    parseJson.mockReturnValueOnce({
+      contentType: 'tutorial',
+      targetCards: 4,
+      rationale: '',
+      cover: { title: 'Runner' },
+      blocks: [
+        { kind: 'h2', text: 'Runner.ts' },
+        { kind: 'code', sourceRef: { file: 'Runner.ts', startLine: 6, endLine: 9 }, highlightLines: [7] },
+        { kind: 'p', text: '讲解' },
+      ],
+    });
+    const proposal = await service.draft('deck-1', user.id, 'm');
+    const [messages] = chat.mock.calls[0]!;
+    const content = messages[1]!.content!;
+    expect(content).toContain('源码讲解模式（TypeScript 单文件）');
+    expect(content).not.toContain('源码讲解模式（Java 单文件）');
+    expect(content).toContain('Runner.ts（typescript，共 10 行）');
+    expect(content).toContain('[sym_3] method Runner.run L5-L9 @Log()');
+    expect(content).toContain('7 |     const v = helper(id);');
+    const code = proposal.blocks.find((b) => b.kind === 'code')!;
+    expect(code).toMatchObject({
+      code: tsLines.slice(5, 9).join('\n'),
+      lang: 'typescript',
+      sourceRef: { file: 'Runner.ts', startLine: 6, endLine: 9 },
+      highlightLines: [7],
     });
   });
 });

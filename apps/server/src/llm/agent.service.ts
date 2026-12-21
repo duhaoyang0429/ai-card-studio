@@ -18,6 +18,7 @@ import {
   type AgentStepResponse,
   type AgentTokenUsage,
   type CardBlock,
+  type CodeLanguage,
   type DraftProposal,
   type RewritePageInput,
   type RewritePagesResult,
@@ -28,11 +29,11 @@ import { DecksService } from '../decks/decks.service';
 import { FlywheelService } from '../flywheel/flywheel.service';
 import { PromptsService } from '../prompts/prompts.service';
 import { LlmService } from './llm.service';
-import { AGENT_TOOLS, COMMIT_ONLY_TOOLS, DELEGATE_REVIEW_TOOL, EXPLORE_TOOLS, EXPLORE_TOOLS_WITHOUT_VARIANTS } from './tools';
+import { AGENT_TOOLS, DELEGATE_REVIEW_TOOL, exploreToolsForLanguage } from './tools';
 import { renderArticleContext, renderCodeStepContext } from './article-context';
 import { observeSource } from './source-observation';
 import { DraftBlocks, mergeChapters, type RawBlock } from './draft-blocks';
-import { CODE_DRAFT_OUTPUT_SPEC, CONTENT_TYPES, DRAFT_OUTPUT_SPEC, gapBrief, normalizeDraft, type RawDraft } from './draft-spec';
+import { buildCodeDraftOutputSpec, CONTENT_TYPES, DRAFT_OUTPUT_SPEC, gapBrief, normalizeDraft, type RawDraft } from './draft-spec';
 
 @Injectable()
 export class AgentService {
@@ -96,7 +97,7 @@ export class AgentService {
 
     const userSections = [renderArticleContext(article)];
     if (flywheelPrompt) userSections.push(flywheelPrompt);
-    userSections.push(codeSource ? CODE_DRAFT_OUTPUT_SPEC : DRAFT_OUTPUT_SPEC);
+    userSections.push(codeSource ? buildCodeDraftOutputSpec(article.sourceMeta?.language ?? 'java') : DRAFT_OUTPUT_SPEC);
 
     const conversation: AgentMessage[] = [
       { role: 'system', content: await this.systemPrompt('draft') },
@@ -272,12 +273,15 @@ export class AgentService {
     if (explore) validateToolGroups(messages);
     const rules = await this.systemPrompt('revise');
     const codeSource = isCodeSource(article) && article.sourceMeta !== undefined;
+    const codeLanguage = article.sourceMeta?.language ?? 'java';
     const variants = explore && stepPhase === 'work' && enablePreviewVariants;
     // commit_only 强制移除审查工具，即使调用方打开了开关。
     const delegateReview = explore && stepPhase === 'work' && enableDelegateReview;
     const baseTools = !explore ? AGENT_TOOLS
-      : stepPhase === 'commit_only' ? COMMIT_ONLY_TOOLS
-      : variants ? EXPLORE_TOOLS : EXPLORE_TOOLS_WITHOUT_VARIANTS;
+      : exploreToolsForLanguage(codeLanguage, {
+        variants,
+        commitOnly: stepPhase === 'commit_only',
+      });
     const tools = delegateReview ? [...baseTools, DELEGATE_REVIEW_TOOL] : baseTools;
 
     const response = await this.llm.chat(
@@ -285,7 +289,7 @@ export class AgentService {
         {
           role: 'system',
           content: explore
-            ? explorationPrompt(rules, stepPhase, variants, { code: codeSource, delegateReview })
+            ? explorationPrompt(rules, stepPhase, variants, { code: codeSource, language: codeLanguage, delegateReview })
             : rules,
         },
         {
@@ -352,16 +356,17 @@ function explorationPrompt(
   rules: string,
   stepPhase: AgentStepPhase,
   variants: boolean,
-  options: { code?: boolean; delegateReview?: boolean } = {},
+  options: { code?: boolean; language?: CodeLanguage; delegateReview?: boolean } = {},
 ): string {
-  const { code = false, delegateReview = false } = options;
+  const { code = false, language = 'java', delegateReview = false } = options;
+  const codeLanguageLabel = language === 'typescript' ? 'TypeScript' : 'Java';
   // 继续沿用用户配置的修版、文风、封面与平台规则，移除旧默认提示里的提前停机指令。
   return [
     rules.replace('只改有问题的页，改完调用 measure_layout。指标达标或这一轮已经改不动，立刻 finish。不要空转。', ''),
     '',
     '## 探索模式（查证与结束时机优先遵守本节）',
     ...(code ? [
-      '本次为 Java 单文件源码讲解模式。原文未随请求提供。请先用 outline_source 查看文件名、总行数、创作要求、imports 与 AST 符号大纲，再用 read_source 按 symbolId、startLine+endLine 或 query 读取真实 1-based 行号源码，禁止猜测未读取的内容。',
+      `本次为 ${codeLanguageLabel} 单文件源码讲解模式。原文未随请求提供。请先用 outline_source 查看文件名、总行数、创作要求、imports 与 AST 符号大纲，再用 read_source 按 symbolId、startLine+endLine 或 query 读取真实 1-based 行号源码，禁止猜测未读取的内容。`,
       '每个可见 code 块都必须携带 sourceRef（file 必须等于文件名，startLine/endLine 为 1-based 绝对行号）并可附落在范围内的 highlightLines；revise_blocks 可只传 sourceRef 由系统按真实源码水合，手传 code 必须与真实切片逐行一致，禁止改写或补造源码。',
       '严格区分源码中已实现的逻辑与源码未提供的外部调用方、配置、依赖或实现（如 Lua/Redis/外部服务/容器配置）：缺失实现必须明确标注「源码未提供/取决于外部实现/无法从本文件确认」，禁止编造源码中不存在的逻辑。',
       '代码过长影响版面时用 split_code 按原样无损拆分，不要删减代码或省略关键知识点。',

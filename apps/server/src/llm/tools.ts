@@ -1,5 +1,5 @@
 import type OpenAI from 'openai';
-import { CARD_BLOCK_KINDS, COVER_VARIANTS } from '@rcs/shared';
+import { CARD_BLOCK_KINDS, COVER_VARIANTS, type CodeLanguage } from '@rcs/shared';
 
 /**
  * 旧版修版工具。全部在浏览器里执行——
@@ -354,3 +354,39 @@ export const EXPLORE_TOOLS = [...exploreBase, checkpointTool(true), previewVaria
 export const COMMIT_ONLY_TOOLS = exploreBase.filter(({ function: fn }) =>
   ['measure_layout', 'outline_source', 'read_source', 'inspect_deck', 'finish'].includes(fn.name),
 );
+
+/** 源码工具说明按语言动态表述，只替换描述文本，Schema 保持完全扁平。 */
+function localizeSourceTools(
+  tools: OpenAI.Chat.ChatCompletionTool[],
+  language: CodeLanguage,
+): OpenAI.Chat.ChatCompletionTool[] {
+  if (language === 'java') return tools;
+  return tools.map((tool) => {
+    const fn = tool.function;
+    if (fn.name !== 'outline_source' && fn.name !== 'read_source') return tool;
+    return {
+      ...tool,
+      function: {
+        ...fn,
+        description: (fn.description ?? '').replace(/（Java）/g, '（TypeScript）'),
+      },
+    };
+  });
+}
+
+const TS_EXPLORE_TOOLS_WITHOUT_VARIANTS = localizeSourceTools(EXPLORE_TOOLS_WITHOUT_VARIANTS, 'typescript');
+const TS_EXPLORE_TOOLS = localizeSourceTools(EXPLORE_TOOLS, 'typescript');
+const TS_COMMIT_ONLY_TOOLS = localizeSourceTools(COMMIT_ONLY_TOOLS, 'typescript');
+
+/** Java 复用既有常量引用以保持旧测试与调用方零破坏；TypeScript 使用本地化描述副本。 */
+export function exploreToolsForLanguage(
+  language: CodeLanguage,
+  options: { variants: boolean; commitOnly: boolean },
+): OpenAI.Chat.ChatCompletionTool[] {
+  if (language === 'typescript') {
+    return options.commitOnly ? TS_COMMIT_ONLY_TOOLS
+      : options.variants ? TS_EXPLORE_TOOLS : TS_EXPLORE_TOOLS_WITHOUT_VARIANTS;
+  }
+  return options.commitOnly ? COMMIT_ONLY_TOOLS
+    : options.variants ? EXPLORE_TOOLS : EXPLORE_TOOLS_WITHOUT_VARIANTS;
+}

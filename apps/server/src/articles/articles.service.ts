@@ -12,7 +12,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { ImageFetcherService } from '../storage/image-fetcher.service';
 import { newId } from '../common/id';
 import { parseMarkdown } from './markdown-parser';
-import { initJavaAst, parseJavaSource } from './java-ast';
+import { inferCodeLanguage, initCodeAst, normalizeCodeFileName, parseCodeSource } from './code-ast';
 
 export interface CreateCodeArticleOptions {
   sourceKind?: SourceKind;
@@ -37,16 +37,19 @@ export class ArticlesService {
     options?: CreateCodeArticleOptions,
   ): Promise<SourceArticle> {
     if (options?.sourceKind === 'code') {
-      if (typeof markdown !== 'string' || !markdown.trim()) throw new BadRequestException('Java 源码不能为空');
-      const fileName = normalizeJavaFileName(options.fileName);
+      const language = inferCodeLanguage(options.fileName, options.language);
+      if (typeof markdown !== 'string' || !markdown.trim()) {
+        throw new BadRequestException(language === 'typescript' ? 'TypeScript 源码不能为空' : 'Java 源码不能为空');
+      }
+      const fileName = normalizeCodeFileName(options.fileName, language);
       const rawSource = markdown;
-      await initJavaAst();
-      const sourceMeta = parseJavaSource(rawSource, fileName, options.instruction);
+      await initCodeAst(language);
+      const sourceMeta = parseCodeSource(language, rawSource, fileName, options.instruction);
       const blocks: SourceBlock[] = [
         { id: 'sb0', kind: 'h2', text: fileName },
-        { id: 'sb1', kind: 'code', lang: 'java', code: rawSource },
+        { id: 'sb1', kind: 'code', lang: language, code: rawSource },
       ];
-      const title = titleOverride?.trim() || fileName.replace(/\.java$/i, '') || fileName;
+      const title = titleOverride?.trim() || fileName.replace(/\.(?:java|tsx?)$/i, '') || fileName;
       const row = await this.prisma.article.create({
         data: {
           id: newId('a'),
@@ -201,12 +204,6 @@ export interface NewImage {
   mime: string;
   origin: string;
   alt?: string;
-}
-
-function normalizeJavaFileName(name: string | undefined): string {
-  const base = (name ?? '').trim().split(/[\\/]/).pop()?.trim() ?? '';
-  if (!base) return 'Source.java';
-  return /\.java$/i.test(base) ? base : `${base}.java`;
 }
 
 function nextImageId(images: SourceImage[], prefix: string): string {

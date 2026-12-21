@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { MIN_LENGTH, readJavaFile, useCreate, useCreateArticle, type CreateMode } from '../store/create';
+import type { CodeLanguage } from '@rcs/shared';
+import { MIN_LENGTH, readCodeFile, useCreate, useCreateArticle, type CreateMode } from '../store/create';
 import { Dialog, errorText } from '../ui/feedback';
 import { Icon } from '../ui/icons';
 import { Spinner } from '../ui/Logo';
 import { AgentModeToggle } from './AgentModeToggle';
 
 const ACCEPT = '.md,.markdown,.txt,text/markdown,text/plain';
-const JAVA_ACCEPT = '.java,text/x-java-source,text/plain';
+const CODE_ACCEPT = '.java,.ts,.tsx,text/x-java-source,text/typescript,text/plain';
+const CODE_LANGUAGE_OPTIONS: Array<{ value: CodeLanguage; label: string; defaultName: string }> = [
+  { value: 'java', label: 'Java', defaultName: 'Source.java' },
+  { value: 'typescript', label: 'TypeScript', defaultName: 'Source.ts' },
+];
+
+function defaultCodeName(language: CodeLanguage): string {
+  return language === 'typescript' ? 'Source.ts' : 'Source.java';
+}
 
 /** 新建图文的对话框和忙碌遮罩，整个应用只挂一份 */
 export function CreateHost() {
@@ -29,44 +38,62 @@ export function useFilePicker() {
 
 function CreateDialog({ mode }: { mode: CreateMode }) {
   const { busy, error, close, open, fail } = useCreate();
-  const { fromText, fromFile, fromJava } = useCreateArticle();
+  const { fromText, fromFile, fromCode } = useCreateArticle();
   const pick = useFilePicker();
   const [text, setText] = useState('');
   const [over, setOver] = useState(false);
-  const [javaCode, setJavaCode] = useState('');
-  const [javaName, setJavaName] = useState('Source.java');
+  const [code, setCode] = useState('');
+  const [codeName, setCodeName] = useState('Source.java');
+  const [language, setLanguage] = useState<CodeLanguage>('java');
   const [instruction, setInstruction] = useState('');
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const javaInputRef = useRef<HTMLTextAreaElement>(null);
+  const codeInputRef = useRef<HTMLTextAreaElement>(null);
   const length = text.trim().length;
   const ready = length >= MIN_LENGTH;
-  const javaLength = javaCode.trim().length;
-  const javaReady = javaLength > 0;
+  const codeLength = code.trim().length;
+  const codeReady = codeLength > 0;
 
   useEffect(() => {
     if (mode === 'paste') inputRef.current?.focus();
-    if (mode === 'java') javaInputRef.current?.focus();
+    if (mode === 'java') codeInputRef.current?.focus();
   }, [mode]);
 
   const submit = () => ready && !busy && void fromText(text);
-  const submitJava = () => javaReady && !busy && void fromJava(javaCode, javaName.trim() || 'Source.java', instruction);
+  const submitCode = () => codeReady && !busy && void fromCode(
+    code,
+    codeName.trim() || defaultCodeName(language),
+    language,
+    instruction,
+  );
 
-  const loadJava = async (file: File | undefined) => {
+  const chooseLanguage = (next: CodeLanguage) => {
+    setLanguage(next);
+    setCodeName((prev) => {
+      const name = prev.trim();
+      if (!name || name === 'Source.java' || name === 'Source.ts') {
+        return next === 'typescript' ? 'Source.ts' : 'Source.java';
+      }
+      return prev;
+    });
+  };
+
+  const loadCode = async (file: File | undefined) => {
     if (!file) return;
     try {
-      const loaded = await readJavaFile(file);
-      setJavaCode(loaded.text);
-      setJavaName(loaded.fileName);
+      const loaded = await readCodeFile(file);
+      setCode(loaded.text);
+      setCodeName(loaded.fileName);
+      setLanguage(loaded.language);
     } catch (err) {
       fail(errorText(err));
     }
   };
 
-  const pickJava = () => {
+  const pickCode = () => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = JAVA_ACCEPT;
-    input.onchange = () => void loadJava(input.files?.[0]);
+    input.accept = CODE_ACCEPT;
+    input.onchange = () => void loadCode(input.files?.[0]);
     input.click();
   };
 
@@ -97,18 +124,31 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
             </button>
             <button type="button" role="tab" aria-selected={mode === 'java'} onClick={() => open('java')}>
               <Icon name="code" />
-              源码讲解（Java）
+              源码讲解
             </button>
           </div>
 
           {mode === 'java' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', gap: 8 }} role="group" aria-label="源码语言">
+                {CODE_LANGUAGE_OPTIONS.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`btn is-sm${language === option.value ? ' is-primary' : ''}`}
+                    aria-pressed={language === option.value}
+                    onClick={() => chooseLanguage(option.value)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
               <div style={{ display: 'flex', gap: 10, alignItems: 'stretch' }}>
                 <button
                   type="button"
                   className={`dropzone${over ? ' is-over' : ''}`}
                   style={{ minHeight: 150, flex: '0 0 220px' }}
-                  onClick={pickJava}
+                  onClick={pickCode}
                   onDragOver={(e) => {
                     e.preventDefault();
                     setOver(true);
@@ -117,27 +157,29 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
                   onDrop={(e) => {
                     e.preventDefault();
                     setOver(false);
-                    void loadJava(e.dataTransfer.files[0]);
+                    void loadCode(e.dataTransfer.files[0]);
                   }}
                 >
                   <span className="dropzone-icon">
                     <Icon name="upload" size={22} />
                   </span>
-                  <strong>{javaName && javaCode ? '更换 .java 文件' : '拖入 .java 文件'}</strong>
+                  <strong>{codeName && code ? '更换 .java / .ts / .tsx 文件' : '拖入 .java / .ts / .tsx 文件'}</strong>
                   <span>
                     或 <u>点击选择文件</u>
                   </span>
                 </button>
                 <div className="paste" style={{ flex: 1, display: 'flex' }}>
                   <textarea
-                    ref={javaInputRef}
+                    ref={codeInputRef}
                     className="paste-input"
                     style={{ minHeight: 150 }}
-                    placeholder={'或直接粘贴 Java 源码，例如：\npublic class OrderService {\n  @Transactional\n  public void create(Order order) { ... }\n}'}
-                    value={javaCode}
-                    onChange={(e) => setJavaCode(e.target.value)}
+                    placeholder={language === 'typescript'
+                      ? '或直接粘贴 TypeScript / TSX 源码，例如：\nexport class Runner {\n  async run(id: string) { ... }\n}'
+                      : '或直接粘贴 Java 源码，例如：\npublic class OrderService {\n  @Transactional\n  public void create(Order order) { ... }\n}'}
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
                     onKeyDown={(e) => {
-                      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') submitJava();
+                      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') submitCode();
                     }}
                   />
                 </div>
@@ -145,9 +187,9 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
               <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 13, color: 'var(--text-2)' }}>
                 <span>文件名（sourceRef.file 将使用它）</span>
                 <input
-                  value={javaName}
-                  onChange={(e) => setJavaName(e.target.value)}
-                  placeholder="OrderService.java"
+                  value={codeName}
+                  onChange={(e) => setCodeName(e.target.value)}
+                  placeholder={language === 'typescript' ? 'runner.ts 或 App.tsx' : 'OrderService.java'}
                   style={{
                     height: 36, padding: '0 12px', border: '1px solid var(--line-strong)',
                     borderRadius: 8, background: 'var(--surface)', fontFamily: 'var(--font-mono)', fontSize: 13,
@@ -159,15 +201,17 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
                 <textarea
                   className="paste-input"
                   style={{ minHeight: 66 }}
-                  placeholder="例如：面向有基础的 Java 开发者讲清楚事务自调用为什么会失效，标出源码依据"
+                  placeholder={language === 'typescript'
+                    ? '例如：面向有基础的 TypeScript 开发者讲清楚 run 的调用链与状态失效机制，标出源码依据'
+                    : '例如：面向有基础的 Java 开发者讲清楚事务自调用为什么会失效，标出源码依据'}
                   value={instruction}
                   onChange={(e) => setInstruction(e.target.value)}
                 />
               </label>
               <div className="paste-foot" style={{ border: '1px solid var(--line)', borderRadius: 10 }}>
-                <span className={javaReady ? 'is-ok' : ''}>
-                  {javaReady ? <Icon name="check" size={14} /> : null}
-                  {javaLength} 字符{javaReady ? '' : '，请导入或粘贴 Java 源码'}
+                <span className={codeReady ? 'is-ok' : ''}>
+                  {codeReady ? <Icon name="check" size={14} /> : null}
+                  {codeLength} 字符{codeReady ? '' : `，请导入或粘贴 ${language === 'typescript' ? 'TypeScript' : 'Java'} 源码`}
                 </span>
                 <span>AST 解析符号大纲，按需读取源码</span>
               </div>
@@ -240,7 +284,7 @@ function CreateDialog({ mode }: { mode: CreateMode }) {
                 <kbd>⌘↵</kbd>
               </button>
             ) : mode === 'java' ? (
-              <button type="button" className="btn is-primary" disabled={!javaReady} onClick={submitJava}>
+              <button type="button" className="btn is-primary" disabled={!codeReady} onClick={submitCode}>
                 <Icon name="generate" />
                 开始生成
                 <kbd>⌘↵</kbd>

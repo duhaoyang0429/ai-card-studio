@@ -9,6 +9,7 @@ import {
   normalizeOverlays,
   normalizeQuotes,
   unfoldNewlines,
+  type CodeLanguage,
   type ContentType,
   type CoverSpec,
   type DraftProposal,
@@ -168,18 +169,30 @@ overlays 是浮在页面角落的装饰，不占正文版面、不参与测高�
 素材库表情：💡 🔥 ✅ ⚠️ ⭐ 📌 🎯 🚀 ✨ 🤔 👏 ⬇️ ➡️ 💰 📊 🛠️ 🔒 🔑 ⏱️ 🆕
 素材库图标 id：star / check / bolt / arrow / warn / dot / quote / plus。icon 只和 kind=icon 一起用。`;
 
-export const CODE_SOURCE_RULES = `## 源码讲解模式（Java 单文件）附加规则（必须严格遵守）
+function codeLanguageLabel(language: CodeLanguage): string {
+  return language === 'typescript' ? 'TypeScript' : 'Java';
+}
+
+export function buildCodeSourceRules(language: CodeLanguage = 'java'): string {
+  return `## 源码讲解模式（${codeLanguageLabel(language)} 单文件）附加规则（必须严格遵守）
 - 每个 code 块都必须提供 sourceRef，格式为 { "file": "素材文件名", "startLine": 起始行, "endLine": 结束行 }，行号是 1-based 绝对行号且 file 必须等于素材文件名。可同时提供 highlightLines 数组，行号必须全部落在 sourceRef 的 startLine..endLine 内。
 - 建议 code 块省略 code 字段，由服务端按 sourceRef 从真实源码确定性切片水合并自动补齐 lang；若提供 code，必须与真实源码切片逐行一致，禁止改写、补行、删行或编造代码。
 - 讲解正文（p / callout / steps 等）可按需携带 sourceRef 声明结论依据，但每个结论都必须能在源码中找到实证，不得把猜测写成事实。
 - 严格区分源码中已实现的逻辑与外部未提供的调用方、配置、依赖或实现（例如 Redis/Lua 脚本、数据库事务、RPC 实现、容器配置）。源码中不存在的实现必须明确写出「源码未提供」「取决于外部实现」或「无法从本文件确认」，禁止编造源码中不存在的逻辑。
 - 必须覆盖源码的关键知识点、边界条件和失败原因，不要为了版面或张数省略关键机制；代码过长时可在修版阶段用 split_code 无损拆分，不要删减源码。
 - 代码块必须原样展示真实源码，不能把注释或讲解文字写进 code 字段。`;
+}
 
-export const CODE_DRAFT_OUTPUT_SPEC = `${DRAFT_OUTPUT_SPEC}
+export const CODE_SOURCE_RULES = buildCodeSourceRules('java');
 
-${CODE_SOURCE_RULES}
+export function buildCodeDraftOutputSpec(language: CodeLanguage = 'java'): string {
+  return `${DRAFT_OUTPUT_SPEC}
+
+${buildCodeSourceRules(language)}
 
 源码讲解模式下 blocks 的 code 块补充字段示例：
 { "kind": "code", "sourceRef": { "file": "素材文件名", "startLine": 12, "endLine": 30, "symbol": "可选符号名或 symbolId" }, "highlightLines": [15, 16] }
 code 块可以只写 sourceRef 而不写 code，服务端会按真实源码水合并校验；手写 code 与真实切片不一致会被判为非法引用。`;
+}
+
+export const CODE_DRAFT_OUTPUT_SPEC = buildCodeDraftOutputSpec('java');
