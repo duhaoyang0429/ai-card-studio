@@ -3275,25 +3275,26 @@
   height: 34px;
 }
 
-.asst-send,
-.asst-review-run,
-.asst-fix {
+.act.asst-send,
+.act.asst-review-run,
+.act.asst-fix {
   border-color: var(--ink);
   background: var(--ink);
   color: #fff;
 }
 
-.asst-send .icon,
-.asst-review-run .icon,
-.asst-fix .icon {
-  color: inherit;
+.act.asst-send .icon,
+.act.asst-review-run .icon,
+.act.asst-fix .icon {
+  color: #fff;
 }
 
-.asst-send:hover:not(:disabled),
-.asst-review-run:hover:not(:disabled),
-.asst-fix:hover:not(:disabled) {
+.act.asst-send:hover:not(:disabled),
+.act.asst-review-run:hover:not(:disabled),
+.act.asst-fix:hover:not(:disabled) {
   background: var(--text-2);
   border-color: var(--text-2);
+  color: #fff;
 }
 
 .asst-log {
