@@ -206,9 +206,41 @@
 }
 
 .st-status > span {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.st-status-fix {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--w-line);
+  border-radius: 999px;
+  background: var(--w-panel);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.st-status-fix:hover:not(:disabled) {
+  background: var(--w-raise);
+  border-color: var(--w-accent);
+  color: var(--w-accent);
+}
+
+.st-status-fix:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .st-status > em {

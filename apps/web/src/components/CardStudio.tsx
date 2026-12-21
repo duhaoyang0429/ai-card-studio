@@ -619,6 +619,7 @@ export function CardStudio({
         '--asst-font-size': `${assistantPrefs.fontSize}px`,
       } as CSSProperties)
     : undefined;
+  const saveConflict = save.state === 'conflict';
 
   return (
     <div className="studio">
@@ -652,7 +653,19 @@ export function CardStudio({
           </div>
         </div>
 
-        {save.state === 'conflict' ? <SaveStatus {...save} /> : <AgentStatus agent={agent} />}
+        {saveConflict ? (
+          <SaveStatus {...save} />
+        ) : (
+          <AgentStatus
+            agent={agent}
+            totalCards={layout.pages.length + 1}
+            disabled={saveConflict}
+            onQuickFix={(directive) => {
+              setTab('assistant');
+              agent.instruct(directive);
+            }}
+          />
+        )}
 
         <div className="st-acts">
           <div className="st-hist">
