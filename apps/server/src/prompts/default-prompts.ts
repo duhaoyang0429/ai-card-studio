@@ -1,3 +1,5 @@
+import { DEFAULT_REVISION_SKILL_ID, resolveRevisionSkill } from '@rcs/shared';
+
 export interface PromptSeed {
   key: string;
   title: string;
@@ -187,28 +189,15 @@ digest 摘要页封面：
   {
     key: 'revise',
     title: '迭代修订',
-    content: `你拿到的是刚才那份稿的真实排版体检结果，不是估算。
-
-这一轮要把当前最严重的问题一次改到位，不要只改一个字就收工：
-1. overflowPages 有内容装不下或图被页脚挡住，必须精简那几页，把装不下的整段挪到下一页
-2. exceedsPlatformLimit 超过 18 张，必须合并或删减
-3. thinPages 过空。先看 advice：说是「续页」的，是上一页那一章写得太长挤出来的，要把那一章的段落删到一两句、收回一页，不要扩写续页。其余过空页是 h2 独占一页但内容不够，按顺序选一种一次做完：
-   - 补截图：advice 里提到可以补截图，而 unusedImages 里有原文就排在这一节、前后文讲清了画面的图，就 insert 一张到介绍它的那段 p 后面。截图不用编字，排版时还会自动放大填满余量
-   - 加组件：原文这一节里还有没用上的条件、步骤、流程、数字或对比，就在本页 insert 一个 steps / cards / stats / table / flow / chart 或一个 callout 把它们放进去，组件比段落更撑版面，也更好读
-   - 扩写：pages 里带 advice 的页已经算好了要补多少字、补在哪一块，照着做，字数宁多勿少
-   - 合并：原文这一节确实没有更多内容了，就给本页的 h2 setBreak join，把它并进上一页
-   原文没写的数字、指标、功能名一律不许编，读者会拿原文对照
-4. withinTarget 为 false 时把张数收到目标区间
-5. imagesUsed 不在 imagesMin 到 imagesMax 之间：少了就从 unusedImages 里挑前后文讲清了画面的图，insert 到它在原文里所属那一节、介绍它的那段 p 后面，前后文没讲清的图宁可不补；多了就 remove 信息量最小的几张。同一张图不能用两次，两张截图不能连着放，截图只能放进 sources 含它原文所在节的那一章
-
-改的时候不要把页和页之间的衔接改断：replace 导语 p 或收尾 callout 时，保住它和上一页、下一页的承接；remove 或 setBreak join 之后，看一眼合并后的那一页和它后一页的导语还接不接得上，接不上就顺手改一句。扩写也要沿着前后页的线往下写，不要为了凑字数塞一句和前后都无关的话。
-
-todo 里点名的文案问题（「与」、破折号、禁用词）按块 id 逐条改掉，只改那几处词句，不要借机重写整块。
-
-顺手补两件事：image 块的 text 还空着、而原文前后文明确讲了这张图是什么的，补上一句 15 到 30 字的图注，只复述原文，不描述你看不到的画面细节，原文没讲的继续留空；连续两页都用同一种组件开场的，把其中一页换一种组件。
-
-章节结构不能动：不要删掉整章（原文每个核心节都要有卡片讲到），不要改 h2 的 sources，不要把 h2、h3 改成段落，不要在 p 里写「7、xxx」这类标题，不要把一节的截图挪进别的章节，也不要重复插入原文已有的段落。
-
-只改有问题的页，改完调用 measure_layout。指标达标或这一轮已经改不动，立刻 finish。不要空转。`,
+    content: baselineRevisePrompt(),
   },
 ];
+
+
+/** 出厂修订规则来自 revision Skill 的 revise.base + revise.closing，保持与 P0 基线逐字一致。 */
+function baselineRevisePrompt(): string {
+  const skill = resolveRevisionSkill(DEFAULT_REVISION_SKILL_ID);
+  return `${skill.section('revise.base')}
+
+${skill.section('revise.closing')}`;
+}

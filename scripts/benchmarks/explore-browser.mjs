@@ -100,8 +100,8 @@ function browserMain() {
         semanticConfirm: async () => 'reject',
         api: {
           draft: () => send('draft', {}),
-          step: (_id, messages, _model, _signal, requestedMode, stepPhase, enablePreviewVariants, enableDelegateReview) =>
-            send('step', { messages, mode: requestedMode, stepPhase, enablePreviewVariants, enableDelegateReview }),
+          step: (_id, messages, _model, _signal, requestedMode, stepPhase, enablePreviewVariants, enableDelegateReview, revisionSkillId) =>
+            send('step', { messages, mode: requestedMode, stepPhase, enablePreviewVariants, enableDelegateReview, revisionSkillId }),
           observe: (_id, name, args) => send('observe', { name, args }),
           review: (_id, input) => send('review', input),
         },
@@ -229,7 +229,7 @@ export async function withExploreBrowser(run) {
         let result;
         if (op === 'draft') result = await api.draft(id, undefined, signal);
         else if (op === 'step') result = await api.step(id, body.messages, undefined, signal,
-          body.mode, body.stepPhase, body.enablePreviewVariants, body.enableDelegateReview);
+          body.mode, body.stepPhase, body.enablePreviewVariants, body.enableDelegateReview, body.revisionSkillId);
         else if (op === 'observe' && ['read_source', 'outline_source'].includes(body.name)) {
           result = await api.observe(id, body.name, body.args, signal);
         } else if (op === 'review' && api.review) {
@@ -273,7 +273,7 @@ export async function withExploreBrowser(run) {
 
     function runOne({ id, article, mode, api, maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound,
       enableDynamicBudget, enablePreviewVariants, enableDelegateReview, enableAutoReviewGate, injectProblemBlocks, codeFidelity,
-      initialDeck, trackCommits, timeoutMs = 240000 }) {
+      initialDeck, trackCommits, revisionSkillId, timeoutMs = 240000 }) {
       if (stream.destroyed) throw Error('Browser disconnected');
       if (article.images?.length) throw Error('Only synthetic articles without images are supported');
       const token = randomUUID();
@@ -289,7 +289,8 @@ export async function withExploreBrowser(run) {
         jobs.set(token, { id, api, signal: controller.signal, finish });
         try {
           const options = { maxTotalTokens, maxRevisionTokens, reserveFinalCommitRound, enableDynamicBudget,
-            enablePreviewVariants, enableDelegateReview, enableAutoReviewGate, injectProblemBlocks, codeFidelity, initialDeck, trackCommits };
+            enablePreviewVariants, enableDelegateReview, enableAutoReviewGate, injectProblemBlocks, codeFidelity,
+            initialDeck, trackCommits, revisionSkillId };
           stream.write('data: ' + JSON.stringify({ token, id, article, mode, options }) + '\n\n');
         } catch (error) { finish(error); }
       });

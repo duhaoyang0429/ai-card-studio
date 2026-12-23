@@ -12,6 +12,11 @@ import {
   isRevisionDone,
   layoutScore,
   layoutTodo,
+  resolveRevisionSkillWithRegistry,
+  revisionSkillTrace,
+  RevisionSkillError,
+  type RevisionSkill,
+  type RevisionSkillRegistry,
   type AdjustSettingsArgs,
   type AgentMessage,
   type AgentMode,
@@ -217,6 +222,25 @@ export interface RunOptions {
     changed?: boolean;
     reason?: string;
   }) => void; userDirective?: string; skipDraft?: boolean; initialReviewReport?: ReviewReport;
+  /** 显式选择的修版 Skill 标识；缺省使用产品默认 baseline。 */
+  revisionSkillId?: string;
+  /** 测试/实验注入的临时 Skill 对象（仅进程内，不来自客户端文件路径）。 */
+  revisionSkill?: RevisionSkill;
+  /** 测试/实验独立注册表；并发任务各自持有即可互相隔离。 */
+  revisionSkillRegistry?: RevisionSkillRegistry;
+}
+
+function resolveRunRevisionSkill(opts: RunOptions): RevisionSkill {
+  if (opts.revisionSkill) {
+    if (opts.revisionSkillId !== undefined && opts.revisionSkillId !== '' &&
+        opts.revisionSkillId !== opts.revisionSkill.id) {
+      throw new RevisionSkillError(
+        `注入的修版 Skill（${opts.revisionSkill.id}）与请求标识（${opts.revisionSkillId}）不一致`,
+      );
+    }
+    return opts.revisionSkill;
+  }
+  return resolveRevisionSkillWithRegistry(opts.revisionSkillId, opts.revisionSkillRegistry);
 }
 
 /**
@@ -230,7 +254,11 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   const enableDelegateReview = opts.enableDelegateReview ?? isCodeSource(opts.source);
   const enableAutoReviewGate = opts.enableAutoReviewGate ?? false;
   const skipDraft = opts.skipDraft === true, userDirective = opts.userDirective?.trim() || undefined;
-  const explore = opts.mode === 'explore' || skipDraft ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget, enablePreviewVariants, userDirective) : undefined;
+  const exploreMode = opts.mode === 'explore' || skipDraft;
+  const revisionSkill = exploreMode ? resolveRunRevisionSkill(opts) : undefined;
+  const explore = exploreMode
+    ? new ExplorationRun(opts.reserveFinalCommitRound, opts.enableDynamicBudget, enablePreviewVariants, userDirective, revisionSkill)
+    : undefined;
   if (explore && opts.initialReviewReport) { explore.context.recordCheckpointReview(opts.initialReviewReport); explore.setPendingReview(opts.initialReviewReport); }
   const maxRounds = explore ? MAX_EXPLORE_ROUNDS : MAX_AGENT_ROUNDS;
   const fidelity = opts.codeFidelity ?? 'excerpt_allowed';
@@ -242,6 +270,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
   const autoReviewTelemetry: AutoReviewTelemetry = { triggers: [], skippedReasons: [], unhandledIssues: [] };
   const telemetry: ExtendedRunTelemetry = {
     mode: explore ? 'explore' : 'legacy',
+    ...(revisionSkill ? { revisionSkill: revisionSkillTrace(revisionSkill) } : {}),
     startedAt: runStartedAt,
     totalLatencyMs: 0,
     draftLatencyMs: 0,
@@ -608,7 +637,9 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
             if (commitOnly) {
               if (!passed) {
                 markUnhandledReview(report);
-                autoReviewFallbackNote = `自动审查未处理意见（已无修稿空间）：${reviewSummary(report)}`;
+                autoReviewFallbackNote = revisionSkill!.render('todo.auto_review_fallback', {
+                  summary: reviewSummary(report),
+                });
               }
               autoDecision(round, 'AUTO_REVIEW_NO_EDIT_BUDGET');
               recordAutoTrigger(round, 'B', 'AUTO_REVIEW_NO_EDIT_BUDGET', report);
@@ -674,10 +705,22 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
     const res = explore
       ? await api.step(
           deckId, compactedMessages, model, signal, 'explore', commitOnly ? 'commit_only' : 'work',
-          enablePreviewVariants, enableDelegateReview,
+          enablePreviewVariants, enableDelegateReview, revisionSkill!.id,
         )
       : await api.step(deckId, compactedMessages, model, signal);
     if (aborted()) return;
+    if (explore && res.revisionSkill) {
+      const local = revisionSkill!.metadata;
+      const remote = res.revisionSkill;
+      if (remote.revisionSkillId !== local.revisionSkillId ||
+          remote.revisionSkillVersion !== local.revisionSkillVersion ||
+          remote.revisionSkillHash !== local.revisionSkillHash) {
+        return exitExploration(round, {
+          status: 'failed',
+          note: `修版 Skill 版本不一致：本地 ${local.revisionSkillId}@${local.revisionSkillVersion}/${local.revisionSkillHash.slice(0, 12)}，服务端 ${remote.revisionSkillId}@${remote.revisionSkillVersion}/${remote.revisionSkillHash.slice(0, 12)}`,
+        });
+      }
+    }
 
     const stepLatencyMs = res.latencyMs ?? Date.now() - stepStart;
     if (res.model) telemetry.model = res.model;
@@ -1167,7 +1210,7 @@ export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<voi
                         ok: false,
                         reviewTriggered: true,
                         report,
-                        hint: '自动审查发现以下建议，请自行核验后决定修订，或说明理由并再次单独调用 finish。',
+                        hint: revisionSkill!.render('todo.auto_review_gate_hint'),
                       });
                       finishSummary = undefined;
                       effectiveExit = undefined;

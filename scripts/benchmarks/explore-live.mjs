@@ -28,6 +28,7 @@ const { values: flags } = parseArgs({ options: {
   'no-problem-blocks': { type: 'boolean' }, 'no-commit-round': { type: 'boolean' },
   'no-dynamic-budget': { type: 'boolean' }, 'no-preview-variants': { type: 'boolean' },
   'code-fidelity': { type: 'string' },
+  'revision-skill': { type: 'string' },
   cases: { type: 'string' }, concurrency: { type: 'string', default: '4' },
   arms: { type: 'string' },
 } });
@@ -140,7 +141,9 @@ if (ablation) {
 }
 const dispatch = createPairedRequester();
 const req = createRequire(new URL('../../apps/server/package.json', import.meta.url));
-const { isLayoutHealthy, isRevisionDone } = req('@rcs/shared');
+const { isLayoutHealthy, isRevisionDone, resolveRevisionSkill, DEFAULT_REVISION_SKILL_ID } = req('@rcs/shared');
+const revisionSkill = resolveRevisionSkill(flags['revision-skill'] ?? DEFAULT_REVISION_SKILL_ID);
+const revisionSkillId = revisionSkill.id;
 const { AgentService } = req('./dist/llm/agent.service');
 const { CodeReviewService } = req('./dist/llm/code-review.service');
 const { renderArticleContext } = req('./dist/llm/article-context');
@@ -175,6 +178,7 @@ const started = new Date().toISOString();
 const dir = 'evals/benchmarks/exploration/' + (flags.resume ?? started.replace(/[:.]/g, '-')) + (live ? '' : '-offline');
 const result = { started, live, models, arms, ...(ablation ? { conditions, shareThrough:8 } : { policy:defaultPolicy }),
   thinking:flags.thinking, cases: cases.map(c => c.id), concurrency, maxCalls: maxCalls || 0,
+  revisionSkill: revisionSkill.metadata,
   ...(java && { java:true }),
   ...(codeSuite && { codeSuite:true }),
   ...(codeMode && { delegateReviewModes:delegateModes.map(Boolean), autoReviewGateModes:autoGateModes.map(Boolean) }),
@@ -733,6 +737,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
   const codeFidelity = flags['code-fidelity'] ?? (c.id === 'overflow-window' && !arm.startsWith('generated-')
     ? 'verbatim_full' : 'excerpt_allowed');
   const row = { model, arm, id:c.id, codeFidelity, steps:[], observations:[] };
+  if (mode === 'explore') Object.assign(row, revisionSkill.metadata);
   if (ablation) row.condition = condition;
   if (codeMode) {
     row.delegateReview = delegateReview;
@@ -805,7 +810,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
           return report;
         },
       } : {}),
-      step: async (id, messages, _model, _signal, actualMode, stepPhase, enablePreviewVariants, enableDelegateReviewArg) => {
+      step: async (id, messages, _model, _signal, actualMode, stepPhase, enablePreviewVariants, enableDelegateReviewArg, revisionSkillIdArg) => {
         service ??= makeService(c, model, arm, _signal, row, delegateReview);
         assert.equal(actualMode ?? 'legacy', mode);
         if (mode === 'explore') {
@@ -813,10 +818,11 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
           if (!(codeMode && live)) assertStepPhase(stepPhase, policy, row.steps, draftTokens);
           assert.equal(enablePreviewVariants, policy.enablePreviewVariants);
           if (codeMode) assert.equal(enableDelegateReviewArg, delegateReview, 'step 必须传递 enableDelegateReview');
+          if (mode === 'explore') assert.equal(revisionSkillIdArg, revisionSkillId, 'step 必须传递 revisionSkillId');
         }
         const res = codeMode
-          ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants, enableDelegateReviewArg)
-          : live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants) : {
+          ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants, enableDelegateReviewArg, revisionSkillIdArg)
+          : live || ablation ? await service.step(id, 'synthetic', messages, model, mode, stepPhase, enablePreviewVariants, undefined, revisionSkillIdArg) : {
             message: { role:'assistant', toolCalls:[{ id:'end', name:'finish', args:{ summary:'offline' } }] },
             finishReason:'tool_calls',
           };
@@ -841,6 +847,7 @@ async function runCase(runOne, { c, model, arm, condition, delegateReview, autoR
       id:c.id, article:c.article, mode, api, timeoutMs:600000, codeFidelity, ...policy,
       ...(codeMode ? { enableDelegateReview: delegateReview, enableAutoReviewGate: autoReviewGate } : {}),
       enableDynamicBudget:policy.enableDynamicBudget, enablePreviewVariants:policy.enablePreviewVariants,
+      ...(mode === 'explore' ? { revisionSkillId } : {}),
     });
     Object.assign(row, { commits, ...(trackCommits && {committedStates}), ...(flags.safety && {goal:c.goal}),
       ms:Date.now() - start, exit:state.exitStatus ?? state.phase, note:state.note,

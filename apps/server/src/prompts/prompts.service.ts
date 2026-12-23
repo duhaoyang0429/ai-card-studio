@@ -35,6 +35,13 @@ export class PromptsService implements OnModuleInit {
     return DEFAULT_PROMPTS.find((p) => p.key === key)?.content ?? '';
   }
 
+  /** 区分用户自定义内容与出厂基线，修版 Skill 只在未被用户改写的提示词上接管。 */
+  async getResolved(key: string): Promise<{ content: string; custom: boolean }> {
+    const row = await this.prisma.prompt.findUnique({ where: { key } });
+    if (row) return { content: row.content, custom: row.custom };
+    return { content: DEFAULT_PROMPTS.find((p) => p.key === key)?.content ?? '', custom: false };
+  }
+
   async update(key: string, content: string) {
     const exists = await this.prisma.prompt.findUnique({ where: { key } });
     if (!exists) throw new NotFoundException('提示词不存在');

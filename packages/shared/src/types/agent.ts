@@ -339,10 +339,14 @@ export interface AgentStepRequest {
   enablePreviewVariants?: boolean;
   /** 源码讲解模式默认开启的独立技术审查能力 */
   enableDelegateReview?: boolean;
+  /** 修版 Skill 标识（非文件路径），缺省使用产品默认 baseline */
+  revisionSkillId?: string;
   deckId: string;
   messages: AgentMessage[];
   model?: string;
 }
+
+import type { RevisionSkillTrace } from '../revision-skill.js';
 
 export interface AgentStepResponse {
   sourceVersion?: string;
@@ -351,6 +355,8 @@ export interface AgentStepResponse {
   usage?: AgentTokenUsage;
   latencyMs?: number;
   model?: string;
+  /** 探索修版实际使用的 Skill 版本追踪信息（仅 explore 模式返回） */
+  revisionSkill?: RevisionSkillTrace;
 }
 
 export type AgentPhase = 'idle' | 'drafting' | 'measuring' | 'revising' | 'awaiting_confirm' | 'done' | 'failed';
@@ -415,6 +421,8 @@ export interface AgentRunTelemetry {
   finishSummary?: string;
   model?: string;
   flywheel?: DraftMetrics['flywheel'];
+  /** 本次探索修版使用的 Skill 版本追踪信息 */
+  revisionSkill?: RevisionSkillTrace;
 }
 
 export interface AgentRunState {

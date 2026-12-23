@@ -3,7 +3,8 @@ import {
   checkContentLocks, checkLockedBlocks, checkPageLocks,
   type CodeProtectionSnapshot, type ReviseBlocksArgs, type ReviseCoverArgs, type AdjustSettingsArgs,
   truncatedFromSourceUnit, type ArticleIndex,
-  ExplorationContext, observationPage, isLayoutHealthy, layoutTodo, hasContent,
+  ExplorationContext, observationPage, isLayoutHealthy, layoutTodoForSkill, hasContent,
+  resolveRevisionSkill, type RevisionSkill,
   verifyCodeGrounding, formatCodeGroundingIssue,
   type CardBlock, type CodeFidelity, type CodeProtection,
   type AgentMessage, type AgentToolCall, type AgentExitStatus, type AgentTokenUsage,
@@ -213,7 +214,8 @@ export class ExplorationRun {
   private readonly userDirective?: string;
 
   constructor(private readonly reserve = true, private readonly dynamic = true,
-              private readonly enablePreviewVariants = true, userDirective?: string) {
+              private readonly enablePreviewVariants = true, userDirective?: string,
+              private readonly skill: RevisionSkill = resolveRevisionSkill()) {
     this.userDirective = userDirective?.trim() || undefined;
   }
 
@@ -248,7 +250,11 @@ export class ExplorationRun {
       const suggestion = issue.suggestion ? ` -> ${issue.suggestion}` : '';
       return `[${issue.severity}${location}] ${issue.claim}${suggestion}`;
     }).join('；');
-    return `[优先核验·独立审查] 上次独立审查返回 needs_fix（共 ${issues.length} 条，其中 critical/major ${majorCount} 条）：${items}。请优先对照源码调用 revise_blocks 修正确认属实的事实越界或遗漏，先不要做偏空页试排；如确认某条属误报，可在 finish summary 中说明源码依据。`;
+    return this.skill.render('todo.review_priority', {
+      issueCount: issues.length,
+      majorCount,
+      items,
+    });
   }
 
   /** 只看上一次修版请求，含截断轮，不计初稿。阶段和待办共用本次判断。 */
@@ -282,60 +288,66 @@ export class ExplorationRun {
   todo(snapshot: LayoutSnapshot, deck: DeckCheckpoint, budget: RoundBudget,
        code: CodeProtection, mode: CodeFidelity, source?: ArticleIndex): string {
     const { round, remaining, commitOnly, lastEdit } = budget;
+    const skill = this.skill;
+    const text = (name: string, vars: Record<string, string | number> = {}) => skill.render(name, vars);
     const violations = hardErrors(snapshot, code, deck, source);
     const thinPages = snapshot.report.thinPages;
     const pendingHint = commitOnly ? undefined : this.pendingReviewHint();
-    const commitHint = commitOnly
-      ? '[最终提交轮·仅调用 finish] 当前为最后一轮，严禁再调用 inspect_deck / read_source / measure_layout 或任何写入工具，否则任务将以未提交失败；请立即基于当前画布单独调用 finish。'
-      : undefined;
-    const previewShotHint = this.enablePreviewVariants && !commitOnly && !lastEdit && !this.pendingReview &&
+    const commitHint = commitOnly ? text('todo.commit_only_hint') : undefined;
+    const previewShotHint = skill.isEnabled('preview_shot_hint') && this.enablePreviewVariants &&
+      !commitOnly && !lastEdit && !this.pendingReview &&
       !violations.length && thinPages.length > 0 && !this.triedPreview;
-    const soft = layoutTodo({ ...snapshot, report: { ...snapshot.report,
+    const soft = layoutTodoForSkill(skill, { ...snapshot, report: { ...snapshot.report,
       overflowPages: [], exceedsPlatformLimit: false, ...((previewShotHint || pendingHint) ? { thinPages: [] } : {}) } }, deck.blocks);
     // 按需探索模式尚未调用过任何原文/源码读工具时，禁止早收提示，消除首轮跳步 finish。
     // 用户下达改稿指令但尚未实际写入时同样禁止早收，避免模型跳过指令直接 finish。
     const directivePending = !!this.userDirective && !this.written;
-    const suggestFinish = this.dynamic && !violations.length && isLayoutHealthy(snapshot.report) &&
-      this.reads.size > 0 && !directivePending;
-    let timing = suggestFinish ? '' : '留一轮单独 finish。查到关键证据后直接修订，不必反复查看已展开的块。';
+    const suggestFinish = skill.isEnabled('suggest_finish') && this.dynamic && !violations.length &&
+      isLayoutHealthy(snapshot.report) && this.reads.size > 0 && !directivePending;
+    let timing = suggestFinish ? '' : text('todo.timing.work_after_read');
     if (commitOnly) {
       timing = this.dynamic
-        ? 'commit_only 禁止写入。剩余修版额度已接近上限，本轮为最终提交轮，请核对当前画布并单独调用 finish。'
-        : 'commit_only 最终提交轮，禁止写入。请基于成稿单独调用 finish，没有下一轮。';
+        ? text('todo.timing.commit_only_dynamic')
+        : text('todo.timing.commit_only_fixed');
     } else if (lastEdit) {
       timing = this.dynamic
-        ? (round === MAX_EXPLORE_ROUNDS - 1 ? '最后一次改稿机会。' : '') + '剩余额度即将进入最终提交轮，请在本轮完成最后修改。'
-        : '最后一次改稿机会，第 10 轮仅核验并提交 finish。';
+        ? (round === MAX_EXPLORE_ROUNDS - 1
+          ? text('todo.timing.last_edit_final_round')
+          : text('todo.timing.last_edit_budget'))
+        : text('todo.timing.last_edit_fixed');
     }
     let retryHint: string | undefined;
     if (this.truncated?.round === round - 1) {
       if (!this.dynamic || this.truncated.reasoningExhausted) {
-        retryHint = '上轮输出被截断，未执行任何操作。本轮请只提交一项简短操作，省略无关字段。';
+        retryHint = text('todo.retry.truncated_plain');
       } else if (commitOnly) {
-        retryHint = '上轮输出达到长度上限并被截断，未执行任何操作。当前为提交轮，不得补写。';
+        retryHint = text('todo.retry.truncated_commit_only');
       } else {
-        retryHint = '上轮输出达到长度上限并被截断，本轮仅允许修改单个块（最多 1~2 条精简补丁），避免整页重写或一次提交多块大文本。';
+        retryHint = text('todo.retry.truncated_work');
       }
     }
     const previewHint = previewShotHint
-      ? `当前无硬错误，但 index 为 ${thinPages.join('、')} 的页偏空。建议调用 preview_variants({includeSplitMerge:true, reason:"优化偏空页"})。优先考虑 layoutHealthy、lockOk、codeOk 均为 true 的候选，确认内容合理后再应用。没有合适候选可以保留原稿。`
+      ? text('todo.preview_hint', { thinPages: thinPages.join('、') })
       : undefined;
     const directiveHint = this.userDirective
-      ? `[用户指令·必须完成] ${this.userDirective}${this.written ? '' : '（尚未按指令改稿，请先落实修改，不要直接 finish）'}`
+      ? text('todo.directive', {
+        directive: this.userDirective,
+        pending: this.written ? '' : text('todo.directive_pending'),
+      })
       : undefined;
     const firstLine = commitOnly ? commitHint : (pendingHint ?? previewHint);
     return [
       directiveHint,
       firstLine,
-      suggestFinish && '当前硬校验与版面指标已全部达标；如已核对关键事实无遗漏，请本轮直接单独调用 finish，避免无意义微调消耗预算。',
-      `第 ${round}/${MAX_EXPLORE_ROUNDS} 轮，按已报告用量还剩 ${remaining} Token。${timing}`,
-      'codeFidelity=' + mode + ' ' + code.describe(deck.blocks),
-      '[必须修复·硬阻断] ' + (violations.join('、') || '无'),
-      '[可选优化·不阻断提交] ' + (soft || '无'),
-      this.reads.size && '已取回原文片段 ' + [...this.reads].join('、'),
-      this.pages.size && '当前稿已查看正文页 ' + [...this.pages].join('、'),
-      !this.dynamic && !violations.length && !soft && '排版已达标。核实关键事实，已核对的内容无需反复检查。没有明确错误就单独 finish。',
-      this.repeats && '上轮没有新结果，请利用已有证据修正具体问题或单独 finish，不要重复同一次查看。',
+      suggestFinish && text('todo.suggest_finish'),
+      text('todo.runtime', { round, maxRounds: MAX_EXPLORE_ROUNDS, remaining, timing }),
+      text('todo.code_fidelity', { mode, summary: code.describe(deck.blocks) }),
+      text('todo.hard_blockers', { violations: violations.join('、') || '无' }),
+      text('todo.soft_blockers', { soft: soft || '无' }),
+      this.reads.size && text('todo.reads', { reads: [...this.reads].join('、') }),
+      this.pages.size && text('todo.pages', { pages: [...this.pages].join('、') }),
+      !this.dynamic && !violations.length && !soft && text('todo.fixed_mode_done'),
+      this.repeats && text('todo.repeats'),
       retryHint,
     ].filter(Boolean).join('\n');
   }
@@ -348,7 +360,7 @@ export class ExplorationRun {
     if (++this.rejects >= 2 || finalRound) {
       return { status: 'needs_input', note: '仍有未解决的硬错误，请检查 ' + violations.join('、') };
     }
-    turn.replies[0]!.content = JSON.stringify({ ok: false, violations, error: '请先修正，再单独申请完成' });
+    turn.replies[0]!.content = JSON.stringify({ ok: false, violations, error: this.skill.render('todo.finish_rejected') });
     return undefined;
   }
 

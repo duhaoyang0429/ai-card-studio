@@ -202,26 +202,26 @@ describe('TypeScript self-bootstrap on real repository files', () => {
     const meta = parseTypeScriptSource(raw, 'runner.ts');
     expect(meta.hasSyntaxError).toBe(false);
     expect(meta.language).toBe('typescript');
-    expect(meta.lineCount).toBe(1368);
+    expect(meta.lineCount).toBe(1411);
 
     const runAgent = byName(meta.symbols, 'runAgent')!;
-    expect(runAgent).toMatchObject({ kind: 'function', startLine: 227, endLine: 1229 });
+    expect(runAgent).toMatchObject({ kind: 'function', startLine: 251, endLine: 1272 });
     expect(runAgent.signature).toContain('export async function runAgent(ctx: AgentContext, opts: RunOptions): Promise<void>');
 
     expect(byName(meta.symbols, 'ESTIMATED_REVIEW_TOKENS')).toMatchObject({
-      kind: 'const', startLine: 54, endLine: 54,
+      kind: 'const', startLine: 59, endLine: 59,
     });
     expect(byName(meta.symbols, 'explorationKey')).toMatchObject({
-      kind: 'function', startLine: 112, endLine: 114,
+      kind: 'function', startLine: 117, endLine: 119,
     });
     expect(byName(meta.symbols, 'DeckCheckpoint')).toMatchObject({
-      kind: 'type', startLine: 109, endLine: 109,
+      kind: 'type', startLine: 114, endLine: 114,
     });
     expect(byName(meta.symbols, 'AgentContext')).toMatchObject({
-      kind: 'interface', startLine: 123, endLine: 145,
+      kind: 'interface', startLine: 128, endLine: 150,
     });
     expect(byName(meta.symbols, 'RunOptions')).toMatchObject({
-      kind: 'interface', startLine: 162, endLine: 220,
+      kind: 'interface', startLine: 167, endLine: 231,
     });
   });
 

@@ -22,4 +22,5 @@ export * from './layout-todo.js';
 export * from './overlays.js';
 export * from './context-compactor.js';
 export * from './exploration-context.js';
+export * from './revision-skill.js';
 export * from './semantic-confirm.js';

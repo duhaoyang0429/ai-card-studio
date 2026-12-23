@@ -1,6 +1,6 @@
 import { Body, Controller, Get, InternalServerErrorException, Optional, Param, Post, UseGuards } from '@nestjs/common';
 import { Type } from 'class-transformer';
-import { Allow, IsArray, IsBoolean, IsIn, IsInt, Min, IsObject, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
+import { Allow, IsArray, IsBoolean, IsIn, IsInt, Matches, Min, IsObject, IsOptional, IsString, ValidateIf, ValidateNested } from 'class-validator';
 import type { AgentMessage, AgentMode, AgentStepPhase, BlockPatch, CardBlock, CoverSpec, SourceToolName } from '@rcs/shared';
 import { AgentService } from './agent.service';
 import { CodeReviewService } from './code-review.service';
@@ -40,6 +40,12 @@ export class StepDto {
   @ValidateIf((_dto, value) => value !== undefined)
   @IsBoolean()
   enableDelegateReview?: boolean;
+
+  /** 修版 Skill 标识（非文件路径），由服务端内置注册表解析；缺省使用产品默认 baseline。 */
+  @ValidateIf((_dto, value) => value !== undefined)
+  @IsString()
+  @Matches(/^[a-z0-9][a-z0-9_-]{0,63}$/)
+  revisionSkillId?: string;
 }
 
 export class ReviewDto {
@@ -156,6 +162,7 @@ export class AgentController {
       dto.stepPhase,
       dto.enablePreviewVariants,
       dto.enableDelegateReview,
+      dto.revisionSkillId,
     );
   }
 

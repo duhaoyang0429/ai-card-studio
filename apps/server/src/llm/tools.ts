@@ -1,5 +1,5 @@
 import type OpenAI from 'openai';
-import { CARD_BLOCK_KINDS, COVER_VARIANTS, type CodeLanguage } from '@rcs/shared';
+import { CARD_BLOCK_KINDS, COVER_VARIANTS, DEFAULT_REVISION_SKILL_ID, resolveRevisionSkill, type CodeLanguage, type RevisionSkill } from '@rcs/shared';
 
 /**
  * 旧版修版工具。全部在浏览器里执行——
@@ -182,94 +182,108 @@ export const AGENT_TOOLS = [
 
 const offset = { type: 'integer', minimum: 0, description: '首次省略，续读时原样传入上次返回的 nextOffset。' };
 
-/** 仅探索模式开放按需阅读。原文由服务端按归属读取，画布由浏览器读取。 */
-const exploreBase: OpenAI.Chat.ChatCompletionTool[] = [
-  ...AGENT_TOOLS.map((tool) => {
-    const fn = tool.function;
-    if (fn.name === 'measure_layout') {
-      return { ...tool, function: { ...fn, description: '复测页数、填充率和溢出情况。修改后会自动复测，无需重复调用。' } };
-    }
-    if (fn.name === 'revise_blocks') {
-      return { ...tool, function: { ...fn, description: fn.description + '根据 changes 核对真实落稿差异，过长代码优先用 split_code 原样切分。' } };
-    }
-    if (fn.name === 'finish') {
-      return { ...tool, function: { ...fn, description: '单独调用，提交完成申请。总结已核查和修改的内容，说明仍无法确认的问题。' } };
-    }
-    return tool;
-  }),
-  {
-    type: 'function',
-    function: {
-      name: 'outline_source',
-      description: 'Markdown 原文：按原文顺序列出章节编号、标题和块数，包括纯代码章。源码模式（Java）：返回文件名、总行数、创作要求、imports 摘要和带行号/注解/调用清单的 AST 符号大纲。',
-      parameters: { type: 'object', properties: { offset }, additionalProperties: false },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'read_source',
-      description: 'Markdown 原文：按 unitId 读取章节，保留代码、图片 ID 和图说。源码模式（Java）：三选一传 symbolId（可配 contextLines）、startLine+endLine（单次最多 120 行）或 query（纯字面量搜索，最多 20 条命中），返回带真实 1-based 行号前缀的文本。hasMore 为真时原样传入 nextOffset 续读。',
-      parameters: {
-        type: 'object',
-        properties: {
-          unitId: { type: 'string', description: 'Markdown 原文章节编号，例如 s0；源码模式改用 symbolId、startLine+endLine 或 query' },
-          symbolId: { type: 'string', description: '源码模式：AST 符号编号，例如 sym_2' },
-          startLine: { type: 'integer', minimum: 1, description: '源码模式：1-based 源码起始行，需与 endLine 成对，单次最多 120 行' },
-          endLine: { type: 'integer', minimum: 1, description: '源码模式：1-based 源码结束行（含）' },
-          query: { type: 'string', minLength: 1, description: '源码模式：纯字面量子串搜索，最多返回 20 条命中行及上下文' },
-          contextLines: { type: 'integer', minimum: 0, maximum: 5, description: '源码模式：附加前后上下文行数 0 到 5' },
-          offset,
-        },
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'inspect_deck',
-      description: '传 pageIndex 查看单页，或传 pageIndexes 批量查看多页，二者互斥。按快照正文页 index（从 0 开始）取块 JSON。都省略时查看概览。续读时保持原页号、顺序不变，传入 nextOffset 作为 offset。',
-      parameters: {
-        type: 'object',
-        properties: {
-          pageIndex: { type: 'integer', minimum: 0 },
-          pageIndexes: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'integer', minimum: 0 } },
-          offset,
-        },
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'split_code',
-      description: '在当前画布代码块的指定行后原样切分，保留缩进、空行、换行符和语言。选择切点即可，不要重抄代码。可按新块 ID 继续拆分。',
-      parameters: {
-        type: 'object',
-        properties: {
-          blockId: { type: 'string', description: '当前稿件的 code 块 ID，非原文 ID' },
-          afterLines: {
-            type: 'array', minItems: 1, uniqueItems: true,
-            items: { type: 'integer', minimum: 1 },
-            description: '相对于当前块的行号，首行为 1，空行计入。严格递增，每个切点均须小于该块行数。',
-          },
-        },
-        required: ['blockId', 'afterLines'],
-        additionalProperties: false,
-      },
-    },
-  },
-];
+const baselineSkill = resolveRevisionSkill(DEFAULT_REVISION_SKILL_ID);
 
-function checkpointTool(variants: boolean): OpenAI.Chat.ChatCompletionTool {
+function withDescription(tool: OpenAI.Chat.ChatCompletionTool, description: string): OpenAI.Chat.ChatCompletionTool {
+  return { ...tool, function: { ...tool.function, description } };
+}
+
+/** 仅探索模式开放按需阅读。原文由服务端按归属读取，画布由浏览器读取。 */
+function buildExploreBase(skill: RevisionSkill): OpenAI.Chat.ChatCompletionTool[] {
+  const desc = (key: string) => skill.section(key);
+  const base: OpenAI.Chat.ChatCompletionTool[] = AGENT_TOOLS.map((tool) => {
+    switch (tool.function.name) {
+      case 'measure_layout':
+        return withDescription(tool, desc('tool.measure_layout.description'));
+      case 'revise_blocks':
+        return withDescription(tool, desc('tool.revise_blocks.description'));
+      case 'revise_cover':
+        return withDescription(tool, desc('tool.revise_cover.description'));
+      case 'adjust_settings':
+        return withDescription(tool, desc('tool.adjust_settings.description'));
+      case 'finish':
+        return withDescription(tool, desc('tool.finish.description'));
+      default:
+        return tool;
+    }
+  });
+  return [
+    ...base,
+    {
+      type: 'function',
+      function: {
+        name: 'outline_source',
+        description: desc('tool.outline_source.description'),
+        parameters: { type: 'object', properties: { offset }, additionalProperties: false },
+      },
+    },
+    {
+      type: 'function',
+      function: {
+        name: 'read_source',
+        description: desc('tool.read_source.description'),
+        parameters: {
+          type: 'object',
+          properties: {
+            unitId: { type: 'string', description: 'Markdown 原文章节编号，例如 s0；源码模式改用 symbolId、startLine+endLine 或 query' },
+            symbolId: { type: 'string', description: '源码模式：AST 符号编号，例如 sym_2' },
+            startLine: { type: 'integer', minimum: 1, description: '源码模式：1-based 源码起始行，需与 endLine 成对，单次最多 120 行' },
+            endLine: { type: 'integer', minimum: 1, description: '源码模式：1-based 源码结束行（含）' },
+            query: { type: 'string', minLength: 1, description: '源码模式：纯字面量子串搜索，最多返回 20 条命中行及上下文' },
+            contextLines: { type: 'integer', minimum: 0, maximum: 5, description: '源码模式：附加前后上下文行数 0 到 5' },
+            offset,
+          },
+          additionalProperties: false,
+        },
+      },
+    },
+    {
+      type: 'function',
+      function: {
+        name: 'inspect_deck',
+        description: desc('tool.inspect_deck.description'),
+        parameters: {
+          type: 'object',
+          properties: {
+            pageIndex: { type: 'integer', minimum: 0 },
+            pageIndexes: { type: 'array', minItems: 1, uniqueItems: true, items: { type: 'integer', minimum: 0 } },
+            offset,
+          },
+          additionalProperties: false,
+        },
+      },
+    },
+    {
+      type: 'function',
+      function: {
+        name: 'split_code',
+        description: desc('tool.split_code.description'),
+        parameters: {
+          type: 'object',
+          properties: {
+            blockId: { type: 'string', description: '当前稿件的 code 块 ID，非原文 ID' },
+            afterLines: {
+              type: 'array', minItems: 1, uniqueItems: true,
+              items: { type: 'integer', minimum: 1 },
+              description: '相对于当前块的行号，首行为 1，空行计入。严格递增，每个切点均须小于该块行数。',
+            },
+          },
+          required: ['blockId', 'afterLines'],
+          additionalProperties: false,
+        },
+      },
+    },
+  ];
+}
+
+function checkpointTool(variants: boolean, skill: RevisionSkill): OpenAI.Chat.ChatCompletionTool {
+  const description = skill.section('tool.checkpoint.description') +
+    (variants ? skill.section('tool.checkpoint.variants_note') : '');
   return {
     type: 'function',
     function: {
       name: 'checkpoint',
-      description: '保存当前画布或恢复本次运行的检查点。恢复须传 checkpointId。初始稿 cp_initial 常驻，另保留最近 4 个保存点。' +
-        (variants ? '应用试排结果时用 apply_variant，必须传入有效的 variantId。' : ''),
+      description,
       parameters: {
         type: 'object', additionalProperties: false, required: ['action'],
         properties: {
@@ -282,47 +296,49 @@ function checkpointTool(variants: boolean): OpenAI.Chat.ChatCompletionTool {
   };
 }
 
-const previewVariants: OpenAI.Chat.ChatCompletionTool = {
-  type: 'function',
-  function: {
-    name: 'preview_variants',
-    description: '在当前稿上离屏试排，不写入。自动和自定义方案合计最多 3 个。返回版面差异、锁定与代码检查结果和候选编号。',
-    parameters: {
-      type: 'object', additionalProperties: false, required: ['reason'],
-      properties: {
-        includeSplitMerge: { type: 'boolean', description: '自动尝试 1 到 2 个拆组、合并分页方案。' },
-        candidates: {
-          type: 'array', minItems: 1, maxItems: 3,
-          items: {
-            type: 'object', additionalProperties: false, required: ['label'],
-            description: '每个方案至少提供 patches 或 settings 之一。',
-            properties: {
-              label: { type: 'string', minLength: 1 },
-              patches: {
-                type: 'array', minItems: 1, description: '与 revise_blocks 的 patches 格式相同。',
-                items: {
-                  type: 'object', required: ['op', 'blockId'], additionalProperties: false,
-                  properties: {
-                    op: { type: 'string', enum: ['replace', 'remove', 'insert', 'setBreak'] },
-                    blockId: { type: 'string' }, block: { type: 'object' },
-                    hint: { type: ['string', 'null'], enum: ['break', 'join', null] },
+function previewVariantsTool(skill: RevisionSkill): OpenAI.Chat.ChatCompletionTool {
+  return {
+    type: 'function',
+    function: {
+      name: 'preview_variants',
+      description: skill.section('tool.preview_variants.description'),
+      parameters: {
+        type: 'object', additionalProperties: false, required: ['reason'],
+        properties: {
+          includeSplitMerge: { type: 'boolean', description: '自动尝试 1 到 2 个拆组、合并分页方案。' },
+          candidates: {
+            type: 'array', minItems: 1, maxItems: 3,
+            items: {
+              type: 'object', additionalProperties: false, required: ['label'],
+              description: '每个方案至少提供 patches 或 settings 之一。',
+              properties: {
+                label: { type: 'string', minLength: 1 },
+                patches: {
+                  type: 'array', minItems: 1, description: '与 revise_blocks 的 patches 格式相同。',
+                  items: {
+                    type: 'object', required: ['op', 'blockId'], additionalProperties: false,
+                    properties: {
+                      op: { type: 'string', enum: ['replace', 'remove', 'insert', 'setBreak'] },
+                      blockId: { type: 'string' }, block: { type: 'object' },
+                      hint: { type: ['string', 'null'], enum: ['break', 'join', null] },
+                    },
                   },
                 },
-              },
-              settings: {
-                type: 'object', additionalProperties: false,
-                properties: {
-                  fontSize: { type: 'number' }, imageScale: { type: 'number' }, targetCards: { type: 'number' },
+                settings: {
+                  type: 'object', additionalProperties: false,
+                  properties: {
+                    fontSize: { type: 'number' }, imageScale: { type: 'number' }, targetCards: { type: 'number' },
+                  },
                 },
               },
             },
           },
+          reason: { type: 'string', minLength: 1 },
         },
-        reason: { type: 'string', minLength: 1 },
       },
     },
-  },
-};
+  };
+}
 
 /** 独立技术审查：只读、无写工具，Schema 保持扁平（禁用 if/then/oneOf/anyOf）。 */
 export const DELEGATE_REVIEW_TOOL: OpenAI.Chat.ChatCompletionTool = {
@@ -346,14 +362,16 @@ export const DELEGATE_REVIEW_TOOL: OpenAI.Chat.ChatCompletionTool = {
   },
 };
 
-// 每种策略使用独立的 checkpoint 声明，避免并发请求互相改写工具。
-export const EXPLORE_TOOLS_WITHOUT_VARIANTS = [...exploreBase, checkpointTool(false)];
-export const EXPLORE_TOOLS = [...exploreBase, checkpointTool(true), previewVariants];
+export function delegateReviewToolForSkill(skill: RevisionSkill): OpenAI.Chat.ChatCompletionTool {
+  if (skill.metadata.revisionSkillHash === baselineSkill.metadata.revisionSkillHash) return DELEGATE_REVIEW_TOOL;
+  return withDescription(DELEGATE_REVIEW_TOOL, skill.section('tool.delegate_review.description'));
+}
 
+// 每种策略使用独立的 checkpoint 声明，避免并发请求互相改写工具。
+export const EXPLORE_TOOLS_WITHOUT_VARIANTS = buildExploreTools('java', { variants: false, commitOnly: false }, baselineSkill);
+export const EXPLORE_TOOLS = buildExploreTools('java', { variants: true, commitOnly: false }, baselineSkill);
 // 最后一轮只开放已知的只读工具和提交，新增工具不会意外获得写入权限。
-export const COMMIT_ONLY_TOOLS = exploreBase.filter(({ function: fn }) =>
-  ['measure_layout', 'outline_source', 'read_source', 'inspect_deck', 'finish'].includes(fn.name),
-);
+export const COMMIT_ONLY_TOOLS = buildExploreTools('java', { variants: true, commitOnly: true }, baselineSkill);
 
 /** 源码工具说明按语言动态表述，只替换描述文本，Schema 保持完全扁平。 */
 function localizeSourceTools(
@@ -374,6 +392,24 @@ function localizeSourceTools(
   });
 }
 
+function exploreToolNamesForCommitOnly(call: OpenAI.Chat.ChatCompletionTool): boolean {
+  return ['measure_layout', 'outline_source', 'read_source', 'inspect_deck', 'finish'].includes(call.function.name);
+}
+
+function buildExploreTools(
+  language: CodeLanguage,
+  options: { variants: boolean; commitOnly: boolean },
+  skill: RevisionSkill,
+): OpenAI.Chat.ChatCompletionTool[] {
+  const base = localizeSourceTools(buildExploreBase(skill), language);
+  if (options.commitOnly) return base.filter(exploreToolNamesForCommitOnly);
+  return [
+    ...base,
+    checkpointTool(options.variants, skill),
+    ...(options.variants ? [previewVariantsTool(skill)] : []),
+  ];
+}
+
 const TS_EXPLORE_TOOLS_WITHOUT_VARIANTS = localizeSourceTools(EXPLORE_TOOLS_WITHOUT_VARIANTS, 'typescript');
 const TS_EXPLORE_TOOLS = localizeSourceTools(EXPLORE_TOOLS, 'typescript');
 const TS_COMMIT_ONLY_TOOLS = localizeSourceTools(COMMIT_ONLY_TOOLS, 'typescript');
@@ -382,11 +418,17 @@ const TS_COMMIT_ONLY_TOOLS = localizeSourceTools(COMMIT_ONLY_TOOLS, 'typescript'
 export function exploreToolsForLanguage(
   language: CodeLanguage,
   options: { variants: boolean; commitOnly: boolean },
+  skill?: RevisionSkill,
 ): OpenAI.Chat.ChatCompletionTool[] {
-  if (language === 'typescript') {
-    return options.commitOnly ? TS_COMMIT_ONLY_TOOLS
-      : options.variants ? TS_EXPLORE_TOOLS : TS_EXPLORE_TOOLS_WITHOUT_VARIANTS;
+  const effective = skill ?? baselineSkill;
+  const isBaseline = effective.metadata.revisionSkillHash === baselineSkill.metadata.revisionSkillHash;
+  if (isBaseline) {
+    if (language === 'typescript') {
+      return options.commitOnly ? TS_COMMIT_ONLY_TOOLS
+        : options.variants ? TS_EXPLORE_TOOLS : TS_EXPLORE_TOOLS_WITHOUT_VARIANTS;
+    }
+    return options.commitOnly ? COMMIT_ONLY_TOOLS
+      : options.variants ? EXPLORE_TOOLS : EXPLORE_TOOLS_WITHOUT_VARIANTS;
   }
-  return options.commitOnly ? COMMIT_ONLY_TOOLS
-    : options.variants ? EXPLORE_TOOLS : EXPLORE_TOOLS_WITHOUT_VARIANTS;
+  return buildExploreTools(language, options, effective);
 }
